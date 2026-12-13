@@ -82,9 +82,18 @@ export interface PricesFile {
   updatedAt: string;
   sources: Record<string, SourceStatus>;
   fx: { KRW_AUD: number; at: string } | null;
-  parts: Record<string, { offers: Offer[]; korea: KoreaPrice | null }>;
+  /** checkedAt = when this part's prices were last fetched (tiers check parts at different rates). */
+  parts: Record<string, { offers: Offer[]; korea: KoreaPrice | null; checkedAt?: string }>;
   deals: Deal[];
+  /** When the deals feed was last read. */
+  dealsCheckedAt?: string;
+  /** Which tier the last run did: 'deals' | 'needed' | 'full' | 'part:<id>'. */
+  lastRun?: { tier: string; at: string };
 }
+
+/** Where the site reads live data: the `data` branch, served by raw.githubusercontent.com (≈5 min CDN cache). */
+export const dataUrl = (owner: string, repo: string, file: string) =>
+  `https://raw.githubusercontent.com/${owner}/${repo}/data/${file}`;
 export type HistoryFile = Record<string, { date: string; bestAUD: number; retailer: string }[]>;
 
 export interface Retailer {
