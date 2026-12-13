@@ -29,7 +29,10 @@ export function assemble(prev: PricesFile | null, partIds: string[], r: Results,
     const checkedAt = fresh ? at : old?.checkedAt;
     const withImg = offers.find(o => o.imageUrl);
     const image = withImg ? { url: withImg.imageUrl!, retailer: withImg.retailer } : old?.image;
-    parts[id] = { offers, korea: old?.korea ?? null, ...(checkedAt ? { checkedAt } : {}), ...(image ? { image } : {}) };
+    const ratings = { ...(old?.ratings ?? {}) };
+    for (const o of offers) if (o.rating && o.source === 'shop') ratings[o.retailer] = { ...o.rating, at: o.seenAt };
+    parts[id] = { offers, korea: old?.korea ?? null, ...(checkedAt ? { checkedAt } : {}), ...(image ? { image } : {}),
+      ...(Object.keys(ratings).length ? { ratings } : {}) };
   }
   // keep parts that left the catalog? No: the catalog is the source of truth.
   const sources: PricesFile['sources'] = { ...(prev?.sources ?? {}) };

@@ -9,7 +9,7 @@ import { updateHistory } from '../scrapers/history';
 import { PoliteClient, parseRobots, robotsAllows } from '../scrapers/http';
 import { matchesPart } from '../scrapers/match';
 import { dealsFromFeed, mergeDeals, parseFeed } from '../scrapers/ozbargain';
-import { parseProductJsonLd, pickImage } from '../scrapers/shops/jsonld';
+import { parseProductJsonLd, pickImage, pickRating } from '../scrapers/shops/jsonld';
 import { listingsToOffers, parseStaticIce } from '../scrapers/staticice';
 import { chooseTier, parseTier, partsForTier, tierForTime } from '../scrapers/tier';
 import { fetchOzbargain } from '../scrapers/ozbargain';
@@ -96,6 +96,14 @@ describe('shop JSON-LD', () => {
     expect(pickImage('http://x.com/a.jpg')).toBeUndefined();
     expect(pickImage('javascript:alert(1)')).toBeUndefined();
     expect(pickImage('https://x.com/a.jpg" onerror="x')).toBeUndefined();
+  });
+  it('reads the shop star rating (as Umart/MSY publish it)', () => {
+    expect(pickRating({ '@type': 'AggregateRating', ratingValue: '5.0', reviewCount: '4', bestRating: '5', worstRating: '1' })).toEqual({ stars: 5, count: 4 });
+    expect(pickRating({ ratingValue: '8', bestRating: '10', ratingCount: 12 })).toEqual({ stars: 4, count: 12 });
+    expect(pickRating({ ratingValue: '4.5', reviewCount: '0' })).toBeUndefined();
+    expect(pickRating(undefined)).toBeUndefined();
+    const html = `<script type="application/ld+json">{"@type":"Product","aggregateRating":{"ratingValue":"4.6","reviewCount":"31"},"offers":{"price":"99","availability":"InStock"}}</script>`;
+    expect(parseProductJsonLd(html)!.rating).toEqual({ stars: 4.6, count: 31 });
   });
 });
 

@@ -5,7 +5,9 @@ A living list. Reviewed after every round of work. The owner has the final say; 
 ## Next round (proposed, in priority order)
 1. **Fix: automatic price checks.** The every-10-minute schedule hasn't started on GitHub yet (manual runs work). Investigate; add a fallback if GitHub keeps skipping it.
 2. **Accurate 3D sizes:** add case outer dimensions, GPU height/fans, cooler fans to the catalogue.
-3. **Budget-aware presets and chips:** set a budget once; presets fit under it, and swaps show whether you stay under.
+3. **Research review data for the quality score** (docs/SCORING.md): expert scores with links, generation and rival comparisons, warranty, for every catalogue part. Until then scores are marked "early estimate".
+   - **Widen the catalogue:** it was picked with white parts in mind; add black and other variants so the list is neutral.
+   - **Budget filter:** set a budget once; lists and swaps show whether you stay under.
 4. **Shopping plan:** group the remaining parts into the fewest orders / Brisbane pickup trips, with the total.
 5. **Sourced FPS estimate:** per-GPU Overwatch benchmarks instead of one rough constant.
 6. **"I checked the maker's page" button**, so the owner can mark specs verified.

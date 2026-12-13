@@ -49,6 +49,24 @@ export interface Part<S extends Slot = Slot> {
   mustNotMatch?: string[];
   danawaQuery?: string;
   notes?: string;
+  /** Researched quality inputs for the score (see docs/SCORING.md). Every number has a source. */
+  review?: ReviewData;
+}
+
+export interface ReviewSource { name: string; url: string; /** normalised 0–10 */ score?: number; note?: string }
+export interface ReviewData {
+  /** ISO date the research was done */
+  researchedAt: string;
+  /** Expert reviews; score is the outlet's verdict mapped to 0–10 */
+  experts: ReviewSource[];
+  /** 0–10: performance against everything else in the same category */
+  classPerf?: number;
+  /** 0–10: vs predecessor, successor and the competitor's equivalent (5 = par) */
+  generation?: number;
+  generationNote?: string;
+  /** 0–10: warranty, known faults */
+  reliability?: number;
+  warrantyYears?: number;
 }
 
 export type AnyPart = { [S in Slot]: Part<S> }[Slot];
@@ -76,7 +94,10 @@ export interface Offer {
   title?: string;
   /** Product photo URL published by the shop in its own page data (hotlinked, never copied). */
   imageUrl?: string;
+  /** Buyer star rating the shop publishes in its page data (schema.org AggregateRating, out of 5). */
+  rating?: ShopRating;
 }
+export interface ShopRating { stars: number; count: number }
 export interface KoreaPrice { priceKRW: number; priceAUD: number; url: string; seenAt: string; title?: string }
 export interface Deal { title: string; url: string; postedAt: string; partIds: string[]; retailer?: string }
 export interface SourceStatus { ok: boolean; at: string; error?: string; count?: number }
@@ -85,7 +106,9 @@ export interface PricesFile {
   sources: Record<string, SourceStatus>;
   fx: { KRW_AUD: number; at: string } | null;
   /** checkedAt = when this part's prices were last fetched (tiers check parts at different rates). */
-  parts: Record<string, { offers: Offer[]; korea: KoreaPrice | null; checkedAt?: string; image?: { url: string; retailer: string } }>;
+  parts: Record<string, { offers: Offer[]; korea: KoreaPrice | null; checkedAt?: string; image?: { url: string; retailer: string };
+    /** Buyer ratings per shop (kept between runs; a shop not re-read keeps its last rating). */
+    ratings?: Record<string, ShopRating & { at: string }> }>;
   deals: Deal[];
   /** When the deals feed was last read. */
   dealsCheckedAt?: string;

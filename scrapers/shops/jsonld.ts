@@ -15,7 +15,16 @@ export function pickImage(v: unknown): string | undefined {
   return typeof url === 'string' && /^https:\/\/[^\s"'<>]+$/i.test(url) ? url : undefined;
 }
 
-export function parseProductJsonLd(html: string): { priceAUD: number; inStock: boolean | null; imageUrl?: string } | null {
+/** schema.org AggregateRating → stars out of 5 + count, or undefined when missing/odd. */
+export function pickRating(v: any): { stars: number; count: number } | undefined {
+  if (!v || typeof v !== 'object') return undefined;
+  const best = Number(v.bestRating ?? 5) || 5;
+  const stars = Number(v.ratingValue) / best * 5;
+  const count = Math.trunc(Number(v.reviewCount ?? v.ratingCount));
+  return stars > 0 && stars <= 5 && count > 0 ? { stars: Math.round(stars * 100) / 100, count } : undefined;
+}
+
+export function parseProductJsonLd(html: string): { priceAUD: number; inStock: boolean | null; imageUrl?: string; rating?: { stars: number; count: number } } | null {
   for (const m of html.matchAll(/<script[^>]*application\/ld\+json[^>]*>([\s\S]*?)<\/script>/gi)) {
     let j: any; try { j = JSON.parse(m[1]); } catch { continue; }
     for (const node of Array.isArray(j) ? j : [j]) {
@@ -25,7 +34,8 @@ export function parseProductJsonLd(html: string): { priceAUD: number; inStock: b
       if (!o || !(price > 0) || (o.priceCurrency && o.priceCurrency !== 'AUD')) continue;
       const a = String(o.availability ?? '');
       const imageUrl = pickImage(node.image);
-      return { priceAUD: price, inStock: /InStock|LimitedAvailability/i.test(a) ? true : /OutOfStock|SoldOut|Discontinued/i.test(a) ? false : null, ...(imageUrl ? { imageUrl } : {}) };
+      const rating = pickRating(node.aggregateRating);
+      return { priceAUD: price, inStock: /InStock|LimitedAvailability/i.test(a) ? true : /OutOfStock|SoldOut|Discontinued/i.test(a) ? false : null, ...(imageUrl ? { imageUrl } : {}), ...(rating ? { rating } : {}) };
     }
   }
   return null;
@@ -41,7 +51,7 @@ export async function checkShops(client: PoliteClient, offersByPart: Record<stri
       try {
         const info = parseProductJsonLd(await client.get(o.url));
         if (!info) { errors.push(`${o.retailer}: no JSON-LD at ${o.url}`); continue; }
-        offers[i] = { ...o, priceAUD: info.priceAUD, inStock: info.inStock, source: 'shop', seenAt: now.toISOString(), ...(info.imageUrl ? { imageUrl: info.imageUrl } : {}) };
+        offers[i] = { ...o, priceAUD: info.priceAUD, inStock: info.inStock, source: 'shop', seenAt: now.toISOString(), ...(info.imageUrl ? { imageUrl: info.imageUrl } : {}), ...(info.rating ? { rating: info.rating } : {}) };
         checked++; log(`shop ${pid} ${o.retailer}: $${info.priceAUD} stock=${info.inStock}`);
       } catch (e) {
         errors.push(`${o.retailer}: ${errMsg(e)}`);

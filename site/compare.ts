@@ -1,17 +1,19 @@
-// The per-slot Compare view: filters, sortable candidates, pick up to 3 for a side-by-side spec table,
-// and (for slots with a performance rating) a price-vs-speed scatter with the value frontier.
+// The per-slot browse list: every part in the slot, sorted by quality score (docs/SCORING.md) by default,
+// filters for price, stock, fit and plain facts (colour, RGB, glass), tap a score for its breakdown,
+// pick up to 3 for a side-by-side spec table. No pre-filled picks and no opinions on looks.
 // Pure string builders plus one DOM pass (drawScatter); all clicks are handled by main.ts via data-act.
 import type { Selection } from '../src/compat';
-import { swapDelta, valueFrontier, type Candidate, type Tier, type TierKey } from '../src/recommend';
+import { byQuality, swapDelta, valueFrontier, type Candidate } from '../src/recommend';
+import type { Quality } from '../src/score';
 import type { AnyPart, Slot, SlotState } from '../src/types';
 import { ICON, priceHtml } from './brand';
 import {
-  fmtSpec, keySpec, keySpecLabel, LEVEL_META, moneyDelta, pctDelta, pickupTag, qualityDots, SLOT_LABEL, SLOT_PLURAL,
+  fmtSpec, keySpec, keySpecLabel, LEVEL_META, moneyDelta, pctDelta, pickupTag, SLOT_LABEL, SLOT_PLURAL,
   specLine, specRows, swatches,
 } from './ui';
 import { agoShort, esc, money } from './util';
 
-export type SortKey = 'value' | 'price' | 'spec' | 'quality' | 'looks' | 'fresh';
+export type SortKey = 'score' | 'price' | 'value' | 'spec' | 'name' | 'fresh';
 export interface CmpState {
   slot: Slot;
   f: { white: boolean; rgb: boolean; glass: boolean; fits: boolean; stock: boolean };
@@ -20,19 +22,20 @@ export interface CmpState {
   picked: string[];
   view: 'list' | 'side';
   diffOnly: boolean;
-  /** Show the extra columns (vs current, quality, looks, checked) and spec lines. */
+  /** Show the extra columns (vs current, colour, checked), spec lines and the price/speed chart. */
   more: boolean;
+  /** Part whose score breakdown is open. */
+  openScore: string | null;
 }
 export const newCmp = (slot: Slot): CmpState => ({
-  slot, f: { white: false, rgb: false, glass: false, fits: false, stock: false }, maxPrice: null,
-  sort: 'value', dir: 1, picked: [], view: 'list', diffOnly: false, more: false,
+  slot, f: { white: false, rgb: false, glass: false, fits: true, stock: false }, maxPrice: null,
+  sort: 'score', dir: 1, picked: [], view: 'list', diffOnly: false, more: false, openScore: null,
 });
 export const MAX_PICK = 3;
 
 export interface CmpCtx {
   cands: Candidate[];
-  tiers: Tier[];
-  /** Current choice (bought/planned) or the suggested part. */
+  /** Current choice (bought/planned), if any. */
   base?: AnyPart;
   baseLabel: string;
   /** Selection with `base` in this slot, for deltas. */
@@ -41,20 +44,23 @@ export interface CmpCtx {
   now: Date;
   checkedAt: (id: string) => string | null;
   priceOf: (id: string) => number | null;
-  prefs: { white: boolean; rgb: boolean };
 }
 
 export const shortName = (p: AnyPart) =>
   (p.name.toLowerCase().startsWith(p.brand.toLowerCase() + ' ') ? p.name.slice(p.brand.length + 1) : p.name)
     .replace(/\b(Radeon|GeForce|Graphics Card|Gaming)\b/gi, '').replace(/\s{2,}/g, ' ').trim() || p.name;
 
-const tierMap = (tiers: Tier[]) => {
-  const m = new Map<string, TierKey[]>();
-  for (const t of tiers) m.set(t.candidate.part.id, [...(m.get(t.candidate.part.id) ?? []), t.key]);
-  return m;
-};
-export const tierPills = (keys: TierKey[] | undefined, tiers: Tier[]) =>
-  (keys ?? []).map(k => `<span class="tier tier-${k}">${esc(tiers.find(t => t.key === k)!.label)}</span>`).join('');
+/** "8.4" with a confidence mark; a button that opens the breakdown. */
+export const scoreBtn = (id: string, q: Quality, open: boolean) =>
+  `<button class="score sc-${q.score >= 8 ? 'hi' : q.score >= 6.5 ? 'mid' : 'lo'}${q.confidence === 'low' ? ' sc-est' : ''}" data-act="score" data-id="${esc(id)}" data-k="sc-${esc(id)}" aria-expanded="${open}" aria-label="${esc(`Quality score ${q.score} out of 10${q.confidence === 'low' ? ', early estimate' : ''}. Show how it was worked out`)}"><b class="num">${q.score.toFixed(1)}</b><span class="sc-of">/10</span></button>`;
+
+const CONF_WORD = { high: 'High confidence', medium: 'Medium confidence', low: 'Early estimate: research pending' } as const;
+export function scoreBreakdown(q: Quality): string {
+  return `<div class="sbd"><p class="sbd-h"><b>${q.score.toFixed(1)}/10</b> · ${esc(CONF_WORD[q.confidence])}${q.researchedAt ? ` · researched ${esc(q.researchedAt)}` : ''}</p>
+    <ul class="sbd-f">${q.factors.map(f => `<li><span class="sbd-l">${esc(f.label)}<span class="dim"> · ${Math.round(f.weight * 100)}%</span></span><span class="sbd-bar" aria-hidden="true"><i style="width:${f.value * 10}%"></i></span><b class="num">${f.value.toFixed(1)}</b>${f.detail ? `<span class="sbd-d">${esc(f.detail)}</span>` : ''}</li>`).join('')}</ul>
+    ${q.sources.length ? `<p class="sbd-s">Sources: ${q.sources.map(x => `<a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${esc(x.name)}</a>`).join(', ')}</p>` : ''}
+    <p class="sbd-s dim">Colour and looks never count. <a href="https://github.com/Scudethius/pc-build-tracker/blob/main/docs/SCORING.md" target="_blank" rel="noopener noreferrer">How scores work</a></p></div>`;
+}
 
 function filtered(s: CmpState, ctx: CmpCtx): Candidate[] {
   const { f } = s;
@@ -62,20 +68,22 @@ function filtered(s: CmpState, ctx: CmpCtx): Candidate[] {
     (!f.white || c.part.colour === 'white') && (!f.rgb || c.part.rgb) && (!f.glass || c.part.glass) &&
     (!f.fits || c.level !== 'fail') && (!f.stock || !!c.best) &&
     (s.maxPrice === null || (c.best ? c.best.totalAUD <= s.maxPrice : !f.stock)));
-  const order = new Map(ctx.cands.map((c, i) => [c.part.id, i]));
+  const byQ = ctx.cands.slice().sort(byQuality);
+  const order = new Map(byQ.map((c, i) => [c.part.id, i]));
   const num = (v: number | null | undefined) => (v === null || v === undefined ? null : v);
   const key = (c: Candidate): number | null => {
     switch (s.sort) {
-      case 'value': return order.get(c.part.id)!;
+      case 'score': return order.get(c.part.id)!;
       case 'price': return num(c.best?.totalAUD);
+      case 'value': return c.best ? c.q.score / c.best.totalAUD * 100 : null;
       case 'spec': return num(keySpec(c.part).value);
-      case 'quality': return c.part.quality;
-      case 'looks': return (c.part.colour === 'white' ? 2 : 0) + (c.part.rgb ? 1 : 0) + (c.part.glass ? 1 : 0);
+      case 'name': return null;
       case 'fresh': { const t = ctx.checkedAt(c.part.id); return t ? new Date(t).getTime() : null; }
     }
   };
-  // Natural direction: value/price ascending; spec/quality/looks/fresh descending. `dir` flips it.
-  const natural = s.sort === 'value' || s.sort === 'price' ? 1 : -1;
+  // Natural direction: score order/price ascending; value/spec/fresh descending. `dir` flips it.
+  const natural = s.sort === 'score' || s.sort === 'price' ? 1 : -1;
+  if (s.sort === 'name') return list.slice().sort((a, b) => a.part.name.localeCompare(b.part.name) * s.dir);
   return list.slice().sort((a, b) => {
     const ka = key(a), kb = key(b);
     if (ka === null && kb === null) return order.get(a.part.id)! - order.get(b.part.id)!;
@@ -93,14 +101,14 @@ function priceRange(ctx: CmpCtx): [number, number] | null {
 
 const sortTh = (s: CmpState, key: SortKey, label: string, cls = '') => {
   const on = s.sort === key;
-  const natural = key === 'value' || key === 'price' ? 1 : -1;
+  const natural = key === 'score' || key === 'price' || key === 'name' ? 1 : -1;
   const asc = on ? natural * s.dir === 1 : false;
   return `<th class="${cls}" aria-sort="${on ? (asc ? 'ascending' : 'descending') : 'none'}"><button class="th-sort${on ? ' on' : ''}" data-act="cmp-sort" data-sort="${key}" data-k="sort-${key}">${esc(label)}<span class="arr" aria-hidden="true">${on ? (asc ? '↑' : '↓') : ''}</span></button></th>`;
 };
 
 const FIT_WORD = (l: Candidate['level']) => (l === 'fail' ? '<span class="bad">Won’t fit</span>' : l === 'warn' ? '<span class="warn">Check</span>' : '<span class="good">Fits</span>');
 
-function rowHtml(c: Candidate, s: CmpState, ctx: CmpCtx, tm: Map<string, TierKey[]>): string {
+function rowHtml(c: Candidate, s: CmpState, ctx: CmpCtx): string {
   const p = c.part;
   const isBase = ctx.base?.id === p.id;
   const picked = s.picked.includes(p.id);
@@ -112,25 +120,26 @@ function rowHtml(c: Candidate, s: CmpState, ctx: CmpCtx, tm: Map<string, TierKey
   const bought = ctx.st.status === 'bought';
   const more = s.more ? `
     <td class="cc-dl">${isBase ? `<span class="dim">${esc(ctx.baseLabel.toLowerCase())}</span>` : d ? `${moneyDelta(d.priceAUD)}${pctDelta(d.perfPct)}` : '<span class="dim">–</span>'}</td>
-    <td class="cc-q">${qualityDots(p.quality)}</td>
     <td class="cc-lk">${swatches(p)}</td>
     <td class="cc-fr">${t ? `<span class="dim">${esc(agoShort(t, ctx.now))}</span>` : '<span class="dim">–</span>'}</td>` : '';
   return `<tr class="crow${isBase ? ' is-base' : ''}${c.level === 'fail' ? ' failing' : ''}${picked ? ' is-picked' : ''}" id="c-${esc(p.id)}" data-id="${esc(p.id)}" data-price="${c.best?.totalAUD ?? ''}">
     <td class="cc-sel"><label class="cbx"><input type="checkbox" data-pick="${esc(p.id)}" data-k="pick-${esc(p.id)}" ${picked ? 'checked' : ''} ${full ? 'disabled' : ''}><span class="sr">Add ${esc(p.name)} to side-by-side comparison</span></label></td>
     <td class="cc-name"><div class="cn-top"><b class="cn">${esc(p.name)}</b>${isBase ? `<span class="base-mark">${esc(ctx.baseLabel)}</span>` : ''}</div>
-      ${s.more ? `<div class="cn-tiers">${tierPills(tm.get(p.id), ctx.tiers)}</div><p class="cn-spec">${esc(specLine(p))}</p>` : ''}${msg ? `<p class="cn-note m-${msg.level}">${esc(msg.message)}</p>` : ''}</td>
+      ${s.more ? `<p class="cn-spec">${esc(specLine(p))}</p>` : ''}${msg ? `<p class="cn-note m-${msg.level}">${esc(msg.message)}</p>` : ''}</td>
     <td class="cc-pr num">${c.best ? `<b data-flash="${esc(p.id)}">${priceHtml(c.best.totalAUD)}</b><span class="cp-shop">${esc(c.best.retailerName)}${c.best.pickup ? pickupTag : ''}</span>` : '<span class="dim">No price</span>'}</td>
     <td class="cc-ks num"><span class="ks-l">${esc(ks.label)} </span>${esc(ks.text)}</td>
+    <td class="cc-sc">${scoreBtn(p.id, c.q, s.openScore === p.id)}</td>
     <td class="cc-fit">${FIT_WORD(c.level)}</td>${more}
     <td class="cc-act">${!bought && !isBase ? `<button class="btn sm" data-act="preview" data-slot="${s.slot}" data-id="${esc(p.id)}" data-k="cprev-${esc(p.id)}">Preview</button>` : ''}
-      ${isBase && ctx.st.status !== 'needed' ? '' : `<button class="btn sm" data-act="plan" data-slot="${s.slot}" data-id="${esc(p.id)}" data-k="cplan-${esc(p.id)}">Use this</button>`}</td>
-  </tr>`;
+      ${isBase && ctx.st.status !== 'needed' ? '' : `<button class="btn sm" data-act="plan" data-slot="${s.slot}" data-id="${esc(p.id)}" data-k="cplan-${esc(p.id)}">Choose</button>`}</td>
+  </tr>${s.openScore === p.id ? `<tr class="sbd-row"><td colspan="${s.more ? 10 : 7}">${scoreBreakdown(c.q)}</td></tr>` : ''}`;
 }
 
 function sideHtml(s: CmpState, ctx: CmpCtx): string {
   const parts = s.picked.map(id => ctx.cands.find(c => c.part.id === id)).filter((c): c is Candidate => !!c);
   type CRow = { label: string; vals: (string | number | boolean | null)[]; better?: 'high' | 'low'; fmt: (v: string | number | boolean | null | undefined) => string };
   const rows: CRow[] = [
+    { label: 'Quality score', vals: parts.map(c => c.q.score), better: 'high', fmt: v => (typeof v === 'number' ? `${v.toFixed(1)}/10` : '–') },
     { label: 'Best price', vals: parts.map(c => c.best?.totalAUD ?? null), better: 'low', fmt: v => (typeof v === 'number' ? money(v) : '–') },
     { label: 'Fit with your parts', vals: parts.map(c => LEVEL_META[c.level].label), fmt: fmtSpec },
     ...specRows(s.slot).map(r => ({ label: r.label, vals: parts.map(c => r.get(c.part) ?? null), better: r.better, fmt: fmtSpec })),
@@ -152,9 +161,9 @@ function sideHtml(s: CmpState, ctx: CmpCtx): string {
     <div class="side-bar"><button class="btn sm ghost" data-act="cmp-list" data-k="cmp-list">${ICON.chevron}<span>Back to all ${esc(SLOT_PLURAL[s.slot])}</span></button>
       <label class="switch"><input type="checkbox" data-cmp="diffOnly" ${s.diffOnly ? 'checked' : ''}><span class="sw-ui" aria-hidden="true"></span>Only differences</label></div>
     <div class="table-wrap side-wrap"><table class="side-t"><caption class="sr">Side-by-side specs. Rows that differ are highlighted; the best value in a row is marked.</caption>
-      <thead><tr><th scope="col"><span class="sr">Spec</span></th>${parts.map(c => `<th scope="col"><b>${esc(c.part.name)}</b>${tierPills(tierMap(ctx.tiers).get(c.part.id), ctx.tiers)}</th>`).join('')}</tr></thead>
+      <thead><tr><th scope="col"><span class="sr">Spec</span></th>${parts.map(c => `<th scope="col"><b>${esc(c.part.name)}</b></th>`).join('')}</tr></thead>
       <tbody>${body}</tbody>
-      <tfoot><tr><th scope="row"><span class="sr">Actions</span></th>${parts.map(c => `<td>${ctx.st.status !== 'bought' && ctx.base?.id !== c.part.id ? `<button class="btn sm" data-act="preview" data-slot="${s.slot}" data-id="${esc(c.part.id)}">Preview</button>` : ''}<button class="btn sm primary" data-act="plan" data-slot="${s.slot}" data-id="${esc(c.part.id)}">Use this</button></td>`).join('')}</tr></tfoot>
+      <tfoot><tr><th scope="row"><span class="sr">Actions</span></th>${parts.map(c => `<td>${ctx.st.status !== 'bought' && ctx.base?.id !== c.part.id ? `<button class="btn sm" data-act="preview" data-slot="${s.slot}" data-id="${esc(c.part.id)}">Preview</button>` : ''}<button class="btn sm primary" data-act="plan" data-slot="${s.slot}" data-id="${esc(c.part.id)}">Choose</button></td>`).join('')}</tr></tfoot>
     </table></div>
     <p class="cap">A dot marks the best figure in a row.</p></div>`;
 }
@@ -171,43 +180,39 @@ function scatterHtml(list: Candidate[], ctx: CmpCtx): string {
 }
 
 export function compareHtml(s: CmpState, ctx: CmpCtx): string {
-  const tm = tierMap(ctx.tiers);
   const list = filtered(s, ctx);
   const range = priceRange(ctx);
   const max = s.maxPrice ?? range?.[1] ?? 0;
   const hasGlass = ctx.cands.some(c => c.part.glass);
-  const hasLooks = ctx.cands.some(c => c.part.colour === 'white' || c.part.rgb);
+  const hasWhite = ctx.cands.some(c => c.part.colour === 'white');
+  const hasRgb = ctx.cands.some(c => c.part.rgb);
   const chip = (k: keyof CmpState['f'], label: string) => `<button class="fchip" data-act="cmp-filter" data-f="${k}" aria-pressed="${s.f[k]}" data-k="f-${k}">${label}</button>`;
-  const head = `<header class="dlg-head"><div><h2 id="compare-title">Compare ${esc(SLOT_PLURAL[s.slot])}</h2>
+  const head = `<header class="dlg-head"><div><h2 id="compare-title">${ctx.base ? 'Compare' : 'Choose'} ${esc(ctx.base ? SLOT_PLURAL[s.slot] : `a ${SLOT_LABEL[s.slot].toLowerCase()}`)}</h2>
       ${ctx.base ? `<p class="dlg-sub">${esc(ctx.baseLabel)}: ${esc(ctx.base.name)}</p>` : ''}</div>
     <button class="icon-btn" data-act="close" aria-label="Close">${ICON.close}</button></header>`;
   if (s.view === 'side' && s.picked.length >= 2) return `<div class="grab" aria-hidden="true"></div>${head}<div class="dlg-body cmp-body">${sideHtml(s, ctx)}</div>`;
 
   const filters = `<div class="fbar" role="group" aria-label="Filter ${esc(SLOT_PLURAL[s.slot])}">
-    ${hasLooks ? chip('white', '<i class="sw sw-white" aria-hidden="true"></i>White') + chip('rgb', '<i class="sw sw-rgb" aria-hidden="true"></i>RGB') : ''}${hasGlass ? chip('glass', 'Glass') : ''}
+    ${hasWhite ? chip('white', '<i class="sw sw-white" aria-hidden="true"></i>White') : ''}${hasRgb ? chip('rgb', '<i class="sw sw-rgb" aria-hidden="true"></i>RGB') : ''}${hasGlass ? chip('glass', 'Glass panel') : ''}
     ${chip('fits', 'Fits my parts')}${chip('stock', 'In stock')}
     ${range && range[1] > range[0] ? `<label class="frange"><span>Up to <output class="num" id="cmp-max-out">${money(max)}</output></span><input type="range" id="cmp-max" min="${range[0]}" max="${range[1]}" step="10" value="${max}" data-k="cmp-max" aria-valuetext="${esc(money(max))}"></label>` : ''}
     <label class="fsort"><span class="sr">Sort by</span><select id="cmp-sort" data-k="cmp-sort-sel">
-      ${([['value', 'Best value'], ['price', 'Price'], ['spec', keySpecLabel(s.slot)], ['quality', 'Quality'], ['looks', 'Looks'], ['fresh', 'Recently checked']] as [SortKey, string][])
+      ${([['score', 'Quality score'], ['price', 'Lowest price'], ['value', 'Score per dollar'], ['spec', keySpecLabel(s.slot)], ['name', 'Name'], ['fresh', 'Recently checked']] as [SortKey, string][])
         .map(([k, l]) => `<option value="${k}" ${s.sort === k ? 'selected' : ''}>Sort: ${esc(l)}</option>`).join('')}</select></label></div>`;
-  const count = `<div class="fcount"><p aria-live="polite"><span id="cmp-count">${list.length === ctx.cands.length ? `${list.length} ${esc(SLOT_PLURAL[s.slot])}, best value first` : `Showing ${list.length} of ${ctx.cands.length}`}</span>${Object.values(s.f).some(Boolean) || s.maxPrice !== null ? ' <button class="linkish" data-act="cmp-reset" data-k="cmp-reset">Clear filters</button>' : ''}</p>
+  const count = `<div class="fcount"><p aria-live="polite"><span id="cmp-count">${list.length === ctx.cands.length ? `${list.length} ${esc(SLOT_PLURAL[s.slot])}${s.sort === 'score' ? ', highest score first' : ''}` : `Showing ${list.length} of ${ctx.cands.length}`}</span>${JSON.stringify(s.f) !== JSON.stringify(newCmp(s.slot).f) || s.maxPrice !== null ? ' <button class="linkish" data-act="cmp-reset" data-k="cmp-reset">Clear filters</button>' : ''}</p>
     <label class="switch"><input type="checkbox" data-cmp="more" ${s.more ? 'checked' : ''}><span class="sw-ui" aria-hidden="true"></span>More columns</label></div>`;
   const table = list.length ? `<div class="table-wrap ctable-wrap"><table class="ctable"><caption class="sr">${esc(SLOT_LABEL[s.slot])} options. Column headers sort the table.</caption>
-    <thead><tr><th class="cc-sel"><span class="sr">Select</span></th>${sortTh(s, 'value', 'Part', 'cc-name')}${sortTh(s, 'price', 'Price', 'cc-pr')}
-      ${sortTh(s, 'spec', keySpecLabel(s.slot), 'cc-ks')}<th class="cc-fit">Fit</th>${s.more ? `<th class="cc-dl">vs ${esc(ctx.baseLabel.toLowerCase())}</th>${sortTh(s, 'quality', 'Quality', 'cc-q')}${sortTh(s, 'looks', 'Looks', 'cc-lk')}${sortTh(s, 'fresh', 'Checked', 'cc-fr')}` : ''}<th class="cc-act"><span class="sr">Actions</span></th></tr></thead>
-    <tbody>${list.map(c => rowHtml(c, s, ctx, tm)).join('')}</tbody></table></div>`
+    <thead><tr><th class="cc-sel"><span class="sr">Select</span></th>${sortTh(s, 'name', 'Part', 'cc-name')}${sortTh(s, 'price', 'Price', 'cc-pr')}
+      ${sortTh(s, 'spec', keySpecLabel(s.slot), 'cc-ks')}${sortTh(s, 'score', 'Score', 'cc-sc')}<th class="cc-fit">Fit</th>${s.more ? `<th class="cc-dl">vs ${esc(ctx.baseLabel.toLowerCase())}</th><th class="cc-lk">Colour</th>${sortTh(s, 'fresh', 'Checked', 'cc-fr')}` : ''}<th class="cc-act"><span class="sr">Actions</span></th></tr></thead>
+    <tbody>${list.map(c => rowHtml(c, s, ctx)).join('')}</tbody></table></div>`
     : `<p class="empty">Nothing matches these filters. <button class="linkish" data-act="cmp-reset">Clear filters</button></p>`;
-  const tierNotes = s.more && ctx.tiers.length ? `<ul class="tier-notes">${ctx.tiers.map(t => `<li><span class="tier tier-${t.key}">${esc(t.label)}</span><span><b>${esc(shortName(t.candidate.part))}</b>. ${esc(t.reason)}</span></li>`).join('')}</ul>` : '';
   const tray = `<div class="tray${s.picked.length ? ' on' : ''}" aria-live="polite">${s.picked.length
     ? `<span class="tray-t"><b>${s.picked.length}</b> of ${MAX_PICK} picked</span><button class="btn sm primary" data-act="cmp-side" data-k="cmp-side" ${s.picked.length < 2 ? 'disabled' : ''}>Compare side by side</button><button class="btn sm ghost" data-act="cmp-clear" data-k="cmp-clear">Clear</button>`
     : `<span class="tray-t dim">Tick up to ${MAX_PICK} to see them side by side.</span>`}</div>`;
-  const foot = `<div class="cmp-foot"><div class="prefs" role="group" aria-label="Best value ranking"><span class="prefs-l">Rank higher if</span>
-      <label class="switch"><input type="checkbox" data-pref="white" ${ctx.prefs.white ? 'checked' : ''}><span class="sw-ui" aria-hidden="true"></span>White</label>
-      <label class="switch"><input type="checkbox" data-pref="rgb" ${ctx.prefs.rgb ? 'checked' : ''}><span class="sw-ui" aria-hidden="true"></span>RGB</label></div>
-    <div class="dlg-foot">${ctx.st.status !== 'skip' && ctx.st.status !== 'bought' ? `<button class="btn sm ghost" data-act="skip" data-slot="${s.slot}">Skip this slot</button>` : ''}
+  const foot = `<div class="cmp-foot"><div class="dlg-foot">${ctx.st.status !== 'skip' && ctx.st.status !== 'bought' ? `<button class="btn sm ghost" data-act="skip" data-slot="${s.slot}">Skip this slot</button>` : ''}
       ${ctx.st.status === 'planned' ? `<button class="btn sm ghost" data-act="needed" data-slot="${s.slot}">Clear choice</button>` : ''}</div></div>`;
   return `<div class="grab" aria-hidden="true"></div>${head}
-    <div class="dlg-body cmp-body">${filters}${count}${scatterHtml(list, ctx)}${table}${tierNotes}${foot}</div>${tray}`;
+    <div class="dlg-body cmp-body">${filters}${count}${s.more ? scatterHtml(list, ctx) : ''}${table}${foot}</div>${tray}`;
 }
 
 // ---------- scatter ----------

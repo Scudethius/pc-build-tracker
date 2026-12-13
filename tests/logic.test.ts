@@ -2,7 +2,8 @@ import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { checkBuild, worst, type Selection } from '../src/compat';
 import { rankOffers, bestOffer } from '../src/pricing';
-import { candidatesFor, betterDeals, selectionFrom, pickDefault, tiersFor, swapDelta, buildPresets, lookScore, estimateFps, perfLabel, valueFrontier, meaningfulAlternatives, type Alternative, type Candidate } from '../src/recommend';
+import { candidatesFor, betterDeals, selectionFrom, byQuality, swapDelta, estimateFps, perfLabel, valueFrontier, meaningfulAlternatives, type Alternative, type Candidate } from '../src/recommend';
+import { qualityOf, shopStars } from '../src/score';
 import type { AnyPart, BuildState, PricesFile, Retailer } from '../src/types';
 
 const catalog: AnyPart[] = JSON.parse(readFileSync('data/catalog.json', 'utf8'));
@@ -116,7 +117,7 @@ describe('recommendations', () => {
     'gigabyte-rtx5060ti-16g-windforce': { korea: null, offers: [offer('umart', 700)] },
   } };
   it('ranks GPUs by price per performance', () => {
-    const c = candidatesFor('gpu', selectionFrom(build, catalog), catalog, prices, retailers, {}, now);
+    const c = candidatesFor('gpu', selectionFrom(build, catalog), catalog, prices, retailers, now);
     expect(c[0].part.id).toBe('gigabyte-rtx5060ti-16g-aero');
   });
   it('suggests a faster, cheaper compatible part than the planned one', () => {
@@ -134,55 +135,27 @@ describe('best value, tiers, swaps and presets', () => {
   const P = (pairs: Record<string, number>): PricesFile => ({ updatedAt: fresh, sources: {}, fx: null, deals: [],
     parts: Object.fromEntries(Object.entries(pairs).map(([id, v]) => [id, { korea: null, offers: [offer('umart', v)] }])) });
 
-  it('does not default to a low-quality SSD unless it is at least 25% cheaper', () => {
-    const near = P({ 'crucial-p3-plus-1tb': 299, 'samsung-990-evo-plus-1tb': 349 });
-    expect(pickDefault(candidatesFor('ssd', sel, catalog, near, retailers, {}, now))!.part.id).toBe('samsung-990-evo-plus-1tb');
-    const far = P({ 'crucial-p3-plus-1tb': 250, 'samsung-990-evo-plus-1tb': 349 });
-    expect(pickDefault(candidatesFor('ssd', sel, catalog, far, retailers, {}, now))!.part.id).toBe('crucial-p3-plus-1tb');
-  });
   it('prefers a board with BIOS Flashback for a 14th-gen CPU when prices are close', () => {
     const pr = P({ 'msi-pro-b760m-a-wifi': 179, 'msi-b760m-gaming-plus-wifi': 189 });
-    const c = candidatesFor('motherboard', sel, catalog, pr, retailers, {}, now);
-    expect(pickDefault(c)!.part.id).toBe('msi-b760m-gaming-plus-wifi');
+    const c = candidatesFor('motherboard', sel, catalog, pr, retailers, now);
+    expect(c[0]!.part.id).toBe('msi-b760m-gaming-plus-wifi');
     expect(c.find(x => x.part.id === 'msi-pro-b760m-a-wifi')!.why).toContain('No BIOS Flashback');
     // …but not without a 13th/14th-gen CPU in the build
     const noCpu = { ...sel }; delete noCpu.cpu;
-    expect(pickDefault(candidatesFor('motherboard', noCpu, catalog, pr, retailers, {}, now))!.part.id).toBe('msi-pro-b760m-a-wifi');
+    expect(candidatesFor('motherboard', noCpu, catalog, pr, retailers, now)[0]!.part.id).toBe('msi-pro-b760m-a-wifi');
   });
   // Fixture parts with explicit perf/quality/verified so these tests don't depend on live catalog values.
   const gpuFx = (id: string, from: string, over: object) => ({ ...get(from), id, ...over });
   it('breaks near-ties in favour of verified specs', () => {
     const a = gpuFx('fx-a', 'sapphire-pulse-rx9060xt-16g', { perf: 100, quality: 4, verified: true });
     const b = gpuFx('fx-b', 'gigabyte-rtx5060ti-16g-windforce', { perf: 100, quality: 4, verified: false });
-    const c = candidatesFor('gpu', sel, [a, b], P({ 'fx-a': 600, 'fx-b': 594 }), retailers, {}, now);
+    const c = candidatesFor('gpu', sel, [a, b], P({ 'fx-a': 600, 'fx-b': 594 }), retailers, now);
     expect(c[1].score! - c[0].score!).toBeLessThan(0.02 * c[0].score! + 1e-9);
     expect(c.map(x => x.part.id)).toEqual(['fx-a', 'fx-b']);
     // a clear price gap still wins over verification
-    expect(candidatesFor('gpu', sel, [a, b], P({ 'fx-a': 600, 'fx-b': 500 }), retailers, {}, now)[0].part.id).toBe('fx-b');
+    expect(candidatesFor('gpu', sel, [a, b], P({ 'fx-a': 600, 'fx-b': 500 }), retailers, now)[0].part.id).toBe('fx-b');
   });
-  it('labels budget, best value, premium and prettiest picks with reasons', () => {
-    const fx = [
-      gpuFx('fx-cheap', 'sapphire-pulse-rx9060xt-16g', { perf: 90, quality: 4, colour: 'black', rgb: false }),
-      gpuFx('fx-value', 'sapphire-pulse-rx9060xt-16g', { perf: 100, quality: 4, colour: 'black', rgb: false }),
-      gpuFx('fx-white', 'sapphire-pure-rx9060xt-16g', { perf: 101, quality: 4, colour: 'white', rgb: true }),
-      gpuFx('fx-fast', 'gigabyte-rtx5060ti-16g-windforce', { perf: 130, quality: 4, colour: 'black', rgb: false }),
-    ];
-    const pr = P({ 'fx-cheap': 600, 'fx-value': 620, 'fx-white': 790, 'fx-fast': 1100 });
-    const t = tiersFor(candidatesFor('gpu', sel, fx as AnyPart[], pr, retailers, {}, now));
-    const by = Object.fromEntries(t.map(x => [x.key, x.candidate.part.id]));
-    expect(by).toEqual({ budget: 'fx-cheap', value: 'fx-value', premium: 'fx-fast', pretty: 'fx-white' });
-    expect(t.find(x => x.key === 'premium')!.reason).toMatch(/30% quicker/);
-    for (const x of t) expect(x.reason.length).toBeGreaterThan(10);
-  });
-  it('omits a prettiest label when nothing in the slot has looks', () => {
-    const t = tiersFor(candidatesFor('os', sel, catalog, P({ 'windows-11-home': 189 }), retailers, {}, now));
-    expect(t.map(x => x.key)).not.toContain('pretty');
-  });
-  it('lookScore rewards white, RGB and glass', () => {
-    expect(lookScore(get('lian-li-lancool-207-white'))).toBe(4);
-    expect(lookScore(get('sapphire-pulse-rx9060xt-16g'))).toBe(0);
-  });
-  it('swapDelta reports price, performance, fit, power headroom and looks changes', () => {
+  it('swapDelta reports price, performance, fit and power headroom changes', () => {
     const base: Selection = { ...good, gpu: { ...verified('sapphire-pulse-rx9060xt-16g'), perf: 100 } };
     const price = (id: string) => ({ 'sapphire-pulse-rx9060xt-16g': 700, 'gigabyte-rtx5060ti-16g-aero': 1340 } as Record<string, number>)[id] ?? null;
     const aero = { ...verified('gigabyte-rtx5060ti-16g-aero'), perf: 103 };
@@ -191,13 +164,9 @@ describe('best value, tiers, swaps and presets', () => {
     expect(d.perfPct).toBe(3);
     expect(d.fit.from).toBe('ok');
     expect(d.headroomW.delta).toBe(base.gpu!.specs.boardPowerW - aero.specs.boardPowerW);
-    expect(d.looks.change).toBe('better');
-    expect(d.looks.notes).toEqual(['Matches the white theme', 'Adds RGB']);
-    // the reverse swap is worse-looking and cheaper
+    expect(Object.keys(d)).not.toContain('looks');
     const r = swapDelta({ ...base, gpu: aero }, base.gpu!, price);
     expect(r.priceAUD).toBe(-640);
-    expect(r.looks.change).toBe('worse');
-    expect(r.looks.notes[0]).toMatch(/breaks the white theme/);
   });
   it('swapDelta flags a fit that gets worse and unknown prices', () => {
     const tiny = { ...good.case!, id: 'tiny-case', specs: { ...good.case!.specs, maxGpuMm: 200 } };
@@ -211,38 +180,6 @@ describe('best value, tiers, swaps and presets', () => {
     const d = swapDelta(noSsd, good.ssd!, () => 349);
     expect(d.fromId).toBeNull();
     expect(d.priceAUD).toBe(349);
-  });
-  it('builds four presets that keep bought parts and pass compatibility', () => {
-    const pr = P({
-      'msi-b760m-gaming-plus-wifi': 189, 'msi-pro-b760m-a-wifi': 179, 'asrock-b760m-steel-legend-wifi': 249,
-      'sapphire-pulse-rx9060xt-16g': 700, 'sapphire-pure-rx9060xt-16g': 790, 'gigabyte-rtx5060ti-16g-aero': 1340,
-      'corsair-rm750e': 139, 'msi-mag-a750gl-pcie5': 119, 'lian-li-lancool-207-white': 129, 'montech-xr-white': 79,
-      'thermalright-pa120-se-argb-white': 59, 'deepcool-ak400-g2-white': 49, 'samsung-990-evo-plus-1tb': 349, 'crucial-p3-plus-1tb': 299,
-      'windows-11-home': 189,
-    });
-    const ps = buildPresets(build, catalog, pr, retailers, now);
-    expect(ps.map(p => p.key)).toEqual(['budget', 'balanced', 'pretty', 'performance']);
-    for (const p of ps) {
-      expect(p.level).not.toBe('fail');
-      expect(p.sel.cpu?.id).toBe('intel-i5-14400f');
-      expect(p.picks.cpu).toBeUndefined();
-      expect(p.paidAUD).toBe(599);
-      expect(p.totalAUD).toBeCloseTo(p.paidAUD + p.toBuyAUD);
-      expect(p.missing).toEqual([]);
-      expect(p.fps).toBeGreaterThan(0);
-    }
-    const [budget, balanced, pretty, perf] = ps;
-    expect(budget.toBuyAUD).toBeLessThanOrEqual(Math.min(balanced.toBuyAUD, pretty.toBuyAUD, perf.toBuyAUD));
-    expect(pretty.looks.white).toBeGreaterThanOrEqual(balanced.looks.white);
-    expect(pretty.picks.case?.glass).toBe(true);
-    expect(perf.fps!).toBeGreaterThanOrEqual(balanced.fps!);
-    expect(budget.picks.ssd?.id).toBe('crucial-p3-plus-1tb');
-    expect(balanced.picks.ssd?.id).toBe('samsung-990-evo-plus-1tb');
-  });
-  it('presets report slots that have no priced part', () => {
-    const ps = buildPresets(build, catalog, P({}), retailers, now);
-    expect(ps[0].missing).toContain('gpu');
-    expect(ps[0].fps).toBeNull();
   });
   it('estimates Overwatch-class fps from GPU performance', () => {
     expect(estimateFps({ gpu: { ...get('sapphire-pulse-rx9060xt-16g'), perf: 100 } })).toBe(200);
@@ -266,6 +203,7 @@ describe('meaningful alternatives', () => {
     checks: [], level: o.level ?? 'ok', why: [],
     best: o.price === null ? null : { totalAUD: o.price, retailerName: 'Shop', pickup: false, stale: false },
     score: o.score ?? (o.price === null ? null : Math.round(o.price * 100 / (o.perf ?? 100))),
+    q: { score: (o.quality ?? 4) * 2, confidence: 'low', factors: [], sources: [] },
   }) as any as Candidate;
   const base = fx('base', { price: 500, perf: 100 });
   const ids = (a: Alternative[]) => a.map(x => x.candidate.part.id);
@@ -292,14 +230,14 @@ describe('meaningful alternatives', () => {
     expect(a[0]!.kind).toBe('save');
     expect(a[0]!.headline).toBe('Save $100, 10% slower');
     const q = meaningfulAlternatives(base, [base, fx('q3', { price: 470, perf: 100, quality: 3 })]);
-    expect(q[0]!.headline).toBe('Save $30, lower rated');
+    expect(q[0]!.headline).toBe('Save $30, lower score');
   });
-  it('counts better looks and better build quality as upgrades', () => {
+  it('never counts looks; counts a higher quality score as an upgrade', () => {
     const cands = [base, fx('white', { price: 510, perf: 100, colour: 'white', rgb: true })];
-    expect(meaningfulAlternatives(base, cands)[0]!.headline).toBe('Prettier for $10 more');
+    expect(meaningfulAlternatives(base, cands)).toEqual([]);
     const q = meaningfulAlternatives(base, [base, fx('q5', { price: 530, perf: 100, quality: 5 })]);
     expect(q[0]!.wins).toEqual(['quality']);
-    expect(q[0]!.headline).toBe('Better built for $30 more');
+    expect(q[0]!.headline).toBe('Scores 2.0 higher for $30 more');
   });
   it('skips parts that will not fit or have no price, and returns at most two', () => {
     const cands = [base, fx('fail', { price: 300, perf: 120, level: 'fail' }), fx('noprice', { price: null, perf: 130 }),
@@ -327,5 +265,44 @@ describe('meaningful alternatives', () => {
   it('returns nothing without a priced base part', () => {
     expect(meaningfulAlternatives(null, [base])).toEqual([]);
     expect(meaningfulAlternatives(fx('nop', { price: null }), [base])).toEqual([]);
+  });
+});
+
+describe('quality score', () => {
+  const gpu = (id: string, over: object) => ({ ...get('sapphire-pulse-rx9060xt-16g'), id, ...over }) as AnyPart;
+  const review = (o: object) => ({ researchedAt: '2026-12-13', experts: [], ...o });
+  it('shrinks a few 5-star shop ratings toward the average', () => {
+    expect(shopStars([{ stars: 5, count: 4 }])!.value).toBeLessThan(shopStars([{ stars: 4.8, count: 400 }])!.value);
+    expect(shopStars([])).toBeNull();
+  });
+  it('combines factors with the documented weights and ignores missing ones', () => {
+    const p = gpu('a', { review: review({ experts: [{ name: 'A', url: 'https://a', score: 8 }, { name: 'B', url: 'https://b', score: 9 }], classPerf: 7, generation: 6, reliability: 8 }) });
+    const q = qualityOf(p, null, [], []);
+    expect(q.factors.map(f => f.key)).toEqual(['reviews', 'classPerf', 'generation', 'reliability']);
+    expect(q.factors.reduce((s, f) => s + f.weight, 0)).toBeCloseTo(1);
+    // (8.5*.35 + 7*.25 + 6*.15 + 8*.10) / .85
+    expect(q.score).toBeCloseTo((8.5 * 0.35 + 7 * 0.25 + 6 * 0.15 + 8 * 0.1) / 0.85, 1);
+    expect(q.sources.map(s => s.name)).toEqual(['A', 'B']);
+  });
+  it('never looks at colour, RGB or glass', () => {
+    const r = review({ experts: [{ name: 'A', url: 'https://a', score: 8 }], classPerf: 7 });
+    const a = qualityOf(gpu('a', { colour: 'white', rgb: true, glass: true, review: r }), 500, [], []);
+    const b = qualityOf(gpu('b', { colour: 'black', rgb: false, glass: false, review: r }), 500, [], []);
+    expect(a.score).toBe(b.score);
+  });
+  it('rewards more performance per dollar than similar parts', () => {
+    const peers = [100, 110, 120, 90].map((perf, i) => ({ part: gpu('p' + i, { perf }), price: 600 }));
+    const cheap = qualityOf(gpu('c', { perf: 100 }), 400, peers, []);
+    const dear = qualityOf(gpu('d', { perf: 100 }), 900, peers, []);
+    expect(cheap.factors.find(f => f.key === 'price')!.value).toBeGreaterThan(dear.factors.find(f => f.key === 'price')!.value);
+  });
+  it('falls back to the curated rating with low confidence when unresearched', () => {
+    const q = qualityOf(gpu('x', { quality: 5, review: undefined }), null, [], []);
+    expect(q.score).toBe(10);
+    expect(q.confidence).toBe('low');
+  });
+  it('byQuality sorts parts that fit first, then by score', () => {
+    const mk = (id: string, score: number, level = 'ok') => ({ part: { id }, level, best: null, q: { score } }) as any as Candidate;
+    expect([mk('a', 6), mk('b', 9, 'fail'), mk('c', 8)].sort(byQuality).map(c => c.part.id)).toEqual(['c', 'a', 'b']);
   });
 });

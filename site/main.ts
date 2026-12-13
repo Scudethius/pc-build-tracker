@@ -1,22 +1,21 @@
 import { checkBuild, estimateDrawW, worst, type Check, type Selection } from '../src/compat';
 import { bestOffer, rankOffers, STALE_HOURS, type RankedOffer } from '../src/pricing';
 import {
-  buildPresets, candidatesFor, estimateFps, meaningfulAlternatives, pickDefault, PRETTY_THEME, selectionFrom, swapDelta, tiersFor,
-  type Alternative, type Candidate, type Preset, type PresetKey, type Prefs, type SwapDelta, type Theme, type Tier,
+  candidatesFor, estimateFps, meaningfulAlternatives, selectionFrom, swapDelta,
+  type Alternative, type Candidate, type SwapDelta,
 } from '../src/recommend';
 import { dataUrl, SLOTS, type AnyPart, type BuildState, type HistoryFile, type PricesFile, type Retailer, type Slot, type SlotState } from '../src/types';
 import { ICON, lockupSvg, markSvg, priceHtml, ringSvg, SLOT_ICON, thumbHtml, type RingState } from './brand';
 const imgOf = (id: string | undefined) => (id ? prices?.parts[id]?.image?.url : undefined);
 import { chartSlot, drawCharts, wireCharts } from './chart';
-import { compareHtml, drawScatter, MAX_PICK, newCmp, shortName, type CmpCtx, type CmpState, type SortKey } from './compare';
+import { compareHtml, drawScatter, MAX_PICK, newCmp, scoreBreakdown, shortName, type CmpCtx, type CmpState, type SortKey } from './compare';
 import { initRig, updateRig, type RigState } from './rig3d';
 import { ext, liveUrl, plural, SLOT_LABEL, specLine, userNote } from './ui';
 import { ago, agoShort, dateLabel, DEFAULT_REPO, dispatchWorkflow, esc, guessRepo, hoursAgo, money, safeUrl, saveFileToGitHub, todayISO } from './util';
 
 // ================= state =================
-const LS = { build: 'pcbt.build', settings: 'pcbt.settings', prefs: 'pcbt.prefs' };
+const LS = { build: 'pcbt.build', settings: 'pcbt.settings' };
 interface Settings { owner: string; repo: string; token: string }
-interface UiPrefs { white: boolean; rgb: boolean }
 
 const REFRESH_MS = 2 * 60e3;
 const POLL_MS = 20e3;
@@ -32,14 +31,12 @@ let pricesFrom: 'live' | 'bundled' | null = null;
 let pricesRaw = '';
 let lastFetch = 0;
 let settings: Settings = { owner: '', repo: '', token: '' };
-let uiPrefs: UiPrefs = { white: true, rgb: false };
 let boughtCtx: { slot: Slot; partId: string } | null = null;
 /** A swap being previewed in its row (totals, checks and the 3D rig show it) until confirmed or cancelled. */
 let preview: { slot: Slot; partId: string } | null = null;
 /** Compare view state while the dialog is open. */
 let cmp: CmpState | null = null;
 let lastD: Derived | null = null;
-let lastPresets: Preset[] = [];
 const openRows = new Set<Slot>();
 const openDetails = new Set<string>();
 /** "Check now" requests waiting for the scraper: partId → click time (ms). */
@@ -48,9 +45,6 @@ const pending = new Map<string, number>();
 const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
 const dlg = (id: string) => $<HTMLDialogElement>(id);
 const byId = (id: string | null | undefined) => (id ? catalog.find(p => p.id === id) : undefined);
-const prefsObj = (): Prefs => ({ colour: uiPrefs.white ? 'white' : null, rgb: uiPrefs.rgb });
-/** Looks count toward "worth a look" only when the build is going white. */
-const theme = (): Theme => (uiPrefs.white ? PRETTY_THEME : { colour: null, rgb: false, glass: false });
 const shopName = (id: string) => retailers.find(r => r.id === id)?.name ?? id;
 const repoRef = () => {
   const g = guessRepo();
@@ -167,14 +161,13 @@ document.addEventListener('visibilitychange', () => {
 interface Row {
   slot: Slot; st: SlotState;
   part?: AnyPart;            // chosen part (bought / planned)
-  base?: AnyPart;            // chosen part, or the best-value suggestion for "to choose"
+  base?: AnyPart;            // chosen part (never pre-filled)
   shownPart?: AnyPart;       // base, or the part being previewed
   previewing: boolean;
   /** Selection with `base` in this slot: the reference point for swap deltas. */
   baseSel: Selection;
   delta: SwapDelta | null;   // shownPart vs base while previewing
   cands: Candidate[];
-  tiers: Tier[];
   offers: RankedOffer[];     // for shownPart
   offer: RankedOffer | null; // best fresh offer, else the newest stale one
   /** Worst fit problem for shownPart against the whole shown build (only warn/fail matter by default). */
@@ -216,10 +209,8 @@ function derive(): Derived {
   for (const slot of SLOTS) {
     const st = build.slots[slot];
     const part = st.status === 'bought' || st.status === 'planned' ? byId(st.partId) : undefined;
-    const cands = st.status === 'skip' ? [] : candidatesFor(slot, chosen, catalog, prices, retailers, prefsObj(), now);
-    const tiers = st.status === 'skip' ? [] : tiersFor(cands);
-    const sugg = !part && st.status === 'needed' ? pickDefault(cands) : null;
-    const base = part ?? sugg?.part;
+    const cands = st.status === 'skip' ? [] : candidatesFor(slot, chosen, catalog, prices, retailers, now);
+    const base = part;
     const previewing = !!pv && pv.slot === slot;
     const shownPart = previewing ? pv : base;
     const baseSel: Selection = base ? withPart(chosen, base) : chosen;
@@ -231,8 +222,8 @@ function derive(): Derived {
     const checkedAt = shownPart ? checkedAtFor(shownPart.id) : null;
     const stale = checkedAt ? hoursAgo(checkedAt, now) > STALE_HOURS : false;
     const baseCand = base ? cands.find(c => c.part.id === base.id) : undefined;
-    const alts = st.status === 'bought' || st.status === 'skip' ? [] : meaningfulAlternatives(baseCand, cands, theme());
-    rows[slot] = { slot, st, part, base, shownPart, previewing, baseSel, delta, cands, tiers, offers, offer, issue: null, fit: [], alts, checkedAt, stale };
+    const alts = st.status === 'bought' || st.status === 'skip' ? [] : meaningfulAlternatives(baseCand, cands);
+    rows[slot] = { slot, st, part, base, shownPart, previewing, baseSel, delta, cands, offers, offer, issue: null, fit: [], alts, checkedAt, stale };
     if (st.status === 'bought') spent += st.paidAUD ?? 0;
     else if (st.status !== 'skip') {
       const fresh = offer && !offer.stale ? offer : null;
@@ -251,7 +242,7 @@ function derive(): Derived {
   lastD = d;
   return d;
 }
-const baseLabel = (r: Row) => (r.st.status === 'bought' ? 'Bought' : r.part ? 'Yours' : 'Suggested');
+const baseLabel = (r: Row) => (r.st.status === 'bought' ? 'Bought' : 'Yours');
 
 // ================= small renderers =================
 function agoSpan(iso: string | null, fmt: 'short' | 'long', now: Date, prefix = '') {
@@ -271,7 +262,7 @@ function tickLabels() {
   if (fd && prices) fd.setAttribute('aria-label', `Prices checked ${ago(prices.updatedAt, now)}. Show sources`);
 }
 const signedMoney = (n: number) => `${n < 0 ? '−' : '+'}${money(Math.abs(Math.round(n)))}`;
-const nameOf = (r: Row) => (r.shownPart ? r.shownPart.name : r.st.status === 'skip' ? 'Not buying this one' : 'Nothing that fits has a price yet');
+const nameOf = (r: Row) => (r.shownPart ? r.shownPart.name : r.st.status === 'skip' ? 'Not buying this one' : `Choose a ${SLOT_LABEL[r.slot].toLowerCase()}`);
 
 // ================= top bar =================
 function freshState(now: Date): string {
@@ -316,7 +307,7 @@ function heroHtml(d: Derived): string {
   const nextPlanned = active.find(s => build.slots[s].status === 'planned');
   let line: string, cta = '';
   if (bought === active.length) line = 'Every part is bought. Time to build.';
-  else if (needed) line = `${bought} of ${active.length} parts bought. Pick a starting point for the other ${needed}.`;
+  else if (needed) line = `${bought} of ${active.length} parts bought. Tap a part below to browse and choose.`;
   else {
     line = `${bought} of ${active.length} parts bought. Next up: the ${SLOT_LABEL[nextPlanned!].toLowerCase()}.`;
     cta = `<button class="btn primary" data-act="open" data-slot="${nextPlanned}" data-k="hero-next">Buy the ${esc(SLOT_LABEL[nextPlanned!].toLowerCase())}</button>`;
@@ -324,42 +315,6 @@ function heroHtml(d: Derived): string {
   const fps = needed ? null : estimateFps(d.rigSel);
   return `<h1 id="h-build">${esc(build.name)}</h1><p class="lede">${esc(line)}</p>
     ${fps ? `<p class="perf">Overwatch at 1440p: about <span class="num">${fps}</span> fps</p>` : ''}${cta ? `<div class="hero-act">${cta}</div>` : ''}`;
-}
-
-// ================= presets =================
-let presetSel: PresetKey = 'balanced';
-/** True after the user taps a preset: the 3D rig shows that preset until it is applied. */
-let presetPreview = false;
-let presetsOpen = false;
-function presetsHtml(d: Derived): string {
-  lastPresets = buildPresets(build, catalog, prices, retailers, d.now);
-  const open = SLOTS.filter(s => build.slots[s].status === 'needed' || build.slots[s].status === 'planned');
-  if (!open.length) return '';
-  const needed = SLOTS.some(s => build.slots[s].status === 'needed');
-  if (!needed && !presetsOpen) return `<button class="btn ghost sm presets-toggle" data-act="presets" data-k="presets-open">Try a preset</button>`;
-  const total = d.spent + d.estimate;
-  const matches = (p: Preset) => (Object.entries(p.picks) as [Slot, AnyPart][]).every(([s, part]) => d.rows[s].base?.id === part.id) && !p.missing.length;
-  const segs = lastPresets.map(p => {
-    const m = matches(p);
-    const delta = p.totalAUD - total;
-    const sub = m ? 'Current' : Math.abs(delta) < 1 ? 'Same price' : signedMoney(delta);
-    const on = p.key === presetSel;
-    return `<button class="pseg${on ? ' on' : ''}" role="radio" aria-checked="${on}" data-act="preset" data-preset="${p.key}" data-k="preset-${p.key}">
-      <span class="pseg-n">${esc(p.label)}</span><span class="pseg-d${!m && delta < -0.5 ? ' good' : ''}">${esc(sub)}</span></button>`;
-  }).join('');
-  const p = lastPresets.find(x => x.key === presetSel) ?? lastPresets[0]!;
-  const m = matches(p);
-  const changes = (Object.entries(p.picks) as [Slot, AnyPart][]).filter(([s, part]) => !(build.slots[s].status === 'planned' && build.slots[s].partId === part.id)).length;
-  const facts = [
-    p.fps ? `Overwatch about <span class="num">${p.fps}</span> fps` : esc(p.perfLabel),
-    p.looks.of ? `<span class="num">${p.looks.white}</span> of <span class="num">${p.looks.of}</span> parts white` : '',
-    p.level === 'fail' ? '<span class="bad">Something won’t fit</span>' : p.level === 'warn' ? '<span class="warn">One thing to check</span>' : '',
-  ].filter(Boolean).map(f => `<li>${f}</li>`).join('');
-  const act = changes === 0 ? '<span class="cap">This is your plan.</span>'
-    : `<button class="btn primary preset-apply" data-act="apply-preset" data-preset="${p.key}" data-k="apply-${p.key}">${m ? `Plan these ${plural(changes, 'part')}` : `Use ${esc(p.label)}`}</button>`;
-  return `<section class="presets" aria-labelledby="h-presets"><h2 id="h-presets" class="sr">Start from a preset</h2>
-    <div class="psegs" role="radiogroup" aria-label="Presets">${segs}</div>
-    <div class="pdet"><p class="pblurb">${esc(p.blurb)}</p><ul class="pfacts">${facts}</ul><div class="pact">${act}</div></div></section>`;
 }
 
 // ================= fit =================
@@ -418,7 +373,7 @@ function rowHtml(r: Row): string {
   const pickup = st.status !== 'bought' && st.status !== 'skip' && offer?.pickup;
   const summary = `${SLOT_LABEL[slot]}, ${statusWord(r).toLowerCase()}: ${nameOf(r)}${price !== null ? `, ${money(Math.round(price))}${shop ? ` at ${shop}` : ''}` : ''}${r.issue ? `. ${r.issue === 'fail' ? 'Won’t fit' : 'Check fit'}` : ''}`;
   return `<div class="prow st-${st.status}${open ? ' open' : ''}${r.previewing ? ' previewing' : ''}${r.stale && st.status !== 'bought' ? ' is-stale' : ''}" id="row-${slot}">
-    <button class="pline" data-act="open" data-slot="${slot}" data-k="open-${slot}" aria-expanded="${open}" aria-label="${esc(summary)}">
+    <button class="pline" data-act="${!shownPart && st.status === 'needed' ? 'pick' : 'open'}" data-slot="${slot}" data-k="open-${slot}" aria-expanded="${open}" aria-label="${esc(summary)}">
       ${thumbHtml(ringState(r), SLOT_ICON[slot]!, r.issue, imgOf(shownPart?.id), '')}
       <span class="pmain"><span class="pslot">${esc(SLOT_LABEL[slot])}<span class="pst">${esc(statusWord(r))}</span></span>
         <span class="pname">${esc(nameOf(r))}</span>${open ? '' : rowHint(r)}</span>
@@ -437,7 +392,6 @@ function confirmHtml(r: Row): string {
   if (d.fit.to === 'fail') notes.push('<span class="bad">Won’t fit with your parts</span>');
   else if (d.fit.to === 'warn') notes.push('<span class="warn">Needs a fit check</span>');
   else notes.push('Fits');
-  notes.push(...d.looks.notes.map(n => esc(n)));
   return `<div class="pconfirm" role="region" aria-label="${esc(`Previewing ${p.name}`)}">
     <p class="pc-head">${r.base ? `Swap to <b>${esc(shortName(p))}</b>?` : `Use <b>${esc(p.name)}</b>?`}</p>
     <p class="pc-notes">${notes.join('<span class="sep" aria-hidden="true"></span>')}</p>
@@ -493,9 +447,17 @@ function detailHtml(r: Row): string {
     <div class="det-act">${acts}${busyAt ? `<span class="cap"><i class="spin" aria-hidden="true"></i> Checking <span data-elapsed="${busyAt}">0:00</span></span>` : ''}${more}</div>
     ${issues.length ? `<ul class="fit-list">${issues.map(c => `<li class="m-${c.level}">${esc(c.message)}</li>`).join('')}</ul>` : ''}
     ${optsHtml(r)}
+    ${scoreSub(r)}
     ${p ? `<details class="sub" data-keep="shops-${slot}"${openDetails.has(`shops-${slot}`) ? ' open' : ''}><summary>All shops<span class="count">${offers.length}</span>${ICON.chevron}</summary>${offersTable(offers, d)}</details>
     <details class="sub" data-keep="hist-${slot}"${openDetails.has(`hist-${slot}`) ? ' open' : ''}><summary>Price history${ICON.chevron}</summary>${chartSlot(history, p.id, shopName, build.targets?.[p.id])}</details>
     <details class="sub" data-keep="spec-${slot}"${openDetails.has(`spec-${slot}`) ? ' open' : ''}><summary>Specs${ICON.chevron}</summary><p class="det-line">${esc(specLine(p))}</p>${userNote(p.notes) ? `<p class="det-line">${esc(userNote(p.notes))}</p>` : ''}${st.note ? `<p class="det-line mine">${esc(st.note)}</p>` : ''}</details>` : ''}`;
+}
+
+function scoreSub(r: Row): string {
+  const c = r.shownPart ? r.cands.find(x => x.part.id === r.shownPart!.id) : undefined;
+  if (!c) return '';
+  const k = `score-${r.slot}`;
+  return `<details class="sub" data-keep="${k}"${openDetails.has(k) ? ' open' : ''}><summary>Quality score<span class="count">${c.q.score.toFixed(1)}/10</span>${ICON.chevron}</summary>${scoreBreakdown(c.q)}</details>`;
 }
 
 function partsHtml(d: Derived): string {
@@ -588,7 +550,7 @@ function ensureShell() {
   if ($('hero')) return;
   $('app').innerHTML = `<main id="main" class="page" tabindex="-1">
     <div class="col-text">
-      <section class="hero" id="hero" aria-labelledby="h-build"><div id="hero-text"></div><div id="presets"></div></section>
+      <section class="hero" id="hero" aria-labelledby="h-build"><div id="hero-text"></div></section>
       <div id="col-main"></div>
       <footer class="foot"><button class="foot-link" data-act="more" data-k="guides">${ICON.guide}<span>Guides: deals, money tips, buying in Korea</span>${ICON.right}</button>
         <p class="cap">${markSvg(16)}No ads, no tracking. Prices from trusted Australian shops; confirm on the shop’s page before you pay.</p></footer>
@@ -608,11 +570,9 @@ function render() {
   $('topbar').innerHTML = topbarHtml(d);
   $('hero-text').innerHTML = heroHtml(d);
   $('rig3d-fb').innerHTML = rigFallbackHtml(d.rigSel);
-  $('presets').innerHTML = presetsHtml(d);
   $('col-main').innerHTML = `${dealsBanner()}${partsHtml(d)}`;
   drawCharts(document, history, shopName);
-  const shownPreset = presetPreview ? lastPresets.find(x => x.key === presetSel) : undefined;
-  updateRig(shownPreset ? { ...d.rigSel, ...shownPreset.sel } : d.rigSel);
+  updateRig(d.rigSel);
   window.scrollTo(0, y);
   if (key) document.querySelector<HTMLElement>(`[data-k="${CSS.escape(key)}"]`)?.focus({ preventScroll: true });
   if (cmp && dlg('dlg-compare').open) renderCompare();
@@ -628,10 +588,10 @@ function renderCompare() {
   const key = (document.activeElement as HTMLElement | null)?.dataset?.k;
   const d = lastD ?? derive();
   const r = d.rows[cmp.slot];
-  const cands = r.cands.length ? r.cands : candidatesFor(cmp.slot, selectionFrom(build, catalog), catalog, prices, retailers, prefsObj(), d.now);
+  const cands = r.cands.length ? r.cands : candidatesFor(cmp.slot, selectionFrom(build, catalog), catalog, prices, retailers, d.now);
   const ctx: CmpCtx = {
-    cands, tiers: r.tiers.length ? r.tiers : tiersFor(cands), base: r.base, baseLabel: baseLabel(r), sel: r.baseSel, st: r.st, now: d.now,
-    checkedAt: checkedAtFor, priceOf: id => d.price.get(id) ?? null, prefs: uiPrefs,
+    cands, base: r.base, baseLabel: baseLabel(r), sel: r.baseSel, st: r.st, now: d.now,
+    checkedAt: checkedAtFor, priceOf: id => d.price.get(id) ?? null,
   };
   cmp.picked = cmp.picked.filter(id => cands.some(c => c.part.id === id));
   if (cmp.view === 'side' && cmp.picked.length < 2) cmp.view = 'list';
@@ -831,14 +791,6 @@ function setSlot(slot: Slot, next: SlotState) {
   setSlotRaw(slot, next);
   persist(); render();
 }
-function applyPreset(key: string) {
-  const p = lastPresets.find(x => x.key === key); if (!p) return;
-  const picks = Object.entries(p.picks) as [Slot, AnyPart][];
-  preview = null;
-  undoable(`Planned ${plural(picks.length, 'part')} from ${p.label}.`, () => {
-    for (const [slot, part] of picks) setSlotRaw(slot, { status: 'planned', partId: part.id });
-  });
-}
 function ghReady(): boolean {
   if (!settings.token) { toast('Add a GitHub token in Settings first.', true); return false; }
   return true;
@@ -917,15 +869,13 @@ document.addEventListener('click', e => {
     case 'open': openRow(slot!); break;
     case 'costs': openCosts(el); break;
     case 'more': openMore(); break;
-    case 'preset': presetSel = el.dataset.preset as PresetKey; presetPreview = true; render(); break;
-    case 'presets': presetsOpen = true; render(); document.querySelector<HTMLElement>('.pseg.on')?.focus(); break;
     case 'menu': openMenu(slot!, el); break;
     case 'pick': openCompare(slot!); break;
+    case 'score': if (cmp && id) { cmp.openScore = cmp.openScore === id ? null : id; renderCompare(); } break;
     case 'preview': startPreview(slot!, id!, inCmp); break;
     case 'cancel-preview': cancelPreview(); break;
     case 'confirm-preview': if (preview) planPart(preview.slot, preview.partId); break;
     case 'plan': planPart(slot!, id!); break;
-    case 'apply-preset': presetPreview = false; applyPreset(el.dataset.preset!); break;
     case 'undo': { const u = toastUndo; toastUndo = null; $('toast').className = 'toast'; u?.(); break; }
     case 'bought': dlg('dlg-compare').close(); openBought(slot!, id!); break;
     case 'skip': setSlot(slot!, { status: 'skip', partId: null }); dlg('dlg-compare').close(); dlg('dlg-part').close(); toast(`${SLOT_LABEL[slot!]} skipped.`); break;
@@ -981,8 +931,6 @@ function hoverSel(t: Element | null): Selection | null {
   const d = lastD; if (!d || !t) return null;
   const alt = t.closest<HTMLElement>('.opt[data-id], .crow[data-id]');
   if (alt?.dataset.id && !alt.closest('dialog')) { const p = byId(alt.dataset.id); if (p) return withPart(d.rigSel, p); }
-  const pc = t.closest<HTMLElement>('.pseg[data-preset], .preset-apply[data-preset]');
-  if (pc) { const p = lastPresets.find(x => x.key === pc.dataset.preset); if (p) return { ...d.rigSel, ...p.sel }; }
   return null;
 }
 let hovering = false;
@@ -992,8 +940,7 @@ const onLeave = (e: Event) => {
   const to = (e as PointerEvent | FocusEvent).relatedTarget as Element | null;
   if (hoverSel(to)) return;
   hovering = false;
-  const tp = presetPreview ? lastPresets.find(x => x.key === presetSel) : undefined;
-  if (lastD) updateRig(tp ? { ...lastD.rigSel, ...tp.sel } : lastD.rigSel);
+  if (lastD) updateRig(lastD.rigSel);
 };
 document.addEventListener('pointerover', onEnter);
 document.addEventListener('pointerout', onLeave);
@@ -1034,7 +981,6 @@ document.addEventListener('input', e => {
 });
 document.addEventListener('change', e => {
   const t = e.target as HTMLInputElement;
-  if (t.dataset.pref) { uiPrefs = { ...uiPrefs, [t.dataset.pref]: t.checked }; saveLS(LS.prefs, uiPrefs); render(); dlg('dlg-compare').querySelector<HTMLElement>(`[data-pref="${t.dataset.pref}"]`)?.focus(); return; }
   if (cmp && t.id === 'cmp-max') { const v = Number(t.value); cmp.maxPrice = v >= Number(t.max) ? null : v; renderCompare(); return; }
   if (cmp && t.id === 'cmp-sort') { cmp.sort = (t as unknown as HTMLSelectElement).value as SortKey; cmp.dir = 1; renderCompare(); return; }
   if (cmp && t.dataset.pick) {
@@ -1105,7 +1051,6 @@ window.addEventListener('scroll', () => { if (menuFor && Math.abs(window.scrollY
 // ================= boot =================
 async function boot() {
   settings = { ...settings, ...(loadLS<Partial<Settings>>(LS.settings) ?? {}) };
-  uiPrefs = { ...uiPrefs, ...(loadLS<Partial<UiPrefs>>(LS.prefs) ?? {}) };
   const [cat, ret, pub, pr] = await Promise.all([
     fetchJson<AnyPart[]>('./catalog.json'), fetchJson<Retailer[]>('./retailers.json'), fetchJson<BuildState>('./build.json'), loadPrices(),
   ]);
