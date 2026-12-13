@@ -1855,5 +1855,978 @@
       "kf560c30"
     ],
     "notes": "Optional upgrade: same family as the kit you already bought, in white, 2×16GB. 16 GB is fine for Overwatch, 32 GB helps multitasking. Turn on XMP in the BIOS. SPEC CHECK (unverified; Kingston blocks bots): 32GB (2x16GB) DDR5-6000 CL36 white (KF560C36BWE2AK2-32) from AU titles; 42.23 mm height only seen for the same family. AU: $979 PC Case Gear, $998 JB Hi-Fi, $999 JW."
+  },
+  {
+    "id": "lian-li-lancool-207-black",
+    "slot": "case",
+    "name": "Lian Li LANCOOL 207 (black)",
+    "brand": "Lian Li",
+    "colour": "black",
+    "rgb": true,
+    "glass": true,
+    "quality": 5,
+    "specs": {
+      "boards": [
+        "ATX",
+        "mATX",
+        "ITX"
+      ],
+      "maxGpuMm": 375,
+      "maxCoolerMm": 180,
+      "psuFormFactors": [
+        "ATX"
+      ],
+      "includedFans": 4
+    },
+    "verified": true,
+    "query": "Lian Li Lancool 207 Black",
+    "mustMatch": [
+      "lancool 207"
+    ],
+    "mustNotMatch": [
+      "digital",
+      "white",
+      "wh",
+      "snow",
+      "open box"
+    ],
+    "notes": "Black version of the Lian Li LANCOOL 207 (white): same specs.",
+    "specSource": "https://lian-li.com/product/lancool-207/"
+  },
+  {
+    "id": "lian-li-lancool-216rx",
+    "slot": "case",
+    "name": "Lian Li LANCOOL 216 RGB (black)",
+    "brand": "Lian Li",
+    "colour": "black",
+    "rgb": true,
+    "glass": true,
+    "quality": 4,
+    "specs": {
+      "dimensionsMm": {
+        "h": 491.7,
+        "w": 235,
+        "d": 480.9
+      },
+      "glass": "side",
+      "boards": [
+        "ATX",
+        "mATX",
+        "ITX"
+      ],
+      "maxGpuMm": 392,
+      "maxCoolerMm": 180,
+      "psuFormFactors": [
+        "ATX"
+      ],
+      "includedFans": 3
+    },
+    "verified": true,
+    "query": "Lian Li Lancool 216RX Black",
+    "mustMatch": [
+      "lancool 216"
+    ],
+    "mustNotMatch": [
+      "module",
+      "control",
+      "216rc",
+      "white",
+      "wh",
+      "snow",
+      "open box"
+    ],
+    "notes": "Black version of the Lian Li LANCOOL 216 RGB (white): same specs.",
+    "specSource": "https://lian-li.com/product/lancool-216/"
+  },
+  {
+    "id": "lian-li-o11-vision-m-black",
+    "slot": "case",
+    "name": "Lian Li O11 Vision-M (black)",
+    "brand": "Lian Li",
+    "colour": "black",
+    "rgb": false,
+    "glass": true,
+    "quality": 5,
+    "specs": {
+      "dimensionsMm": {
+        "h": 395.2,
+        "w": 275.1,
+        "d": 419.6
+      },
+      "glass": "panoramic",
+      "boards": [
+        "mATX",
+        "ITX"
+      ],
+      "maxGpuMm": 410,
+      "maxCoolerMm": 162,
+      "psuFormFactors": [
+        "ATX"
+      ],
+      "includedFans": 1
+    },
+    "verified": true,
+    "query": "Lian Li O11 Vision-M Black",
+    "mustMatch": [
+      "o11 vision"
+    ],
+    "mustNotMatch": [
+      "lcd",
+      "screen",
+      "display",
+      "ips",
+      "white",
+      "wh",
+      "snow",
+      "open box"
+    ],
+    "notes": "Black version of the Lian Li O11 Vision-M (white): same specs.",
+    "specSource": "https://lian-li.com/product/o11-vision-m/"
+  },
+  {
+    "id": "hyte-y40-black",
+    "slot": "case",
+    "name": "HYTE Y40 (black)",
+    "brand": "HYTE",
+    "colour": "black",
+    "rgb": false,
+    "glass": true,
+    "quality": 4,
+    "specs": {
+      "boards": [
+        "ATX",
+        "mATX",
+        "ITX"
+      ],
+      "maxGpuMm": 422,
+      "maxCoolerMm": 183,
+      "psuFormFactors": [
+        "ATX"
+      ],
+      "includedFans": 2
+    },
+    "verified": true,
+    "query": "Hyte Y40 Black",
+    "mustMatch": [
+      "y40"
+    ],
+    "mustNotMatch": [
+      "white",
+      "wh",
+      "snow",
+      "open box"
+    ],
+    "notes": "Black version of the HYTE Y40 (Snow White): same specs.",
+    "specSource": "https://hyte.com/store/y40/cs-hyte-y40-ww"
+  },
+  {
+    "id": "montech-xr-black",
+    "slot": "case",
+    "name": "Montech XR (black)",
+    "brand": "Montech",
+    "colour": "black",
+    "rgb": true,
+    "glass": true,
+    "quality": 4,
+    "specs": {
+      "boards": [
+        "ATX",
+        "mATX",
+        "ITX"
+      ],
+      "maxGpuMm": 420,
+      "maxCoolerMm": 175,
+      "psuFormFactors": [
+        "ATX"
+      ],
+      "includedFans": 3
+    },
+    "verified": false,
+    "query": "Montech XR Black",
+    "mustMatch": [
+      "montech xr"
+    ],
+    "mustNotMatch": [
+      "wood",
+      "white",
+      "wh",
+      "snow",
+      "open box"
+    ],
+    "notes": "Black version of the Montech XR (white): same specs. SPEC CHECK (unverified): copied from the white version."
+  },
+  {
+    "id": "corsair-3500x-black",
+    "slot": "case",
+    "name": "Corsair 3500X (black)",
+    "brand": "Corsair",
+    "colour": "black",
+    "rgb": false,
+    "glass": true,
+    "quality": 4,
+    "specs": {
+      "dimensionsMm": {
+        "h": 506,
+        "w": 240,
+        "d": 460
+      },
+      "glass": "panoramic",
+      "boards": [
+        "ATX",
+        "mATX",
+        "ITX"
+      ],
+      "maxGpuMm": 410,
+      "maxCoolerMm": 170,
+      "psuFormFactors": [
+        "ATX"
+      ],
+      "includedFans": 0
+    },
+    "verified": false,
+    "query": "Corsair 3500X Black",
+    "mustMatch": [
+      "3500x"
+    ],
+    "mustNotMatch": [
+      "argb",
+      "rgb",
+      "lx",
+      "rs",
+      "white",
+      "wh",
+      "snow",
+      "open box"
+    ],
+    "notes": "Black version of the Corsair 3500X (white): same specs. SPEC CHECK (unverified): copied from the white version."
+  },
+  {
+    "id": "fractal-pop-2-air-tg-rgb-black",
+    "slot": "case",
+    "name": "Fractal Design Pop 2 Air TG RGB (black)",
+    "brand": "Fractal Design",
+    "colour": "black",
+    "rgb": true,
+    "glass": true,
+    "quality": 4,
+    "specs": {
+      "dimensionsMm": {
+        "h": 437,
+        "w": 215,
+        "d": 467
+      },
+      "glass": "side",
+      "boards": [
+        "ATX",
+        "mATX",
+        "ITX"
+      ],
+      "maxGpuMm": 407,
+      "maxCoolerMm": 170,
+      "psuFormFactors": [
+        "ATX"
+      ],
+      "includedFans": 4
+    },
+    "verified": false,
+    "query": "Fractal Design Pop 2 Air TG RGB Black",
+    "mustMatch": [
+      "pop 2 air"
+    ],
+    "mustNotMatch": [
+      "io panel",
+      "left side",
+      "white",
+      "wh",
+      "snow",
+      "open box"
+    ],
+    "notes": "Black version of the Fractal Design Pop 2 Air TG RGB (white): same specs. SPEC CHECK (unverified): copied from the white version."
+  },
+  {
+    "id": "montech-air-100-argb-black",
+    "slot": "case",
+    "name": "Montech AIR 100 ARGB (mATX, black)",
+    "brand": "Montech",
+    "colour": "black",
+    "rgb": true,
+    "glass": true,
+    "quality": 4,
+    "specs": {
+      "dimensionsMm": {
+        "h": 425,
+        "w": 210,
+        "d": 405
+      },
+      "glass": "side",
+      "boards": [
+        "mATX",
+        "ITX"
+      ],
+      "maxGpuMm": 330,
+      "maxCoolerMm": 160,
+      "psuFormFactors": [
+        "ATX"
+      ],
+      "includedFans": 4
+    },
+    "verified": false,
+    "query": "Montech Air 100 ARGB Black",
+    "mustMatch": [
+      "air 100",
+      "argb"
+    ],
+    "mustNotMatch": [
+      "lite",
+      "white",
+      "wh",
+      "snow",
+      "open box"
+    ],
+    "notes": "Black version of the Montech AIR 100 ARGB (white, mATX): same specs. SPEC CHECK (unverified): copied from the white version."
+  },
+  {
+    "id": "thermalright-pa120-se-argb-black",
+    "slot": "cooler",
+    "name": "Thermalright Peerless Assassin 120 SE ARGB (black)",
+    "brand": "Thermalright",
+    "colour": "black",
+    "rgb": true,
+    "quality": 5,
+    "specs": {
+      "heightMm": 155,
+      "sockets": [
+        "LGA1700",
+        "LGA1851",
+        "AM4",
+        "AM5"
+      ],
+      "ramClearanceMm": 54,
+      "ratedW": 245
+    },
+    "verified": false,
+    "query": "Thermalright Peerless Assassin 120 SE ARGB",
+    "mustMatch": [
+      "peerless assassin",
+      "120 se"
+    ],
+    "mustNotMatch": [
+      "mini",
+      "vision",
+      "140",
+      "white",
+      "wh",
+      "snow",
+      "open box"
+    ],
+    "notes": "Black version of the Thermalright Peerless Assassin 120 SE ARGB (white): same specs. SPEC CHECK (unverified): copied from the white version."
+  },
+  {
+    "id": "deepcool-ak400-g2-black",
+    "slot": "cooler",
+    "name": "DeepCool AK400 G2 (black)",
+    "brand": "DeepCool",
+    "colour": "black",
+    "rgb": false,
+    "quality": 4,
+    "specs": {
+      "heightMm": 156,
+      "sockets": [
+        "LGA1700",
+        "LGA1851",
+        "AM4",
+        "AM5"
+      ],
+      "ratedW": 220
+    },
+    "verified": false,
+    "query": "Deepcool AK400 G2",
+    "mustMatch": [
+      "ak400 g2"
+    ],
+    "mustNotMatch": [
+      "digital",
+      "white",
+      "wh",
+      "snow",
+      "open box",
+      "wood",
+      "gjd"
+    ],
+    "notes": "Black version of the DeepCool AK400 G2 (white): same specs. SPEC CHECK (unverified): copied from the white version."
+  },
+  {
+    "id": "arctic-freezer-36-argb-black",
+    "slot": "cooler",
+    "name": "ARCTIC Freezer 36 A-RGB (black)",
+    "brand": "ARCTIC",
+    "colour": "black",
+    "rgb": true,
+    "quality": 4,
+    "specs": {
+      "fans": 2,
+      "fanMm": 120,
+      "heightMm": 159,
+      "sockets": [
+        "LGA1700",
+        "LGA1851",
+        "AM4",
+        "AM5"
+      ]
+    },
+    "verified": false,
+    "query": "ARCTIC Freezer 36 A-RGB Black",
+    "mustMatch": [
+      "freezer 36"
+    ],
+    "mustNotMatch": [
+      "duo",
+      "white",
+      "wh",
+      "snow",
+      "open box",
+      "36-s",
+      "36s"
+    ],
+    "notes": "Black version of the ARCTIC Freezer 36 A-RGB (white): same specs. SPEC CHECK (unverified): copied from the white version."
+  },
+  {
+    "id": "arctic-liquid-freezer-iii-pro-240-black",
+    "slot": "cooler",
+    "name": "ARCTIC Liquid Freezer III Pro 240 A-RGB (black AIO)",
+    "brand": "ARCTIC",
+    "colour": "black",
+    "rgb": true,
+    "quality": 5,
+    "specs": {
+      "fans": 2,
+      "fanMm": 120,
+      "heightMm": 52,
+      "sockets": [
+        "LGA1700",
+        "LGA1851",
+        "AM4",
+        "AM5"
+      ]
+    },
+    "verified": false,
+    "query": "ARCTIC Liquid Freezer III Pro 240 Black",
+    "mustMatch": [
+      "liquid freezer iii",
+      "pro",
+      "240"
+    ],
+    "mustNotMatch": [
+      "demo",
+      "280",
+      "360",
+      "420",
+      "white",
+      "wh",
+      "snow",
+      "open box"
+    ],
+    "notes": "Black version of the ARCTIC Liquid Freezer III Pro 240 A-RGB (white AIO): same specs. SPEC CHECK (unverified): copied from the white version."
+  },
+  {
+    "id": "thermalright-aqua-elite-360-v3-black",
+    "slot": "cooler",
+    "name": "Thermalright Aqua Elite 360 ARGB V3 (black AIO)",
+    "brand": "Thermalright",
+    "colour": "black",
+    "rgb": true,
+    "quality": 4,
+    "specs": {
+      "fans": 3,
+      "fanMm": 120,
+      "heightMm": 58,
+      "sockets": [
+        "LGA1700",
+        "LGA1851",
+        "AM4",
+        "AM5"
+      ]
+    },
+    "verified": false,
+    "query": "Thermalright Aqua Elite 360 ARGB V3 Black",
+    "mustMatch": [
+      "aqua elite",
+      "360",
+      "v3"
+    ],
+    "mustNotMatch": [
+      "v2",
+      "white",
+      "wh",
+      "snow",
+      "open box"
+    ],
+    "notes": "Black version of the Thermalright Aqua Elite 360 ARGB V3 (white AIO): same specs. SPEC CHECK (unverified): copied from the white version."
+  },
+  {
+    "id": "corsair-cx750-black",
+    "slot": "psu",
+    "name": "Corsair CX750 (ATX 3.1, black)",
+    "brand": "Corsair",
+    "colour": "black",
+    "rgb": false,
+    "quality": 3,
+    "specs": {
+      "watts": 750,
+      "formFactor": "ATX",
+      "atx3": true,
+      "has12v2x6": true,
+      "pcie8pinCount": 3,
+      "efficiency": "Cybenetics Gold"
+    },
+    "verified": false,
+    "query": "Corsair CX750 ATX 3.1",
+    "mustMatch": [
+      "cx750"
+    ],
+    "mustNotMatch": [
+      "white",
+      "wh",
+      "snow",
+      "open box"
+    ],
+    "notes": "Black version of the Corsair CX750 (ATX 3.1, white): same specs. SPEC CHECK (unverified): copied from the white version."
+  },
+  {
+    "id": "phanteks-amp-gh-750-black",
+    "slot": "psu",
+    "name": "Phanteks AMP GH 750W (ATX 3.1, black)",
+    "brand": "Phanteks",
+    "colour": "black",
+    "rgb": false,
+    "quality": 4,
+    "specs": {
+      "watts": 750,
+      "formFactor": "ATX",
+      "atx3": true,
+      "has12v2x6": true,
+      "pcie8pinCount": 3,
+      "efficiency": "80+ Gold"
+    },
+    "verified": false,
+    "query": "Phanteks AMP GH 750W Black",
+    "mustMatch": [
+      "amp gh",
+      "750"
+    ],
+    "mustNotMatch": [
+      "white",
+      "wh",
+      "snow",
+      "open box"
+    ],
+    "notes": "Black version of the Phanteks AMP GH 750W (ATX 3.1, white): same specs. SPEC CHECK (unverified): copied from the white version."
+  },
+  {
+    "id": "msi-mag-a850gl-black",
+    "slot": "psu",
+    "name": "MSI MAG A850GL (ATX 3.1, black)",
+    "brand": "MSI",
+    "colour": "black",
+    "rgb": false,
+    "quality": 4,
+    "specs": {
+      "watts": 850,
+      "formFactor": "ATX",
+      "atx3": true,
+      "has12v2x6": true,
+      "pcie8pinCount": 3,
+      "efficiency": "80+ Gold"
+    },
+    "verified": false,
+    "query": "MSI MAG A850GL PCIE5",
+    "mustMatch": [
+      "a850gl"
+    ],
+    "mustNotMatch": [
+      "a850gls",
+      "white",
+      "wh",
+      "snow",
+      "open box"
+    ],
+    "notes": "Black version of the MSI MAG A850GL (ATX 3.1, white): same specs. SPEC CHECK (unverified): copied from the white version."
+  },
+  {
+    "id": "deepcool-pq850g-bk",
+    "slot": "psu",
+    "name": "DeepCool PQ850G (ATX 3.1, black)",
+    "brand": "DeepCool",
+    "colour": "black",
+    "rgb": false,
+    "quality": 4,
+    "specs": {
+      "watts": 850,
+      "formFactor": "ATX",
+      "atx3": true,
+      "has12v2x6": true,
+      "pcie8pinCount": 3,
+      "efficiency": "80+ Gold"
+    },
+    "verified": false,
+    "query": "DeepCool PQ850G",
+    "mustMatch": [
+      "pq850g"
+    ],
+    "mustNotMatch": [
+      "white",
+      "wh",
+      "snow",
+      "open box"
+    ],
+    "notes": "Black version of the DeepCool PQ850G WH (ATX 3.1, white): same specs. SPEC CHECK (unverified): copied from the white version."
+  },
+  {
+    "id": "kingston-fury-beast-rgb-ddr5-6000-2x16-black",
+    "slot": "ram",
+    "name": "Kingston FURY Beast RGB DDR5-6000 32GB (2×16GB, black)",
+    "brand": "Kingston",
+    "colour": "black",
+    "rgb": true,
+    "quality": 4,
+    "specs": {
+      "type": "DDR5",
+      "speedMT": 6000,
+      "capacityGB": 32,
+      "modules": 2,
+      "heightMm": 42.23
+    },
+    "verified": false,
+    "query": "Kingston Fury Beast RGB DDR5 6000 32GB 2x16GB Black",
+    "mustMatch": [
+      "fury",
+      "beast",
+      "rgb",
+      "6000",
+      "32gb"
+    ],
+    "mustNotMatch": [
+      "64gb",
+      "128gb",
+      "kf560c30",
+      "white",
+      "wh",
+      "snow",
+      "open box"
+    ],
+    "notes": "Black version of the Kingston FURY Beast RGB DDR5-6000 32GB (2×16GB, white): same specs. SPEC CHECK (unverified): copied from the white version."
+  },
+  {
+    "id": "silicon-power-xpower-zenith-rgb-ddr5-6000-2x16-black",
+    "slot": "ram",
+    "name": "Silicon Power XPOWER Zenith RGB DDR5-6000 32GB (2×16GB, black)",
+    "brand": "Silicon Power",
+    "colour": "black",
+    "rgb": true,
+    "quality": 3,
+    "specs": {
+      "type": "DDR5",
+      "speedMT": 6000,
+      "capacityGB": 32,
+      "modules": 2,
+      "heightMm": 44
+    },
+    "verified": false,
+    "query": "Silicon Power XPOWER Zenith RGB 32GB DDR5 6000",
+    "mustMatch": [
+      "zenith",
+      "rgb",
+      "6000",
+      "32gb"
+    ],
+    "mustNotMatch": [
+      "64gb",
+      "2x32",
+      "white",
+      "wh",
+      "snow",
+      "open box"
+    ],
+    "notes": "Black version of the Silicon Power XPOWER Zenith RGB DDR5-6000 32GB (2×16GB, white): same specs. SPEC CHECK (unverified): copied from the white version."
+  },
+  {
+    "id": "intel-i5-12400f",
+    "slot": "cpu",
+    "name": "Intel Core i5-12400F",
+    "brand": "Intel",
+    "colour": "other",
+    "rgb": false,
+    "quality": 4,
+    "specs": {
+      "socket": "LGA1700",
+      "memTypes": [
+        "DDR4",
+        "DDR5"
+      ],
+      "basePowerW": 65,
+      "maxPowerW": 117,
+      "hasIgpu": false,
+      "boxCooler": true,
+      "generation": 12
+    },
+    "verified": false,
+    "query": "i5-12400F",
+    "mustMatch": [
+      "12400f"
+    ],
+    "mustNotMatch": [
+      "omen",
+      "ram",
+      "ssd",
+      "bundle",
+      "gaming pc",
+      "desktop pc",
+      "tray",
+      "combo"
+    ],
+    "notes": "Older and cheaper. No built-in graphics. SPEC CHECK (unverified): from Intel's published specs, not yet read on the ARK page.",
+    "refs": {
+      "blender": "Intel Core i5-12400F"
+    }
+  },
+  {
+    "id": "intel-i5-13400f",
+    "slot": "cpu",
+    "name": "Intel Core i5-13400F",
+    "brand": "Intel",
+    "colour": "other",
+    "rgb": false,
+    "quality": 4,
+    "specs": {
+      "socket": "LGA1700",
+      "memTypes": [
+        "DDR4",
+        "DDR5"
+      ],
+      "basePowerW": 65,
+      "maxPowerW": 148,
+      "hasIgpu": false,
+      "boxCooler": true,
+      "generation": 13
+    },
+    "verified": false,
+    "query": "13400F",
+    "mustMatch": [
+      "13400f"
+    ],
+    "mustNotMatch": [
+      "omen",
+      "ram",
+      "ssd",
+      "bundle",
+      "gaming pc",
+      "desktop pc",
+      "tray",
+      "combo"
+    ],
+    "notes": "No built-in graphics. SPEC CHECK (unverified): from Intel's published specs, not yet read on the ARK page.",
+    "refs": {
+      "blender": "13th Gen Intel Core i5-13400F",
+      "prev": "Intel Core i5-12400F"
+    }
+  },
+  {
+    "id": "intel-i5-14400",
+    "slot": "cpu",
+    "name": "Intel Core i5-14400",
+    "brand": "Intel",
+    "colour": "other",
+    "rgb": false,
+    "quality": 4,
+    "specs": {
+      "socket": "LGA1700",
+      "memTypes": [
+        "DDR4",
+        "DDR5"
+      ],
+      "basePowerW": 65,
+      "maxPowerW": 148,
+      "hasIgpu": true,
+      "boxCooler": true,
+      "generation": 14
+    },
+    "verified": false,
+    "query": "i5-14400",
+    "mustMatch": [
+      "14400"
+    ],
+    "mustNotMatch": [
+      "14400f",
+      "omen",
+      "ram",
+      "ssd",
+      "bundle",
+      "gaming pc",
+      "desktop pc",
+      "tray",
+      "combo"
+    ],
+    "notes": "Has built-in graphics (useful if a graphics card ever fails). SPEC CHECK (unverified): from Intel's published specs, not yet read on the ARK page.",
+    "refs": {
+      "blender": "Intel Core i5-14400",
+      "prev": "13th Gen Intel Core i5-13400"
+    }
+  },
+  {
+    "id": "intel-i5-14600kf",
+    "slot": "cpu",
+    "name": "Intel Core i5-14600KF",
+    "brand": "Intel",
+    "colour": "other",
+    "rgb": false,
+    "quality": 4,
+    "specs": {
+      "socket": "LGA1700",
+      "memTypes": [
+        "DDR4",
+        "DDR5"
+      ],
+      "basePowerW": 125,
+      "maxPowerW": 181,
+      "hasIgpu": false,
+      "boxCooler": false,
+      "generation": 14
+    },
+    "verified": false,
+    "query": "i5-14600KF",
+    "mustMatch": [
+      "14600kf"
+    ],
+    "mustNotMatch": [
+      "omen",
+      "ram",
+      "ssd",
+      "bundle",
+      "gaming pc",
+      "desktop pc",
+      "tray",
+      "combo"
+    ],
+    "notes": "No cooler in the box and no built-in graphics. Unlocked for overclocking. SPEC CHECK (unverified): from Intel's published specs, not yet read on the ARK page.",
+    "refs": {
+      "blender": "Intel Core i5-14600KF",
+      "prev": "13th Gen Intel Core i5-13600KF",
+      "rival": "AMD Ryzen 5 7600X 6-Core Processor"
+    }
+  },
+  {
+    "id": "intel-i7-14700f",
+    "slot": "cpu",
+    "name": "Intel Core i7-14700F",
+    "brand": "Intel",
+    "colour": "other",
+    "rgb": false,
+    "quality": 4,
+    "specs": {
+      "socket": "LGA1700",
+      "memTypes": [
+        "DDR4",
+        "DDR5"
+      ],
+      "basePowerW": 65,
+      "maxPowerW": 219,
+      "hasIgpu": false,
+      "boxCooler": true,
+      "generation": 14
+    },
+    "verified": false,
+    "query": "i7-14700F",
+    "mustMatch": [
+      "14700f"
+    ],
+    "mustNotMatch": [
+      "omen",
+      "ram",
+      "ssd",
+      "bundle",
+      "gaming pc",
+      "desktop pc",
+      "tray",
+      "combo"
+    ],
+    "notes": "No built-in graphics. The boxed cooler is too small for its full power: budget for a tower cooler. SPEC CHECK (unverified): from Intel's published specs, not yet read on the ARK page.",
+    "refs": {
+      "blender": "Intel Core i7-14700F",
+      "prev": "13th Gen Intel Core i7-13700F",
+      "rival": "AMD Ryzen 7 7700 8-Core Processor"
+    }
+  },
+  {
+    "id": "kingston-fury-beast-ddr5-6000-2x16",
+    "slot": "ram",
+    "name": "Kingston FURY Beast DDR5-6000 32GB (2×16GB)",
+    "brand": "Kingston",
+    "colour": "black",
+    "rgb": false,
+    "quality": 4,
+    "specs": {
+      "type": "DDR5",
+      "speedMT": 6000,
+      "capacityGB": 32,
+      "modules": 2,
+      "heightMm": 34.9,
+      "cl": 36
+    },
+    "verified": false,
+    "query": "Kingston Fury Beast DDR5 6000 32GB 2x16GB",
+    "mustMatch": [
+      "fury",
+      "beast",
+      "6000",
+      "32gb"
+    ],
+    "mustNotMatch": [
+      "rgb",
+      "kf560c30",
+      "kf560c40",
+      "white",
+      "64gb",
+      "2x32",
+      "1x32",
+      "ddr4",
+      "open box"
+    ],
+    "notes": "SPEC CHECK (unverified): CL36 from the part code KF560C36BBE2K2-32; height 34.9 mm from memory, not confirmed. Turn on XMP/EXPO in the BIOS."
+  },
+  {
+    "id": "teamgroup-tforce-delta-rgb-ddr5-6000-2x16",
+    "slot": "ram",
+    "name": "TeamGroup T-Force Delta RGB DDR5-6000 32GB (2×16GB)",
+    "brand": "TeamGroup",
+    "colour": "black",
+    "rgb": true,
+    "quality": 4,
+    "specs": {
+      "type": "DDR5",
+      "speedMT": 6000,
+      "capacityGB": 32,
+      "modules": 2,
+      "heightMm": 46.1,
+      "cl": 38
+    },
+    "verified": false,
+    "query": "Team T-Force Delta RGB DDR5 6000 32GB",
+    "mustMatch": [
+      "delta",
+      "rgb",
+      "6000",
+      "32gb"
+    ],
+    "mustNotMatch": [
+      "cl30",
+      "cl40",
+      "white",
+      "64gb",
+      "2x32",
+      "1x32",
+      "ddr4",
+      "open box"
+    ],
+    "notes": "SPEC CHECK (unverified): CL38 from the part code FF3D532G6000HC38JDC01; height 46.1 mm from memory, not confirmed. Turn on XMP/EXPO in the BIOS."
   }
 ]
