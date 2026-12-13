@@ -1,9 +1,17 @@
 import { checkBuild, estimateDrawW, worst, type Check, type Level, type Selection } from '../src/compat';
 import { bestOffer, rankOffers, STALE_HOURS, type RankedOffer } from '../src/pricing';
-import { betterDeals, candidatesFor, selectionFrom, type Candidate, type Prefs } from '../src/recommend';
+import {
+  betterDeals, buildPresets, candidatesFor, estimateFps, perfLabel, pickDefault, selectionFrom, swapDelta, tiersFor,
+  type Candidate, type Preset, type Prefs, type SwapDelta, type Tier, type TierKey,
+} from '../src/recommend';
 import { dataUrl, SLOTS, type AnyPart, type BuildState, type HistoryFile, type PricesFile, type Retailer, type Slot, type SlotState } from '../src/types';
 import { ICON, markSvg, SLOT_ICON, wordmarkSvg } from './brand';
 import { chartSlot, drawCharts, wireCharts } from './chart';
+import { compareHtml, drawScatter, MAX_PICK, newCmp, shortName, type CmpCtx, type CmpState, type SortKey } from './compare';
+import { initRig, updateRig, type RigState } from './rig3d';
+import {
+  badge, ext, LEVEL_META, LEVELS, liveUrl, moneyDelta, pctDelta, pickupTag, plural, SLOT_LABEL, specLine, STATUS_LABEL, tags, userNote,
+} from './ui';
 import { ago, agoShort, dateLabel, DEFAULT_REPO, dispatchWorkflow, esc, guessRepo, hoursAgo, money, safeUrl, saveFileToGitHub, todayISO } from './util';
 
 // ================= state =================
@@ -26,43 +34,28 @@ let pricesRaw = '';
 let lastFetch = 0;
 let settings: Settings = { owner: '', repo: '', token: '' };
 let uiPrefs: UiPrefs = { white: true, rgb: false };
-let pickerSlot: Slot | null = null;
 let boughtCtx: { slot: Slot; partId: string } | null = null;
+/** A swap being previewed in its row (totals, checks and the 3D rig show it) until confirmed or cancelled. */
+let preview: { slot: Slot; partId: string } | null = null;
+/** Compare view state while the dialog is open. */
+let cmp: CmpState | null = null;
+let lastD: Derived | null = null;
+let lastPresets: Preset[] = [];
 const openRows = new Set<Slot>();
 const openDetails = new Set<string>();
 /** "Check now" requests waiting for the scraper: partId → click time (ms). */
 const pending = new Map<string, number>();
 
-const SLOT_LABEL: Record<Slot, string> = {
-  cpu: 'Processor', ram: 'Memory', motherboard: 'Motherboard', gpu: 'Graphics card', psu: 'Power supply',
-  case: 'Case', cooler: 'CPU cooler', ssd: 'Storage', os: 'Windows',
-};
-const SLOT_HINT: Record<Slot, string> = {
-  cpu: 'CPU', ram: 'RAM', motherboard: 'Mainboard', gpu: 'GPU', psu: 'PSU', case: 'Chassis', cooler: 'Keeps the CPU cool', ssd: 'SSD', os: 'Licence',
-};
-const STATUS_LABEL: Record<SlotState['status'], string> = { bought: 'Bought', planned: 'Planned', needed: 'To choose', skip: 'Skipped' };
-const LEVELS: Level[] = ['fail', 'warn', 'unverified', 'info', 'ok'];
-const LEVEL_META: Record<Level, { label: string; glyph: string; blurb: string }> = {
-  fail: { label: "Won't work", glyph: '✕', blurb: 'These parts cannot be used together. Fix before buying.' },
-  warn: { label: 'Check this', glyph: '!', blurb: 'Should work, but something is tight or needs care.' },
-  unverified: { label: 'Unconfirmed', glyph: '?', blurb: "Looks fine, but the part's specs have not been confirmed on the maker's page yet." },
-  info: { label: 'Good to know', glyph: 'i', blurb: 'Not a problem, just something to remember.' },
-  ok: { label: 'All good', glyph: '✓', blurb: 'Checked and compatible.' },
-};
-
 const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
 const dlg = (id: string) => $<HTMLDialogElement>(id);
 const byId = (id: string | null | undefined) => (id ? catalog.find(p => p.id === id) : undefined);
-const userNote = (n?: string) => (n ?? '').split(/\s*SPEC CHECK/)[0].trim();
 const prefsObj = (): Prefs => ({ colour: uiPrefs.white ? 'white' : null, rgb: uiPrefs.rgb });
 const shopName = (id: string) => retailers.find(r => r.id === id)?.name ?? id;
-const liveUrl = (p: AnyPart) => `https://www.staticice.com.au/cgi-bin/search.cgi?q=${encodeURIComponent(p.query)}&spos=3`;
-const ext = 'target="_blank" rel="noopener noreferrer"';
-const plural = (n: number, w: string) => `${n} ${w}${n === 1 ? '' : 's'}`;
 const repoRef = () => {
   const g = guessRepo();
   return { owner: settings.owner || g.owner || DEFAULT_REPO.owner, repo: settings.repo || g.repo || DEFAULT_REPO.repo };
 };
+const withPart = (sel: Selection, p: AnyPart): Selection => ({ ...sel, [p.slot]: p });
 
 function loadLS<T>(key: string): T | null {
   try { const v = localStorage.getItem(key); return v ? (JSON.parse(v) as T) : null; } catch { return null; }
@@ -84,10 +77,21 @@ const validPrices = (p: PricesFile | null): p is PricesFile => !!p && typeof p =
 
 function persist() { saveLS(LS.build, build); }
 let toastTimer = 0;
-function toast(msg: string, err = false) {
-  const t = $('toast'); t.textContent = msg; t.className = 'toast show' + (err ? ' err' : '');
+let toastUndo: (() => void) | null = null;
+function toast(msg: string, err = false, undo?: () => void) {
+  const t = $('toast');
+  toastUndo = undo ?? null;
+  t.innerHTML = `<span>${esc(msg)}</span>${undo ? '<button class="toast-act" data-act="undo" data-k="undo">Undo</button>' : ''}`;
+  t.className = 'toast show' + (err ? ' err' : '') + (undo ? ' has-act' : '');
   window.clearTimeout(toastTimer);
-  toastTimer = window.setTimeout(() => { t.className = 'toast'; }, err ? 7000 : 3800);
+  toastTimer = window.setTimeout(() => { t.className = 'toast'; toastUndo = null; }, err ? 7000 : undo ? 8000 : 3800);
+}
+/** Run a build edit with an Undo button in the toast. */
+function undoable(msg: string, fn: () => void) {
+  const before = JSON.stringify(build);
+  fn();
+  persist(); render();
+  toast(msg, false, () => { build = JSON.parse(before) as BuildState; preview = null; persist(); render(); toast('Undone.'); });
 }
 const buildJson = () => JSON.stringify(build, null, 2) + '\n';
 const isDirty = () => buildJson().trim() !== published.trim();
@@ -104,9 +108,8 @@ async function loadPrices(): Promise<{ text: string | null; hist: HistoryFile | 
   return { text: null, hist: lh ?? bh, from: null };
 }
 
-function bestMap(): Map<string, number> {
+function bestMap(now = new Date()): Map<string, number> {
   const m = new Map<string, number>();
-  const now = new Date();
   for (const p of catalog) {
     const b = prices?.parts[p.id] ? bestOffer(prices.parts[p.id]!.offers, retailers, now) : null;
     if (b) m.set(p.id, b.totalAUD);
@@ -163,7 +166,14 @@ document.addEventListener('visibilitychange', () => {
 interface Row {
   slot: Slot; st: SlotState;
   part?: AnyPart;            // chosen part (bought / planned)
-  shownPart?: AnyPart;       // chosen part, or the cheapest compatible one for "to choose"
+  base?: AnyPart;            // chosen part, or the best-value suggestion for "to choose"
+  shownPart?: AnyPart;       // base, or the part being previewed
+  previewing: boolean;
+  /** Selection with `base` in this slot: the reference point for swap deltas. */
+  baseSel: Selection;
+  delta: SwapDelta | null;   // shownPart vs base while previewing
+  cands: Candidate[];
+  tiers: Tier[];
   offers: RankedOffer[];     // for shownPart
   offer: RankedOffer | null; // best fresh offer, else the newest stale one
   level: Level | null;
@@ -172,9 +182,12 @@ interface Row {
   stale: boolean;
 }
 interface Derived {
-  sel: Selection; now: Date; checks: Check[];
+  sel: Selection; rigSel: Selection; now: Date; checks: Check[];
   rows: Record<Slot, Row>;
+  price: Map<string, number>;
   estimate: number; missing: number; spent: number;
+  /** Change in projected total caused by the preview. */
+  previewDelta: number | null;
 }
 function checkedAtFor(partId: string): string | null {
   const p = prices?.parts[partId]; if (!p) return null;
@@ -184,61 +197,52 @@ function checkedAtFor(partId: string): string | null {
 }
 function derive(): Derived {
   const now = new Date();
-  const sel = selectionFrom(build, catalog);
+  const price = bestMap(now);
+  const priceOf = (id: string) => price.get(id) ?? null;
+  const chosen = selectionFrom(build, catalog);
+  const pv = preview && build.slots[preview.slot].status !== 'bought' ? byId(preview.partId) : undefined;
+  if (preview && !pv) preview = null;
+  const sel: Selection = pv ? withPart(chosen, pv) : chosen;
   const checks = checkBuild(sel);
   const rows = {} as Record<Slot, Row>;
-  let estimate = 0, missing = 0, spent = 0;
+  const rigSel: Selection = { ...sel };
+  let estimate = 0, missing = 0, spent = 0, previewDelta: number | null = null;
   for (const slot of SLOTS) {
     const st = build.slots[slot];
     const part = st.status === 'bought' || st.status === 'planned' ? byId(st.partId) : undefined;
-    let shownPart = part, level: Level | null = null, fit: Check[] = [];
-    if (part) {
-      fit = checks.filter(c => c.partIds.includes(part.id));
+    const cands = st.status === 'skip' ? [] : candidatesFor(slot, chosen, catalog, prices, retailers, prefsObj(), now);
+    const tiers = st.status === 'skip' ? [] : tiersFor(cands);
+    const sugg = !part && st.status === 'needed' ? pickDefault(cands) : null;
+    const base = part ?? sugg?.part;
+    const previewing = !!pv && pv.slot === slot;
+    const shownPart = previewing ? pv : base;
+    const baseSel: Selection = base ? withPart(chosen, base) : chosen;
+    const delta = previewing && pv ? swapDelta(baseSel, pv, priceOf) : null;
+    if (previewing && delta) previewDelta = delta.priceAUD;
+    let level: Level | null = null, fit: Check[] = [];
+    if (part || previewing) {
+      fit = checks.filter(c => c.partIds.includes(shownPart!.id));
       level = fit.length ? worst(fit) : null;
-    } else if (st.status === 'needed') {
-      const c = candidatesFor(slot, sel, catalog, prices, retailers, prefsObj(), now)
-        .filter(x => x.level !== 'fail' && x.best).sort((a, b) => a.best!.totalAUD - b.best!.totalAUD)[0];
-      if (c) { shownPart = c.part; fit = c.checks; level = c.checks.length ? c.level : null; }
-    }
+    } else if (sugg) { fit = sugg.checks; level = sugg.checks.length ? sugg.level : null; }
+    if (shownPart && !rigSel[slot] && st.status !== 'skip') (rigSel as Record<string, AnyPart>)[slot] = shownPart;
     const offers = shownPart ? rankOffers(prices?.parts[shownPart.id]?.offers ?? [], retailers, now) : [];
     const offer = offers.find(o => !o.stale) ?? offers[0] ?? null;
     const checkedAt = shownPart ? checkedAtFor(shownPart.id) : null;
     const stale = checkedAt ? hoursAgo(checkedAt, now) > STALE_HOURS : false;
-    rows[slot] = { slot, st, part, shownPart, offers, offer, level, fit, checkedAt, stale };
+    rows[slot] = { slot, st, part, base, shownPart, previewing, baseSel, delta, cands, tiers, offers, offer, level, fit, checkedAt, stale };
     if (st.status === 'bought') spent += st.paidAUD ?? 0;
     else if (st.status !== 'skip') {
       const fresh = offer && !offer.stale ? offer : null;
       if (fresh) estimate += fresh.totalAUD; else missing++;
     }
   }
-  return { sel, now, checks, rows, estimate, missing, spent };
+  const d = { sel, rigSel, now, checks, rows, price, estimate, missing, spent, previewDelta };
+  lastD = d;
+  return d;
 }
+const baseLabel = (r: Row) => (r.st.status === 'bought' ? 'Bought' : r.part ? 'Yours' : 'Suggested');
 
 // ================= small renderers =================
-function specLine(p: AnyPart): string {
-  switch (p.slot) {
-    case 'cpu': return `${p.specs.socket}, up to ${p.specs.maxPowerW} W, ${p.specs.hasIgpu ? 'built-in graphics' : 'needs a graphics card'}`;
-    case 'ram': return `${p.specs.capacityGB} GB ${p.specs.type}-${p.specs.speedMT}, ${p.specs.modules} sticks`;
-    case 'motherboard': return `${p.specs.chipset}, ${p.specs.formFactor}, ${p.specs.memType}${p.specs.wifi ? ', Wi-Fi' : ''}`;
-    case 'gpu': return `${p.specs.vramGB} GB, ${p.specs.lengthMm} mm long, ${p.specs.boardPowerW} W`;
-    case 'psu': return `${p.specs.watts} W ${p.specs.efficiency}${p.specs.atx3 ? ', ATX 3' : ''}`;
-    case 'case': return `Fits ${p.specs.boards.join('/')}, GPU up to ${p.specs.maxGpuMm} mm, ${p.specs.includedFans} fans included`;
-    case 'cooler': return `${p.specs.heightMm} mm tall${p.specs.ratedW ? `, rated ${p.specs.ratedW} W` : ''}`;
-    case 'ssd': return `${p.specs.capacityGB >= 1000 ? p.specs.capacityGB / 1000 + ' TB' : p.specs.capacityGB + ' GB'}, PCIe ${p.specs.pcieGen}.0, ${p.specs.nand}`;
-    case 'os': return p.specs.edition;
-  }
-}
-const badge = (l: Level, withLabel = false) =>
-  `<span class="lv lv-${l}${withLabel ? ' lv-wide' : ''}" title="${esc(LEVEL_META[l].label + ': ' + LEVEL_META[l].blurb)}"><i aria-hidden="true">${LEVEL_META[l].glyph}</i>${withLabel ? esc(LEVEL_META[l].label) : `<span class="sr">${esc(LEVEL_META[l].label)}</span>`}</span>`;
-function tags(p: AnyPart, unverified = true): string {
-  const t: string[] = [];
-  if (p.colour !== 'other') t.push(`<span class="tag"><i class="sw sw-${p.colour}" aria-hidden="true"></i>${esc(p.colour[0]!.toUpperCase() + p.colour.slice(1))}</span>`);
-  if (p.rgb) t.push('<span class="tag"><i class="sw sw-rgb" aria-hidden="true"></i>RGB</span>');
-  if (p.glass) t.push('<span class="tag">Glass panel</span>');
-  if (unverified && !p.verified) t.push('<span class="tag tag-unv" title="Specs not yet confirmed on the maker\'s page">Specs unconfirmed</span>');
-  return t.length ? `<span class="tags">${t.join('')}</span>` : '';
-}
-const pickupTag = `<span class="pickup" title="Free pickup in Brisbane">${ICON.pin}<span class="t">Pickup</span><span class="sr"> (free Brisbane pickup)</span></span>`;
 function agoSpan(iso: string | null, fmt: 'short' | 'long', now: Date, prefix = '') {
   if (!iso) return '';
   return `<span data-ago="${esc(iso)}" data-fmt="${fmt}" data-prefix="${esc(prefix)}">${esc(prefix + (fmt === 'short' ? agoShort(iso, now) : ago(iso, now)))}</span>`;
@@ -284,11 +288,13 @@ function budgetCaption(d: Derived): string {
   const over = total - bud;
   return over > 0 ? `<span class="over-txt">${money(over)} over the ${money(bud)} budget</span>` : `<span>${money(-over)} under the ${money(bud)} budget</span>`;
 }
-function freshState(now: Date): { cls: string; text: string } {
-  if (!prices) return { cls: 'none', text: 'No prices yet' };
+function freshState(now: Date): { cls: string } {
+  if (!prices) return { cls: 'none' };
   const h = hoursAgo(prices.updatedAt, now);
-  return { cls: h > STALE_HOURS ? 'stale' : pricesFrom === 'live' ? 'live' : 'cached', text: '' };
+  return { cls: h > STALE_HOURS ? 'stale' : pricesFrom === 'live' ? 'live' : 'cached' };
 }
+const previewFig = (d: Derived) => (d.previewDelta !== null && Math.round(d.previewDelta) !== 0
+  ? `<span class="fig-d" title="Change if you use the part you're previewing">${moneyDelta(d.previewDelta)}</span>` : '');
 function topbarHtml(d: Derived): string {
   const fs = freshState(d.now);
   const fresh = prices
@@ -306,7 +312,7 @@ function topbarHtml(d: Derived): string {
     <dl class="tb-figs">
       <div class="fig"><dt>Spent</dt><dd class="num">${money(d.spent)}</dd></div>
       <div class="fig"><dt>To finish</dt><dd class="num">${d.estimate === 0 && d.missing ? '–' : money(d.estimate)}</dd></div>
-      <div class="fig fig-proj"><dt>Projected</dt><dd class="num">${money(total)}</dd></div>
+      <div class="fig fig-proj${d.previewDelta !== null ? ' is-prev' : ''}"><dt>Projected</dt><dd class="num">${money(total)}${previewFig(d)}</dd></div>
       <div class="fig fig-bud"><dt>Budget</dt><dd class="num">${build.budgetAUD ? `<span class="${total > build.budgetAUD ? 'over-txt' : ''}">${money(build.budgetAUD)}</span>` : '<button class="linkish" data-act="settings" data-k="tb-budget">Set one</button>'}</dd></div>
     </dl>
     <button class="fresh" data-act="sources" data-k="sources" aria-label="Price freshness and sources">${fresh}</button>
@@ -315,35 +321,115 @@ function topbarHtml(d: Derived): string {
   </div>${meterHtml(d, 'tb-strip')}`;
 }
 
-// ================= parts table =================
+// ================= parts list =================
+type ChipKey = TierKey | 'alt';
+/** Unique candidates from the tier picks, in tier order, each with all the tiers it holds;
+ *  topped up with next-best-value "runner-up" parts so there are up to 3 alternatives besides the current one. */
+function chipList(r: Row): { c: Candidate; keys: ChipKey[] }[] {
+  const out: { c: Candidate; keys: ChipKey[] }[] = [];
+  for (const t of r.tiers) {
+    const e = out.find(x => x.c.part.id === t.candidate.part.id);
+    if (e) e.keys.push(t.key); else out.push({ c: t.candidate, keys: [t.key] });
+  }
+  const others = () => out.filter(x => x.c.part.id !== r.base?.id).length;
+  for (const c of r.cands) {
+    if (others() >= 3) break;
+    if (c.level === 'fail' || !c.best || c.part.id === r.base?.id || out.some(x => x.c.part.id === c.part.id)) continue;
+    out.push({ c, keys: ['alt'] });
+  }
+  return out;
+}
+const CHIP_TIER: Record<ChipKey, string> = { budget: 'Budget', value: 'Best value', premium: 'Premium', pretty: 'Prettiest', alt: 'Runner-up' };
+
+function boughtLine(r: Row): string {
+  const paid = r.st.paidAUD ?? 0;
+  const now = r.offer && !r.offer.stale ? r.offer : null;
+  let verdict = '';
+  if (now) {
+    const diff = now.totalAUD - paid;
+    verdict = diff >= 5 ? `<span class="verdict v-good">${ICON.check}Great deal: ${esc(money(diff))} under today's best</span>`
+      : diff <= -5 ? `<span class="verdict v-warn">Price dropped ${esc(money(-diff))} since. Ask ${esc(r.st.boughtFrom || 'the shop')} for a price-match refund if it's within their policy.</span>`
+        : '<span class="verdict">About what it costs today</span>';
+  }
+  return `<div class="palts paid-line"><span>You paid <b class="num">${money(paid)}</b>${r.st.boughtFrom ? ` at ${esc(r.st.boughtFrom)}` : ''}</span>${now ? `<span class="dim">Now <span class="num">${money(now.totalAUD)}</span> at ${esc(now.retailerName)}</span>` : ''}${verdict}</div>`;
+}
+
+function altsHtml(r: Row): string {
+  if (r.st.status === 'skip') return '';
+  if (r.st.status === 'bought') return boughtLine(r);
+  const chips = chipList(r);
+  const basePrice = r.base ? lastD?.price.get(r.base.id) ?? null : null;
+  const html = chips.map(({ c, keys }) => {
+    const p = c.part;
+    const isBase = r.base?.id === p.id;
+    const isPrev = r.previewing && r.shownPart?.id === p.id;
+    const tiersTxt = keys.map(k => CHIP_TIER[k]).join(' + ');
+    const pr = c.best?.totalAUD ?? null;
+    const dPrice = !isBase && pr !== null && basePrice !== null ? pr - basePrice : null;
+    const dPerf = !isBase && p.perf && r.base?.perf ? (p.perf / r.base.perf - 1) * 100 : null;
+    const fig = `<span class="alt-fig"><b class="num">${pr !== null ? money(pr) : '–'}</b>${isBase ? '' : `<span class="alt-d">${moneyDelta(dPrice)}${pctDelta(dPerf)}</span>`}</span>`;
+    const inner = `<span class="alt-tiers">${keys.map(k => `<span class="tier tier-${k}">${CHIP_TIER[k]}</span>`).join('')}</span>${fig}<span class="alt-name">${isBase ? `<span class="alt-cur">${esc(baseLabel(r))}</span>` : ''}${esc(shortName(p))}</span>`;
+    const label = `${tiersTxt}: ${p.name}, ${pr !== null ? money(pr) : 'no price'}`;
+    if (isBase && !r.previewing) return `<div class="alt is-base" title="${esc(p.name)}"><span class="sr">${esc(label)} (${esc(baseLabel(r).toLowerCase())})</span><span aria-hidden="true" class="alt-in">${inner}</span></div>`;
+    if (isBase) return `<button class="alt is-base" data-act="cancel-preview" data-slot="${r.slot}" data-k="alt-${r.slot}-${esc(p.id)}" title="${esc(p.name)}" aria-label="${esc(`Back to ${p.name}`)}"><span class="alt-in">${inner}</span></button>`;
+    return `<button class="alt${isPrev ? ' is-prev' : ''}${keys.includes('pretty') ? ' alt-pretty' : ''}" data-act="preview" data-slot="${r.slot}" data-id="${esc(p.id)}" data-k="alt-${r.slot}-${esc(p.id)}" aria-pressed="${isPrev}" title="${esc(p.name)}" aria-label="${esc(`Preview ${label}`)}"><span class="alt-in">${inner}</span></button>`;
+  }).join('');
+  const n = r.cands.length;
+  if (chips.length === 1 && chips[0]!.c.part.id === r.base?.id && !r.previewing)
+    return `<div class="palts palts-one"><span class="dim">${n > 1 ? `The ${esc(baseLabel(r).toLowerCase())} part is the budget, best-value and premium pick here.` : 'The only option in the catalogue for this slot.'}</span>${n > 1 ? `<button class="alt-more" data-act="pick" data-slot="${r.slot}" data-k="cmp-${r.slot}">Compare all ${n}</button>` : ''}</div>`;
+  return `<div class="palts" role="group" aria-label="${esc(`Alternatives for ${SLOT_LABEL[r.slot]}`)}">${html}
+    <button class="alt-more" data-act="pick" data-slot="${r.slot}" data-k="cmp-${r.slot}">Compare all ${n}<span class="sr"> ${esc(SLOT_LABEL[r.slot].toLowerCase())} options</span></button></div>`;
+}
+
+const hw = (w: number | null) => (w === null ? '–' : `${w} W`);
+function confirmHtml(r: Row): string {
+  const d = r.delta, p = r.shownPart!;
+  if (!d) return '';
+  const fit = (l: Level | null) => (l ? `${badge(l)}<span>${esc(LEVEL_META[l].label)}</span>` : '<span class="dim">No checks yet</span>');
+  const facts = [
+    `<li><span class="pc-k">Price</span><span class="pc-v">${moneyDelta(d.priceAUD) || '<span class="dim">unknown</span>'}</span></li>`,
+    d.perfPct !== null ? `<li><span class="pc-k">Speed</span><span class="pc-v">${pctDelta(d.perfPct) || '<span class="d d-0">same</span>'}</span></li>` : '',
+    `<li><span class="pc-k">Fit</span><span class="pc-v pc-fit">${r.base ? `${fit(d.fit.from)}<span class="arrow" aria-label="becomes">→</span>` : ''}${fit(d.fit.to)}</span></li>`,
+    d.headroomW.to !== null ? `<li><span class="pc-k">Power to spare</span><span class="pc-v num">${d.headroomW.from !== null && d.headroomW.delta ? `${hw(d.headroomW.from)} <span class="arrow" aria-label="becomes">→</span> ` : ''}<b>${hw(d.headroomW.to)}</b></span></li>` : '',
+    `<li><span class="pc-k">Looks</span><span class="pc-v">${d.looks.notes.length ? d.looks.notes.map(n => `<span class="d ${/breaks|No /.test(n) ? 'd-cost' : 'd-good'}">${esc(n)}</span>`).join(' ') : '<span class="d d-0">no change</span>'}</span></li>`,
+  ].join('');
+  return `<div class="pconfirm" role="region" aria-label="${esc(`Previewing ${p.name}`)}">
+    <p class="pc-head">${r.base ? `Swap <b>${esc(shortName(r.base))}</b> for <b>${esc(shortName(p))}</b>?` : `Use <b>${esc(p.name)}</b>?`} <span class="dim">Totals, fit checks and the rig above show it now.</span></p>
+    <ul class="pc-facts">${facts}</ul>
+    <div class="pc-act"><button class="btn primary sm" data-act="confirm-preview" data-slot="${r.slot}" data-k="pc-use-${r.slot}">Use this</button>
+      <button class="btn sm" data-act="cancel-preview" data-slot="${r.slot}" data-k="pc-cancel-${r.slot}">${r.base ? `Keep ${esc(shortName(r.base))}` : 'Cancel'}</button>
+      <button class="btn sm ghost" data-act="pick" data-slot="${r.slot}" data-k="pc-cmp-${r.slot}">Compare all</button></div></div>`;
+}
+
 function rowHtml(r: Row, d: Derived): string {
   const { slot, st, part, shownPart, offer } = r;
   const open = openRows.has(slot);
   const busy = shownPart && pending.has(shownPart.id);
   let name: string;
-  if (part) name = `<span class="pname">${esc(part.name)}</span>`;
+  if (r.previewing && shownPart) name = `<span class="pname"><span class="pv-tag">Preview</span>${esc(shownPart.name)}</span>`;
+  else if (part) name = `<span class="pname">${esc(part.name)}</span>`;
   else if (st.status === 'skip') name = '<span class="pname dim">Not buying this one</span>';
-  else if (shownPart) name = `<span class="pname sugg"><span class="pre">Cheapest fit:</span> ${esc(shownPart.name)}</span>`;
+  else if (shownPart) name = `<span class="pname sugg"><span class="pre">Suggested:</span> ${esc(shownPart.name)}</span>`;
   else name = `<span class="pname dim">${prices ? 'No in-stock price for a part that fits yet' : 'Not chosen yet'}</span>`;
 
   let price = '<span class="dim">–</span>', plabel = '';
   if (st.status === 'bought') { price = money(st.paidAUD ?? 0); plabel = 'paid'; }
-  else if (st.status !== 'skip' && offer) { price = money(offer.totalAUD); plabel = part ? (offer.shippingEstimated ? 'est. ship' : 'total') : 'from'; }
+  else if (st.status !== 'skip' && offer) { price = money(offer.totalAUD); plabel = r.previewing ? 'if swapped' : part ? (offer.shippingEstimated ? 'est. ship' : 'total') : 'best value'; }
   else if (st.status !== 'skip' && prices) plabel = 'no price';
 
   const shopTxt = st.status === 'bought' ? `<span class="shopname">${esc(st.boughtFrom ?? '')}</span>`
     : st.status !== 'skip' && offer ? `<span class="shopname">${esc(offer.retailerName)}</span>${offer.pickup ? pickupTag : ''}` : '';
   const fresh = busy ? `<span class="checking"><i aria-hidden="true"></i>Checking</span>`
     : st.status !== 'skip' && st.status !== 'bought' && r.checkedAt ? `<span class="${r.stale ? 'stale-txt' : ''}">${r.stale ? 'Stale ' : ''}${agoSpan(r.checkedAt, 'short', d.now)}</span>` : '';
-  const status = st.status === 'needed'
-    ? `<button class="btn sm choose" data-act="pick" data-slot="${slot}" data-k="pick-${slot}">Choose</button>`
+  const status = r.previewing ? '<span class="pill pill-prev">Preview</span>'
     : `<span class="pill pill-${st.status}">${STATUS_LABEL[st.status]}</span>`;
-  const summary = `${SLOT_LABEL[slot]}: ${part ? part.name : st.status === 'skip' ? 'skipped' : 'not chosen yet'}. ${st.status === 'bought' ? `Paid ${money(st.paidAUD ?? 0)}` : offer && st.status !== 'skip' ? `${part ? '' : 'From '}${money(offer.totalAUD)} at ${offer.retailerName}` : ''}`;
-  return `<div class="prow st-${st.status}${open ? ' open' : ''}${r.stale && st.status !== 'bought' ? ' is-stale' : ''}" id="row-${slot}">
+  const summary = `${SLOT_LABEL[slot]}: ${r.previewing ? `previewing ${shownPart!.name}` : part ? part.name : st.status === 'skip' ? 'skipped' : shownPart ? `suggested ${shownPart.name}` : 'not chosen yet'}. ${st.status === 'bought' ? `Paid ${money(st.paidAUD ?? 0)}` : offer && st.status !== 'skip' ? `${money(offer.totalAUD)} at ${offer.retailerName}` : ''}`;
+  const mini = r.previewing ? 'preview' : st.status === 'needed' ? (shownPart ? 'suggested' : '') : STATUS_LABEL[st.status].toLowerCase();
+  return `<div class="prow st-${st.status}${open ? ' open' : ''}${r.previewing ? ' previewing' : ''}${r.stale && st.status !== 'bought' ? ' is-stale' : ''}" id="row-${slot}">
     <div class="pline">
       <button class="phit" data-act="toggle" data-slot="${slot}" data-k="toggle-${slot}" aria-expanded="${open}" aria-controls="det-${slot}"><span class="sr">${esc(summary)}. Show details</span></button>
       <span class="c-ic">${SLOT_ICON[slot]}</span>
-      <span class="c-part"><span class="slot-name">${SLOT_LABEL[slot]}<span class="st-mini st-mini-${st.status}">${st.status === 'needed' ? (shownPart ? 'suggested' : '') : STATUS_LABEL[st.status].toLowerCase()}</span></span>${name}</span>
+      <span class="c-part"><span class="slot-name">${SLOT_LABEL[slot]}<span class="st-mini st-mini-${r.previewing ? 'prev' : st.status}">${mini}</span></span>${name}</span>
       <span class="c-status">${status}</span>
       <span class="c-price"><span class="num pr" ${shownPart ? `data-flash="${esc(shownPart.id)}"` : ''}>${price}</span><span class="plabel">${plabel}</span></span>
       <span class="c-shop">${shopTxt}</span>
@@ -352,6 +438,8 @@ function rowHtml(r: Row, d: Derived): string {
       <span class="c-more"><button class="icon-btn sm" data-act="menu" data-slot="${slot}" data-k="menu-${slot}" aria-haspopup="menu" aria-label="More actions for ${esc(SLOT_LABEL[slot])}">${ICON.more}</button></span>
       <span class="c-chev" aria-hidden="true">${ICON.chevron}</span>
     </div>
+    ${altsHtml(r)}
+    ${r.previewing ? confirmHtml(r) : ''}
     ${open ? `<div class="prow-det" id="det-${slot}">${detailHtml(r, d)}</div>` : ''}
   </div>`;
 }
@@ -376,7 +464,8 @@ function detailHtml(r: Row, d: Derived): string {
   }
   const p = shownPart;
   const busyAt = p ? pending.get(p.id) : undefined;
-  const intro = !part && p ? `<p class="det-intro">Cheapest part that fits your build right now: <b>${esc(p.name)}</b>. Open the picker to compare all options.</p>` : '';
+  const valueTier = r.tiers.find(t => t.key === 'value');
+  const intro = !part && p && !r.previewing ? `<p class="det-intro">Best value for your build right now: <b>${esc(p.name)}</b>.${valueTier ? ` ${esc(valueTier.reason)}` : ''}</p>` : '';
   const bought = st.status === 'bought'
     ? `<p class="det-intro">Paid <b class="num">${money(st.paidAUD ?? 0)}</b>${st.boughtFrom ? ` at ${esc(st.boughtFrom)}` : ''}${st.boughtOn ? ` on ${esc(dateLabel(st.boughtOn))}` : ''}.${offer ? ` Today's best is <b class="num">${money(offer.totalAUD)}</b> at ${esc(offer.retailerName)}${!offer.stale && st.paidAUD && offer.totalAUD < st.paidAUD - 5 ? ', so ask the shop about a price-drop refund' : ''}.` : ''}</p>` : '';
   const fitList = r.fit.length ? `<ul class="fitlist">${LEVELS.flatMap(l => r.fit.filter(c => c.level === l)).map(c => `<li>${badge(c.level)}<span>${esc(c.message)}</span></li>`).join('')}</ul>` : '';
@@ -384,13 +473,13 @@ function detailHtml(r: Row, d: Derived): string {
   const fresh = p && r.checkedAt ? `<span class="det-fresh${r.stale ? ' stale-txt' : ''}">${r.stale ? `Out of date: last checked ${esc(ago(r.checkedAt, d.now))}` : agoSpan(r.checkedAt, 'long', d.now, 'Checked ')}</span>` : '';
   const actions = [
     offer && st.status !== 'bought' ? `<a class="btn primary sm" href="${esc(safeUrl(offer.url))}" ${ext}>Open at ${esc(offer.retailerName)}${ICON.external}</a>` : '',
-    !part ? `<button class="btn ${offer ? '' : 'primary '}sm" data-act="pick" data-slot="${slot}" data-k="d-pick-${slot}">Compare options</button>` : '',
+    !part && p && !r.previewing ? `<button class="btn sm" data-act="plan" data-slot="${slot}" data-id="${esc(p.id)}" data-k="d-plan-${slot}">Plan this</button>` : '',
+    `<button class="btn sm" data-act="pick" data-slot="${slot}" data-k="d-pick-${slot}">Compare all</button>`,
     p ? `<a class="btn sm" href="${esc(liveUrl(p))}" ${ext} title="Real-time prices on StaticICE, opened in your browser">${ICON.live}Live prices</a>` : '',
     p ? busyAt ? `<button class="btn sm" disabled data-k="d-check-${slot}"><span class="spin" aria-hidden="true"></span>Checking <span data-elapsed="${busyAt}">0:00</span></button>`
       : `<button class="btn sm" data-act="check" data-id="${esc(p.id)}" data-k="d-check-${slot}">${ICON.refresh}Check now</button>` : '',
-    part && st.status === 'planned' ? `<button class="btn sm" data-act="bought" data-slot="${slot}" data-id="${esc(part.id)}" data-k="d-bought-${slot}">Mark as bought</button>` : '',
+    p && st.status !== 'bought' ? `<button class="btn sm" data-act="bought" data-slot="${slot}" data-id="${esc(p.id)}" data-k="d-bought-${slot}">Mark as bought</button>` : '',
     part && st.status === 'bought' ? `<button class="btn sm" data-act="bought" data-slot="${slot}" data-id="${esc(part.id)}" data-k="d-bought-${slot}">Edit purchase</button>` : '',
-    part ? `<button class="btn sm ghost" data-act="pick" data-slot="${slot}" data-k="d-pick-${slot}">Change part</button>` : '',
   ].filter(Boolean).join('');
   return `${intro}${bought}
     <div class="det-grid">
@@ -402,14 +491,14 @@ function detailHtml(r: Row, d: Derived): string {
 
 function partsHtml(d: Derived): string {
   return `<section class="parts" aria-labelledby="h-parts">
-    <div class="sec-head"><h2 id="h-parts">Parts</h2><p class="sec-sub">Best total price from trusted shops, including shipping or free Brisbane pickup.</p></div>
+    <div class="sec-head"><h2 id="h-parts">Parts</h2><p class="sec-sub">Best total price from trusted shops, including shipping or free Brisbane pickup. Tap an option under a part to preview the swap.</p></div>
     <div class="ptable" role="list">
       <div class="phead" aria-hidden="true"><span></span><span>Part</span><span>Status</span><span class="r">Price</span><span>Shop</span><span>Checked</span><span title="Compatibility">Fit</span></div>
       ${SLOTS.map(s => `<div role="listitem">${rowHtml(d.rows[s], d)}</div>`).join('')}
     </div></section>`;
 }
 
-// ================= intro & side rail =================
+// ================= hero: intro, rig bar, 3D rig =================
 /** The rig bar: one block per part, sized by price, so the build reads like a receipt. */
 function rigHtml(d: Derived): string {
   const bud = build.budgetAUD && build.budgetAUD > 0 ? build.budgetAUD : null;
@@ -423,7 +512,8 @@ function rigHtml(d: Derived): string {
   }
   for (const slot of SLOTS) {
     const r = d.rows[slot];
-    if ((r.st.status === 'planned' || r.st.status === 'needed') && r.offer && !r.offer.stale) blocks.push(block('est', r.offer.totalAUD, SLOT_LABEL[slot], r.part ? 'best price' : 'cheapest fit'));
+    if ((r.st.status === 'planned' || r.st.status === 'needed') && r.offer && !r.offer.stale)
+      blocks.push(block(`est${r.previewing ? ' prev' : ''}`, r.offer.totalAUD, SLOT_LABEL[slot], r.previewing ? 'if swapped' : r.part ? 'best price' : 'best value'));
   }
   if (bud && bud > total) blocks.push(block('rest', bud - total, 'Budget left', 'left in the budget'));
   const over = bud && total > bud ? total - bud : 0;
@@ -444,27 +534,77 @@ function introHtml(d: Derived): string {
   if (!left) line = 'Every part is bought. Time to build!';
   else {
     line = `${bought} of ${active.length} parts bought.`;
-    if (d.estimate) line += ` About <b class="num">${money(d.estimate)}</b> to finish at today's best prices`;
+    if (d.estimate) line += ` About <b class="num">${money(d.estimate)}</b> to finish with the parts below`;
     line += d.missing ? `${d.estimate ? ',' : ''} ${plural(d.missing, 'part')} still without a price.` : d.estimate ? '.' : '';
   }
   const total = d.spent + d.estimate;
-  return `<section class="intro" aria-labelledby="h-build">
-    <div class="intro-text"><h1 id="h-build">${esc(build.name)}</h1><p class="lede">${line}</p></div>
+  const fps = estimateFps(d.rigSel);
+  return `<div class="intro-text"><h1 id="h-build">${esc(build.name)}</h1><p class="lede">${line}</p>
+      ${fps ? `<p class="perfline"><span class="perf-fps num">≈${fps} fps</span><span>Overwatch at 1440p High. ${esc(perfLabel(fps))}. <span class="dim">Rough estimate.</span></span></p>` : ''}</div>
     <dl class="figs">
       <div class="fig"><dt>Spent</dt><dd class="num">${money(d.spent)}</dd></div>
       <div class="fig"><dt>To finish</dt><dd class="num">${d.estimate === 0 && d.missing ? '–' : money(d.estimate)}</dd></div>
-      <div class="fig fig-proj"><dt>Projected</dt><dd class="num">${money(total)}</dd></div>
+      <div class="fig fig-proj"><dt>Projected</dt><dd class="num">${money(total)}${previewFig(d)}</dd></div>
     </dl>
     ${rigHtml(d)}
-    <div class="meter-key"><span><i class="k paid"></i>Spent</span><span><i class="k est"></i>To finish</span>${build.budgetAUD ? '<span><i class="k rest"></i>Budget left</span>' : ''}<span class="meter-cap${build.budgetAUD ? '' : ' nobud'}">${budgetCaption(d)}</span></div>
-  </section>`;
+    <div class="meter-key"><span><i class="k paid"></i>Spent</span><span><i class="k est"></i>To finish</span>${build.budgetAUD ? '<span><i class="k rest"></i>Budget left</span>' : ''}<span class="meter-cap${build.budgetAUD ? '' : ' nobud'}">${budgetCaption(d)}</span></div>`;
 }
 
+const LOOK_SLOTS: Slot[] = ['case', 'gpu', 'cooler', 'ram', 'motherboard', 'psu'];
+/** 2D stand-in for the 3D rig: the visible parts as colour tiles (white/black, RGB ring, glass sheen). */
+function rigFallbackHtml(sel: Selection): string {
+  const tiles = LOOK_SLOTS.map(s => {
+    const p = sel[s] as AnyPart | undefined;
+    if (!p) return `<li class="lt lt-none"><span class="lt-ic">${SLOT_ICON[s]}</span><span class="lt-t">${esc(SLOT_LABEL[s])}</span><span class="lt-s">Not chosen</span></li>`;
+    const words = [p.colour !== 'other' ? p.colour : '', p.rgb ? 'RGB' : '', p.glass ? 'glass' : ''].filter(Boolean).join(', ') || 'neutral';
+    return `<li class="lt lt-${p.colour}${p.rgb ? ' lt-rgb' : ''}${p.glass ? ' lt-glass' : ''}" title="${esc(p.name)}"><span class="lt-ic">${SLOT_ICON[s]}</span><span class="lt-t">${esc(SLOT_LABEL[s])}</span><span class="lt-s">${esc(words)}</span></li>`;
+  }).join('');
+  return `<ul class="lineup" aria-label="Colour line-up of the visible parts">${tiles}</ul>`;
+}
+function rigCaption(sel: Selection): string {
+  const vis = LOOK_SLOTS.map(s => sel[s] as AnyPart | undefined).filter((p): p is AnyPart => !!p);
+  const white = vis.filter(p => p.colour === 'white').length, rgb = vis.filter(p => p.rgb).length;
+  return `<b>Your rig</b><span>${vis.length ? `${white} of ${vis.length} visible parts white, ${rgb} with RGB. ` : ''}Bought, planned and suggested parts. Hover or tap an option to try it here.</span>`;
+}
+function onRigState(s: RigState) {
+  const host = $('rig3d'); if (!host) return;
+  host.dataset.state = s;
+  const note = host.querySelector<HTMLElement>('.hr-note');
+  if (note) note.textContent = s === 'loading' ? 'Loading 3D preview…' : s === 'failed' ? '3D preview couldn\'t start on this device, so here is the colour line-up.' : s === 'missing' ? '' : '';
+}
+
+// ================= presets =================
+function presetsHtml(d: Derived): string {
+  lastPresets = buildPresets(build, catalog, prices, retailers, d.now);
+  const open = SLOTS.filter(s => build.slots[s].status === 'needed' || build.slots[s].status === 'planned');
+  if (!open.length) return '';
+  const cards = lastPresets.map(p => {
+    const changes = (Object.entries(p.picks) as [Slot, AnyPart][]).filter(([s, part]) => !(build.slots[s].status === 'planned' && build.slots[s].partId === part.id)).length;
+    const active = changes === 0 && !p.missing.length && Object.keys(p.picks).length > 0;
+    return `<article class="pcard pc-${p.key}${active ? ' active' : ''}" data-preset="${p.key}" aria-labelledby="pc-h-${p.key}">
+      <h3 id="pc-h-${p.key}">${esc(p.label)}</h3><p class="pblurb">${esc(p.blurb)}</p>
+      <p class="ptotal num">${money(p.totalAUD)}</p>
+      <p class="psub"><span class="num">${money(p.toBuyAUD)}</span> still to buy${p.missing.length ? `, ${plural(p.missing.length, 'part')} without a price` : ''}</p>
+      <dl class="pstats">
+        <div><dt>Overwatch 1440p</dt><dd>${p.fps ? `<b class="num">≈${p.fps} fps</b> ${esc(p.perfLabel.replace('Smooth on a ', '').replace(' screen', ''))}` : esc(p.perfLabel)}</dd></div>
+        <div><dt>Looks</dt><dd><span class="num">${p.looks.white}/${p.looks.of}</span> white, <span class="num">${p.looks.rgb}</span> RGB</dd></div>
+        <div><dt>Fit</dt><dd>${badge(p.level, true)}</dd></div>
+      </dl>
+      <div class="pc-foot">${active ? `<span class="pill pill-planned">Your current plan</span>`
+        : `<button class="btn sm${p.key === 'balanced' ? ' primary' : ''}" data-act="apply-preset" data-preset="${p.key}" data-k="preset-${p.key}">Apply ${esc(p.label)}</button><span class="pchg">${plural(changes, 'change')}</span>`}</div>
+    </article>`;
+  }).join('');
+  return `<section class="presets" aria-labelledby="h-presets">
+    <div class="sec-head"><h2 id="h-presets">Start from a preset</h2><p class="sec-sub">Each keeps the parts you've bought and fills the rest with parts that fit them. Apply one, then fine-tune any slot below.</p></div>
+    <div class="pcards">${cards}</div></section>`;
+}
+
+// ================= rail =================
 function bannerHtml(): string {
   const sug = betterDeals(build, catalog, prices, retailers);
   if (!sug.length) return '';
   return `<section class="better" aria-labelledby="h-better"><h2 id="h-better">${ICON.sparkle}Better for less</h2><ul>${sug.map(s =>
-    `<li><span>${esc(s.message)}</span><button class="btn sm" data-act="pick" data-slot="${s.slot}" data-k="better-${s.slot}">Compare</button></li>`).join('')}</ul></section>`;
+    `<li><span>${esc(s.message)}</span><span class="better-act"><button class="btn sm" data-act="preview" data-slot="${s.slot}" data-id="${esc(s.betterId)}" data-k="better-pv-${s.slot}">Preview swap</button><button class="btn sm ghost" data-act="pick" data-slot="${s.slot}" data-k="better-${s.slot}">Compare</button></span></li>`).join('')}</ul></section>`;
 }
 
 function compatHtml(d: Derived): string {
@@ -482,8 +622,10 @@ function compatHtml(d: Derived): string {
     const open = g.l === 'fail' || g.l === 'warn' || openDetails.has(key);
     return `<details class="cgroup" data-keep="${key}"${open ? ' open' : ''}><summary>${head}</summary>${list}</details>`;
   };
-  return `<section class="panel" id="compat" aria-labelledby="h-compat">
+  const pv = preview ? byId(preview.partId) : undefined;
+  return `<section class="panel${pv ? ' is-prev' : ''}" id="compat" aria-labelledby="h-compat">
     <h2 id="h-compat">${ICON.plug}Will it all fit?</h2>
+    ${pv ? `<p class="prev-note">Including the ${esc(shortName(pv))} you're previewing.</p>` : ''}
     <div class="csum">${checks.length ? badge(w) : ''}<p>${sum}</p></div>
     <p class="power">${draw !== null ? `Estimated peak power draw <b class="num">${draw} W</b>` : 'Power draw is estimated once a processor and graphics card are chosen.'}</p>
     ${groups.map(grp).join('')}
@@ -507,9 +649,9 @@ function koreaHtml(d: Derived): string {
   // Danawa blocks automated requests, so we link to its search for you to open yourself.
   const todo = catalog.filter(p => p.slot !== 'os' && build.slots[p.slot].status !== 'bought' && build.slots[p.slot].status !== 'skip');
   const rows = todo.map(p => {
-    const au = prices?.parts[p.id] ? bestOffer(prices.parts[p.id]!.offers, retailers, d.now) : null;
+    const au = d.price.get(p.id);
     const url = `https://search.danawa.com/dsearch.php?query=${encodeURIComponent(p.danawaQuery ?? p.query)}`;
-    return `<tr><td>${esc(p.name)}</td><td class="num">${au ? money(au.totalAUD) : '–'}</td><td class="lnk"><a href="${esc(url)}" ${ext}>Danawa</a></td></tr>`;
+    return `<tr><td>${esc(p.name)}</td><td class="num">${au ? money(au) : '–'}</td><td class="lnk"><a href="${esc(url)}" ${ext}>Danawa</a></td></tr>`;
   }).join('');
   const table = rows ? `<div class="table-wrap"><table><thead><tr><th>Part</th><th class="num">Best AU</th><th><span class="sr">Korea link</span></th></tr></thead><tbody>${rows}</tbody></table></div>`
     : '<p class="empty">Nothing left to buy.</p>';
@@ -530,71 +672,103 @@ const tipsHtml = () => `<section class="panel" id="tips" aria-labelledby="h-tips
   <li><b>Turn on XMP.</b> Enable XMP (or EXPO) in the BIOS so the memory runs at its advertised speed.</li></ul></section>`;
 
 // ================= render =================
+/** The page shell is built once so the 3D preview (mounted in #rig3d-stage) survives re-renders. */
+function ensureShell() {
+  if ($('hero')) return;
+  $('app').innerHTML = `<main id="main" class="page" tabindex="-1">
+    <section class="hero" id="hero" aria-labelledby="h-build">
+      <div class="hero-main"><div class="intro" id="hero-text"></div><div id="presets"></div></div>
+      <figure class="hero-rig" id="rig3d" aria-labelledby="rig3d-cap">
+        <div class="hr-box"><div class="hr-stage" id="rig3d-stage"></div><div class="hr-fb" id="rig3d-fb"></div><p class="hr-note" aria-live="polite"></p></div>
+        <figcaption id="rig3d-cap"></figcaption></figure>
+    </section>
+    <div class="grid">
+      <div class="col-main" id="col-main"></div>
+      <aside class="rail" id="rail" aria-label="Checks, deals and tips"></aside>
+    </div>
+    <footer class="foot">${markSvg(18)}<p><b>OptiRig.</b> Build smarter. Pay less. No ads, no tracking, no accounts. Prices come only from trusted Australian shops and can change at checkout, so confirm the exact model and price on the shop's page.</p></footer>
+  </main>`;
+}
+
 function render() {
+  ensureShell();
   const d = derive();
   const active = document.activeElement as HTMLElement | null;
   const key = active?.dataset?.k;
   const y = window.scrollY;
   $('topbar').innerHTML = topbarHtml(d);
-  $('app').innerHTML = `<main id="main" class="page" tabindex="-1">
-    ${introHtml(d)}
-    <div class="grid">
-      <div class="col-main">${bannerHtml()}${partsHtml(d)}</div>
-      <aside class="rail" aria-label="Checks, deals and tips">${compatHtml(d)}${dealsHtml(d)}${tipsHtml()}${koreaHtml(d)}</aside>
-    </div>
-    <footer class="foot">${markSvg(18)}<p><b>OptiRig.</b> Build smarter. Pay less. No ads, no tracking, no accounts. Prices come only from trusted Australian shops and can change at checkout, so confirm the exact model and price on the shop's page.</p></footer>
-  </main>`;
+  $('hero-text').innerHTML = introHtml(d);
+  $('rig3d-fb').innerHTML = rigFallbackHtml(d.rigSel);
+  $('rig3d-cap').innerHTML = rigCaption(d.rigSel);
+  $('presets').innerHTML = presetsHtml(d);
+  $('col-main').innerHTML = `${bannerHtml()}${partsHtml(d)}`;
+  $('rail').innerHTML = `${compatHtml(d)}${dealsHtml(d)}${tipsHtml()}${koreaHtml(d)}`;
   drawCharts(document, history, shopName);
+  updateRig(d.rigSel);
   window.scrollTo(0, y);
   if (key) document.querySelector<HTMLElement>(`[data-k="${CSS.escape(key)}"]`)?.focus({ preventScroll: true });
-  if (pickerSlot && dlg('dlg-picker').open) renderPicker();
+  if (cmp && dlg('dlg-compare').open) renderCompare();
   closeMenu();
 }
 
-// ================= picker =================
-function candHtml(c: Candidate, slot: Slot, rank: number): string {
-  const st = build.slots[slot];
-  const cur = st.partId === c.part.id && st.status !== 'needed';
-  const msgs = c.checks.filter(x => x.level !== 'ok' && x.level !== 'unverified');
-  const fits = c.checks.length && !c.checks.some(x => x.level === 'fail' || x.level === 'warn');
-  const unconfirmed = c.checks.some(x => x.level === 'unverified');
-  const best = c.best;
-  return `<article class="cand${cur ? ' current' : ''}${c.level === 'fail' ? ' failing' : ''}">
-    <span class="rank" aria-label="Rank ${rank}">${rank}</span>
-    <div class="cand-body">
-      <div class="cand-top"><div class="cand-name"><h3>${esc(c.part.name)}</h3>${rank === 1 && c.level !== 'fail' && best ? '<span class="pill pill-best">Best match</span>' : ''}${cur ? `<span class="pill pill-${st.status}">${STATUS_LABEL[st.status]}</span>` : ''}</div>
-        <div class="cand-price">${best ? `<b class="num" data-flash="${esc(c.part.id)}">${money(best.totalAUD)}</b><span>${esc(best.retailerName)}${best.pickup ? pickupTag : best.shippingEstimated ? ', est. shipping' : ''}</span>` : '<span class="muted">No price yet</span>'}</div></div>
-      <p class="pspec">${esc(specLine(c.part))}</p>
-      <div class="cand-tags">${badge(c.level, true)}${tags(c.part, c.level !== 'unverified')}</div>
-      ${fits ? `<p class="fits">${ICON.check}<span>Fits the parts you have chosen.${unconfirmed ? ' <span class="fine">Some specs are not yet confirmed on the maker\'s page.</span>' : ''}</span></p>` : ''}
-      ${msgs.length ? `<ul class="msgs">${msgs.map(m => `<li class="m-${m.level}">${esc(m.message)}</li>`).join('')}</ul>` : ''}
-      ${c.why.length ? `<ul class="why">${c.why.map(w => `<li>${esc(w)}</li>`).join('')}</ul>` : ''}
-      ${userNote(c.part.notes) ? `<p class="note">${esc(userNote(c.part.notes))}</p>` : ''}
-      <div class="cand-act"><button class="btn primary sm" data-act="plan" data-slot="${slot}" data-id="${esc(c.part.id)}" data-k="plan-${esc(c.part.id)}"${cur && st.status === 'planned' ? ' disabled' : ''}>${cur && st.status === 'planned' ? 'Planned' : 'Plan this'}</button>
-        <button class="btn sm" data-act="bought" data-slot="${slot}" data-id="${esc(c.part.id)}">Mark as bought</button>
-        <a class="btn sm ghost" href="${esc(liveUrl(c.part))}" ${ext}>${ICON.live}Live prices</a></div>
-    </div></article>`;
-}
-function renderPicker() {
-  if (!pickerSlot) return;
-  const el = dlg('dlg-picker');
-  const body = el.querySelector('.dlg-body');
-  const keep = body?.scrollTop ?? 0;
-  const d = derive();
-  const cands = candidatesFor(pickerSlot, d.sel, catalog, prices, retailers, prefsObj(), d.now);
-  const st = build.slots[pickerSlot];
-  el.innerHTML = `<div class="grab" aria-hidden="true"></div><header class="dlg-head"><div><h2 id="picker-title">Choose a ${esc(SLOT_LABEL[pickerSlot].toLowerCase())}</h2><p class="dlg-sub">Best value first, checked against the parts you already have.</p></div>
-    <button class="icon-btn" data-act="close" aria-label="Close">${ICON.close}</button></header>
-    <div class="dlg-body">
-    <div class="prefs" role="group" aria-label="Looks"><span class="prefs-l">Looks</span>
-      <label class="switch"><input type="checkbox" data-pref="white" ${uiPrefs.white ? 'checked' : ''}><span class="sw-ui" aria-hidden="true"></span>Prefer white</label>
-      <label class="switch"><input type="checkbox" data-pref="rgb" ${uiPrefs.rgb ? 'checked' : ''}><span class="sw-ui" aria-hidden="true"></span>Prefer RGB</label></div>
-    <div class="cands">${cands.length ? cands.map((c, i) => candHtml(c, pickerSlot!, i + 1)).join('') : '<p class="empty">No parts in the catalogue for this slot yet.</p>'}</div>
-    <div class="dlg-foot">${st.status !== 'skip' ? `<button class="btn sm ghost" data-act="skip" data-slot="${pickerSlot}">Skip this slot</button>` : ''}
-      ${st.status !== 'needed' ? `<button class="btn sm ghost" data-act="needed" data-slot="${pickerSlot}">Clear choice</button>` : ''}</div></div>`;
+// ================= compare =================
+function renderCompare() {
+  if (!cmp) return;
+  const el = dlg('dlg-compare');
+  const keep = el.querySelector('.dlg-body')?.scrollTop ?? 0;
+  const key = (document.activeElement as HTMLElement | null)?.dataset?.k;
+  const d = lastD ?? derive();
+  const r = d.rows[cmp.slot];
+  const cands = r.cands.length ? r.cands : candidatesFor(cmp.slot, selectionFrom(build, catalog), catalog, prices, retailers, prefsObj(), d.now);
+  const ctx: CmpCtx = {
+    cands, tiers: r.tiers.length ? r.tiers : tiersFor(cands), base: r.base, baseLabel: baseLabel(r), sel: r.baseSel, st: r.st, now: d.now,
+    checkedAt: checkedAtFor, priceOf: id => d.price.get(id) ?? null, prefs: uiPrefs,
+  };
+  cmp.picked = cmp.picked.filter(id => cands.some(c => c.part.id === id));
+  if (cmp.view === 'side' && cmp.picked.length < 2) cmp.view = 'list';
+  el.innerHTML = compareHtml(cmp, ctx);
   const nb = el.querySelector('.dlg-body'); if (nb) nb.scrollTop = keep;
+  drawScatter(el);
+  if (key) el.querySelector<HTMLElement>(`[data-k="${CSS.escape(key)}"]`)?.focus({ preventScroll: true });
 }
-function openPicker(slot: Slot) { pickerSlot = slot; const el = dlg('dlg-picker'); el.querySelector('.dlg-body')?.scrollTo(0, 0); renderPicker(); if (!el.open) el.showModal(); el.querySelector('.dlg-body')!.scrollTop = 0; }
+function openCompare(slot: Slot) {
+  if (!cmp || cmp.slot !== slot) cmp = newCmp(slot);
+  cmp.view = 'list';
+  const el = dlg('dlg-compare');
+  renderCompare();
+  if (!el.open) el.showModal();
+  el.querySelector('.dlg-body')?.scrollTo(0, 0);
+  drawScatter(el); // needs real width, which only exists once the dialog is open
+  el.querySelector<HTMLElement>('.fchip, .icon-btn')?.focus({ preventScroll: true });
+}
+
+// ================= preview =================
+function startPreview(slot: Slot, id: string, fromDialog = false) {
+  if (preview?.slot === slot && preview.partId === id) { cancelPreview(); return; }
+  const r = lastD?.rows[slot];
+  if (r?.base?.id === id) { cancelPreview(); return; }
+  preview = { slot, partId: id };
+  if (fromDialog) dlg('dlg-compare').close();
+  render();
+  const row = $(`row-${slot}`);
+  if (fromDialog || !row?.querySelector(':focus')) row?.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  if (fromDialog) document.querySelector<HTMLElement>(`[data-k="pc-use-${slot}"]`)?.focus({ preventScroll: true });
+}
+function cancelPreview() {
+  if (!preview) return;
+  const slot = preview.slot;
+  preview = null;
+  render();
+  const r = lastD?.rows[slot];
+  document.querySelector<HTMLElement>(`[data-k="alt-${slot}-${CSS.escape(r?.tiers[0]?.candidate.part.id ?? '')}"]`)?.focus({ preventScroll: true })
+    ?? $(`row-${slot}`)?.querySelector<HTMLElement>('.alt, .alt-more')?.focus({ preventScroll: true });
+}
+function planPart(slot: Slot, id: string) {
+  preview = null;
+  dlg('dlg-compare').close();
+  const p = byId(id);
+  undoable(`Planned: ${p?.name ?? ''}.`, () => { setSlotRaw(slot, { status: 'planned', partId: id }); });
+}
 
 // ================= bought dialog =================
 function checklistFor(part: AnyPart, sel: Selection): string[] {
@@ -688,7 +862,7 @@ function openMenu(slot: Slot, btn: HTMLElement) {
   const p = r.shownPart;
   const items: string[] = [];
   const item = (act: string, label: string, extra = '') => `<button role="menuitem" class="mi" data-act="${act}" data-slot="${slot}" ${extra}>${label}</button>`;
-  items.push(item('pick', r.part ? 'Change part' : 'Choose a part'));
+  items.push(item('pick', r.part ? 'Compare and change' : 'Compare options'));
   if (r.part && r.st.status === 'planned') items.push(item('bought', 'Mark as bought', `data-id="${esc(r.part.id)}"`));
   if (r.part && r.st.status === 'bought') items.push(item('bought', 'Edit purchase', `data-id="${esc(r.part.id)}"`));
   if (p && r.st.status !== 'skip') {
@@ -710,10 +884,22 @@ function openMenu(slot: Slot, btn: HTMLElement) {
 }
 
 // ================= actions =================
-function setSlot(slot: Slot, next: SlotState) {
+function setSlotRaw(slot: Slot, next: SlotState) {
   const note = build.slots[slot].note;
   build.slots[slot] = note && !next.note ? { ...next, note } : next;
+}
+function setSlot(slot: Slot, next: SlotState) {
+  if (preview?.slot === slot) preview = null;
+  setSlotRaw(slot, next);
   persist(); render();
+}
+function applyPreset(key: string) {
+  const p = lastPresets.find(x => x.key === key); if (!p) return;
+  const picks = Object.entries(p.picks) as [Slot, AnyPart][];
+  preview = null;
+  undoable(`Applied the ${p.label} preset: ${plural(picks.length, 'part')} planned.`, () => {
+    for (const [slot, part] of picks) setSlotRaw(slot, { status: 'planned', partId: part.id });
+  });
 }
 function ghReady(): boolean {
   if (!settings.token) { toast('Add a GitHub token in Settings first.', true); return false; }
@@ -784,7 +970,9 @@ document.addEventListener('click', e => {
     if (target.closest('#menu a')) closeMenu();
     return;
   }
+  if (el.closest('#rig3d-stage')) return; // the 3D preview handles its own buttons
   const act = el.dataset.act!, slot = el.dataset.slot as Slot | undefined, id = el.dataset.id;
+  const inCmp = !!el.closest('#dlg-compare');
   if (el.closest('#menu')) closeMenu();
   switch (act) {
     case 'close': el.closest('dialog')?.close(); break;
@@ -792,11 +980,16 @@ document.addEventListener('click', e => {
       if (openRows.has(slot!)) openRows.delete(slot!); else openRows.add(slot!);
       render(); break;
     case 'menu': openMenu(slot!, el); break;
-    case 'pick': openPicker(slot!); break;
-    case 'plan': setSlot(slot!, { status: 'planned', partId: id! }); dlg('dlg-picker').close(); toast(`Planned: ${byId(id)?.name ?? ''}.`); break;
-    case 'bought': dlg('dlg-picker').close(); openBought(slot!, id!); break;
-    case 'skip': setSlot(slot!, { status: 'skip', partId: null }); dlg('dlg-picker').close(); toast(`${SLOT_LABEL[slot!]} skipped.`); break;
-    case 'needed': setSlot(slot!, { status: 'needed', partId: null }); dlg('dlg-picker').close(); break;
+    case 'pick': openCompare(slot!); break;
+    case 'preview': startPreview(slot!, id!, inCmp); break;
+    case 'cancel-preview': cancelPreview(); break;
+    case 'confirm-preview': if (preview) planPart(preview.slot, preview.partId); break;
+    case 'plan': planPart(slot!, id!); break;
+    case 'apply-preset': applyPreset(el.dataset.preset!); break;
+    case 'undo': { const u = toastUndo; toastUndo = null; $('toast').className = 'toast'; u?.(); break; }
+    case 'bought': dlg('dlg-compare').close(); openBought(slot!, id!); break;
+    case 'skip': setSlot(slot!, { status: 'skip', partId: null }); dlg('dlg-compare').close(); toast(`${SLOT_LABEL[slot!]} skipped.`); break;
+    case 'needed': setSlot(slot!, { status: 'needed', partId: null }); dlg('dlg-compare').close(); break;
     case 'check': void checkNow(id!, el); break;
     case 'settings': dlg('dlg-check').close(); openSettings(); break;
     case 'sources': openSources(); break;
@@ -811,7 +1004,7 @@ document.addEventListener('click', e => {
     case 'import': $<HTMLInputElement>('import-file').click(); break;
     case 'reset':
       if (confirm('Discard your edits in this browser and go back to the published build?')) {
-        localStorage.removeItem(LS.build); build = JSON.parse(published) as BuildState; dlg('dlg-settings').close(); render(); toast('Edits discarded.');
+        localStorage.removeItem(LS.build); build = JSON.parse(published) as BuildState; preview = null; dlg('dlg-settings').close(); render(); toast('Edits discarded.');
       } break;
     case 'save-gh': if (ghReady()) void withBusy(el, async () => {
       const { owner, repo } = repoRef();
@@ -819,11 +1012,59 @@ document.addEventListener('click', e => {
       await saveFileToGitHub(settings.token, owner, repo, 'data/build.json', text, 'Update build from OptiRig');
       published = text; render(); toast('Saved to GitHub.');
     }); break;
+    // ---- compare view
+    case 'cmp-filter': if (cmp) { const f = el.dataset.f as keyof CmpState['f']; cmp.f[f] = !cmp.f[f]; renderCompare(); } break;
+    case 'cmp-reset': if (cmp) { cmp.f = newCmp(cmp.slot).f; cmp.maxPrice = null; renderCompare(); dlg('dlg-compare').querySelector<HTMLElement>('.fchip')?.focus(); } break;
+    case 'cmp-sort': if (cmp) {
+      const k = el.dataset.sort as SortKey;
+      if (cmp.sort === k) cmp.dir = cmp.dir === 1 ? -1 : 1; else { cmp.sort = k; cmp.dir = 1; }
+      renderCompare();
+    } break;
+    case 'cmp-side': if (cmp && cmp.picked.length >= 2) { cmp.view = 'side'; renderCompare(); dlg('dlg-compare').querySelector<HTMLElement>('[data-k="cmp-list"]')?.focus(); } break;
+    case 'cmp-list': if (cmp) { cmp.view = 'list'; renderCompare(); } break;
+    case 'cmp-clear': if (cmp) { cmp.picked = []; renderCompare(); } break;
+    case 'cmp-goto': {
+      const row = dlg('dlg-compare').querySelector<HTMLElement>(`#c-${CSS.escape(id!)}`);
+      if (row) {
+        row.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+        row.classList.remove('flash'); void row.offsetWidth; row.classList.add('flash');
+        window.setTimeout(() => row.classList.remove('flash'), 2600);
+        row.querySelector<HTMLElement>('input[data-pick]')?.focus({ preventScroll: true });
+      }
+      break;
+    }
   }
 });
+
+// Hovering or focusing an option shows it on the 3D rig without committing anything.
+function hoverSel(t: Element | null): Selection | null {
+  const d = lastD; if (!d || !t) return null;
+  const alt = t.closest<HTMLElement>('.alt[data-id], .crow[data-id]');
+  if (alt?.dataset.id && !alt.closest('dialog')) { const p = byId(alt.dataset.id); if (p) return withPart(d.rigSel, p); }
+  const pc = t.closest<HTMLElement>('.pcard[data-preset]');
+  if (pc) { const p = lastPresets.find(x => x.key === pc.dataset.preset); if (p) return { ...d.rigSel, ...p.sel }; }
+  return null;
+}
+let hovering = false;
+const onEnter = (e: Event) => { const s = hoverSel(e.target as Element); if (s) { hovering = true; updateRig(s); } };
+const onLeave = (e: Event) => {
+  if (!hovering) return;
+  const to = (e as PointerEvent | FocusEvent).relatedTarget as Element | null;
+  if (hoverSel(to)) return;
+  hovering = false;
+  if (lastD) updateRig(lastD.rigSel);
+};
+document.addEventListener('pointerover', onEnter);
+document.addEventListener('pointerout', onLeave);
+document.addEventListener('focusin', onEnter);
+document.addEventListener('focusout', onLeave);
+
 document.addEventListener('keydown', e => {
   const m = $('menu');
-  if (m.hidden) return;
+  if (m.hidden) {
+    if (e.key === 'Escape' && preview && !document.querySelector('dialog[open]')) { e.preventDefault(); cancelPreview(); }
+    return;
+  }
   if (e.key === 'Escape') { const s = menuFor; closeMenu(); if (s) document.querySelector<HTMLElement>(`[data-k="menu-${s}"]`)?.focus(); e.preventDefault(); }
   if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
     const items = [...m.querySelectorAll<HTMLElement>('.mi')];
@@ -836,15 +1077,34 @@ document.addEventListener('toggle', e => {
   const t = e.target as HTMLElement;
   if (t instanceof HTMLDetailsElement && t.dataset.keep) { if (t.open) openDetails.add(t.dataset.keep); else openDetails.delete(t.dataset.keep); }
 }, true);
+// Live price slider: filter rows in place while dragging; re-render (scatter, counts) when released.
+document.addEventListener('input', e => {
+  const t = e.target as HTMLInputElement;
+  if (t.id !== 'cmp-max' || !cmp) return;
+  const v = Number(t.value);
+  const out = document.getElementById('cmp-max-out'); if (out) out.textContent = money(v);
+  t.setAttribute('aria-valuetext', money(v));
+  const rows = [...dlg('dlg-compare').querySelectorAll<HTMLElement>('tr.crow')];
+  rows.forEach(r => { const p = Number(r.dataset.price); r.hidden = !!r.dataset.price && p > v; });
+  const cnt = document.getElementById('cmp-count'); if (cnt) cnt.textContent = `Showing ${rows.filter(r => !r.hidden).length} of ${lastD?.rows[cmp.slot].cands.length ?? rows.length}`;
+});
 document.addEventListener('change', e => {
   const t = e.target as HTMLInputElement;
-  if (t.dataset.pref) { uiPrefs = { ...uiPrefs, [t.dataset.pref]: t.checked }; saveLS(LS.prefs, uiPrefs); render(); renderPicker(); dlg('dlg-picker').querySelector<HTMLElement>(`[data-pref="${t.dataset.pref}"]`)?.focus(); }
+  if (t.dataset.pref) { uiPrefs = { ...uiPrefs, [t.dataset.pref]: t.checked }; saveLS(LS.prefs, uiPrefs); render(); dlg('dlg-compare').querySelector<HTMLElement>(`[data-pref="${t.dataset.pref}"]`)?.focus(); return; }
+  if (cmp && t.id === 'cmp-max') { const v = Number(t.value); cmp.maxPrice = v >= Number(t.max) ? null : v; renderCompare(); return; }
+  if (cmp && t.id === 'cmp-sort') { cmp.sort = (t as unknown as HTMLSelectElement).value as SortKey; cmp.dir = 1; renderCompare(); return; }
+  if (cmp && t.dataset.pick) {
+    const id = t.dataset.pick;
+    cmp.picked = t.checked ? [...cmp.picked, id].slice(0, MAX_PICK) : cmp.picked.filter(x => x !== id);
+    renderCompare(); return;
+  }
+  if (cmp && t.dataset.cmp === 'diffOnly') { cmp.diffOnly = t.checked; renderCompare(); return; }
   if (t.id === 'import-file' && t.files?.[0]) {
     void t.files[0].text().then(txt => {
       try {
         const b = JSON.parse(txt) as unknown;
         if (!validBuild(b)) throw new Error('missing slots');
-        build = b; persist(); dlg('dlg-settings').close(); render(); toast('Imported build.json.');
+        build = b; preview = null; persist(); dlg('dlg-settings').close(); render(); toast('Imported build.json.');
       } catch { toast('That file is not a valid build.json (it needs all nine slots).', true); }
       t.value = '';
     });
@@ -873,11 +1133,20 @@ document.addEventListener('submit', e => {
     if (repoChanged) void refreshPrices();
   }
 });
+dlgCloseHook();
+function dlgCloseHook() {
+  // Closing the compare view returns focus to the row that opened it.
+  document.addEventListener('close', e => {
+    if ((e.target as HTMLElement).id !== 'dlg-compare' || !cmp) return;
+    const slot = cmp.slot;
+    if (!preview || preview.slot !== slot) document.querySelector<HTMLElement>(`[data-k="cmp-${slot}"]`)?.focus({ preventScroll: true });
+  }, true);
+}
 let resizeTimer = 0;
 window.addEventListener('resize', () => {
   closeMenu();
   window.clearTimeout(resizeTimer);
-  resizeTimer = window.setTimeout(() => drawCharts(document, history, shopName), 150);
+  resizeTimer = window.setTimeout(() => { drawCharts(document, history, shopName); if (dlg('dlg-compare').open) drawScatter(dlg('dlg-compare')); }, 150);
 });
 window.addEventListener('scroll', () => { if (menuFor && Math.abs(window.scrollY - menuScrollY) > 48) closeMenu(); }, { passive: true });
 
@@ -903,6 +1172,7 @@ async function boot() {
   build = validBuild(local) ? local : pub;
   wireCharts();
   render();
+  initRig($('rig3d-stage'), lastD!.rigSel, onRigState);
   scheduleRefresh();
   startTickers();
 }
