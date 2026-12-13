@@ -361,3 +361,41 @@ describe('conditional GET', () => {
     expect(maxAll).toBe(2); void maxA;
   });
 });
+
+describe('quality research (open data)', async () => {
+  const { parseBlender, parseSsdSheet, parseCsv, buildResearch } = await import('../scrapers/research');
+  const cat = JSON.parse(readFileSync('data/catalog.json', 'utf8'));
+  const cpu = parseBlender(fx('blender-cpu.json'));
+  const gpu = parseBlender(fx('blender-gpu.json'));
+  const ssd = parseSsdSheet(fx('newmaxx-ssd.csv'));
+  it('reads Blender medians and the SSD sheet', () => {
+    expect(cpu.get('Intel Core i5-14400F')).toBeGreaterThan(150);
+    expect(gpu.get('AMD Radeon RX 9060 XT')).toBeGreaterThan(1000);
+    expect(ssd.get('samsung|990 pro')!.category).toMatch(/High-End/);
+    expect(ssd.get('crucial|p3 plus')!.nand).toBe('QLC');
+    expect(parseCsv('a,"b ""q"", c"\n1,2')).toEqual([['a', 'b "q", c'], ['1', '2']]);
+  });
+  it('every catalogue ref points at a real row in the data', () => {
+    for (const p of cat) {
+      const r = p.refs; if (!r) continue;
+      const t = p.slot === 'cpu' ? cpu : gpu;
+      if (r.blender) expect(t.has(r.blender), r.blender).toBe(true);
+      if (r.prev) expect(t.has(r.prev), r.prev).toBe(true);
+      if (r.rival && p.slot === 'cpu') expect(t.has(r.rival), r.rival).toBe(true);
+      if (r.rival && p.slot === 'gpu') expect(cat.some((x: any) => x.id === r.rival), r.rival).toBe(true);
+      if (r.ssdSheet) expect(ssd.has(r.ssdSheet.toLowerCase()), r.ssdSheet).toBe(true);
+    }
+  });
+  it('builds generation and class scores with sources', () => {
+    const res = buildResearch(cat, { cpu, gpu, ssd });
+    const c = res['intel-i5-14400f']!;
+    expect(c.generation).toBeGreaterThan(3);
+    expect(c.generationNote).toMatch(/i5-13400F/);
+    expect(c.generationNote).toMatch(/Ryzen 5 7600/);
+    expect(res['sapphire-pulse-rx9060xt-16g']!.generationNote).toMatch(/RX 7600 XT.*rival/);
+    expect(res['samsung-990-pro-1tb']!.classPerf).toBeGreaterThan(res['crucial-p3-plus-1tb']!.classPerf!);
+    expect(res['samsung-990-pro-1tb']!.sources[0]!.url).toMatch(/^https:\/\/docs\.google\.com/);
+    // a missing table leaves those parts out instead of failing
+    expect(buildResearch(cat, { ssd })['intel-i5-14400f']).toBeUndefined();
+  });
+});

@@ -77,7 +77,7 @@ export function candidatesFor(slot: Slot, sel: Selection, catalog: AnyPart[], pr
       if (part.specs.biosFlashback) why = [...why, 'BIOS Flashback: easy BIOS update for the 14th-gen CPU'];
       else if (score !== null) { score = Math.round(score * NO_FLASHBACK_PENALTY); why = [...why, 'No BIOS Flashback'] }
     }
-    const q = qualityOf(part, best?.totalAUD ?? null, peers, ratingsOf(prices, part.id));
+    const q = qualityOf(part, best?.totalAUD ?? null, peers, ratingsOf(prices, part.id), prices?.research?.parts[part.id]);
     return { part, checks, level, best, score, why, q };
   }).sort(byValue);
 }

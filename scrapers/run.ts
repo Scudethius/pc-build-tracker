@@ -1,16 +1,18 @@
 import { pathToFileURL } from 'node:url';
-import type { BuildState, HistoryFile, Part, PricesFile, Retailer } from '../src/types';
+import type { AnyPart, BuildState, HistoryFile, Part, PricesFile, Retailer } from '../src/types';
 import { assemble, type Results } from './assemble';
 import { updateHistory } from './history';
 import { PoliteClient } from './http';
 import { scrapeFx } from './fx';
 import { fetchOzbargain } from './ozbargain';
 import { checkShops } from './shops/jsonld';
+import { fetchResearch } from './research';
 import { scrapeStaticIce } from './staticice';
 import { parseTier, partsForTier, tierName, type Meta, type Tier } from './tier';
 import { errMsg, readJson, writeJson } from './util';
 
 export const FX_EVERY_MS = 6 * 3600e3;
+const RESEARCH_EVERY_MS = 7 * 24 * 3600 * 1000;
 
 export interface RunOptions {
   /** where catalog.json / retailers.json / build.json live */
@@ -82,6 +84,13 @@ export async function main(o: RunOptions = {}) {
   if (fxDue) tasks.push((async () => {
     try { results.fx = { ok: true, fx: await scrapeFx(client) }; newMeta.fxCheckedAt = now.toISOString(); }
     catch (e) { results.fx = { ok: false, error: errMsg(e) }; }
+  })());
+
+  // Quality-score research: weekly, on a full run (or when RESEARCH=1).
+  const researchDue = tier.kind === 'full' && (process.env.RESEARCH === '1' || !meta.researchAt || now.getTime() - new Date(meta.researchAt).getTime() >= RESEARCH_EVERY_MS);
+  if (researchDue) tasks.push((async () => {
+    try { results.research = await fetchResearch(client, catalog as AnyPart[], now, log); if (!results.research.errors) newMeta.researchAt = now.toISOString(); }
+    catch (e) { log(`research FAILED ${errMsg(e)}`); }
   })());
 
   await Promise.all(tasks);

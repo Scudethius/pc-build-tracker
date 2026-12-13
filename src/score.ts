@@ -1,6 +1,6 @@
 // OptiRig quality score, 0–10. Spec: docs/SCORING.md. Pure and deterministic: catalog + live prices in, score out.
 // Looks never count. Missing factors are left out and their weight spread over the rest (never scored as zero).
-import type { AnyPart, PricesFile, ShopRating } from './types';
+import type { AnyPart, PartResearch, PricesFile, ShopRating } from './types';
 
 export type FactorKey = 'reviews' | 'classPerf' | 'generation' | 'price' | 'reliability';
 export const WEIGHTS: Record<FactorKey, number> = { reviews: 0.35, classPerf: 0.25, generation: 0.15, price: 0.15, reliability: 0.10 };
@@ -48,7 +48,40 @@ export function priceFactor(part: AnyPart, price: number, peers: { part: AnyPart
   return { value, detail: pct === 0 ? 'Typical for what you get' : `${Math.abs(pct)}% ${pct > 0 ? 'more' : 'less'} for your money than a typical ${part.slot === 'gpu' ? 'card' : 'part'} here` };
 }
 
-export function qualityOf(part: AnyPart, price: number | null, peers: { part: AnyPart; price: number }[], ratings: ShopRating[] = []): Quality {
+/** 0–10 from plain specs, for slots without a performance figure. Objective features only; never looks. */
+export function specScore(part: AnyPart): { value: number; detail: string } | null {
+  switch (part.slot) {
+    case 'psu': {
+      const s = part.specs;
+      const tier = s.tier ? ({ A: 9, B: 7, C: 5, D: 3 } as Record<string, number>)[s.tier[0]!.toUpperCase()] : undefined;
+      const eff = /titanium/i.test(s.efficiency) ? 8.5 : /platinum/i.test(s.efficiency) ? 8 : /gold/i.test(s.efficiency) ? 7 : /bronze/i.test(s.efficiency) ? 5 : 4;
+      const v = (tier ?? eff) + (s.atx3 && s.has12v2x6 ? 0.5 : 0);
+      return { value: v, detail: [s.tier ? `Quality tier ${s.tier}` : '', s.efficiency, s.atx3 ? 'ATX 3' : '', s.has12v2x6 ? 'native 12V-2x6 cable' : ''].filter(Boolean).join(' · ') };
+    }
+    case 'motherboard': {
+      const s = part.specs;
+      const v = 5 + (s.wifi ? 1 : 0) + (s.biosFlashback ? 1.5 : 0) + Math.max(0, s.m2Slots - 1) * 0.75 + (/^Z/.test(s.chipset) ? 1 : 0) + (s.memSlots >= 4 ? 0.5 : 0);
+      return { value: v, detail: [s.chipset, `${s.m2Slots} M.2`, s.wifi ? 'Wi-Fi' : 'no Wi-Fi', s.biosFlashback ? 'BIOS Flashback' : '', `${s.memSlots} RAM slots`].filter(Boolean).join(' · ') };
+    }
+    case 'cooler': {
+      const s = part.specs;
+      const v = s.ratedW ? s.ratedW / 28 : s.fans ? 4.5 + s.fans * 1.5 : null;
+      return v === null ? null : { value: v, detail: [s.ratedW ? `Rated for ${s.ratedW} W` : '', s.fans ? `${s.fans} fan${s.fans > 1 ? 's' : ''}` : ''].filter(Boolean).join(' · ') };
+    }
+    case 'case': {
+      const n = part.specs.includedFans;
+      return { value: 5 + Math.min(n, 4), detail: `${n} fan${n === 1 ? '' : 's'} included` };
+    }
+    case 'ram': {
+      const s = part.specs;
+      const v = 5 + (s.speedMT - 4800) / 600 + (s.capacityGB >= 32 ? 1 : 0) + (s.cl ? (36 - s.cl) * 0.25 : 0);
+      return { value: v, detail: [`DDR5-${s.speedMT}`, s.cl ? `CL${s.cl}` : '', `${s.capacityGB} GB`].filter(Boolean).join(' · ') };
+    }
+    default: return null;
+  }
+}
+
+export function qualityOf(part: AnyPart, price: number | null, peers: { part: AnyPart; price: number }[], ratings: ShopRating[] = [], auto?: PartResearch): Quality {
   const rv = part.review;
   const raw: Omit<Factor, 'weight' | 'label'>[] = [];
 
@@ -64,22 +97,28 @@ export function qualityOf(part: AnyPart, price: number | null, peers: { part: An
     raw.push({ key: 'reviews', value, detail: bits.join(' + ') });
   }
   const topPerf = Math.max(0, ...peers.map(x => x.part.perf ?? 0), part.perf ?? 0);
+  const spec = specScore(part);
   if (typeof rv?.classPerf === 'number') raw.push({ key: 'classPerf', value: rv.classPerf, detail: part.perf ? `${Math.round(part.perf)}% of an RTX 5060 Ti` : 'From review test results' });
+  else if (typeof auto?.classPerf === 'number') raw.push({ key: 'classPerf', value: auto.classPerf, detail: auto.classDetail ?? '' });
   else if (part.perf && topPerf) raw.push({ key: 'classPerf', value: part.perf / topPerf * 10, detail: `Speed ${Math.round(part.perf)} (fastest here: ${Math.round(topPerf)})` });
+  else if (spec) raw.push({ key: 'classPerf', ...spec, detail: `From specs: ${spec.detail}` });
   if (typeof rv?.generation === 'number') raw.push({ key: 'generation', value: rv.generation, detail: rv.generationNote ?? '' });
+  else if (typeof auto?.generation === 'number') raw.push({ key: 'generation', value: auto.generation, detail: auto.generationNote ?? '' });
   const pf = price !== null ? priceFactor(part, price, peers) : null;
   if (pf) raw.push({ key: 'price', ...pf });
   if (typeof rv?.reliability === 'number') raw.push({ key: 'reliability', value: rv.reliability, detail: rv.warrantyYears ? `${rv.warrantyYears}-year warranty` : '' });
 
   // No reviews researched yet: use the old 1–5 curated rating as a stand-in, marked as an estimate.
-  if (!raw.some(f => f.key === 'reviews')) raw.unshift({ key: 'reviews', value: clamp((part.quality - 1) / 4 * 10), detail: 'Early estimate (research pending)' });
+  if (!raw.some(f => f.key === 'reviews')) raw.unshift({ key: 'reviews', value: clamp((part.quality - 1) / 4 * 10), detail: 'Early estimate: no reviews or buyer ratings collected yet' });
 
   const wsum = raw.reduce((s, f) => s + WEIGHTS[f.key], 0);
   const factors = raw.map(f => ({ ...f, value: r1(clamp(f.value)), label: FACTOR_LABEL[f.key], weight: WEIGHTS[f.key] / wsum }));
   const score = r1(factors.reduce((s, f) => s + f.value * f.weight, 0));
-  const nSrc = experts.length + (shop ? 1 : 0);
+  const nSrc = experts.length + (shop ? 1 : 0) + (auto?.sources.length ?? 0);
   const confidence = !nSrc ? 'low' : raw.length >= 4 && nSrc >= 3 ? 'high' : raw.length >= 3 ? 'medium' : 'low';
-  return { score, confidence, factors, sources: (rv?.experts ?? []).map(e => ({ name: e.name, url: e.url })), ...(rv ? { researchedAt: rv.researchedAt } : {}) };
+  const sources = [...(rv?.experts ?? []).map(e => ({ name: e.name, url: e.url })), ...(auto?.sources ?? [])]
+    .filter((x, i, a) => a.findIndex(y => y.url === x.url) === i);
+  return { score, confidence, factors, sources, ...(rv ? { researchedAt: rv.researchedAt } : {}) };
 }
 
 /** Shop ratings for a part from the prices file. */

@@ -14,6 +14,8 @@ export const tierName = (t: Tier) => (t.kind === 'part' ? `part:${t.partId}` : t
 export interface Meta {
   ozbargain?: { etag?: string; lastModified?: string };
   fxCheckedAt?: string;
+  /** Last weekly quality-score research run */
+  researchAt?: string;
   robots?: Record<string, { at: string; text: string }>;
   /** last completed full run / last run that covered the needed parts (needed or full) */
   lastFullAt?: string;

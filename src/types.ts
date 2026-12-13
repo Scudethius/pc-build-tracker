@@ -11,7 +11,7 @@ export type MemType = 'DDR4' | 'DDR5';
 export type PowerConnector = '8pin' | '12v-2x6';
 
 export interface CpuSpecs { socket: string; memTypes: MemType[]; basePowerW: number; maxPowerW: number; hasIgpu: boolean; boxCooler: boolean; generation: number }
-export interface RamSpecs { type: MemType; speedMT: number; capacityGB: number; modules: number; heightMm: number }
+export interface RamSpecs { type: MemType; speedMT: number; capacityGB: number; modules: number; heightMm: number; /** CAS latency, when confirmed */ cl?: number }
 export interface BoardSpecs { socket: string; chipset: string; formFactor: FormFactor; memType: MemType; memSlots: number; m2Slots: number; wifi: boolean; biosFlashback: boolean }
 export interface GpuSpecs { /** card height (bracket to top edge) for 3D preview */ heightMm?: number; fans?: number; lengthMm: number; slotWidth: number; boardPowerW: number; recommendedPsuW: number; connectors: { type: PowerConnector; count: number }; vramGB: number }
 export interface PsuSpecs { watts: number; formFactor: 'ATX' | 'SFX'; atx3: boolean; has12v2x6: boolean; pcie8pinCount: number; efficiency: string; tier?: string }
@@ -51,7 +51,30 @@ export interface Part<S extends Slot = Slot> {
   notes?: string;
   /** Researched quality inputs for the score (see docs/SCORING.md). Every number has a source. */
   review?: ReviewData;
+  /** What the weekly research compares this part with (scrapers/research.ts). Written once by hand. */
+  refs?: PartRefs;
 }
+
+export interface PartRefs {
+  /** Device name in Blender Open Data (CPU or GPU) */
+  blender?: string;
+  /** Blender device name of the part this one replaced */
+  prev?: string;
+  /** Main competitor: Blender name for CPUs, catalogue id for GPUs */
+  rival?: string;
+  /** A newer replacement is already on sale */
+  succeeded?: boolean;
+  /** "Brand|Model" row in the NewMaxx SSD spreadsheet */
+  ssdSheet?: string;
+}
+
+/** Automatically gathered by the weekly research run (kept on the data branch inside latest.json). */
+export interface PartResearch {
+  classPerf?: number; classDetail?: string;
+  generation?: number; generationNote?: string;
+  sources: { name: string; url: string }[];
+}
+export interface ResearchFile { at: string; parts: Record<string, PartResearch>; errors?: string[] }
 
 export interface ReviewSource { name: string; url: string; /** normalised 0–10 */ score?: number; note?: string }
 export interface ReviewData {
@@ -114,6 +137,8 @@ export interface PricesFile {
   dealsCheckedAt?: string;
   /** Which tier the last run did: 'deals' | 'needed' | 'full' | 'part:<id>'. */
   lastRun?: { tier: string; at: string };
+  /** Weekly research for the quality score. */
+  research?: ResearchFile;
 }
 
 /** Where the site reads live data: the `data` branch, served by raw.githubusercontent.com (≈5 min CDN cache). */

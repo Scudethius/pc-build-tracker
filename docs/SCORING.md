@@ -13,11 +13,18 @@ The score never includes looks. Colour, RGB, glass and size are shown as **facts
 | **Price vs class** | 15% | Is the AU price fair for what it is? | Live best AU price vs the category's price-per-performance curve (computed from live prices) |
 | **Reliability & warranty** | 10% | Will it last, and is it backed? | AU warranty years, known widespread faults, return-rate notes from reviews |
 
+## Where the data comes from (automatic, weekly, free)
+- **Blender Open Data** (opendata.blender.org): median benchmark results from thousands of real PCs. Used to compare CPUs with their predecessor and rival, and graphics cards with their own predecessor (its GPU test is 3D rendering, which favours NVIDIA, so it is never used to compare different makers).
+- **NewMaxx SSD spreadsheet** (public Google Sheet): category, NAND type and DRAM cache for each SSD.
+- **AU shop star ratings** (Umart, MSY page data).
+- **Specs already in the catalogue** for boards, power supplies, coolers, cases and RAM.
+- What each part is compared with is set once in `refs` in `data/catalog.json`. Sites that block automated reading are not used.
+
 ## Rules
 - **Shop ratings are shrunk toward the average** so 5.0★ from 4 reviews doesn't beat 4.6★ from 900: `adjusted = (10 × 4.2 + n × rating) / (10 + n)`.
 - **Missing data doesn't count as zero.** The weight is spread over the factors that do exist, and the part shows a **confidence** level (High = 4–5 factors with ≥3 review sources; Medium; Low).
-- **Every researched number keeps its source link and date.** Research is refreshed only when the owner asks (no running cost).
-- **Price vs class updates automatically** with each price check; the rest changes only on refresh.
+- **Every number keeps its source link.** Automatic sources refresh weekly on a full price run (free); a failed source keeps last week’s data.
+- **Price vs class updates automatically** with each price check; the rest weekly.
 - **Deterministic:** the score is computed by `src/score.ts` from `data/catalog.json` + live prices, with unit tests. No hidden AI judgement at view time.
 
 ## How lists work

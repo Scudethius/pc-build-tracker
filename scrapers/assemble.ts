@@ -1,4 +1,4 @@
-import type { Deal, Offer, PricesFile, SourceStatus } from '../src/types';
+import type { Deal, Offer, PricesFile, ResearchFile, SourceStatus } from '../src/types';
 import { mergeDeals } from './ozbargain';
 
 export interface Results {
@@ -7,6 +7,8 @@ export interface Results {
   shops?: { ok: boolean; error?: string; count: number } | null;
   ozbargain?: { ok: boolean; error?: string; deals: Deal[]; /** HTTP 304: feed unchanged, previous deals kept */ notModified?: boolean } | null;
   fx?: { ok: boolean; error?: string; fx?: { KRW_AUD: number; at: string } } | null;
+  /** Weekly quality research; parts a failed source left out keep their previous research. */
+  research?: ResearchFile | null;
 }
 
 /**
@@ -50,5 +52,7 @@ export function assemble(prev: PricesFile | null, partIds: string[], r: Results,
     deals: mergeDeals(prev?.deals ?? [], r.ozbargain?.ok ? r.ozbargain.deals : [], now),
     ...(r.ozbargain?.ok ? { dealsCheckedAt: at } : prev?.dealsCheckedAt ? { dealsCheckedAt: prev.dealsCheckedAt } : {}),
     ...(prev?.lastRun ? { lastRun: prev.lastRun } : {}),
+    ...(r.research ? { research: { ...r.research, parts: { ...(prev?.research?.parts ?? {}), ...r.research.parts } } }
+      : prev?.research ? { research: prev.research } : {}),
   };
 }
