@@ -327,6 +327,8 @@ function heroHtml(d: Derived): string {
 
 // ================= presets =================
 let presetSel: PresetKey = 'balanced';
+/** True after the user taps a preset: the 3D rig shows that preset until it is applied. */
+let presetPreview = false;
 let presetsOpen = false;
 function presetsHtml(d: Derived): string {
   lastPresets = buildPresets(build, catalog, prices, retailers, d.now);
@@ -402,7 +404,7 @@ function rowHint(r: Row): string {
   }
   if (r.st.status === 'skip' || r.previewing) return '';
   const a = r.alts[0];
-  if (a) return `<span class="hint ${a.kind === 'upgrade' ? '' : 'good'}">${a.kind === 'better-for-less' ? ICON.sparkle : ''}${esc(a.headline)}</span>`;
+  if (a) return `<span class="hint ${a.kind === 'better-for-less' ? 'good' : ''}">${a.kind === 'better-for-less' ? ICON.sparkle : ''}${esc(a.headline)}</span>`;
   if (r.stale) return '<span class="hint">Price may be out of date</span>';
   return '';
 }
@@ -450,7 +452,7 @@ function optsHtml(r: Row): string {
     const p = a.candidate.part;
     const on = r.previewing && r.shownPart?.id === p.id;
     return `<button class="opt${on ? ' on' : ''}" data-act="preview" data-slot="${r.slot}" data-id="${esc(p.id)}" data-k="opt-${r.slot}-${esc(p.id)}" aria-pressed="${on}" aria-label="${esc(`Preview ${p.name}: ${a.headline}`)}">
-      <span class="opt-n">${esc(shortName(p))}</span><span class="opt-h ${on || a.kind === 'upgrade' ? '' : 'good'}">${on ? 'Previewing' : esc(a.headline)}</span></button>`;
+      <span class="opt-n">${esc(shortName(p))}</span><span class="opt-h ${!on && a.kind === 'better-for-less' ? 'good' : ''}">${on ? 'Previewing' : esc(a.headline)}</span></button>`;
   }).join('');
   if (!shown) return `<div class="opts none"><p class="cap">Nothing here beats it right now.</p>${cmp}</div>`;
   return `<div class="opts" role="group" aria-label="Worth a look"><p class="cap">Worth a look</p>${shown}${cmp}</div>`;
@@ -608,7 +610,8 @@ function render() {
   $('presets').innerHTML = presetsHtml(d);
   $('col-main').innerHTML = `${dealsBanner()}${partsHtml(d)}`;
   drawCharts(document, history, shopName);
-  updateRig(d.rigSel);
+  const shownPreset = presetPreview ? lastPresets.find(x => x.key === presetSel) : undefined;
+  updateRig(shownPreset ? { ...d.rigSel, ...shownPreset.sel } : d.rigSel);
   window.scrollTo(0, y);
   if (key) document.querySelector<HTMLElement>(`[data-k="${CSS.escape(key)}"]`)?.focus({ preventScroll: true });
   if (cmp && dlg('dlg-compare').open) renderCompare();
@@ -913,7 +916,7 @@ document.addEventListener('click', e => {
     case 'open': openRow(slot!); break;
     case 'costs': openCosts(el); break;
     case 'more': openMore(); break;
-    case 'preset': presetSel = el.dataset.preset as PresetKey; render(); break;
+    case 'preset': presetSel = el.dataset.preset as PresetKey; presetPreview = true; render(); break;
     case 'presets': presetsOpen = true; render(); document.querySelector<HTMLElement>('.pseg.on')?.focus(); break;
     case 'menu': openMenu(slot!, el); break;
     case 'pick': openCompare(slot!); break;
@@ -921,7 +924,7 @@ document.addEventListener('click', e => {
     case 'cancel-preview': cancelPreview(); break;
     case 'confirm-preview': if (preview) planPart(preview.slot, preview.partId); break;
     case 'plan': planPart(slot!, id!); break;
-    case 'apply-preset': applyPreset(el.dataset.preset!); break;
+    case 'apply-preset': presetPreview = false; applyPreset(el.dataset.preset!); break;
     case 'undo': { const u = toastUndo; toastUndo = null; $('toast').className = 'toast'; u?.(); break; }
     case 'bought': dlg('dlg-compare').close(); openBought(slot!, id!); break;
     case 'skip': setSlot(slot!, { status: 'skip', partId: null }); dlg('dlg-compare').close(); dlg('dlg-part').close(); toast(`${SLOT_LABEL[slot!]} skipped.`); break;
@@ -988,7 +991,8 @@ const onLeave = (e: Event) => {
   const to = (e as PointerEvent | FocusEvent).relatedTarget as Element | null;
   if (hoverSel(to)) return;
   hovering = false;
-  if (lastD) updateRig(lastD.rigSel);
+  const tp = presetPreview ? lastPresets.find(x => x.key === presetSel) : undefined;
+  if (lastD) updateRig(tp ? { ...lastD.rigSel, ...tp.sel } : lastD.rigSel);
 };
 document.addEventListener('pointerover', onEnter);
 document.addEventListener('pointerout', onLeave);

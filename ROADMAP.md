@@ -11,9 +11,8 @@ A living list. Reviewed after every round of work. The owner has the final say; 
 6. **"I checked the maker's page" button**, so the owner can mark specs verified.
 7. **Price insights on choices:** "lowest in 30 days", a buy-now-or-wait hint on chips and in Compare.
 8. **Share link:** a read-only build or "this or that?" link to send her.
-9. **Preset preview in 3D:** tapping a preset shows it on the rig.
-10. **Own brand typeface** for the wordmark and headings (self-hosted, free licence).
-11. **Small polish:** trade-off hints (e.g. "Save $10, harder BIOS update") shown in neutral, not green; 3D size label overlaps controls on phones.
+9. **Own brand typeface** for the wordmark and headings (self-hosted, free licence).
+
 
 ## Watch list (risks)
 - Scheduled GitHub runs can be late or disabled after 60 days inactive (keepalive in place)
@@ -23,6 +22,7 @@ A living list. Reviewed after every round of work. The owner has the final say; 
 - iOS "View on your desk" AR is untested on a real phone
 
 ## Done
+- Tapping a preset shows it on the 3D rig (phones too); only true wins shown in green; 3D size labels hidden on phones
 - Brand guide (BRAND.md) + design tokens; simplified UI (~80% less default text); meaningful-only alternatives; 3D control fixes
 - Tracker, compatibility rules, trusted-shop pricing, recommendations (v1)
 - Scrapers that respect robots.txt and blocks; tiered checks; prices on a `data` branch

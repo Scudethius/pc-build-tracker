@@ -25,6 +25,7 @@ const CSS = `
 .rig3d-tag.is-ghost { border-style: dashed; border-color: var(--line-2, #3A3E49); background: rgba(18, 19, 23, .8); }
 .rig3d-labels.is-narrow .rig3d-tag:not(.is-ghost) span { display: none; }
 .rig3d-tag.is-ghost span { color: var(--ink-3, #8A8F9B); }
+@media (max-width: 520px) { .rig3d-dim { display: none; } }
 .rig3d-dim { position: absolute; left: 0; top: 0; visibility: hidden; translate: -50% -50%; padding: 1px 6px; border-radius: 4px; background: rgba(18, 19, 23, .8);
   color: var(--ink-3, #8A8F9B); font-size: 11px; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .rig3d-info { position: absolute; left: 12px; top: 12px; z-index: 4; width: min(320px, calc(100% - 24px)); display: grid; grid-template-columns: 1fr auto; gap: 2px 8px;
