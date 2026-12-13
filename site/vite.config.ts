@@ -34,5 +34,5 @@ export default defineConfig({
   publicDir: here('../data'),
   plugins: [appIcons()],
   server: { fs: { allow: [here('..')] } },
-  build: { outDir: here('./dist'), emptyOutDir: true, target: 'es2022' },
+  build: { outDir: here('./dist'), emptyOutDir: true, target: 'es2022', chunkSizeWarningLimit: 700 },
 });
