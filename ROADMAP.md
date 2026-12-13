@@ -1,20 +1,54 @@
 # OptiRig roadmap
 
-A living list. Reviewed after every round of work. The owner has the final say; Claude proposes.
+A living plan. The owner has the final say; Claude proposes. Every milestone has numbers, and `npm run health`
+prints the data ones (set `DATA_DIR` to a checkout of the `data` branch for price figures).
 
-## Next round (proposed, in priority order)
-1. **Fix: automatic price checks.** The every-10-minute schedule hasn't started on GitHub yet (manual runs work). Investigate; add a fallback if GitHub keeps skipping it.
-2. **Accurate 3D sizes:** add case outer dimensions, GPU height/fans, cooler fans to the catalogue.
-3. **Research review data for the quality score** (docs/SCORING.md): expert scores with links, generation and rival comparisons, warranty, for every catalogue part. Until then scores are marked "early estimate".
-   - **Widen the catalogue:** it was picked with white parts in mind; add black and other variants so the list is neutral.
-   - **Budget filter:** set a budget once; lists and swaps show whether you stay under.
-4. **Shopping plan:** group the remaining parts into the fewest orders / Brisbane pickup trips, with the total.
-5. **Sourced FPS estimate:** per-GPU Overwatch benchmarks instead of one rough constant.
-6. **"I checked the maker's page" button**, so the owner can mark specs verified.
-7. **Price insights on choices:** "lowest in 30 days", a buy-now-or-wait hint on chips and in Compare.
-8. **Share link:** a read-only build or "this or that?" link to send her.
-9. **Own brand typeface** for the wordmark and headings (self-hosted, free licence).
+## Baseline (2026-12-14)
+| Metric | Now | How measured |
+|---|---|---|
+| Parts in catalogue | 83 | `npm run health` |
+| Specs verified on the maker's page | 18% | `npm run health` |
+| Parts with a live trusted price | 67% (new parts not yet scraped) | `npm run health` with data branch |
+| Parts with quality research | 24% | `npm run health` |
+| RAM kits with CAS latency | 25% | `npm run health` |
+| Colour-skewed slots (>70% one colour) | 0 | `npm run health` |
+| Scheduled scrape runs that fired | 0 of ~144/day | GitHub Actions runs API (`event=schedule`) |
+| Tests | 81 passing | `npx vitest run` |
 
+## Milestones
+
+### M1 · Data you can trust (target: 2026-12-21)
+- Verified ≥ 80%, and **every spec a compatibility rule reads** (socket, sizes, connectors, watts) verified for parts that show as "Fits".
+- Live price ≥ 90% of parts; parts with no AU listing for 14 days are dropped from the catalogue.
+- RAM CAS latency 100%.
+- How: background agents read makers that allow fetching (output to files, applied by the main session); the in-app browser for makers that block fetching (MSI, Gigabyte, Corsair, Kingston, Crucial, ASRock, Zotac, Palit); maker PDF manuals as fallback. Only maker sources set `verified: true`; retailer figures stay notes.
+- One committed tool to add and check a part (`npm run part`), replacing one-off scripts.
+
+### M2 · Runs on its own (target: 2026-12-21, 7 days after push)
+- ≥ 90% of expected 10-minute runs fire over 7 days; needed-part prices never older than 45 min.
+- No more than 3 failed runs in a row; a failure opens one issue.
+- If GitHub still skips the schedule after the owner-authored cron commit: add a free external trigger (owner's choice).
+
+### M3 · Quality score you can explain (target: 2027-01-11)
+- Research ≥ 75% of parts; ≥ 70% of parts at medium confidence or better.
+- Expert review scores with links (docs/SCORING.md) and AU warranty years for every part.
+- Every score factor shows its source; unit tests cover each factor.
+
+### M4 · Finishing the build (target: 2027-01-31)
+- Shopping plan: remaining parts grouped into the fewest orders / Brisbane pickup trips, with total.
+- Price insight on each choice: "lowest in 30 days" and buy-now-or-wait.
+- Sourced Overwatch FPS estimate per graphics card.
+- Success = every needed slot shows at least one in-stock option that fits, and the plan's total matches the sum of best prices.
+
+### M5 · Polish (after M4, owner picks)
+Budget filter · share link · "I checked the maker's page" button · own typeface · AMD platform (needs AM5 boards and coolers).
+
+## How we work (lessons from 2026-12-14)
+1. Measure first: every task names the metric it moves; `npm run health` before and after.
+2. Offline checks before live ones: types and tests first, then StaticICE or maker sites.
+3. Reusable tools over one-off scripts for anything done more than once (adding parts, checking specs).
+4. Parallel agents only for independent research that splits by maker or slot; they write to files and never edit the repo.
+5. UI changes are checked in the browser at phone size against BRAND.md before commit.
 
 ## Watch list (risks)
 - Scheduled GitHub runs can be late or disabled after 60 days inactive (keepalive in place)
