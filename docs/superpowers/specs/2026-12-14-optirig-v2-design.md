@@ -109,7 +109,7 @@ Shop spec tables are parsed per category with a synonym dictionary and unit pars
 are rejected (e.g. GPU length 100–450 mm). Two shops disagreeing → majority, conflict flagged. Maker checks upgrade
 fields to `maker`. This replaces today's whole-part `verified` flag, which hid which field was unconfirmed.
 
-### 5.3 Published data (the `data` branch), sharded
+### 5.3 Published data (the `data` branch, under `v2/` until v1 is retired), sharded
 - `catalog/<category>.json`: products with specs and score inputs (changes slowly).
 - `prices/<category>.json`: current offers per product, best landed price, normal range, deal fields (changes every run).
 - `history/<category>.json`: change-point series per product (6.0).
@@ -318,8 +318,9 @@ Exact filter sets per category; component structure inside pages; chart renderin
 family boundaries in edge cases.
 
 ## 11. What happens to v1 (my calls, flagged for the owner)
-- **Price history:** v1's own observations (`history.json`) are converted to change points and seed the matching v2
-  products. It's our own data, so it's fine to keep.
+- **Price history:** v1's own observations (`history.json`) seed the matching v2 products. v1 recorded shipping-inclusive
+  totals and only started on 2026-12-13, so it first starts recording the bare item price (Phase A, Task A0); only
+  those rows are imported.
 - **Your build:** `build.json` (chosen parts, bought parts, prices paid) becomes the first saved build, with bought parts
   marked; you can still track it.
 - **Price-target alerts** (GitHub Issues): kept, driven by a watchlist (`data/watch.json`), with the same re-arm rule.
