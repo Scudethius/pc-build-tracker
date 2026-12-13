@@ -407,3 +407,14 @@ describe('quality research (open data)', async () => {
     expect(buildResearch(cat, { ssd })['intel-i5-14400f']).toBeUndefined();
   });
 });
+
+describe('catalogue health', async () => {
+  const { health } = await import('../scrapers/health');
+  it('counts verified share and flags a colour-skewed slot', () => {
+    const mk = (id: string, colour: string, verified: boolean) => ({ id, slot: 'case', colour, verified, specs: {} }) as unknown as Part;
+    const h = health([mk('a', 'white', true), mk('b', 'white', false), mk('c', 'white', false), mk('d', 'black', false)], null, []);
+    expect(h.verifiedPct).toBe(25);
+    expect(h.skewed).toEqual(['case']);  // 3 of 4 white > 70%
+    expect(h.livePricePct).toBe(0);
+  });
+});

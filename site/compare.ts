@@ -16,7 +16,7 @@ import { agoShort, esc, money } from './util';
 export type SortKey = 'score' | 'price' | 'value' | 'spec' | 'name' | 'fresh';
 export interface CmpState {
   slot: Slot;
-  f: { white: boolean; rgb: boolean; glass: boolean; fits: boolean; stock: boolean };
+  f: { white: boolean; black: boolean; silver: boolean; rgb: boolean; glass: boolean; fits: boolean; stock: boolean };
   maxPrice: number | null;
   sort: SortKey; dir: 1 | -1;
   picked: string[];
@@ -28,10 +28,11 @@ export interface CmpState {
   openScore: string | null;
 }
 export const newCmp = (slot: Slot): CmpState => ({
-  slot, f: { white: false, rgb: false, glass: false, fits: true, stock: false }, maxPrice: null,
+  slot, f: { white: false, black: false, silver: false, rgb: false, glass: false, fits: true, stock: false }, maxPrice: null,
   sort: 'score', dir: 1, picked: [], view: 'list', diffOnly: false, more: false, openScore: null,
 });
 export const MAX_PICK = 3;
+const COLOURS = ['white', 'black', 'silver'] as const;
 
 export interface CmpCtx {
   cands: Candidate[];
@@ -64,8 +65,9 @@ export function scoreBreakdown(q: Quality): string {
 
 function filtered(s: CmpState, ctx: CmpCtx): Candidate[] {
   const { f } = s;
+  const cols: string[] = COLOURS.filter(k => f[k]); // chosen colours combine as "any of"
   const list = ctx.cands.filter(c =>
-    (!f.white || c.part.colour === 'white') && (!f.rgb || c.part.rgb) && (!f.glass || c.part.glass) &&
+    (!cols.length || cols.includes(c.part.colour)) && (!f.rgb || c.part.rgb) && (!f.glass || c.part.glass) &&
     (!f.fits || c.level !== 'fail') && (!f.stock || !!c.best) &&
     (s.maxPrice === null || (c.best ? c.best.totalAUD <= s.maxPrice : !f.stock)));
   const byQ = ctx.cands.slice().sort(byQuality);
@@ -184,7 +186,6 @@ export function compareHtml(s: CmpState, ctx: CmpCtx): string {
   const range = priceRange(ctx);
   const max = s.maxPrice ?? range?.[1] ?? 0;
   const hasGlass = ctx.cands.some(c => c.part.glass);
-  const hasWhite = ctx.cands.some(c => c.part.colour === 'white');
   const hasRgb = ctx.cands.some(c => c.part.rgb);
   const chip = (k: keyof CmpState['f'], label: string) => `<button class="fchip" data-act="cmp-filter" data-f="${k}" aria-pressed="${s.f[k]}" data-k="f-${k}">${label}</button>`;
   const head = `<header class="dlg-head"><div><h2 id="compare-title">${ctx.base ? 'Compare' : 'Choose'} ${esc(ctx.base ? SLOT_PLURAL[s.slot] : `a ${SLOT_LABEL[s.slot].toLowerCase()}`)}</h2>
@@ -193,7 +194,7 @@ export function compareHtml(s: CmpState, ctx: CmpCtx): string {
   if (s.view === 'side' && s.picked.length >= 2) return `<div class="grab" aria-hidden="true"></div>${head}<div class="dlg-body cmp-body">${sideHtml(s, ctx)}</div>`;
 
   const filters = `<div class="fbar" role="group" aria-label="Filter ${esc(SLOT_PLURAL[s.slot])}">
-    ${hasWhite ? chip('white', '<i class="sw sw-white" aria-hidden="true"></i>White') : ''}${hasRgb ? chip('rgb', '<i class="sw sw-rgb" aria-hidden="true"></i>RGB') : ''}${hasGlass ? chip('glass', 'Glass panel') : ''}
+    ${COLOURS.filter(k => ctx.cands.some(c => c.part.colour === k)).map(k => chip(k, `<i class="sw sw-${k}" aria-hidden="true"></i>${k[0]!.toUpperCase()}${k.slice(1)}`)).join('')}${hasRgb ? chip('rgb', '<i class="sw sw-rgb" aria-hidden="true"></i>RGB') : ''}${hasGlass ? chip('glass', 'Glass panel') : ''}
     ${chip('fits', 'Fits my parts')}${chip('stock', 'In stock')}
     ${range && range[1] > range[0] ? `<label class="frange"><span>Up to <output class="num" id="cmp-max-out">${money(max)}</output></span><input type="range" id="cmp-max" min="${range[0]}" max="${range[1]}" step="10" value="${max}" data-k="cmp-max" aria-valuetext="${esc(money(max))}"></label>` : ''}
     <label class="fsort"><span class="sr">Sort by</span><select id="cmp-sort" data-k="cmp-sort-sel">

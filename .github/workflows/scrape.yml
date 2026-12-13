@@ -89,7 +89,8 @@ jobs:
           npm run --silent alerts | tee alerts.md
           n=$(jq length databranch/prices/alerts.json)
           [ "$n" -gt 0 ] || exit 0
-          existing=$(gh issue list --state all --limit 500 --json title --jq '.[].title')
+          # open issues only: closing an alert issue re-arms that alert for the next drop
+          existing=$(gh issue list --state open --limit 500 --json title --jq '.[].title')
           jq -c '.[]' databranch/prices/alerts.json | while read -r a; do
             name=$(jq -r .name <<<"$a"); target=$(jq -r .targetAUD <<<"$a")
             title="Price alert: ${name} at or under \$${target}"
