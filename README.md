@@ -1,4 +1,4 @@
-# PC Build Tracker
+# OptiRig — Build smarter. Pay less.
 
 A free, self-updating tracker for one PC build: what's bought, what's left, the best trusted AU price for each part, compatibility checks, and better-value suggestions.
 

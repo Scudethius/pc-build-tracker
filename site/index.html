@@ -2,22 +2,32 @@
 <html lang="en-AU">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="light">
-  <meta name="theme-color" content="#fff8f5">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#121317">
   <meta name="referrer" content="no-referrer">
-  <title>Her first gaming PC: build tracker</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%236a4bd8'/%3E%3Crect x='8' y='8' width='16' height='16' rx='4' fill='%23fff'/%3E%3C/svg%3E">
+  <meta name="description" content="OptiRig tracks the best Australian prices for every part of your PC build, checks it all fits, and tells you when there's a better part for less.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="OptiRig">
+  <title>OptiRig: Build smarter. Pay less.</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23191B20'/%3E%3Cg transform='translate(3 3) scale(.8125)'%3E%3Cpath d='M18.85 26.6A11 11 0 1 1 26.6 18.85' fill='none' stroke='%23ECEDF1' stroke-width='3.2' stroke-linecap='round'/%3E%3Cpath d='M10 15l3.6 3.6 3.6-3.6 10.1 10.1' fill='none' stroke='%23A796FF' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='27.3' cy='25.1' r='2.8' fill='%23A796FF'/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+  <link rel="manifest" href="./manifest.webmanifest">
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>
-  <a class="skip" href="#main">Skip to the build</a>
-  <div id="app"><p class="loading">Loading your build…</p></div>
+  <a class="skip" href="#main">Skip to the parts</a>
+  <header id="topbar" class="topbar"><div class="tb-inner"><span class="brand"><svg class="mark" width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><path d="M18.85 26.6A11 11 0 1 1 26.6 18.85" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M10 15l3.6 3.6 3.6-3.6 10.1 10.1" fill="none" stroke="var(--acc)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="27.3" cy="25.1" r="2.6" fill="var(--acc)"/></svg><svg class="wordmark" height="17" width="56.2" viewBox="0 0 86 26" role="img" aria-label="OptiRig"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="8.2" cy="11" r="6.8"/><path d="M20.6 8.2V23.4"/><circle cx="25.3" cy="13.2" r="4.7"/><path d="M35 4.6V14.8Q35 18 38.2 18H38.8M32.2 8.4H38.6"/><path d="M43.4 8.4V18"/><path d="M49.8 18V4.4H55.4A4.3 4.3 0 0 1 55.4 13H49.8M54.6 13L59.6 18"/><path d="M64.4 8.4V18"/><circle cx="74.3" cy="12.9" r="4.7"/><path d="M79 8.2V19.8A4 4 0 0 1 75 23.8H71.2"/></g><g fill="var(--acc)"><circle cx="43.4" cy="4" r="1.7"/><circle cx="64.4" cy="4" r="1.7"/></g></svg></span></div></header>
+  <div id="app"><div class="boot"><p>Fetching today's prices…</p><p class="fine">Build smarter. Pay less.</p></div></div>
+  <div id="menu" class="menu" role="menu" hidden></div>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-  <dialog id="dlg-picker" aria-labelledby="picker-title"></dialog>
-  <dialog id="dlg-bought" aria-labelledby="bought-title"></dialog>
-  <dialog id="dlg-offers" aria-labelledby="offers-title"></dialog>
-  <dialog id="dlg-settings" aria-labelledby="settings-title"></dialog>
+  <dialog id="dlg-picker" class="sheet wide" aria-labelledby="picker-title"></dialog>
+  <dialog id="dlg-bought" class="sheet" aria-labelledby="bought-title"></dialog>
+  <dialog id="dlg-settings" class="sheet" aria-labelledby="settings-title"></dialog>
+  <dialog id="dlg-sources" class="sheet" aria-labelledby="sources-title"></dialog>
+  <dialog id="dlg-check" class="sheet" aria-labelledby="check-title"></dialog>
   <input id="import-file" type="file" accept="application/json,.json" hidden>
   <script type="module" src="./main.ts"></script>
 </body>

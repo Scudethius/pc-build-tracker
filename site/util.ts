@@ -14,10 +14,23 @@ export function hoursAgo(iso: string, now = new Date()): number {
 export function ago(iso: string, now = new Date()): string {
   const h = hoursAgo(iso, now);
   if (!Number.isFinite(h)) return 'at an unknown time';
-  if (h < 1) return 'less than an hour ago';
-  if (h < 48) { const n = Math.round(h); return `${n} hour${n === 1 ? '' : 's'} ago`; }
+  const m = Math.round(h * 60);
+  if (m < 1) return 'just now';
+  if (m < 60) return `${m} min ago`;
+  if (h < 36) { const n = Math.round(h); return `${n} h ago`; }
   const d = Math.round(h / 24);
-  return `${d} days ago`;
+  return `${d} day${d === 1 ? '' : 's'} ago`;
+}
+
+/** Shorter label for dense table cells: "12 min", "3 h", "2 d". */
+export function agoShort(iso: string, now = new Date()): string {
+  const h = hoursAgo(iso, now);
+  if (!Number.isFinite(h)) return 'unknown';
+  const m = Math.round(h * 60);
+  if (m < 1) return 'now';
+  if (m < 60) return `${m} min`;
+  if (h < 36) return `${Math.round(h)} h`;
+  return `${Math.round(h / 24)} d`;
 }
 
 export function dateLabel(iso: string): string {
@@ -35,12 +48,14 @@ export function toBase64(text: string): string {
   return btoa(bin);
 }
 
+export const DEFAULT_REPO = { owner: 'Scudethius', repo: 'pc-build-tracker' };
+
+/** `<owner>.github.io/<repo>` when hosted on GitHub Pages, else the default repository. */
 export function guessRepo(): { owner: string; repo: string } {
   const host = location.hostname;
-  if (host.endsWith('.github.io')) {
-    return { owner: host.split('.')[0] ?? '', repo: location.pathname.split('/')[1] ?? '' };
-  }
-  return { owner: '', repo: '' };
+  const repo = location.pathname.split('/')[1] ?? '';
+  if (host.endsWith('.github.io') && repo) return { owner: host.split('.')[0] ?? '', repo };
+  return { ...DEFAULT_REPO };
 }
 
 // ---------- GitHub (the token is only ever sent to api.github.com) ----------
@@ -73,12 +88,12 @@ export async function saveFileToGitHub(token: string, owner: string, repo: strin
   });
 }
 
-export async function dispatchWorkflow(token: string, owner: string, repo: string, workflow: string): Promise<void> {
+export async function dispatchWorkflow(token: string, owner: string, repo: string, workflow: string, inputs?: Record<string, string>): Promise<void> {
   const base = `/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}`;
   const info = (await (await gh(token, base)).json()) as { default_branch: string };
   await gh(token, `${base}/actions/workflows/${workflow}/dispatches`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ ref: info.default_branch }),
+    body: JSON.stringify(inputs ? { ref: info.default_branch, inputs } : { ref: info.default_branch }),
   });
 }
