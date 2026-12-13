@@ -19,13 +19,13 @@
       "boxCooler": true,
       "generation": 14
     },
-    "verified": false,
+    "verified": true,
     "query": "i5-14400F",
     "mustMatch": [
       "14400F"
     ],
     "danawaQuery": "i5-14400F",
-    "notes": "No built-in graphics (F model): the PC needs a graphics card to show anything. SPEC CHECK (unverified): base 65 W / max turbo 148 W confirmed via Intel ARK search result; memory support (DDR4 and DDR5) not confirmed from the ARK page text (the search snippet only showed DDR4 3200); iGPU none (F) and box cooler (Intel box cooler is included for 14400F) not read directly. AU: in stock (~$229-279 on StaticICE).",
+    "notes": "No built-in graphics (F model): the PC needs a graphics card to show anything. SPEC CHECK (2026-12-14): Checked https://www.intel.com/content/www/us/en/products/sku/236777/intel-core-i5-processor-14400f-20m-cache-up-to-4-70-ghz/specifications.html (All fields match Intel ARK; RM1 cooler ships in box per Intel support list; no iGPU per Intel comparison chart.).",
     "mustNotMatch": [
       "omen",
       "ram",
@@ -35,7 +35,8 @@
       "blender": "Intel Core i5-14400F",
       "prev": "13th Gen Intel Core i5-13400F",
       "rival": "AMD Ryzen 5 7600 6-Core Processor"
-    }
+    },
+    "specSource": "https://www.intel.com/content/www/us/en/products/sku/236777/intel-core-i5-processor-14400f-20m-cache-up-to-4-70-ghz/specifications.html"
   },
   {
     "id": "kingston-fury-beast-rgb-ddr5-6000-2x8",
@@ -52,7 +53,7 @@
       "modules": 2,
       "heightMm": 42.23
     },
-    "verified": false,
+    "verified": true,
     "query": "Kingston Fury Beast RGB DDR5 6000 16GB 2x8GB",
     "mustMatch": [
       "fury",
@@ -67,7 +68,8 @@
       "white",
       "ddr4"
     ],
-    "notes": "Turn on XMP/EXPO in the BIOS after building, or it runs at 4800. SPEC CHECK (unverified): 16GB 2x8GB DDR5-6000 confirmed via Kingston KF560C40BBAK2-16 listings. 42.23 mm height only seen on a different RGB kit listing (KF560C36BBEAK2-32) - not confirmed for this kit. AU shops mostly stock the CL36 SKU KF560C36BBEAK2-16 (same family, ~$429 PC Case Gear / Scorptec); other retailers list it for $476-$829, so shop around."
+    "notes": "Turn on XMP/EXPO in the BIOS after building, or it runs at 4800. SPEC CHECK (2026-12-14): Checked https://www.kingston.com/datasheets/KF560C40BBAK2-16.pdf (KF560C40BBAK2-16 (CL40, 2x8GB DDR5-6000, height 42.23mm); CL36 sibling KF560C36BBEAK2-16 also 42.23mm; spec has no cl field.).",
+    "specSource": "https://www.kingston.com/datasheets/KF560C40BBAK2-16.pdf"
   },
   {
     "id": "msi-b760m-gaming-plus-wifi",
@@ -85,9 +87,9 @@
       "memSlots": 4,
       "m2Slots": 2,
       "wifi": true,
-      "biosFlashback": true
+      "biosFlashback": false
     },
-    "verified": false,
+    "verified": true,
     "query": "MSI B760M Gaming Plus WiFi",
     "mustMatch": [
       "msi",
@@ -101,7 +103,8 @@
       "gen5"
     ],
     "danawaQuery": "MSI B760M 게이밍 플러스 WIFI",
-    "notes": "SPEC CHECK (unverified, read via search summaries of MSI spec/datasheet only): 4x DDR5, 2x M.2 (M.2_1 CPU PCIe4 x4, M.2_2 chipset PCIe4 x4/SATA), Flash BIOS Button listed. Form factor/chipset/wifi follow the model name, not read from spec page. mustMatch now needs 'msi' because Gigabyte sells a board with a near-identical name (B760M Gaming Plus WiFi, DDR4/DDR5)."
+    "notes": " SPEC CHECK (2026-12-14): Checked https://storage-asset.msi.com/datasheet/mb/sg/B760M-GAMING-PLUS-WIFI.pdf (MSI datasheet+user guide: LGA1700 B760 mATX, 4x DDR5, 2x M.2, Wi-Fi 6E; only M-Flash, no Flash BIOS Button in manual.).",
+    "specSource": "https://storage-asset.msi.com/datasheet/mb/sg/B760M-GAMING-PLUS-WIFI.pdf"
   },
   {
     "id": "msi-pro-b760m-a-wifi",
@@ -121,7 +124,7 @@
       "wifi": true,
       "biosFlashback": false
     },
-    "verified": false,
+    "verified": true,
     "query": "MSI PRO B760M-A WiFi",
     "mustMatch": [
       "b760m-a",
@@ -131,7 +134,8 @@
       "ddr4",
       "d4"
     ],
-    "notes": "SPEC CHECK (unverified): 4x DDR5 and 2x M.2 (CPU + chipset, PCIe 4.0 x4) seen on MSI spec summary. biosFlashback changed true->false: no 'Flash BIOS Button' could be found for this model (only M-FLASH; button appears on other MSI boards), but this is NOT confirmed from the rear-I/O/spec page - check before relying on it. AU listings titled ...WiFi D4 are the DDR4 board (excluded by 'd4')."
+    "notes": " SPEC CHECK (2026-12-14): Checked https://download-2.msi.com/archive/mnu_exe/mb/PROB760M-AWIFI.pdf (MSI user guide: Micro-ATX, 4x DDR5, 2x M.2 (Key M), Wi-Fi 6E; no Flash BIOS Button (M-Flash only) so false is right.).",
+    "specSource": "https://download-2.msi.com/archive/mnu_exe/mb/PROB760M-AWIFI.pdf"
   },
   {
     "id": "gigabyte-b760m-aorus-elite-ax",
@@ -151,7 +155,7 @@
       "wifi": true,
       "biosFlashback": true
     },
-    "verified": false,
+    "verified": true,
     "query": "Gigabyte B760M AORUS ELITE AX",
     "mustMatch": [
       "b760m",
@@ -162,7 +166,8 @@
       "d4",
       "elite x"
     ],
-    "notes": "SPEC CHECK (unverified): Q-Flash Plus listed on Gigabyte rev 1.x page; DDR5, 2x M.2 (rev 1.0 page) seen in search summaries only; 4 DIMM slots/mATX/WiFi not read directly. Gigabyte has several revisions (1.0 / 1.2-1.3) - check which one the shop ships. AU: $239 MSY/UMart."
+    "notes": " SPEC CHECK (2026-12-14): Checked https://download.gigabyte.com/FileList/Manual/mb_manual_b760m-aorus-elite_1305_e.pdf (Gigabyte manual Rev.1305: Micro ATX, 4x DDR5, M2A_CPU+M2P_SB (2 M.2), Wi-Fi 6E, 1x Q-Flash Plus button; manual covers several revisions/variants.).",
+    "specSource": "https://download.gigabyte.com/FileList/Manual/mb_manual_b760m-aorus-elite_1305_e.pdf"
   },
   {
     "id": "asrock-b760m-steel-legend-wifi",
@@ -182,7 +187,7 @@
       "wifi": true,
       "biosFlashback": false
     },
-    "verified": false,
+    "verified": true,
     "query": "ASRock B760M Steel Legend WiFi",
     "mustMatch": [
       "b760m",
@@ -192,7 +197,8 @@
       "ddr4",
       "d4"
     ],
-    "notes": "White/silver styling: matches a white build. SPEC CHECK (unverified): 4x DDR5 and 3x M.2 confirmed by Tom's Hardware / retailer listings. biosFlashback changed true->false on weak evidence (a retailer says no flashback, reviews never mention it) - NOT confirmed from ASRock spec page. AU: only one StaticICE listing (Scorptec $249), stock looks thin."
+    "notes": "White/silver styling: matches a white build. SPEC CHECK (2026-12-14): Checked https://download.asrock.com/Manual/B760M%20Steel%20Legend%20WiFi.pdf (ASRock manual: Micro ATX, 4x DDR5, 3x Hyper M.2 (Key M), Wi-Fi 6E module; word 'flashback' absent from manual so false.).",
+    "specSource": "https://download.asrock.com/Manual/B760M%20Steel%20Legend%20WiFi.pdf"
   },
   {
     "id": "sapphire-pulse-rx9060xt-16g",
@@ -301,12 +307,13 @@
       "8gb",
       "windforce max"
     ],
-    "notes": "SPEC CHECK (unverified): Gigabyte page (via search summary) lists L=208 W=120 H=40 mm, 8-pin x1, 650 W PSU rec. boardPowerW 180 W (reference) not confirmed for this OC model. AU listing is titled 'Windforce 2X OC 16G' (GV-N506TWF2OC-16GD, ~$1299); 'Windforce Max OC' is a different, larger card and is now excluded.",
+    "notes": " SPEC CHECK (2026-12-14): Partly checked; still unconfirmed: boardPowerW, slotWidth, lengthMm (208 seen for non-OC WINDFORCE 16G and retailers, not OC page directly) (650W PSU, 1x8pin, 16GB agree; board power not on maker page.).",
     "refs": {
       "blender": "NVIDIA GeForce RTX 5060 Ti",
       "prev": "NVIDIA GeForce RTX 4060 Ti",
       "rival": "sapphire-pulse-rx9060xt-16g"
-    }
+    },
+    "specSource": "https://www.gigabyte.com/Graphics-Card/GV-N506TWF2OC-16GD/sp (page blocked 403; content via search summary)"
   },
   {
     "id": "gigabyte-rtx5060ti-16g-aero",
@@ -338,12 +345,13 @@
     "mustNotMatch": [
       "8gb"
     ],
-    "notes": "SPEC CHECK (unverified): Gigabyte page (via search summary) lists L=281 W=117 H=40 mm (so ~2-slot, was 2.5), 8-pin x1, 650 W PSU rec. boardPowerW 180 W not confirmed for this OC model. AU: ~$1419 PLE only found - limited stock.",
+    "notes": " SPEC CHECK (2026-12-14): Partly checked; still unconfirmed: boardPowerW, slotWidth (only L281 W117 H40 mm given) (Length 281, 650W, 1x8pin, 16GB agree; slot width and board power not stated.).",
     "refs": {
       "blender": "NVIDIA GeForce RTX 5060 Ti",
       "prev": "NVIDIA GeForce RTX 4060 Ti",
       "rival": "sapphire-pulse-rx9060xt-16g"
-    }
+    },
+    "specSource": "https://www.gigabyte.com/Graphics-Card/GV-N506TAERO-OC-16GD/sp (fetch 403; content via search summary)"
   },
   {
     "id": "corsair-rm750e",
@@ -367,10 +375,11 @@
     "mustMatch": [
       "rm750e"
     ],
-    "notes": "SPEC CHECK (unverified): ATX 3.1, one native 12V-2x6, 3x PCIe 8-pin (6+2) outputs per Corsair/Tom's/AnandTech summaries; cables supplied vary by SKU (AU SKU CP-9020295-AU ~$139). Efficiency is Cybenetics Gold (Corsair markets it that way), not an 80 PLUS Gold label. Tier not checked.",
+    "notes": " SPEC CHECK (2026-12-14): Partly checked; still unconfirmed: tier (Corsair page confirms ATX 3.1, 12V-2x6, 3x 6+2 (1 + dual adapter), Cybenetics Gold; SPL tier not checked.).",
     "mustNotMatch": [
       "white"
-    ]
+    ],
+    "specSource": "https://www.corsair.com/ww/en/p/psu/cp-9020295-ww/rme-series-rm750e-fully-modular-low-noise-atx-power-supply-ww-cp-9020295-ww"
   },
   {
     "id": "msi-mag-a750gl-pcie5",
@@ -399,7 +408,8 @@
       "a750gls",
       "pcie5 ii"
     ],
-    "notes": "SPEC CHECK (unverified): MSI spec page summary: 750 W, 80 PLUS Gold, 1x 16-pin PCIe 5.0 + 3x PCIe 6+2 (was 2), ATX 3.1/PCIe 5.1 ready. Native 16-pin is shown on a PCI-E 5.0 (16 pin) line; '12V-2x6' wording not seen for this exact model. mustNotMatch now excludes A750GLS (4x 6+2) and the PCIE5 II revision, which are different units. AU ~$119."
+    "notes": " SPEC CHECK (2026-12-14): Partly checked; still unconfirmed: tier (MSI datasheet: 750 W, 80 PLUS Gold, ATX 3.1 ready, 16-pin x1, 6+2 x3 (ATX form inferred from 140x150x86 mm); SPL tier not checked.).",
+    "specSource": "https://storage-asset.msi.com/datasheet/power-supply/global/MAG-A750GL-PCIE5.pdf"
   },
   {
     "id": "lian-li-lancool-207-white",
@@ -457,7 +467,7 @@
       ],
       "includedFans": 3
     },
-    "verified": false,
+    "verified": true,
     "query": "Montech XR White",
     "mustMatch": [
       "montech xr",
@@ -466,7 +476,8 @@
     "mustNotMatch": [
       "wood"
     ],
-    "notes": "SPEC CHECK (unverified): 420 mm GPU / 175 mm cooler / 3x120 ARGB fans from Alza/Newegg/PCCG listings (one listing mixes in the XR Wood); Montech page not read. There is also a newer 'XR (2026)' revision. AU ~$79 PLE/Scorptec."
+    "notes": " SPEC CHECK (2026-12-14): Checked https://montechpc.com/xr (Maker page covers both colours; all fields match.).",
+    "specSource": "https://montechpc.com/xr"
   },
   {
     "id": "nzxt-h5-flow-rgb-2024-white",
@@ -483,8 +494,8 @@
         "mATX",
         "ITX"
       ],
-      "maxGpuMm": 365,
-      "maxCoolerMm": 165,
+      "maxGpuMm": 410,
+      "maxCoolerMm": 170,
       "psuFormFactors": [
         "ATX"
       ],
@@ -500,7 +511,8 @@
     "mustNotMatch": [
       "h51fw"
     ],
-    "notes": "SPEC CHECK (unverified; NZXT current H5 Flow RGB page https://nzxt.com/product/h5-flow-rgb lists GPU 410 mm / cooler 170 mm / PSU 200 mm, 1 F360 RGB Core single-frame fan + 1 F120Q, but it appears to be a newer revision than the 2024 model, whose page now 404s, so it was not used): NZXT support page for the 2024 H5 Flow lists 410 mm GPU / 170 mm cooler, while NZXT regional product pages list 365 / 165; the more restrictive 365/165 is kept. 2 fans (F120Q). AVAILABILITY: AU StaticICE shows only the H5 Flow RGB 2024 (CC-H52FW-R1) and the older CC-H51FW-01; the non-RGB 2024 white (CC-H52FW-01) was not found, so those are now excluded."
+    "notes": " SPEC CHECK (2026-12-14): Partly checked; still unconfirmed: read only via search snippets or inferred (Maker support page for 2024 model: 410/170, PSU 200 mm. includedFans=2 matches maker's list (F360 RGB Core unit + rear F120Q); note F360 is a multi-fan frame, so physical fan count may be higher.).",
+    "specSource": "https://support.nzxt.com/hc/en-us/articles/40225168535451-H5-Flow-2024-Specs"
   },
   {
     "id": "hyte-y40-white",
@@ -564,7 +576,8 @@
       "vision",
       "140"
     ],
-    "notes": "SPEC CHECK: PARTLY VERIFIED on thermalright.com (Peerless Assassin 120 SE ARGB WHITE V2 page, https://www.thermalright.com/product/peerless-assassin-120-se-argb-white/): height 155 mm (without fan) and sockets LGA115X/1200/1700/1851, AM4/AM5 confirmed. RAM clearance (54 mm) and 245 W rating are NOT on the maker page (retailers quote 265 W, 245 W or 220 W) - unconfirmed, so verified stays false. Maker page is the V2 revision; check which version a shop ships."
+    "notes": " SPEC CHECK (2026-12-14): Partly checked; still unconfirmed: ramClearanceMm, ratedW (Height 155 and sockets confirmed (V2 white page); RAM clearance and TDP not published.).",
+    "specSource": "https://www.thermalright.com/product/peerless-assassin-120-se-argb-white/"
   },
   {
     "id": "deepcool-ak400-g2-white",
@@ -593,7 +606,8 @@
       "digital",
       "black"
     ],
-    "notes": "Single-tower cooler, 156 mm tall overall. SPEC CHECK: PARTLY VERIFIED on deepcool.com (AK400 G2 WH, https://www.deepcool.com/products/Cooling/cpuaircoolers/AK400-G2-WH-Wood-Grain-Top-Cover-CPU-Cooler/2025/21909.shtml): product height 156 mm (heatsink 151 mm; was 155), sockets LGA1851/1700/1200/115X and AM5/AM4 (LGA1851 added). The 220 W rating is NOT on the maker page (only a retailer quotes it) - unconfirmed, so verified stays false. Maker page lists a wood-grain top cover on the WH model."
+    "notes": "Single-tower cooler, 156 mm tall overall. SPEC CHECK (2026-12-14): Partly checked; still unconfirmed: ratedW (Height 156, sockets (incl LGA1700/1851) confirmed; TDP not on page.).",
+    "specSource": "https://www.deepcool.com/products/Cooling/cpuaircoolers/AK400-G2-WH-Wood-Grain-Top-Cover-CPU-Cooler/2025/21909.shtml"
   },
   {
     "id": "samsung-990-evo-plus-1tb",
@@ -643,10 +657,11 @@
       "sn7100",
       "1tb"
     ],
-    "notes": "SPEC CHECK (unverified): TLC, DRAM-less (HMB), PCIe 4.0 x4 M.2 2280 confirmed by several reviews/retailers; sandisk page not read. AU ~$299 JW; JB Hi-Fi listings look stale.",
+    "notes": " SPEC CHECK (2026-12-14): Partly checked; still unconfirmed: pcieGen, formFactor, capacityGB, nand, dram (Maker page unreadable; reviews say Gen4 M.2 2280 TLC DRAM-less (HMB), consistent with input.).",
     "refs": {
       "ssdSheet": "WD|SN7100"
-    }
+    },
+    "specSource": "https://www.sandisk.com/en-ie/products/ssd/internal-ssd/wd-black-sn7100-nvme-internal-ssd (fetch returned no spec text)"
   },
   {
     "id": "kingston-kc3000-1tb",
@@ -675,10 +690,11 @@
       "4tb",
       "4096g"
     ],
-    "notes": "SPEC CHECK (unverified): 1024 GB, PCIe 4.0 x4, Phison E18, 3D TLC confirmed; onboard DRAM not stated in the sources found (KC3000 is known to carry DRAM). Capacity exclusions use '512g'/'2048g'/'4096g' so SKUs like SKC3000S/512G are excluded. AU ~$364-$429.",
+    "notes": " SPEC CHECK (2026-12-14): Partly checked; still unconfirmed: dram (Datasheets confirm Gen4x4 M.2 2280, 3D TLC, 1024GB; DRAM not stated.).",
     "refs": {
       "ssdSheet": "Kingston|KC3000"
-    }
+    },
+    "specSource": "https://www.kingston.com/datasheets/KC3000_en.pdf (partly readable)"
   },
   {
     "id": "crucial-p3-plus-1tb",
@@ -701,10 +717,11 @@
       "p3 plus",
       "1tb"
     ],
-    "notes": "QLC: slows down on big copies. Fine for games, but only worth it if much cheaper. SPEC CHECK (unverified): QLC and DRAM-less per ServeTheHome review (Crucial page just says 3D NAND); Gen4 x4, 220 TBW. AU ~$299 UMart/MSY.",
+    "notes": "QLC: slows down on big copies. Fine for games, but only worth it if much cheaper. SPEC CHECK (2026-12-14): Partly checked; still unconfirmed: pcieGen, formFactor, capacityGB, nand, dram (Crucial blocks bots; nothing confirmed from maker.).",
     "refs": {
       "ssdSheet": "Crucial|P3 Plus"
-    }
+    },
+    "specSource": "https://eu.crucial.com/products/ssd/crucial-p3-plus-ssd (rejected request)"
   },
   {
     "id": "windows-11-home",
@@ -747,7 +764,7 @@
       "wifi": true,
       "biosFlashback": false
     },
-    "verified": false,
+    "verified": true,
     "query": "NZXT N7 Z790 White",
     "mustMatch": [
       "n7",
@@ -757,7 +774,8 @@
       "ddr4",
       "d4"
     ],
-    "notes": "The one properly white LGA1700 DDR5 board AU shops still list: white cover and heatsinks, ATX size, Wi-Fi built in. Z790 lets you overclock, but your locked i5-14400F will not use that, so you pay a little extra for the looks. SPEC CHECK (unverified; nzxt.com product page 404s and the Incapsula-protected page was not bypassed): DDR5, ATX, Z790, Wi-Fi from memory of NZXT's launch spec; M.2 slot count (3) and BIOS flashback (false) are NOT confirmed. AU: $229 MSY / UMart."
+    "notes": "The one properly white LGA1700 DDR5 board AU shops still list: white cover and heatsinks, ATX size, Wi-Fi built in. Z790 lets you overclock, but your locked i5-14400F will not use that, so you pay a little extra for the looks. SPEC CHECK (2026-12-14): Checked https://support.nzxt.com/hc/en-us/articles/37693799549211 (NZXT support spec sheet (EOL): Z790, ATX, DDR5 x4, 3x M.2 Key M, AX210 Wi-Fi 6E; no BIOS flashback listed (only Clear CMOS button). nzxt.com product page 404.).",
+    "specSource": "https://support.nzxt.com/hc/en-us/articles/37693799549211"
   },
   {
     "id": "msi-mag-b760-tomahawk-wifi",
@@ -775,9 +793,9 @@
       "memSlots": 4,
       "m2Slots": 3,
       "wifi": true,
-      "biosFlashback": true
+      "biosFlashback": false
     },
-    "verified": false,
+    "verified": true,
     "query": "MSI MAG B760 Tomahawk WiFi",
     "mustMatch": [
       "b760",
@@ -789,7 +807,8 @@
       "d4",
       "b760m"
     ],
-    "notes": "Full-size ATX B760 board with strong power delivery and 3 M.2 slots: a solid mid-range pick if you want room to grow. Black, minimal lighting. SPEC CHECK (unverified; MSI blocks bots so the spec page was not read): ATX / B760 / DDR5 from the AU listing titles (MAG B760 TOMAHAWK WIFI DDR5 LGA 1700 ATX); 3x M.2, Wi-Fi 6E and Flash BIOS button are from memory, not confirmed. AU: $249 MSY / UMart."
+    "notes": "Full-size ATX B760 board with strong power delivery and 3 M.2 slots: a solid mid-range pick if you want room to grow. Black, minimal lighting. SPEC CHECK (2026-12-14): Checked https://download-2.msi.com/archive/mnu_exe/mb/MAGB760TOMAHAWKWIFI.pdf (MSI user guide: ATX, B760, 4x DDR5, 3x M.2, Wi-Fi 6E; no Flash BIOS Button in manual (M-Flash only).).",
+    "specSource": "https://download-2.msi.com/archive/mnu_exe/mb/MAGB760TOMAHAWKWIFI.pdf"
   },
   {
     "id": "gigabyte-b760m-gaming-x-ax-ddr5",
@@ -807,7 +826,7 @@
       "memSlots": 4,
       "m2Slots": 2,
       "wifi": true,
-      "biosFlashback": false
+      "biosFlashback": true
     },
     "verified": false,
     "query": "Gigabyte B760M Gaming X AX DDR5",
@@ -821,7 +840,8 @@
       "d4",
       "gaming x ax d4"
     ],
-    "notes": "Budget pick: the cheapest DDR5 + Wi-Fi LGA1700 board found, fine for an i5-14400F. Plain black, no RGB, fewer extras. A DDR4 version has a near-identical name, so the match requires 'DDR5'. SPEC CHECK (unverified; Gigabyte spec page not read): mATX / B760 / DDR5 / Wi-Fi ('AX') from AU listing titles; 2x M.2 and no Q-Flash Plus button are NOT confirmed. AU: $179 Computer Alliance, $199 PC Case Gear, $225 UMart/MSY."
+    "notes": "Budget pick: the cheapest DDR5 + Wi-Fi LGA1700 board found, fine for an i5-14400F. Plain black, no RGB, fewer extras. A DDR4 version has a near-identical name, so the match requires 'DDR5'. SPEC CHECK (2026-12-14): Partly checked; still unconfirmed: all fields: read from Gigabyte User's Manual Rev.1403 via third-party mirror, not gigabyte.com (Manual Rev.1403: Micro ATX, 4x DDR5, 2x M.2, Intel/Realtek Wi-Fi 6E, 1x Q-Flash Plus button (so biosFlashback is true).).",
+    "specSource": "https://doc.moyo.ua/17617601_1700644848.pdf"
   },
   {
     "id": "asus-prime-b760m-a-wifi-csm",
@@ -851,7 +871,8 @@
       "ddr4",
       "d4"
     ],
-    "notes": "Budget-to-mid mATX board from ASUS with Wi-Fi, a neutral black/silver look and no RGB. The '-CSM' suffix is only the corporate SKU, same board. SPEC CHECK (unverified; asus.com is not reachable from this session): mATX / B760 / Wi-Fi from AU listing titles; DDR5 (the DDR4 board is sold as 'D4'), 2x M.2 and BIOS FlashBack are NOT confirmed. AU: $199 Scorptec / UMart / MSY."
+    "notes": "Budget-to-mid mATX board from ASUS with Wi-Fi, a neutral black/silver look and no RGB. The '-CSM' suffix is only the corporate SKU, same board. SPEC CHECK (2026-12-14): Partly checked; still unconfirmed: read only via search snippets or inferred (ASUS techspec: LGA1700 B760 mATX, 4x DDR5, 2x M.2, Wi-Fi 6; no FlashBack listed (CrashFree/EZ Flash only), so false inferred from absence on the spec page.).",
+    "specSource": "https://www.asus.com/motherboards-components/motherboards/prime/prime-b760m-a-wifi-csm/techspec/"
   },
   {
     "id": "asus-tuf-gaming-b760m-plus-wifi-ii",
@@ -867,7 +888,7 @@
       "formFactor": "mATX",
       "memType": "DDR5",
       "memSlots": 4,
-      "m2Slots": 2,
+      "m2Slots": 3,
       "wifi": true,
       "biosFlashback": true
     },
@@ -881,7 +902,8 @@
       "ddr4",
       "d4"
     ],
-    "notes": "Tough mATX board with good VRM cooling and Wi-Fi: a step up from the budget boards, dark with subtle yellow accents. SPEC CHECK (unverified; asus.com is not reachable from this session): mATX / B760 / Wi-Fi from AU listing titles; DDR5, 2x M.2 and BIOS FlashBack are NOT confirmed. AU: $249 UMart / MSY."
+    "notes": "Tough mATX board with good VRM cooling and Wi-Fi: a step up from the budget boards, dark with subtle yellow accents. SPEC CHECK (2026-12-14): Partly checked; still unconfirmed: read only via search snippets or inferred (ASUS techspec: mATX B760 DDR5 x4, 3x M.2 (not 2), Wi-Fi 6E; no FlashBack listed (false inferred from absence).).",
+    "specSource": "https://www.asus.com/motherboards-components/motherboards/tuf-gaming/tuf-gaming-b760m-plus-wifi-ii/techspec/"
   },
   {
     "id": "asus-tuf-gaming-z790-plus-wifi",
@@ -913,7 +935,8 @@
       "d4",
       "wifi d4"
     ],
-    "notes": "Premium pick: ATX Z790 with 4 M.2 slots and Wi-Fi. More than a locked i5-14400F needs, so only worth it if you plan a big CPU upgrade (e.g. i7/i9 K) later. Priced well above the B760 boards. SPEC CHECK (unverified; asus.com not reachable): ATX / Z790 / DDR5 / Wi-Fi from AU listing title (UMart: 'TUF Gaming Z790-Plus WiFi DDR5'); 4x M.2 and BIOS FlashBack from memory, NOT confirmed. AU: $399 Scorptec, $469 UMart / MSY."
+    "notes": "Premium pick: ATX Z790 with 4 M.2 slots and Wi-Fi. More than a locked i5-14400F needs, so only worth it if you plan a big CPU upgrade (e.g. i7/i9 K) later. Priced well above the B760 boards. SPEC CHECK (2026-12-14): Partly checked; still unconfirmed: read only via search snippets or inferred (ASUS techspec: ATX Z790 DDR5 x4, 4x M.2, Wi-Fi 6E; word FlashBack absent, no rear button (false inferred from absence; a search summary claimed otherwise but page text does not).).",
+    "specSource": "https://www.asus.com/motherboards-components/motherboards/tuf-gaming/tuf-gaming-z790-plus-wifi/techspec/"
   },
   {
     "id": "asrock-arc-b580-challenger-12g-oc",
@@ -946,11 +969,12 @@
       "pc ",
       "gaming pc"
     ],
-    "notes": "Budget option with 12 GB of VRAM that beats the 8 GB cards at the same price, but Intel drivers are less polished in older games and it leans on a strong CPU (the 14400F is fine). About 30% slower than the 16 GB mainstream cards. SPEC CHECK (unverified; asrock.com serves a bot challenge, not bypassed): 12 GB and 2 fans from the title/product family; length 272 mm, 2-slot, 190 W, 600 W PSU, 1x 8-pin are from memory, NOT confirmed. Perf 70 is an estimate (Arc B580 roughly 70% of an RTX 5060 Ti 16GB at 1440p in TechSpot / Tom's Hardware style reviews). AU: $479 Scorptec.",
+    "notes": "Budget option with 12 GB of VRAM that beats the 8 GB cards at the same price, but Intel drivers are less polished in older games and it leans on a strong CPU (the 14400F is fine). About 30% slower than the 16 GB mainstream cards. SPEC CHECK (2026-12-14): Partly checked; still unconfirmed: lengthMm, recommendedPsuW, boardPowerW, slotWidth, fans, connectors (Retailer-sourced corrections (249 mm, 650W PSU), not maker-confirmed; 2-slot, 1x8pin, 190W TDP also from retailers.).",
     "refs": {
       "blender": "Intel Arc B580 Graphics",
       "prev": "Intel Arc A580 Graphics"
-    }
+    },
+    "specSource": "https://www.asrock.com/Graphics-Card/Intel/Intel Arc B580 Challenger 12GB OC/index.us.asp (fetch empty; search summary only)"
   },
   {
     "id": "asus-dual-rtx5060ti-16g-white-oc",
@@ -963,10 +987,10 @@
     "quality": 4,
     "specs": {
       "fans": 2,
-      "lengthMm": 230,
+      "lengthMm": 229,
       "slotWidth": 2.5,
       "boardPowerW": 180,
-      "recommendedPsuW": 650,
+      "recommendedPsuW": 550,
       "connectors": {
         "type": "8pin",
         "count": 1
@@ -984,12 +1008,13 @@
       "8gb",
       "8g "
     ],
-    "notes": "White, compact two-fan 16 GB card: the easiest way to get the Nvidia 5060 Ti in a white build, no RGB. SPEC CHECK (unverified; asus.com not reachable): 16 GB / 2 fans / white from the product name; length ~230 mm, ~2.5 slot, 180 W, 650 W PSU and 1x 8-pin are from memory, NOT confirmed. Perf 101 assumes OC edition about 1% over the 5060 Ti 16GB baseline. AU: $1299 Scorptec / JW.",
+    "notes": "White, compact two-fan 16 GB card: the easiest way to get the Nvidia 5060 Ti in a white build, no RGB. SPEC CHECK (2026-12-14): Partly checked; still unconfirmed: boardPowerW, fans (ASUS page: 229x120x50 mm, 2.5 slot, 1x8pin, 550W; board power and fan count not listed.).",
     "refs": {
       "blender": "NVIDIA GeForce RTX 5060 Ti",
       "prev": "NVIDIA GeForce RTX 4060 Ti",
       "rival": "sapphire-pulse-rx9060xt-16g"
-    }
+    },
+    "specSource": "https://www.asus.com/jp/motherboards-components/graphics-cards/dual/dual-rtx5060ti-o16g-white/techspec"
   },
   {
     "id": "sapphire-pulse-rx9070xt-16g",
@@ -1040,13 +1065,13 @@
     "quality": 4,
     "specs": {
       "fans": 3,
-      "lengthMm": 304,
+      "lengthMm": 312,
       "slotWidth": 2.5,
       "boardPowerW": 304,
       "recommendedPsuW": 750,
       "connectors": {
         "type": "8pin",
-        "count": 2
+        "count": 3
       },
       "vramGB": 16
     },
@@ -1060,12 +1085,13 @@
     "mustNotMatch": [
       "8gb"
     ],
-    "notes": "Upper-tier white card with a plain, clean look (no RGB). Needs a 750 W+ PSU with two 8-pin cables. SPEC CHECK (unverified; asus.com not reachable): 16 GB / white / 3 fans from product name and family; ~304 mm, ~2.5 slot, 304 W, 2x 8-pin are from memory, NOT confirmed. Perf from TechSpot (9070 XT +62% over 5060 Ti at 1440p) and PC Gamer 1440p table; TechPowerUp was blocked. AU: $1399 UMart / MSY / Scorptec.",
+    "notes": "Upper-tier white card with a plain, clean look (no RGB). Needs a 750 W+ PSU with two 8-pin cables. SPEC CHECK (2026-12-14): Partly checked; still unconfirmed: boardPowerW, fans (3 per search summary of ASUS listing only) (ASUS page: 312x130x50 mm, 2.5 slot, 3x8pin, 750W; input had 304mm and 2x8pin; board power not listed.).",
     "refs": {
       "blender": "AMD Radeon RX 9070 XT",
       "prev": "AMD Radeon RX 7800 XT",
       "rival": "zotac-rtx5070ti-16g-solid-core-oc-white"
-    }
+    },
+    "specSource": "https://www.asus.com/motherboards-components/graphics-cards/prime/prime-rx9070xt-o16g-white/techspec/"
   },
   {
     "id": "palit-rtx5070-12g-white-oc",
@@ -1100,11 +1126,12 @@
       "ti ",
       "8gb"
     ],
-    "notes": "White upper-mid card, roughly a third faster than the 5060 Ti at 1440p but with only 12 GB VRAM. Palit coolers are decent but the brand is less premium. SPEC CHECK (unverified): 12 GB / white from the title; length ~242 mm, 250 W, 650 W PSU and a 12V-2x6 plug (a 2x 8-pin adapter usually ships) are from memory, NOT confirmed. Perf from PC Gamer 1440p table (5070 = 68 fps vs 9070 XT 82) scaled to TechSpot's 9070 XT figure. AU: $1379 Scorptec.",
+    "notes": "White upper-mid card, roughly a third faster than the 5060 Ti at 1440p but with only 12 GB VRAM. Palit coolers are decent but the brand is less premium. SPEC CHECK (2026-12-14): Partly checked; still unconfirmed: lengthMm, fans, slotWidth, boardPowerW, recommendedPsuW, connectors (Retailers only: 291.9 mm, triple fan, 250W, 1x16-pin; PSU 650 vs 750 conflicting.).",
     "refs": {
       "blender": "NVIDIA GeForce RTX 5070",
       "prev": "NVIDIA GeForce RTX 4070"
-    }
+    },
+    "specSource": "palit.com not reachable"
   },
   {
     "id": "zotac-rtx5070ti-16g-solid-core-oc-white",
@@ -1138,12 +1165,13 @@
       "sff",
       "8gb"
     ],
-    "notes": "Top-tier option: about 65% faster than the 5060 Ti at 1440p, white and plain. Needs a 750 W PSU and a 12V-2x6 cable, a big card. SPEC CHECK (unverified): 16 GB / white / SOLID CORE from the title; ~304 mm, ~2.5 slot, 300 W, 750 W and 12V-2x6 are from memory, NOT confirmed (the SOLID SFF variant is much smaller and is excluded). Perf from PC Gamer 1440p table (5070 Ti 84 fps vs 9070 XT 82) and TechSpot (9070 XT +62%). AU: $1999 Scorptec.",
+    "notes": "Top-tier option: about 65% faster than the 5060 Ti at 1440p, white and plain. Needs a 750 W PSU and a 12V-2x6 cable, a big card. SPEC CHECK (2026-12-14): Partly checked; still unconfirmed: lengthMm, fans, boardPowerW (Search summary of maker page: 2.5 slot, 750W, 16-pin, 16GB agree; length/board power not seen.).",
     "refs": {
       "blender": "NVIDIA GeForce RTX 5070 Ti",
       "prev": "NVIDIA GeForce RTX 4070 Ti SUPER",
       "rival": "sapphire-pulse-rx9070xt-16g"
-    }
+    },
+    "specSource": "https://www.zotac.com/product/graphics_card/zotac-gaming-geforce-rtx-5070-ti-solid-core-oc-white-edition (fetch 403; search summary only)"
   },
   {
     "id": "corsair-cx750-white",
@@ -1161,13 +1189,14 @@
       "pcie8pinCount": 3,
       "efficiency": "Cybenetics Gold"
     },
-    "verified": false,
+    "verified": true,
     "query": "Corsair CX750 White ATX 3.1",
     "mustMatch": [
       "cx750",
       "white"
     ],
-    "notes": "Cheapest white ATX 3.1 option that still has a 12V-2x6 cable. Entry-level Corsair: fine for a 9060 XT / 5060 Ti class build, not what you want next to a 300 W GPU. SPEC CHECK (unverified; Corsair blocks bots): 750 W / ATX 3.1 / white / Cybenetics Gold from AU listing titles (CP-9020329-AU); 12V-2x6 present and 8-pin count (3 assumed, may be higher) NOT confirmed; SPL tier not checked. AU: $109 PC Case Gear / Scorptec."
+    "notes": "Cheapest white ATX 3.1 option that still has a 12V-2x6 cable. Entry-level Corsair: fine for a 9060 XT / 5060 Ti class build, not what you want next to a 300 W GPU. SPEC CHECK (2026-12-14): Checked https://www.corsair.com/us/en/p/psu/CP-9020329-NA/cx750-atx-31-low-noise-power-supply-white-cp-9020329-na (Corsair page: ATX 3.1, ATX, Cybenetics Gold, 12V-2x6 cable, dual 6+2 + single 6+2 = 3 8-pin.).",
+    "specSource": "https://www.corsair.com/us/en/p/psu/CP-9020329-NA/cx750-atx-31-low-noise-power-supply-white-cp-9020329-na"
   },
   {
     "id": "phanteks-amp-gh-750-white",
@@ -1185,14 +1214,15 @@
       "pcie8pinCount": 3,
       "efficiency": "80+ Gold"
     },
-    "verified": false,
+    "verified": true,
     "query": "Phanteks AMP GH 750W White",
     "mustMatch": [
       "amp gh",
       "750",
       "white"
     ],
-    "notes": "Fully modular white PSU with a good name for build quality, a nice middle option for a white build. SPEC CHECK (unverified): 750 W / ATX 3.1 / Gold / white from the PC Case Gear title; native 12V-2x6 and 8-pin count assumed, SPL tier not checked. AU: $129 PC Case Gear (black is $159)."
+    "notes": "Fully modular white PSU with a good name for build quality, a nice middle option for a white build. SPEC CHECK (2026-12-14): Checked https://phanteks.com/product/amp-gh-white-750/ (Phanteks: ATX 3.1, 80 Plus Gold, 12V-2x6 x1, 3x 6+2 PCIe cables (summary line says 6x CPU/PCIe, inconsistent; cable list used); ATX form from 140x150x86 mm dims.).",
+    "specSource": "https://phanteks.com/product/amp-gh-white-750/"
   },
   {
     "id": "msi-mag-a850gl-white",
@@ -1207,10 +1237,10 @@
       "formFactor": "ATX",
       "atx3": true,
       "has12v2x6": true,
-      "pcie8pinCount": 3,
+      "pcie8pinCount": 4,
       "efficiency": "80+ Gold"
     },
-    "verified": false,
+    "verified": true,
     "query": "MSI MAG A850GL White",
     "mustMatch": [
       "a850gl",
@@ -1220,7 +1250,8 @@
       "a850gls",
       "black"
     ],
-    "notes": "850 W headroom for the bigger GPUs (9070 XT / 5070 Ti) in white. SPEC CHECK (unverified; MSI blocks bots): 850 W / ATX 3.1 / 80 PLUS Gold / white from the PC Case Gear title; 12V-2x6 plug and 8-pin count (3 assumed) NOT confirmed; SPL tier not checked. AU: $159 PC Case Gear."
+    "notes": "850 W headroom for the bigger GPUs (9070 XT / 5070 Ti) in white. SPEC CHECK (2026-12-14): Checked https://storage-asset.msi.com/datasheet/power-supply/global/MAG-A850GL-PCIE5-WHITE.pdf (MSI datasheet: 850 W, 80 PLUS Gold, 16-pin 600 W x1, 6+2 x4 (not 3); ATX 3.1 per MSI SG/US pages; ATX from dims.).",
+    "specSource": "https://storage-asset.msi.com/datasheet/power-supply/global/MAG-A850GL-PCIE5-WHITE.pdf"
   },
   {
     "id": "deepcool-pq850g-wh",
@@ -1247,7 +1278,8 @@
       "bk",
       "black"
     ],
-    "notes": "850 W white PSU with 10-year warranty reputation from DeepCool; good for the higher GPU tiers. SPEC CHECK (unverified): 850 W / ATX 3.1 / PCIe 5.1 / Gold / white from the JB Hi-Fi title; 12V-2x6 and 8-pin count (3 assumed) NOT confirmed; SPL tier not checked. AU: $165 JB Hi-Fi, $174 JW."
+    "notes": "850 W white PSU with 10-year warranty reputation from DeepCool; good for the higher GPU tiers. SPEC CHECK (2026-12-14): Partly checked; still unconfirmed: efficiency (DeepCool manual (covers WH): ATX12V 3.1, 850 W, 12V-2x6 x1, 150x140x86 mm; 3x 6+2 per manual list and HWBusters review; 80 PLUS Gold not on maker page (review shows Cybenetics Platinum).).",
+    "specSource": "https://www.deepcool.com/download/pdf/PQ_G.pdf"
   },
   {
     "id": "corsair-rm750e-white",
@@ -1272,7 +1304,8 @@
       "rm750e",
       "white"
     ],
-    "notes": "The same well-reviewed RM750e as the black one, in white, for about $40 more. SPEC CHECK (unverified; Corsair blocks bots): the white SKU is CP-9020292-AU; specs assumed identical to the black RM750e (ATX 3.1, 12V-2x6, 3x 8-pin, Cybenetics Gold); tier A copied from the black model, not re-checked. AU: $179 PC Case Gear / Scorptec / PLE."
+    "notes": "The same well-reviewed RM750e as the black one, in white, for about $40 more. SPEC CHECK (2026-12-14): Partly checked; still unconfirmed: tier (Corsair white SKU page matches black: ATX 3.1, 12V-2x6, 3x 6+2, Cybenetics Gold; SPL tier not checked.).",
+    "specSource": "https://www.corsair.com/us/en/p/psu/cp-9020292-na/rme-series-rm750e-fully-modular-low-noise-atx-power-supply-white-na-cp-9020292-na"
   },
   {
     "id": "lian-li-lancool-216rw",
@@ -1337,14 +1370,14 @@
         "mATX",
         "ITX"
       ],
-      "maxGpuMm": 410,
+      "maxGpuMm": 425,
       "maxCoolerMm": 170,
       "psuFormFactors": [
         "ATX"
       ],
       "includedFans": 0
     },
-    "verified": false,
+    "verified": true,
     "query": "Corsair 3500X White",
     "mustMatch": [
       "3500x",
@@ -1356,7 +1389,8 @@
       "lx",
       "rs"
     ],
-    "notes": "Corner-wrap glass front and side so the whole build is visible, in white, with no lighting of its own (you add your own fans). Good value around $130. SPEC CHECK (unverified; Corsair blocks bots, figures from Tom's Hardware / Guru3D / retailer listings via search): 506 x 240 x 460 mm (Guru3D shows 450 x 235 x 506, so depth uncertain), GPU 410 mm, CPU cooler 170 mm, ATX PSU up to 180 mm; included fans NOT confirmed (assumed 0 for this non-RGB SKU - the ARGB models ship with fans), E-ATX boards also fit. AU: $112 JB Hi-Fi, $126 MSY, $129 UMart/Scorptec."
+    "notes": "Corner-wrap glass front and side so the whole build is visible, in white, with no lighting of its own (you add your own fans). Good value around $130. SPEC CHECK (2026-12-14): Checked https://www.corsair.com/us/en/p/pc-cases/cc-9011277-ww/3500x-mid-tower-pc-case-white-cc-9011277-ww (Dims 506H x 240W x 460D, 170 mm cooler, 0 fans, left+front glass confirmed; GPU is 425 not 410.).",
+    "specSource": "https://www.corsair.com/us/en/p/pc-cases/cc-9011277-ww/3500x-mid-tower-pc-case-white-cc-9011277-ww"
   },
   {
     "id": "fractal-pop-2-air-tg-rgb-white",
@@ -1369,9 +1403,9 @@
     "quality": 4,
     "specs": {
       "dimensionsMm": {
-        "h": 437,
+        "h": 462,
         "w": 215,
-        "d": 467
+        "d": 481
       },
       "glass": "side",
       "boards": [
@@ -1379,14 +1413,14 @@
         "mATX",
         "ITX"
       ],
-      "maxGpuMm": 407,
+      "maxGpuMm": 416,
       "maxCoolerMm": 170,
       "psuFormFactors": [
         "ATX"
       ],
-      "includedFans": 4
+      "includedFans": 3
     },
-    "verified": false,
+    "verified": true,
     "query": "Fractal Design Pop 2 Air TG RGB White",
     "mustMatch": [
       "pop 2 air",
@@ -1397,7 +1431,8 @@
       "io panel",
       "left side"
     ],
-    "notes": "Good-looking, easy-to-build mid-tower with a mesh front for airflow and a tinted glass side panel. SPEC CHECK (unverified; fractal-design.com product sheet not fully read, figures from search results): three 120 mm RGB front fans + 1 rear fan = 4 assumed (the search only confirmed the 3 front fans); GPU 407 mm per Fractal's product sheet (PC Case Gear says 416 mm), CPU cooler 170 mm, dimensions 467 x 215 x 437 mm (D x W x H) from a German Fractal listing. AU: $139 PC Case Gear, $142 Scorptec."
+    "notes": "Good-looking, easy-to-build mid-tower with a mesh front for airflow and a tinted glass side panel. SPEC CHECK (2026-12-14): Checked https://www.fractal-design.com/products/cases/pop-series/pop-2-air/pop-2-air-white-tg-rgb-2/ (Maker: 481x215x462 (LxWxH), GPU 416, cooler 170, 3x Aspect 12X fans; glass left panel per maker listing (TG RGB).).",
+    "specSource": "https://www.fractal-design.com/products/cases/pop-series/pop-2-air/pop-2-air-white-tg-rgb-2/"
   },
   {
     "id": "lian-li-o11-vision-m-white",
@@ -1462,13 +1497,13 @@
         "ITX"
       ],
       "maxGpuMm": 330,
-      "maxCoolerMm": 160,
+      "maxCoolerMm": 161,
       "psuFormFactors": [
         "ATX"
       ],
       "includedFans": 4
     },
-    "verified": false,
+    "verified": true,
     "query": "Montech Air 100 ARGB White",
     "mustMatch": [
       "air 100",
@@ -1478,7 +1513,8 @@
     "mustNotMatch": [
       "lite"
     ],
-    "notes": "Small, cheap micro-ATX case with four ARGB fans and a glass side. Fits a mATX board and mid-size GPU (max 330 mm). SPEC CHECK (unverified; Montech blocks bots, figures from Tom's Hardware/Caseking/Newegg via search): 405 x 210 x 425 mm, mATX/ITX, GPU 330 mm, CPU cooler 160-161 mm, ATX PSU up to 160 mm, 4x120 mm ARGB fans. Check the card length: 330 mm excludes the biggest cards. AU: $99 Scorptec."
+    "notes": "Small, cheap micro-ATX case with four ARGB fans and a glass side. Fits a mATX board and mid-size GPU (max 330 mm). SPEC CHECK (2026-12-14): Checked https://www.montechpc.com/air-100-ARGB (Dims, GPU 330, 4 fans, mATX/ITX, glass side confirmed; cooler limit 161 not 160.).",
+    "specSource": "https://www.montechpc.com/air-100-ARGB"
   },
   {
     "id": "arctic-freezer-36-argb-white",
@@ -1509,7 +1545,8 @@
       "black",
       "duo"
     ],
-    "notes": "Budget white tower cooler with two A-RGB fans: cheap and quiet enough, performs like pricier coolers. SPEC CHECK (unverified; arctic.de not read): 159 mm height, 2x120 mm fans and LGA1700 support from memory/AU title; RAM clearance and rated watts not checked. AU: $45 Scorptec."
+    "notes": "Budget white tower cooler with two A-RGB fans: cheap and quiet enough, performs like pricier coolers. SPEC CHECK (2026-12-14): Partly checked; still unconfirmed: fanMm (spec sheet says 2x P12 PWM PST A-RGB; 120 mm not printed in readable text) (Height 159, 2 fans, LGA1700/1851/AM4/AM5 confirmed; spec sheet covers black and white.).",
+    "specSource": "https://www.arctic.de/media/a5/fe/97/1709195124/Spec_Sheet_Freezer_36_A-RGB_EN.pdf"
   },
   {
     "id": "deepcool-ak620-g2-white",
@@ -1522,7 +1559,7 @@
     "specs": {
       "fans": 2,
       "fanMm": 120,
-      "heightMm": 160,
+      "heightMm": 159,
       "sockets": [
         "LGA1700",
         "LGA1851",
@@ -1540,7 +1577,8 @@
       "digital",
       "black"
     ],
-    "notes": "Dual-tower white air cooler: handles any 65 W CPU quietly and looks tidy, no RGB. About 160 mm tall: check the case's CPU cooler limit. SPEC CHECK (unverified; the deepcool.com page guess returned 404): height 160 mm, 2x120 mm and sockets from memory, NOT confirmed. AU: $89 Scorptec."
+    "notes": "Dual-tower white air cooler: handles any 65 W CPU quietly and looks tidy, no RGB. About 160 mm tall: check the case's CPU cooler limit. SPEC CHECK (2026-12-14): Partly checked; still unconfirmed: fans (count not explicit on page) (Product height 159 mm (heatsink 153); fan 120x25; sockets confirmed.).",
+    "specSource": "https://www.deepcool.com/products/Cooling/cpuaircoolers/AK620-G2-WH-Wood-Grain-Top-Cover-CPU-Cooler/2025/21863.shtml"
   },
   {
     "id": "thermalright-aqua-elite-360-v3-white",
@@ -1553,7 +1591,7 @@
     "specs": {
       "fans": 3,
       "fanMm": 120,
-      "heightMm": 58,
+      "heightMm": 53,
       "sockets": [
         "LGA1700",
         "LGA1851",
@@ -1573,7 +1611,8 @@
       "black",
       "v2"
     ],
-    "notes": "360 mm white liquid cooler with an ARGB pump: the case MUST support a 360 mm radiator (usually top or front) - the O11 Vision-M and LANCOOL 216 here do. Heights below are the pump block, not the radiator. SPEC CHECK (unverified; the thermalright.com page guess returned 404): 3x120 mm and 360 mm radiator from the title; pump block height ~58 mm is an estimate, sockets assumed LGA1700/1851 + AM4/AM5. AU: $79 PC Case Gear."
+    "notes": "360 mm white liquid cooler with an ARGB pump: the case MUST support a 360 mm radiator (usually top or front) - the O11 Vision-M and LANCOOL 216 here do. Heights below are the pump block, not the radiator. SPEC CHECK (2026-12-14): Partly checked; still unconfirmed: fans (count not stated on page) (Pump 62x62x53 mm so height 53 not 58; fan 120 mm and sockets confirmed.).",
+    "specSource": "https://www.thermalright.com/product/aqua-elite-360-white-v3/?lang=en"
   },
   {
     "id": "arctic-liquid-freezer-iii-pro-240-white",
@@ -1609,7 +1648,8 @@
       "360",
       "420"
     ],
-    "notes": "240 mm white AIO with a top reputation for cooling and noise, also good value; the case MUST support a 240 mm radiator. Height is the pump block, not the radiator. SPEC CHECK (unverified; arctic.de not read): 2x120 mm A-RGB and 240 mm radiator from the title; ~52 mm pump block height is an estimate, sockets assumed LGA1700/1851 + AM4/AM5. AU: $129 PC Case Gear, $145 Scorptec."
+    "notes": "240 mm white AIO with a top reputation for cooling and noise, also good value; the case MUST support a 240 mm radiator. Height is the pump block, not the radiator. SPEC CHECK (2026-12-14): Partly checked; still unconfirmed: heightMm (spec sheet gives drawing dims 91/68.5/66 mm without readable labels; pump-block height not confirmed), fanMm (spec sheet says P12 Pro, size not printed in readable text) (Sockets LGA1851/1700/AM5/AM4, 2 fans, 240x38 mm rad confirmed; pump height not.).",
+    "specSource": "https://www.arctic.de/media/8d/19/d2/1744191002/Spec_Sheet_Liquid_Freezer_III_Pro_240_A-RGB_EN.pdf"
   },
   {
     "id": "samsung-990-evo-plus-2tb",
@@ -1697,10 +1737,11 @@
       "4tb",
       "4096g"
     ],
-    "notes": "2 TB Gen4 drive with DRAM and a heatsink-friendly design; best value of the 2 TB options seen. SPEC CHECK (unverified; Kingston blocks bots): 2048 GB, PCIe 4.0 x4, 3D TLC and onboard DRAM from AU listing titles and the KC3000 family; not read from the maker page. AU: $535 MSY / UMart, $559 Scorptec.",
+    "notes": "2 TB Gen4 drive with DRAM and a heatsink-friendly design; best value of the 2 TB options seen. SPEC CHECK (2026-12-14): Partly checked; still unconfirmed: capacityGB, dram (Datasheet confirms Gen4 M.2 3D TLC; 2048GB SKU and DRAM not read.).",
     "refs": {
       "ssdSheet": "Kingston|KC3000"
-    }
+    },
+    "specSource": "https://www.kingston.com/datasheets/KC3000_en.pdf (partly readable)"
   },
   {
     "id": "lexar-nm790-1tb",
@@ -1727,10 +1768,11 @@
       "2tb",
       "4tb"
     ],
-    "notes": "Cheapest TLC 1 TB drive found, with strong reviews for the price. DRAM-less, fine for games. SPEC CHECK (unverified; lexar.com not read): PCIe 4.0 x4, TLC and HMB (no DRAM) from reviews, not the maker page. AU: $285 Scorptec, $269 PLE.",
+    "notes": "Cheapest TLC 1 TB drive found, with strong reviews for the price. DRAM-less, fine for games. SPEC CHECK (2026-12-14): Partly checked; still unconfirmed: nand, dram (Lexar page: Gen4x4 M.2 2280, 1TB, HMB 3.0 (implies DRAM-less); TLC only from retailer/review.).",
     "refs": {
       "ssdSheet": "Lexar|NM790"
-    }
+    },
+    "specSource": "https://americas.lexar.com/product/lexar-nm790-m-2-2280-pcie-gen-4x4-nvme-ssd/"
   },
   {
     "id": "crucial-t500-1tb",
@@ -1758,10 +1800,11 @@
       "4tb",
       "500gb"
     ],
-    "notes": "Fast Gen4 TLC drive with DRAM. The listing with a heatsink (CT1000T500SSD5) is the cheapest ($369) and fine in most boards. SPEC CHECK (unverified; Crucial blocks bots): PCIe 4.0 x4, TLC, DRAM from reviews, not the maker page. AU: $369 UMart / MSY.",
+    "notes": "Fast Gen4 TLC drive with DRAM. The listing with a heatsink (CT1000T500SSD5) is the cheapest ($369) and fine in most boards. SPEC CHECK (2026-12-14): Partly checked; still unconfirmed: pcieGen, formFactor, capacityGB, nand, dram (Crucial blocks bots; reviews say Micron 232L TLC with DRAM, consistent with input.).",
     "refs": {
       "ssdSheet": "Crucial|T500"
-    }
+    },
+    "specSource": "https://eu.crucial.com/products/ssd/crucial-t500-ssd-pdp (rejected request)"
   },
   {
     "id": "corsair-vengeance-rgb-ddr5-6000-2x16-white",
@@ -1776,9 +1819,9 @@
       "speedMT": 6000,
       "capacityGB": 32,
       "modules": 2,
-      "heightMm": 51
+      "heightMm": 44
     },
-    "verified": false,
+    "verified": true,
     "query": "Corsair Vengeance RGB White DDR5 6000 32GB 2x16GB",
     "mustMatch": [
       "vengeance",
@@ -1792,7 +1835,8 @@
       "2x32",
       "expo"
     ],
-    "notes": "Optional upgrade: 16 GB is fine for Overwatch, 32 GB helps multitasking (Discord, browser, streaming). Matches a white build, but you'd have to sell or reuse the 2×8GB kit you already have (or add it later and run all four slots at lower speed). SPEC CHECK (unverified; Corsair blocks bots): 32GB (2x16GB) DDR5-6000 CL38 white from AU titles (CMH32GX5M2D6000Z38W); height 51 mm is from memory, NOT confirmed. AU: $769 Scorptec, $799 JW."
+    "notes": "Optional upgrade: 16 GB is fine for Overwatch, 32 GB helps multitasking (Discord, browser, streaming). Matches a white build, but you'd have to sell or reuse the 2×8GB kit you already have (or add it later and run all four slots at lower speed). SPEC CHECK (2026-12-14): Checked https://www.corsair.com/au/en/explorer/diy-builder/memory/ddr5-memory-module-dimensions/ (CMH32GX5M2D6000Z38W (CL38): Corsair product page confirms 6000/CL38/2x16; height 44mm from Corsair's CMH (Vengeance RGB) dimensions table, not per-SKU.).",
+    "specSource": "https://www.corsair.com/au/en/explorer/diy-builder/memory/ddr5-memory-module-dimensions/"
   },
   {
     "id": "silicon-power-xpower-zenith-rgb-ddr5-6000-2x16-white",
@@ -1807,9 +1851,9 @@
       "speedMT": 6000,
       "capacityGB": 32,
       "modules": 2,
-      "heightMm": 44
+      "heightMm": 38.5
     },
-    "verified": false,
+    "verified": true,
     "query": "Silicon Power XPOWER Zenith RGB White 32GB DDR5 6000",
     "mustMatch": [
       "zenith",
@@ -1822,7 +1866,8 @@
       "64gb",
       "2x32"
     ],
-    "notes": "Optional upgrade: cheaper-brand white RGB kit; 16 GB is fine for Overwatch, 32 GB helps multitasking. SPEC CHECK (unverified): 32GB (2x16GB) DDR5-6000 CL36 white RGB from the Scorptec title (SP032GXLWU60FFDH); module height (44 mm) is an estimate, NOT confirmed. The non-RGB Zenith White is a different SKU and is excluded by requiring 'RGB'. AU: $799 Scorptec."
+    "notes": "Optional upgrade: cheaper-brand white RGB kit; 16 GB is fine for Overwatch, 32 GB helps multitasking. SPEC CHECK (2026-12-14): Checked https://www.silicon-power.com/product-detail/XPOWER_Zenith_DDR5_RGB_Gaming_UDIMM/ (SP032GXLWU60FFDH (white, 2x16GB, 6000, 36-46-46-86); family dimensions 133.4 x 38.5 x 8.8mm.).",
+    "specSource": "https://www.silicon-power.com/product-detail/XPOWER_Zenith_DDR5_RGB_Gaming_UDIMM/"
   },
   {
     "id": "kingston-fury-beast-rgb-ddr5-6000-2x16-white",
@@ -1839,7 +1884,7 @@
       "modules": 2,
       "heightMm": 42.23
     },
-    "verified": false,
+    "verified": true,
     "query": "Kingston Fury Beast RGB White DDR5 6000 32GB 2x16GB",
     "mustMatch": [
       "fury",
@@ -1854,7 +1899,8 @@
       "128gb",
       "kf560c30"
     ],
-    "notes": "Optional upgrade: same family as the kit you already bought, in white, 2×16GB. 16 GB is fine for Overwatch, 32 GB helps multitasking. Turn on XMP in the BIOS. SPEC CHECK (unverified; Kingston blocks bots): 32GB (2x16GB) DDR5-6000 CL36 white (KF560C36BWE2AK2-32) from AU titles; 42.23 mm height only seen for the same family. AU: $979 PC Case Gear, $998 JB Hi-Fi, $999 JW."
+    "notes": "Optional upgrade: same family as the kit you already bought, in white, 2×16GB. 16 GB is fine for Overwatch, 32 GB helps multitasking. Turn on XMP in the BIOS. SPEC CHECK (2026-12-14): Checked https://www.kingston.com/datasheets/KF560C36BWE2AK2-32.pdf (KF560C36BWE2AK2-32 (CL36, 2x16GB, 42.23mm); XMP twin KF560C36BWEAK2-32 also exists.).",
+    "specSource": "https://www.kingston.com/datasheets/KF560C36BWE2AK2-32.pdf"
   },
   {
     "id": "lian-li-lancool-207-black",
@@ -2041,7 +2087,7 @@
       ],
       "includedFans": 3
     },
-    "verified": false,
+    "verified": true,
     "query": "Montech XR Black",
     "mustMatch": [
       "montech xr"
@@ -2053,7 +2099,8 @@
       "snow",
       "open box"
     ],
-    "notes": "Black version of the Montech XR (white): same specs. SPEC CHECK (unverified): copied from the white version."
+    "notes": "Black version of the Montech XR (white): same specs. SPEC CHECK (2026-12-14): Checked https://montechpc.com/xr (Maker page covers both colours; all fields match.).",
+    "specSource": "https://montechpc.com/xr"
   },
   {
     "id": "corsair-3500x-black",
@@ -2076,14 +2123,14 @@
         "mATX",
         "ITX"
       ],
-      "maxGpuMm": 410,
+      "maxGpuMm": 425,
       "maxCoolerMm": 170,
       "psuFormFactors": [
         "ATX"
       ],
       "includedFans": 0
     },
-    "verified": false,
+    "verified": true,
     "query": "Corsair 3500X Black",
     "mustMatch": [
       "3500x"
@@ -2098,7 +2145,8 @@
       "snow",
       "open box"
     ],
-    "notes": "Black version of the Corsair 3500X (white): same specs. SPEC CHECK (unverified): copied from the white version."
+    "notes": "Black version of the Corsair 3500X (white): same specs. SPEC CHECK (2026-12-14): Checked https://www.corsair.com/us/en/p/pc-cases/cc-9011276-ww/3500x-mid-tower-pc-case-black-cc-9011276-ww (Same as white; GPU 425 not 410.).",
+    "specSource": "https://www.corsair.com/us/en/p/pc-cases/cc-9011276-ww/3500x-mid-tower-pc-case-black-cc-9011276-ww"
   },
   {
     "id": "fractal-pop-2-air-tg-rgb-black",
@@ -2111,9 +2159,9 @@
     "quality": 4,
     "specs": {
       "dimensionsMm": {
-        "h": 437,
+        "h": 462,
         "w": 215,
-        "d": 467
+        "d": 481
       },
       "glass": "side",
       "boards": [
@@ -2121,14 +2169,14 @@
         "mATX",
         "ITX"
       ],
-      "maxGpuMm": 407,
+      "maxGpuMm": 416,
       "maxCoolerMm": 170,
       "psuFormFactors": [
         "ATX"
       ],
-      "includedFans": 4
+      "includedFans": 3
     },
-    "verified": false,
+    "verified": true,
     "query": "Fractal Design Pop 2 Air TG RGB Black",
     "mustMatch": [
       "pop 2 air"
@@ -2141,7 +2189,8 @@
       "snow",
       "open box"
     ],
-    "notes": "Black version of the Fractal Design Pop 2 Air TG RGB (white): same specs. SPEC CHECK (unverified): copied from the white version."
+    "notes": "Black version of the Fractal Design Pop 2 Air TG RGB (white): same specs. SPEC CHECK (2026-12-14): Checked https://www.fractal-design.com/products/cases/pop/pop-2-air/black-tg-rgb/ (Same as white: 481x215x462, GPU 416, 3 fans.).",
+    "specSource": "https://www.fractal-design.com/products/cases/pop/pop-2-air/black-tg-rgb/"
   },
   {
     "id": "montech-air-100-argb-black",
@@ -2164,13 +2213,13 @@
         "ITX"
       ],
       "maxGpuMm": 330,
-      "maxCoolerMm": 160,
+      "maxCoolerMm": 161,
       "psuFormFactors": [
         "ATX"
       ],
       "includedFans": 4
     },
-    "verified": false,
+    "verified": true,
     "query": "Montech Air 100 ARGB Black",
     "mustMatch": [
       "air 100",
@@ -2183,7 +2232,8 @@
       "snow",
       "open box"
     ],
-    "notes": "Black version of the Montech AIR 100 ARGB (white, mATX): same specs. SPEC CHECK (unverified): copied from the white version."
+    "notes": "Black version of the Montech AIR 100 ARGB (white, mATX): same specs. SPEC CHECK (2026-12-14): Checked https://www.montechpc.com/air-100-ARGB (Same as white; cooler 161.).",
+    "specSource": "https://www.montechpc.com/air-100-ARGB"
   },
   {
     "id": "thermalright-pa120-se-argb-black",
@@ -2219,7 +2269,8 @@
       "snow",
       "open box"
     ],
-    "notes": "Black version of the Thermalright Peerless Assassin 120 SE ARGB (white): same specs. SPEC CHECK (unverified): copied from the white version."
+    "notes": "Black version of the Thermalright Peerless Assassin 120 SE ARGB (white): same specs. SPEC CHECK (2026-12-14): Partly checked; still unconfirmed: ramClearanceMm, ratedW, colour of page not stated (Non-V2 page: 155 mm, sockets confirmed; page text does not state colour; RAM/TDP unpublished.).",
+    "specSource": "https://www.thermalright.com/product/peerless-assassin-120-se-argb/"
   },
   {
     "id": "deepcool-ak400-g2-black",
@@ -2253,7 +2304,8 @@
       "wood",
       "gjd"
     ],
-    "notes": "Black version of the DeepCool AK400 G2 (white): same specs. SPEC CHECK (unverified): copied from the white version."
+    "notes": "Black version of the DeepCool AK400 G2 (white): same specs. SPEC CHECK (2026-12-14): Partly checked; still unconfirmed: ratedW, black-specific page not found (Only wood-grain WH/generic G2 pages found; 156 mm and sockets same; TDP unpublished.).",
+    "specSource": "https://www.deepcool.com/products/Cooling/cpuaircoolers/AK400-G2-Wood-Grain-Top-Cover-CPU-Cooler/2025/21908.shtml"
   },
   {
     "id": "arctic-freezer-36-argb-black",
@@ -2288,7 +2340,8 @@
       "36-s",
       "36s"
     ],
-    "notes": "Black version of the ARCTIC Freezer 36 A-RGB (white): same specs. SPEC CHECK (unverified): copied from the white version."
+    "notes": "Black version of the ARCTIC Freezer 36 A-RGB (white): same specs. SPEC CHECK (2026-12-14): Partly checked; still unconfirmed: fanMm (spec sheet says 2x P12 PWM PST A-RGB; 120 mm not printed in readable text) (Same sheet covers black (ACFRE00124A).).",
+    "specSource": "https://www.arctic.de/media/a5/fe/97/1709195124/Spec_Sheet_Freezer_36_A-RGB_EN.pdf"
   },
   {
     "id": "arctic-liquid-freezer-iii-pro-240-black",
@@ -2326,7 +2379,8 @@
       "snow",
       "open box"
     ],
-    "notes": "Black version of the ARCTIC Liquid Freezer III Pro 240 A-RGB (white AIO): same specs. SPEC CHECK (unverified): copied from the white version."
+    "notes": "Black version of the ARCTIC Liquid Freezer III Pro 240 A-RGB (white AIO): same specs. SPEC CHECK (2026-12-14): Partly checked; still unconfirmed: heightMm (spec sheet gives drawing dims 91/68.5/66 mm without readable labels; pump-block height not confirmed), fanMm (spec sheet says P12 Pro, size not printed in readable text) (Same sheet covers black (ACFRE00182A).).",
+    "specSource": "https://www.arctic.de/media/8d/19/d2/1744191002/Spec_Sheet_Liquid_Freezer_III_Pro_240_A-RGB_EN.pdf"
   },
   {
     "id": "thermalright-aqua-elite-360-v3-black",
@@ -2339,7 +2393,7 @@
     "specs": {
       "fans": 3,
       "fanMm": 120,
-      "heightMm": 58,
+      "heightMm": 53,
       "sockets": [
         "LGA1700",
         "LGA1851",
@@ -2361,7 +2415,8 @@
       "snow",
       "open box"
     ],
-    "notes": "Black version of the Thermalright Aqua Elite 360 ARGB V3 (white AIO): same specs. SPEC CHECK (unverified): copied from the white version."
+    "notes": "Black version of the Thermalright Aqua Elite 360 ARGB V3 (white AIO): same specs. SPEC CHECK (2026-12-14): Partly checked; still unconfirmed: fans (count not stated), colour of page not stated (Pump 62x62x53 mm; page does not state colour.).",
+    "specSource": "https://www.thermalright.com/product/aqua-elite-360-v3/"
   },
   {
     "id": "corsair-cx750-black",
@@ -2379,7 +2434,7 @@
       "pcie8pinCount": 3,
       "efficiency": "Cybenetics Gold"
     },
-    "verified": false,
+    "verified": true,
     "query": "Corsair CX750 ATX 3.1",
     "mustMatch": [
       "cx750"
@@ -2390,7 +2445,8 @@
       "snow",
       "open box"
     ],
-    "notes": "Black version of the Corsair CX750 (ATX 3.1, white): same specs. SPEC CHECK (unverified): copied from the white version."
+    "notes": "Black version of the Corsair CX750 (ATX 3.1, white): same specs. SPEC CHECK (2026-12-14): Checked https://www.corsair.com/us/en/p/psu/cp-9020326-na/cx750-atx-31-low-noise-power-supply-cp-9020326-na (Corsair black SKU page: ATX 3.1, ATX, Cybenetics Gold, 12V-2x6 cable, 2+1 6+2 connectors = 3.).",
+    "specSource": "https://www.corsair.com/us/en/p/psu/cp-9020326-na/cx750-atx-31-low-noise-power-supply-cp-9020326-na"
   },
   {
     "id": "phanteks-amp-gh-750-black",
@@ -2408,7 +2464,7 @@
       "pcie8pinCount": 3,
       "efficiency": "80+ Gold"
     },
-    "verified": false,
+    "verified": true,
     "query": "Phanteks AMP GH 750W Black",
     "mustMatch": [
       "amp gh",
@@ -2420,7 +2476,8 @@
       "snow",
       "open box"
     ],
-    "notes": "Black version of the Phanteks AMP GH 750W (ATX 3.1, white): same specs. SPEC CHECK (unverified): copied from the white version."
+    "notes": "Black version of the Phanteks AMP GH 750W (ATX 3.1, white): same specs. SPEC CHECK (2026-12-14): Checked https://phanteks.com/product/amd-gh-black-750/ (Phanteks black page: ATX 3.1, 80 Plus Gold, 12V-2x6 x1, 3x 6+2 PCIe cables; ATX from dims.).",
+    "specSource": "https://phanteks.com/product/amd-gh-black-750/"
   },
   {
     "id": "msi-mag-a850gl-black",
@@ -2435,10 +2492,10 @@
       "formFactor": "ATX",
       "atx3": true,
       "has12v2x6": true,
-      "pcie8pinCount": 3,
+      "pcie8pinCount": 4,
       "efficiency": "80+ Gold"
     },
-    "verified": false,
+    "verified": true,
     "query": "MSI MAG A850GL PCIE5",
     "mustMatch": [
       "a850gl"
@@ -2450,7 +2507,8 @@
       "snow",
       "open box"
     ],
-    "notes": "Black version of the MSI MAG A850GL (ATX 3.1, white): same specs. SPEC CHECK (unverified): copied from the white version."
+    "notes": "Black version of the MSI MAG A850GL (ATX 3.1, white): same specs. SPEC CHECK (2026-12-14): Checked https://storage-asset.msi.com/datasheet/power-supply/global/MAG-A850GL-PCIE5.pdf (MSI datasheet: 850 W, 80 PLUS Gold, ATX 3.1 ready, 16-pin x1 (600 W), 6+2 x4 (not 3).).",
+    "specSource": "https://storage-asset.msi.com/datasheet/power-supply/global/MAG-A850GL-PCIE5.pdf"
   },
   {
     "id": "deepcool-pq850g-bk",
@@ -2479,7 +2537,8 @@
       "snow",
       "open box"
     ],
-    "notes": "Black version of the DeepCool PQ850G WH (ATX 3.1, white): same specs. SPEC CHECK (unverified): copied from the white version."
+    "notes": "Black version of the DeepCool PQ850G WH (ATX 3.1, white): same specs. SPEC CHECK (2026-12-14): Partly checked; still unconfirmed: efficiency (Same as WH: manual confirms ATX 3.1, 850 W, 12V-2x6, 3x 6+2; 80 PLUS Gold not on maker page.).",
+    "specSource": "https://www.deepcool.com/download/pdf/PQ_G.pdf"
   },
   {
     "id": "kingston-fury-beast-rgb-ddr5-6000-2x16-black",
@@ -2496,7 +2555,7 @@
       "modules": 2,
       "heightMm": 42.23
     },
-    "verified": false,
+    "verified": true,
     "query": "Kingston Fury Beast RGB DDR5 6000 32GB 2x16GB Black",
     "mustMatch": [
       "fury",
@@ -2514,7 +2573,8 @@
       "snow",
       "open box"
     ],
-    "notes": "Black version of the Kingston FURY Beast RGB DDR5-6000 32GB (2×16GB, white): same specs. SPEC CHECK (unverified): copied from the white version."
+    "notes": "Black version of the Kingston FURY Beast RGB DDR5-6000 32GB (2×16GB, white): same specs. SPEC CHECK (2026-12-14): Checked https://www.kingston.com/datasheets/KF560C36BBEAK2-32.pdf (KF560C36BBEAK2-32 (CL36, 2x16GB, 42.23mm).).",
+    "specSource": "https://www.kingston.com/datasheets/KF560C36BBEAK2-32.pdf"
   },
   {
     "id": "silicon-power-xpower-zenith-rgb-ddr5-6000-2x16-black",
@@ -2529,9 +2589,9 @@
       "speedMT": 6000,
       "capacityGB": 32,
       "modules": 2,
-      "heightMm": 44
+      "heightMm": 38.5
     },
-    "verified": false,
+    "verified": true,
     "query": "Silicon Power XPOWER Zenith RGB 32GB DDR5 6000",
     "mustMatch": [
       "zenith",
@@ -2547,7 +2607,8 @@
       "snow",
       "open box"
     ],
-    "notes": "Black version of the Silicon Power XPOWER Zenith RGB DDR5-6000 32GB (2×16GB, white): same specs. SPEC CHECK (unverified): copied from the white version."
+    "notes": "Black version of the Silicon Power XPOWER Zenith RGB DDR5-6000 32GB (2×16GB, white): same specs. SPEC CHECK (2026-12-14): Checked https://www.silicon-power.com/product-detail/XPOWER_Zenith_DDR5_RGB_Gaming_UDIMM/ (SP032GXLWU60FFDF (black, 2x16GB, 6000, 36-46-46-86); family dimensions 133.4 x 38.5 x 8.8mm.).",
+    "specSource": "https://www.silicon-power.com/product-detail/XPOWER_Zenith_DDR5_RGB_Gaming_UDIMM/"
   },
   {
     "id": "intel-i5-12400f",
@@ -2584,10 +2645,11 @@
       "tray",
       "combo"
     ],
-    "notes": "Older and cheaper. No built-in graphics. SPEC CHECK (unverified): from Intel's published specs, not yet read on the ARK page.",
+    "notes": "Older and cheaper. No built-in graphics. SPEC CHECK (2026-12-14): Partly checked; still unconfirmed: read only via search snippets or inferred (ARK read via search extract (65/117 W, DDR4/DDR5, LGA1700); RM1 cooler in box per Intel list; F = no iGPU per chart.).",
     "refs": {
       "blender": "Intel Core i5-12400F"
-    }
+    },
+    "specSource": "https://ark.intel.com/content/www/us/en/ark/products/134587/intel-core-i5-12400f-processor-18m-cache-up-to-4-40-ghz.html"
   },
   {
     "id": "intel-i5-13400f",
@@ -2624,11 +2686,12 @@
       "tray",
       "combo"
     ],
-    "notes": "No built-in graphics. SPEC CHECK (unverified): from Intel's published specs, not yet read on the ARK page.",
+    "notes": "No built-in graphics. SPEC CHECK (2026-12-14): Partly checked; still unconfirmed: read only via search snippets or inferred (ARK read via search extract (65/148 W, DDR4/DDR5); RM1 in box per Intel list; no iGPU per chart.).",
     "refs": {
       "blender": "13th Gen Intel Core i5-13400F",
       "prev": "Intel Core i5-12400F"
-    }
+    },
+    "specSource": "https://ark.intel.com/content/www/us/en/ark/products/230501/intel-core-i5-13400f-processor-20m-cache-up-to-4-60-ghz.html"
   },
   {
     "id": "intel-i5-14400",
@@ -2650,7 +2713,7 @@
       "boxCooler": true,
       "generation": 14
     },
-    "verified": false,
+    "verified": true,
     "query": "i5-14400",
     "mustMatch": [
       "14400"
@@ -2666,11 +2729,12 @@
       "tray",
       "combo"
     ],
-    "notes": "Has built-in graphics (useful if a graphics card ever fails). SPEC CHECK (unverified): from Intel's published specs, not yet read on the ARK page.",
+    "notes": "Has built-in graphics (useful if a graphics card ever fails). SPEC CHECK (2026-12-14): Checked https://www.intel.com/content/www/us/en/products/sku/236788/intel-core-i5-processor-14400-20m-cache-up-to-4-70-ghz/specifications.html (All fields match ARK (UHD 730, 65/148 W, DDR4/DDR5); RM1 in box per Intel list.).",
     "refs": {
       "blender": "Intel Core i5-14400",
       "prev": "13th Gen Intel Core i5-13400"
-    }
+    },
+    "specSource": "https://www.intel.com/content/www/us/en/products/sku/236788/intel-core-i5-processor-14400-20m-cache-up-to-4-70-ghz/specifications.html"
   },
   {
     "id": "intel-i5-14600kf",
@@ -2707,12 +2771,13 @@
       "tray",
       "combo"
     ],
-    "notes": "No cooler in the box and no built-in graphics. Unlocked for overclocking. SPEC CHECK (unverified): from Intel's published specs, not yet read on the ARK page.",
+    "notes": "No cooler in the box and no built-in graphics. Unlocked for overclocking. SPEC CHECK (2026-12-14): Partly checked; still unconfirmed: read only via search snippets or inferred (ARK read via search extract (125/181 W, DDR4/DDR5); not on Intel RM1-in-box list so no cooler; no iGPU per chart.).",
     "refs": {
       "blender": "Intel Core i5-14600KF",
       "prev": "13th Gen Intel Core i5-13600KF",
       "rival": "AMD Ryzen 5 7600X 6-Core Processor"
-    }
+    },
+    "specSource": "https://ark.intel.com/content/www/us/en/ark/products/236778.html"
   },
   {
     "id": "intel-i7-14700f",
@@ -2749,12 +2814,13 @@
       "tray",
       "combo"
     ],
-    "notes": "No built-in graphics. The boxed cooler is too small for its full power: budget for a tower cooler. SPEC CHECK (unverified): from Intel's published specs, not yet read on the ARK page.",
+    "notes": "No built-in graphics. The boxed cooler is too small for its full power: budget for a tower cooler. SPEC CHECK (2026-12-14): Partly checked; still unconfirmed: read only via search snippets or inferred (ARK read via search extract (65/219 W, DDR4/DDR5); RM1 in box per Intel list; no iGPU per chart.).",
     "refs": {
       "blender": "Intel Core i7-14700F",
       "prev": "13th Gen Intel Core i7-13700F",
       "rival": "AMD Ryzen 7 7700 8-Core Processor"
-    }
+    },
+    "specSource": "https://ark.intel.com/content/www/us/en/ark/products/236854/intel-core-i7-processor-14700f-33m-cache-up-to-5-40-ghz.html"
   },
   {
     "id": "kingston-fury-beast-ddr5-6000-2x16",
@@ -2772,7 +2838,7 @@
       "heightMm": 34.9,
       "cl": 36
     },
-    "verified": false,
+    "verified": true,
     "query": "Kingston Fury Beast DDR5 6000 32GB 2x16GB",
     "mustMatch": [
       "fury",
@@ -2791,7 +2857,8 @@
       "ddr4",
       "open box"
     ],
-    "notes": "SPEC CHECK (unverified): CL36 from the part code KF560C36BBE2K2-32; height 34.9 mm from memory, not confirmed. Turn on XMP/EXPO in the BIOS."
+    "notes": " SPEC CHECK (2026-12-14): Checked https://www.kingston.com/datasheets/KF560C36BBE2K2-32.pdf (KF560C36BBE2K2-32: CL36, 2x16GB DDR5-6000, height 34.9mm confirmed.).",
+    "specSource": "https://www.kingston.com/datasheets/KF560C36BBE2K2-32.pdf"
   },
   {
     "id": "teamgroup-tforce-delta-rgb-ddr5-6000-2x16",
@@ -2809,7 +2876,7 @@
       "heightMm": 46.1,
       "cl": 38
     },
-    "verified": false,
+    "verified": true,
     "query": "Team T-Force Delta RGB DDR5 6000 32GB",
     "mustMatch": [
       "delta",
@@ -2827,6 +2894,7 @@
       "ddr4",
       "open box"
     ],
-    "notes": "SPEC CHECK (unverified): CL38 from the part code FF3D532G6000HC38JDC01; height 46.1 mm from memory, not confirmed. Turn on XMP/EXPO in the BIOS."
+    "notes": " SPEC CHECK (2026-12-14): Checked https://www.teamgroupinc.com/en/product-detail/memory/T-FORCE/delta-rgb-ddr5-black/delta-rgb-ddr5-black-FF3D532G6000HC38JDC01/ (FF3D532G6000HC38JDC01: CL38, 2x16GB DDR5-6000, 46.1mm height confirmed.).",
+    "specSource": "https://www.teamgroupinc.com/en/product-detail/memory/T-FORCE/delta-rgb-ddr5-black/delta-rgb-ddr5-black-FF3D532G6000HC38JDC01/"
   }
 ]

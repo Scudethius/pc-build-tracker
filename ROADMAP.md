@@ -18,6 +18,7 @@ prints the data ones (set `DATA_DIR` to a checkout of the `data` branch for pric
 ## Milestones
 
 ### M1 · Data you can trust (target: 2026-12-21)
+- **Progress 2026-12-14:** verified 18% → 54% (30 parts, 28 wrong values fixed) from one parallel agent pass. Left: makers that block fetching, via the in-app browser.
 - Verified ≥ 80%, and **every spec a compatibility rule reads** (socket, sizes, connectors, watts) verified for parts that show as "Fits".
 - Live price ≥ 90% of parts; parts with no AU listing for 14 days are dropped from the catalogue.
 - RAM CAS latency 100%.

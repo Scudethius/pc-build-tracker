@@ -39,7 +39,7 @@ describe('compatibility', () => {
     expect(['ok', 'info']).toContain(worst(checkBuild(good)));
   });
   it('unverified specs never show as ok', () => {
-    const sel = { ...good, motherboard: get('msi-b760m-gaming-plus-wifi') };
+    const sel = { ...good, motherboard: { ...get('msi-b760m-gaming-plus-wifi'), verified: false } };
     expect(rule(sel, 'socket')[0].level).toBe('unverified');
   });
   it('fails a DDR4 board with DDR5 RAM', () => {
@@ -137,12 +137,14 @@ describe('best value, tiers, swaps and presets', () => {
 
   it('prefers a board with BIOS Flashback for a 14th-gen CPU when prices are close', () => {
     const pr = P({ 'msi-pro-b760m-a-wifi': 179, 'msi-b760m-gaming-plus-wifi': 189 });
-    const c = candidatesFor('motherboard', sel, catalog, pr, retailers, now);
+    // explicit flashback values so the test does not depend on catalogue specs
+    const cat = catalog.map(p => p.id === 'msi-b760m-gaming-plus-wifi' ? { ...p, specs: { ...p.specs, biosFlashback: true } } : p.id === 'msi-pro-b760m-a-wifi' ? { ...p, specs: { ...p.specs, biosFlashback: false } } : p) as AnyPart[];
+    const c = candidatesFor('motherboard', sel, cat, pr, retailers, now);
     expect(c[0]!.part.id).toBe('msi-b760m-gaming-plus-wifi');
     expect(c.find(x => x.part.id === 'msi-pro-b760m-a-wifi')!.why).toContain('No BIOS Flashback');
     // …but not without a 13th/14th-gen CPU in the build
     const noCpu = { ...sel }; delete noCpu.cpu;
-    expect(candidatesFor('motherboard', noCpu, catalog, pr, retailers, now)[0]!.part.id).toBe('msi-pro-b760m-a-wifi');
+    expect(candidatesFor('motherboard', noCpu, cat, pr, retailers, now)[0]!.part.id).toBe('msi-pro-b760m-a-wifi');
   });
   // Fixture parts with explicit perf/quality/verified so these tests don't depend on live catalog values.
   const gpuFx = (id: string, from: string, over: object) => ({ ...get(from), id, ...over });
