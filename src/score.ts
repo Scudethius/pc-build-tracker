@@ -122,5 +122,6 @@ export function qualityOf(part: AnyPart, price: number | null, peers: { part: An
 }
 
 /** Shop ratings for a part from the prices file. */
+/** Identical star+count pairs are one shared review pool (Umart and MSY are sister shops), counted once. */
 export const ratingsOf = (prices: PricesFile | null, id: string): ShopRating[] =>
-  Object.values(prices?.parts[id]?.ratings ?? {}).map(r => ({ stars: r.stars, count: r.count }));
+  [...new Map(Object.values(prices?.parts[id]?.ratings ?? {}).map(r => [`${r.stars}|${r.count}`, { stars: r.stars, count: r.count }])).values()];

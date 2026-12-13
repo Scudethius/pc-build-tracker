@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { checkBuild, worst, type Selection } from '../src/compat';
 import { rankOffers, bestOffer } from '../src/pricing';
 import { candidatesFor, betterDeals, selectionFrom, byQuality, swapDelta, estimateFps, perfLabel, valueFrontier, meaningfulAlternatives, type Alternative, type Candidate } from '../src/recommend';
-import { qualityOf, shopStars } from '../src/score';
+import { qualityOf, ratingsOf, shopStars } from '../src/score';
 import type { AnyPart, BuildState, PricesFile, Retailer } from '../src/types';
 
 const catalog: AnyPart[] = JSON.parse(readFileSync('data/catalog.json', 'utf8'));
@@ -274,6 +274,8 @@ describe('quality score', () => {
   it('shrinks a few 5-star shop ratings toward the average', () => {
     expect(shopStars([{ stars: 5, count: 4 }])!.value).toBeLessThan(shopStars([{ stars: 4.8, count: 400 }])!.value);
     expect(shopStars([])).toBeNull();
+    const pr = { parts: { x: { ratings: { umart: { stars: 4.8, count: 8, at: '' }, msy: { stars: 4.8, count: 8, at: '' }, scorptec: { stars: 4, count: 2, at: '' } } } } } as any;
+    expect(ratingsOf(pr, 'x')).toEqual([{ stars: 4.8, count: 8 }, { stars: 4, count: 2 }]);
   });
   it('combines factors with the documented weights and ignores missing ones', () => {
     const p = gpu('a', { review: review({ experts: [{ name: 'A', url: 'https://a', score: 8 }, { name: 'B', url: 'https://b', score: 9 }], classPerf: 7, generation: 6, reliability: 8 }) });
