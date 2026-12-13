@@ -2,7 +2,7 @@
 
 A free, self-updating tracker for one PC build: what's bought, what's left, the best trusted AU price for each part, compatibility checks, and better-value suggestions.
 
-- **Hosting:** GitHub Pages (free). **Price checks:** GitHub Actions every 6 hours (free in a public repo).
+- **Hosting:** GitHub Pages (free). **Price checks:** GitHub Actions — deals every 10 min, parts you need every 30 min, full sweep every 3 h, plus "Check now" per part. Prices are published to the `data` branch.
 - **No ads, ever.** Prices only come from the trusted shops in `data/retailers.json`.
 
 ## How it works
