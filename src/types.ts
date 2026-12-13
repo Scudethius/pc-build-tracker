@@ -1,0 +1,100 @@
+// Shared data model. The scrapers, the site and the logic all use these types.
+
+export type Slot =
+  | 'cpu' | 'ram' | 'motherboard' | 'gpu' | 'psu'
+  | 'case' | 'cooler' | 'ssd' | 'os';
+
+export const SLOTS: Slot[] = ['cpu', 'ram', 'motherboard', 'gpu', 'psu', 'case', 'cooler', 'ssd', 'os'];
+
+export type FormFactor = 'ATX' | 'mATX' | 'ITX';
+export type MemType = 'DDR4' | 'DDR5';
+export type PowerConnector = '8pin' | '12v-2x6';
+
+export interface CpuSpecs { socket: string; memTypes: MemType[]; basePowerW: number; maxPowerW: number; hasIgpu: boolean; boxCooler: boolean; generation: number }
+export interface RamSpecs { type: MemType; speedMT: number; capacityGB: number; modules: number; heightMm: number }
+export interface BoardSpecs { socket: string; chipset: string; formFactor: FormFactor; memType: MemType; memSlots: number; m2Slots: number; wifi: boolean; biosFlashback: boolean }
+export interface GpuSpecs { lengthMm: number; slotWidth: number; boardPowerW: number; recommendedPsuW: number; connectors: { type: PowerConnector; count: number }; vramGB: number }
+export interface PsuSpecs { watts: number; formFactor: 'ATX' | 'SFX'; atx3: boolean; has12v2x6: boolean; pcie8pinCount: number; efficiency: string; tier?: string }
+export interface CaseSpecs { boards: FormFactor[]; maxGpuMm: number; maxCoolerMm: number; psuFormFactors: ('ATX' | 'SFX')[]; includedFans: number }
+export interface CoolerSpecs { heightMm: number; sockets: string[]; ramClearanceMm?: number; ratedW?: number }
+export interface SsdSpecs { pcieGen: number; formFactor: 'M.2 2280'; capacityGB: number; nand: 'TLC' | 'QLC'; dram: boolean }
+export interface OsSpecs { edition: string; retailOnly: true }
+
+export interface SpecsBySlot {
+  cpu: CpuSpecs; ram: RamSpecs; motherboard: BoardSpecs; gpu: GpuSpecs; psu: PsuSpecs;
+  case: CaseSpecs; cooler: CoolerSpecs; ssd: SsdSpecs; os: OsSpecs;
+}
+
+export interface Part<S extends Slot = Slot> {
+  id: string;
+  slot: S;
+  name: string;
+  brand: string;
+  colour: 'white' | 'black' | 'silver' | 'other';
+  rgb: boolean;
+  glass?: boolean;
+  /** Relative performance (GPU: 1440p raster, RTX 5060 Ti 16GB = 100). Only where meaningful. */
+  perf?: number;
+  /** Curated quality score 1–5 (build quality, reviews, warranty). */
+  quality: number;
+  specs: SpecsBySlot[S];
+  /** true only once every spec field was checked against the manufacturer page in specSource. */
+  verified: boolean;
+  specSource?: string;
+  /** Search text used by StaticICE / shop scrapers. */
+  query: string;
+  /** Words that MUST appear in a listing title to count as this exact part (avoids wrong variants). */
+  mustMatch: string[];
+  /** Words that must NOT appear (e.g. "D4" for DDR5 boards, "8GB" for 16GB cards). */
+  mustNotMatch?: string[];
+  danawaQuery?: string;
+  notes?: string;
+}
+
+export type AnyPart = { [S in Slot]: Part<S> }[Slot];
+
+// ---------- build state (data/build.json) ----------
+export type SlotStatus = 'bought' | 'planned' | 'needed' | 'skip';
+export interface SlotState { status: SlotStatus; partId: string | null; paidAUD?: number; boughtFrom?: string; boughtOn?: string; note?: string }
+export interface BuildState {
+  name: string;
+  budgetAUD: number | null;
+  slots: Record<Slot, SlotState>;
+  /** Alert when the best total price drops to or below this. */
+  targets: Record<string, number>;
+}
+
+// ---------- prices (data/prices/latest.json) ----------
+export interface Offer {
+  retailer: string;          // id from data/retailers.json
+  url: string;
+  priceAUD: number;          // item price
+  shippingAUD: number | null; // null = unknown
+  inStock: boolean | null;   // null = unknown
+  source: 'staticice' | 'shop' | 'manual';
+  seenAt: string;            // ISO time
+  title?: string;
+}
+export interface KoreaPrice { priceKRW: number; priceAUD: number; url: string; seenAt: string; title?: string }
+export interface Deal { title: string; url: string; postedAt: string; partIds: string[]; retailer?: string }
+export interface SourceStatus { ok: boolean; at: string; error?: string; count?: number }
+export interface PricesFile {
+  updatedAt: string;
+  sources: Record<string, SourceStatus>;
+  fx: { KRW_AUD: number; at: string } | null;
+  parts: Record<string, { offers: Offer[]; korea: KoreaPrice | null }>;
+  deals: Deal[];
+}
+export type HistoryFile = Record<string, { date: string; bestAUD: number; retailer: string }[]>;
+
+export interface Retailer {
+  id: string;
+  name: string;
+  homepage: string;
+  domains: string[];
+  staticIceNames: string[];
+  pickupBrisbane: boolean;
+  priceBeat: string | null;
+  shippingNote: string;
+  trust: string;
+}

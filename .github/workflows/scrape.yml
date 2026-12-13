@@ -1,0 +1,61 @@
+name: scrape
+
+on:
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: scrape
+  cancel-in-progress: false
+
+jobs:
+  scrape:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - name: Scrape prices
+        run: npm run scrape
+      - name: Commit data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/prices
+          if git diff --cached --quiet; then
+            echo "No data changes"
+            exit 0
+          fi
+          git commit -m "chore(data): update prices [skip ci]"
+          if ! git push origin HEAD:main; then
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
+      - name: Price alerts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          npm run --silent alerts | tee alerts.md
+          n=$(jq length data/prices/alerts.json)
+          [ "$n" -gt 0 ] || exit 0
+          jq -c '.[]' data/prices/alerts.json | while read -r a; do
+            name=$(jq -r .name <<<"$a"); target=$(jq -r .targetAUD <<<"$a")
+            title="Price alert: ${name} at or under \$${target}"
+            if gh issue list --state all --limit 500 --json title --jq '.[].title' | grep -Fxq "$title"; then
+              echo "Issue already exists: $title"; continue
+            fi
+            body=$(jq -r '"Best total **$\(.totalAUD)** at [\(.retailerName)](\(.url)) (target $\(.targetAUD)).\n\n" + (if .pickup then "Free Brisbane pickup." elif .shippingEstimated then "Shipping unknown: total includes an estimate." else "Shipping included." end)' <<<"$a")
+            gh issue create --title "$title" --body "$body"
+          done

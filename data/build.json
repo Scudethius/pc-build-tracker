@@ -1,0 +1,16 @@
+{
+  "name": "Her first gaming PC",
+  "budgetAUD": null,
+  "slots": {
+    "cpu":         {"status":"bought","partId":"intel-i5-14400f","paidAUD":200},
+    "ram":         {"status":"bought","partId":"kingston-fury-beast-rgb-ddr5-6000-2x8","paidAUD":399},
+    "motherboard": {"status":"needed","partId":null},
+    "gpu":         {"status":"needed","partId":null},
+    "psu":         {"status":"needed","partId":null},
+    "case":        {"status":"needed","partId":null},
+    "cooler":      {"status":"needed","partId":null,"note":"Optional: the 14400F comes with a basic Intel cooler."},
+    "ssd":         {"status":"needed","partId":null},
+    "os":          {"status":"needed","partId":null}
+  },
+  "targets": {}
+}

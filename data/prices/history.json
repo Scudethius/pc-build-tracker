@@ -1,0 +1,163 @@
+{
+  "intel-i5-14400f": [
+    {
+      "date": "2026-12-13",
+      "bestAUD": 245,
+      "retailer": "msy"
+    }
+  ],
+  "kingston-fury-beast-rgb-ddr5-6000-2x8": [
+    {
+      "date": "2026-12-13",
+      "bestAUD": 444,
+      "retailer": "scorptec"
+    }
+  ],
+  "msi-b760m-gaming-plus-wifi": [
+    {
+      "date": "2026-12-13",
+      "bestAUD": 189,
+      "retailer": "msy"
+    }
+  ],
+  "msi-pro-b760m-a-wifi": [
+    {
+      "date": "2026-12-13",
+      "bestAUD": 179,
+      "retailer": "umart"
+    }
+  ],
+  "gigabyte-b760m-aorus-elite-ax": [
+    {
+      "date": "2026-12-13",
+      "bestAUD": 239,
+      "retailer": "umart"
+    }
+  ],
+  "asrock-b760m-steel-legend-wifi": [
+    {
+      "date": "2026-12-13",
+      "bestAUD": 264,
+      "retailer": "scorptec"
+    }
+  ],
+  "sapphire-pulse-rx9060xt-16g": [
+    {
+      "date": "2026-12-13",
+      "bestAUD": 894,
+      "retailer": "scorptec"
+    }
+  ],
+  "sapphire-pure-rx9060xt-16g": [
+    {
+      "date": "2026-12-13",
+      "bestAUD": 789,
+      "retailer": "umart"
+    }
+  ],
+  "gigabyte-rtx5060ti-16g-windforce": [
+    {
+      "date": "2026-12-13",
+      "bestAUD": 1299,
+      "retailer": "umart"
+    }
+  ],
+  "gigabyte-rtx5060ti-16g-aero": [
+    {
+      "date": "2026-12-13",
+      "bestAUD": 1339,
+      "retailer": "msy"
+    }
+  ],
+  "corsair-rm750e": [
+    {
+      "date": "2026-12-13",
+      "bestAUD": 139,
+      "retailer": "umart"
+    }
+  ],
+  "msi-mag-a750gl-pcie5": [
+    {
+      "date": "2026-12-13",
+      "bestAUD": 119,
+      "retailer": "umart"
+    }
+  ],
+  "lian-li-lancool-207-white": [
+    {
+      "date": "2026-12-13",
+      "bestAUD": 135,
+      "retailer": "computeralliance"
+    }
+  ],
+  "montech-xr-white": [
+    {
+      "date": "2026-12-13",
+      "bestAUD": 94,
+      "retailer": "scorptec"
+    }
+  ],
+  "nzxt-h5-flow-rgb-2024-white": [
+    {
+      "date": "2026-12-13",
+      "bestAUD": 79,
+      "retailer": "computeralliance"
+    }
+  ],
+  "hyte-y40-white": [
+    {
+      "date": "2026-12-13",
+      "bestAUD": 164,
+      "retailer": "scorptec"
+    }
+  ],
+  "thermalright-pa120-se-argb-white": [
+    {
+      "date": "2026-12-13",
+      "bestAUD": 74,
+      "retailer": "pccasegear"
+    }
+  ],
+  "deepcool-ak400-g2-white": [
+    {
+      "date": "2026-12-13",
+      "bestAUD": 64,
+      "retailer": "scorptec"
+    }
+  ],
+  "samsung-990-evo-plus-1tb": [
+    {
+      "date": "2026-12-13",
+      "bestAUD": 349,
+      "retailer": "umart"
+    }
+  ],
+  "wd-black-sn7100-1tb": [
+    {
+      "date": "2026-12-13",
+      "bestAUD": 314,
+      "retailer": "jw"
+    }
+  ],
+  "kingston-kc3000-1tb": [
+    {
+      "date": "2026-12-13",
+      "bestAUD": 414,
+      "retailer": "scorptec"
+    }
+  ],
+  "crucial-p3-plus-1tb": [
+    {
+      "date": "2026-12-13",
+      "bestAUD": 299,
+      "retailer": "msy"
+    }
+  ],
+  "windows-11-home": [
+    {
+      "date": "2026-12-13",
+      "bestAUD": 189,
+      "retailer": "msy"
+    }
+  ]
+}

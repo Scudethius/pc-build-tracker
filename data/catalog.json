@@ -1,0 +1,685 @@
+[
+  {
+    "id": "intel-i5-14400f",
+    "slot": "cpu",
+    "name": "Intel Core i5-14400F",
+    "brand": "Intel",
+    "colour": "other",
+    "rgb": false,
+    "quality": 4,
+    "specs": {
+      "socket": "LGA1700",
+      "memTypes": [
+        "DDR4",
+        "DDR5"
+      ],
+      "basePowerW": 65,
+      "maxPowerW": 148,
+      "hasIgpu": false,
+      "boxCooler": true,
+      "generation": 14
+    },
+    "verified": false,
+    "query": "i5-14400F",
+    "mustMatch": [
+      "14400F"
+    ],
+    "danawaQuery": "i5-14400F",
+    "notes": "No built-in graphics (F model): the PC needs a graphics card to show anything. SPEC CHECK (unverified): base 65 W / max turbo 148 W confirmed via Intel ARK search result; memory support (DDR4 and DDR5) not confirmed from the ARK page text (the search snippet only showed DDR4 3200); iGPU none (F) and box cooler (Intel box cooler is included for 14400F) not read directly. AU: in stock (~$229-279 on StaticICE)."
+  },
+  {
+    "id": "kingston-fury-beast-rgb-ddr5-6000-2x8",
+    "slot": "ram",
+    "name": "Kingston FURY Beast RGB DDR5-6000 16GB (2×8GB)",
+    "brand": "Kingston",
+    "colour": "black",
+    "rgb": true,
+    "quality": 4,
+    "specs": {
+      "type": "DDR5",
+      "speedMT": 6000,
+      "capacityGB": 16,
+      "modules": 2,
+      "heightMm": 42.23
+    },
+    "verified": false,
+    "query": "Kingston Fury Beast RGB DDR5 6000 16GB 2x8GB",
+    "mustMatch": [
+      "fury",
+      "beast",
+      "rgb",
+      "6000",
+      "16gb"
+    ],
+    "mustNotMatch": [
+      "1x16",
+      "32gb",
+      "white",
+      "ddr4"
+    ],
+    "notes": "Turn on XMP/EXPO in the BIOS after building, or it runs at 4800. SPEC CHECK (unverified): 16GB 2x8GB DDR5-6000 confirmed via Kingston KF560C40BBAK2-16 listings. 42.23 mm height only seen on a different RGB kit listing (KF560C36BBEAK2-32) - not confirmed for this kit. AU shops mostly stock the CL36 SKU KF560C36BBEAK2-16 (same family, ~$429 PC Case Gear / Scorptec); other retailers list it for $476-$829, so shop around."
+  },
+  {
+    "id": "msi-b760m-gaming-plus-wifi",
+    "slot": "motherboard",
+    "name": "MSI B760M Gaming Plus WiFi (DDR5)",
+    "brand": "MSI",
+    "colour": "black",
+    "rgb": false,
+    "quality": 4,
+    "specs": {
+      "socket": "LGA1700",
+      "chipset": "B760",
+      "formFactor": "mATX",
+      "memType": "DDR5",
+      "memSlots": 4,
+      "m2Slots": 2,
+      "wifi": true,
+      "biosFlashback": true
+    },
+    "verified": false,
+    "query": "MSI B760M Gaming Plus WiFi",
+    "mustMatch": [
+      "msi",
+      "b760m",
+      "gaming plus",
+      "wifi"
+    ],
+    "mustNotMatch": [
+      "ddr4",
+      "d4",
+      "gen5"
+    ],
+    "danawaQuery": "MSI B760M 게이밍 플러스 WIFI",
+    "notes": "SPEC CHECK (unverified, read via search summaries of MSI spec/datasheet only): 4x DDR5, 2x M.2 (M.2_1 CPU PCIe4 x4, M.2_2 chipset PCIe4 x4/SATA), Flash BIOS Button listed. Form factor/chipset/wifi follow the model name, not read from spec page. mustMatch now needs 'msi' because Gigabyte sells a board with a near-identical name (B760M Gaming Plus WiFi, DDR4/DDR5)."
+  },
+  {
+    "id": "msi-pro-b760m-a-wifi",
+    "slot": "motherboard",
+    "name": "MSI PRO B760M-A WiFi (DDR5)",
+    "brand": "MSI",
+    "colour": "silver",
+    "rgb": false,
+    "quality": 4,
+    "specs": {
+      "socket": "LGA1700",
+      "chipset": "B760",
+      "formFactor": "mATX",
+      "memType": "DDR5",
+      "memSlots": 4,
+      "m2Slots": 2,
+      "wifi": true,
+      "biosFlashback": false
+    },
+    "verified": false,
+    "query": "MSI PRO B760M-A WiFi",
+    "mustMatch": [
+      "b760m-a",
+      "wifi"
+    ],
+    "mustNotMatch": [
+      "ddr4",
+      "d4"
+    ],
+    "notes": "SPEC CHECK (unverified): 4x DDR5 and 2x M.2 (CPU + chipset, PCIe 4.0 x4) seen on MSI spec summary. biosFlashback changed true->false: no 'Flash BIOS Button' could be found for this model (only M-FLASH; button appears on other MSI boards), but this is NOT confirmed from the rear-I/O/spec page - check before relying on it. AU listings titled ...WiFi D4 are the DDR4 board (excluded by 'd4')."
+  },
+  {
+    "id": "gigabyte-b760m-aorus-elite-ax",
+    "slot": "motherboard",
+    "name": "Gigabyte B760M AORUS ELITE AX (DDR5)",
+    "brand": "Gigabyte",
+    "colour": "black",
+    "rgb": true,
+    "quality": 4,
+    "specs": {
+      "socket": "LGA1700",
+      "chipset": "B760",
+      "formFactor": "mATX",
+      "memType": "DDR5",
+      "memSlots": 4,
+      "m2Slots": 2,
+      "wifi": true,
+      "biosFlashback": true
+    },
+    "verified": false,
+    "query": "Gigabyte B760M AORUS ELITE AX",
+    "mustMatch": [
+      "b760m",
+      "aorus elite ax"
+    ],
+    "mustNotMatch": [
+      "ddr4",
+      "d4",
+      "elite x"
+    ],
+    "notes": "SPEC CHECK (unverified): Q-Flash Plus listed on Gigabyte rev 1.x page; DDR5, 2x M.2 (rev 1.0 page) seen in search summaries only; 4 DIMM slots/mATX/WiFi not read directly. Gigabyte has several revisions (1.0 / 1.2-1.3) - check which one the shop ships. AU: $239 MSY/UMart."
+  },
+  {
+    "id": "asrock-b760m-steel-legend-wifi",
+    "slot": "motherboard",
+    "name": "ASRock B760M Steel Legend WiFi (DDR5)",
+    "brand": "ASRock",
+    "colour": "white",
+    "rgb": true,
+    "quality": 4,
+    "specs": {
+      "socket": "LGA1700",
+      "chipset": "B760",
+      "formFactor": "mATX",
+      "memType": "DDR5",
+      "memSlots": 4,
+      "m2Slots": 3,
+      "wifi": true,
+      "biosFlashback": false
+    },
+    "verified": false,
+    "query": "ASRock B760M Steel Legend WiFi",
+    "mustMatch": [
+      "b760m",
+      "steel legend"
+    ],
+    "mustNotMatch": [
+      "ddr4",
+      "d4"
+    ],
+    "notes": "White/silver styling: matches a white build. SPEC CHECK (unverified): 4x DDR5 and 3x M.2 confirmed by Tom's Hardware / retailer listings. biosFlashback changed true->false on weak evidence (a retailer says no flashback, reviews never mention it) - NOT confirmed from ASRock spec page. AU: only one StaticICE listing (Scorptec $249), stock looks thin."
+  },
+  {
+    "id": "sapphire-pulse-rx9060xt-16g",
+    "slot": "gpu",
+    "name": "Sapphire PULSE Radeon RX 9060 XT 16GB",
+    "brand": "Sapphire",
+    "colour": "black",
+    "rgb": false,
+    "perf": 100,
+    "quality": 4,
+    "specs": {
+      "lengthMm": 240,
+      "slotWidth": 2.3,
+      "boardPowerW": 170,
+      "recommendedPsuW": 450,
+      "connectors": {
+        "type": "8pin",
+        "count": 1
+      },
+      "vramGB": 16
+    },
+    "verified": false,
+    "query": "Sapphire Pulse RX 9060 XT 16GB",
+    "mustMatch": [
+      "9060 xt",
+      "16g",
+      "pulse"
+    ],
+    "mustNotMatch": [
+      "8gb",
+      "8g "
+    ],
+    "notes": "SPEC CHECK (unverified): 240 mm, 8-pin x1, 450 W PSU rec, 2.3-slot from Newegg/BuildCores/Digit listings; 170 W from Sapphire JP page/Newegg (AMD reference is 160 W); no official English TBP found. Some AU titles write '9060XT' with no space and would miss '9060 xt'. AU: ~$800-$899."
+  },
+  {
+    "id": "sapphire-pure-rx9060xt-16g",
+    "slot": "gpu",
+    "name": "Sapphire PURE Radeon RX 9060 XT 16GB (white)",
+    "brand": "Sapphire",
+    "colour": "white",
+    "rgb": true,
+    "perf": 101,
+    "quality": 4,
+    "specs": {
+      "lengthMm": 240,
+      "slotWidth": 2.3,
+      "boardPowerW": 180,
+      "recommendedPsuW": 450,
+      "connectors": {
+        "type": "8pin",
+        "count": 1
+      },
+      "vramGB": 16
+    },
+    "verified": false,
+    "query": "Sapphire Pure RX 9060 XT 16GB",
+    "mustMatch": [
+      "9060 xt",
+      "16g",
+      "pure"
+    ],
+    "mustNotMatch": [
+      "8gb"
+    ],
+    "notes": "SPEC CHECK (unverified): length 240 mm / 2.3 slot (BuildCores listing for the PURE OC) and 450 W PSU rec (Digit listing) replace the memory values 270 mm/2.5 slot/550 W; Sapphire's own page gave no figures. boardPowerW 180 W NOT confirmed (likely ~170 W like the Pulse). AU: ~$789-$899."
+  },
+  {
+    "id": "gigabyte-rtx5060ti-16g-windforce",
+    "slot": "gpu",
+    "name": "Gigabyte GeForce RTX 5060 Ti WINDFORCE OC 16G",
+    "brand": "Gigabyte",
+    "colour": "black",
+    "rgb": false,
+    "perf": 102,
+    "quality": 3,
+    "specs": {
+      "lengthMm": 208,
+      "slotWidth": 2,
+      "boardPowerW": 180,
+      "recommendedPsuW": 650,
+      "connectors": {
+        "type": "8pin",
+        "count": 1
+      },
+      "vramGB": 16
+    },
+    "verified": false,
+    "query": "Gigabyte RTX 5060 Ti Windforce 16G",
+    "mustMatch": [
+      "5060 ti",
+      "16g",
+      "windforce"
+    ],
+    "mustNotMatch": [
+      "8gb",
+      "8g ",
+      "windforce max"
+    ],
+    "notes": "SPEC CHECK (unverified): Gigabyte page (via search summary) lists L=208 W=120 H=40 mm, 8-pin x1, 650 W PSU rec. boardPowerW 180 W (reference) not confirmed for this OC model. AU listing is titled 'Windforce 2X OC 16G' (GV-N506TWF2OC-16GD, ~$1299); 'Windforce Max OC' is a different, larger card and is now excluded."
+  },
+  {
+    "id": "gigabyte-rtx5060ti-16g-aero",
+    "slot": "gpu",
+    "name": "Gigabyte GeForce RTX 5060 Ti AERO OC 16G (white)",
+    "brand": "Gigabyte",
+    "colour": "white",
+    "rgb": true,
+    "perf": 103,
+    "quality": 4,
+    "specs": {
+      "lengthMm": 281,
+      "slotWidth": 2,
+      "boardPowerW": 180,
+      "recommendedPsuW": 650,
+      "connectors": {
+        "type": "8pin",
+        "count": 1
+      },
+      "vramGB": 16
+    },
+    "verified": false,
+    "query": "Gigabyte RTX 5060 Ti Aero 16G",
+    "mustMatch": [
+      "5060 ti",
+      "16g",
+      "aero"
+    ],
+    "mustNotMatch": [
+      "8gb"
+    ],
+    "notes": "SPEC CHECK (unverified): Gigabyte page (via search summary) lists L=281 W=117 H=40 mm (so ~2-slot, was 2.5), 8-pin x1, 650 W PSU rec. boardPowerW 180 W not confirmed for this OC model. AU: ~$1419 PLE only found - limited stock."
+  },
+  {
+    "id": "corsair-rm750e",
+    "slot": "psu",
+    "name": "Corsair RM750e (ATX 3.1)",
+    "brand": "Corsair",
+    "colour": "black",
+    "rgb": false,
+    "quality": 5,
+    "specs": {
+      "watts": 750,
+      "formFactor": "ATX",
+      "atx3": true,
+      "has12v2x6": true,
+      "pcie8pinCount": 3,
+      "efficiency": "Cybenetics Gold",
+      "tier": "A"
+    },
+    "verified": false,
+    "query": "Corsair RM750e",
+    "mustMatch": [
+      "rm750e"
+    ],
+    "notes": "SPEC CHECK (unverified): ATX 3.1, one native 12V-2x6, 3x PCIe 8-pin (6+2) outputs per Corsair/Tom's/AnandTech summaries; cables supplied vary by SKU (AU SKU CP-9020295-AU ~$139). Efficiency is Cybenetics Gold (Corsair markets it that way), not an 80 PLUS Gold label. Tier not checked."
+  },
+  {
+    "id": "msi-mag-a750gl-pcie5",
+    "slot": "psu",
+    "name": "MSI MAG A750GL PCIE5",
+    "brand": "MSI",
+    "colour": "black",
+    "rgb": false,
+    "quality": 4,
+    "specs": {
+      "watts": 750,
+      "formFactor": "ATX",
+      "atx3": true,
+      "has12v2x6": true,
+      "pcie8pinCount": 3,
+      "efficiency": "80+ Gold",
+      "tier": "B"
+    },
+    "verified": false,
+    "query": "MSI MAG A750GL PCIE5",
+    "mustMatch": [
+      "a750gl"
+    ],
+    "mustNotMatch": [
+      "white",
+      "a750gls",
+      "pcie5 ii"
+    ],
+    "notes": "SPEC CHECK (unverified): MSI spec page summary: 750 W, 80 PLUS Gold, 1x 16-pin PCIe 5.0 + 3x PCIe 6+2 (was 2), ATX 3.1/PCIe 5.1 ready. Native 16-pin is shown on a PCI-E 5.0 (16 pin) line; '12V-2x6' wording not seen for this exact model. mustNotMatch now excludes A750GLS (4x 6+2) and the PCIE5 II revision, which are different units. AU ~$119."
+  },
+  {
+    "id": "lian-li-lancool-207-white",
+    "slot": "case",
+    "name": "Lian Li LANCOOL 207 (white)",
+    "brand": "Lian Li",
+    "colour": "white",
+    "rgb": true,
+    "glass": true,
+    "quality": 5,
+    "specs": {
+      "boards": [
+        "ATX",
+        "mATX",
+        "ITX"
+      ],
+      "maxGpuMm": 375,
+      "maxCoolerMm": 180,
+      "psuFormFactors": [
+        "ATX"
+      ],
+      "includedFans": 4
+    },
+    "verified": false,
+    "query": "Lian Li Lancool 207 White",
+    "mustMatch": [
+      "lancool 207",
+      "white"
+    ],
+    "mustNotMatch": [
+      "digital"
+    ],
+    "notes": "SPEC CHECK (unverified): Lian Li/retailers: GPU 375 mm, CPU cooler 180 mm (was 170), 4 fans (2x140 front + 2x120 bottom), ATX PSU. TechPowerUp review lists different numbers (167 mm / 410 mm) - maker figures used. AU titles are 'Lancool 207RW / A-RGB White' (~$129-159)."
+  },
+  {
+    "id": "montech-xr-white",
+    "slot": "case",
+    "name": "Montech XR (white)",
+    "brand": "Montech",
+    "colour": "white",
+    "rgb": true,
+    "glass": true,
+    "quality": 4,
+    "specs": {
+      "boards": [
+        "ATX",
+        "mATX",
+        "ITX"
+      ],
+      "maxGpuMm": 420,
+      "maxCoolerMm": 175,
+      "psuFormFactors": [
+        "ATX"
+      ],
+      "includedFans": 3
+    },
+    "verified": false,
+    "query": "Montech XR White",
+    "mustMatch": [
+      "montech",
+      "xr",
+      "white"
+    ],
+    "mustNotMatch": [
+      "wood"
+    ],
+    "notes": "SPEC CHECK (unverified): 420 mm GPU / 175 mm cooler / 3x120 ARGB fans from Alza/Newegg/PCCG listings (one listing mixes in the XR Wood); Montech page not read. There is also a newer 'XR (2026)' revision. AU ~$79 PLE/Scorptec."
+  },
+  {
+    "id": "nzxt-h5-flow-rgb-2024-white",
+    "slot": "case",
+    "name": "NZXT H5 Flow RGB (2024, white)",
+    "brand": "NZXT",
+    "colour": "white",
+    "rgb": true,
+    "glass": true,
+    "quality": 4,
+    "specs": {
+      "boards": [
+        "ATX",
+        "mATX",
+        "ITX"
+      ],
+      "maxGpuMm": 365,
+      "maxCoolerMm": 165,
+      "psuFormFactors": [
+        "ATX"
+      ],
+      "includedFans": 2
+    },
+    "verified": false,
+    "query": "NZXT H5 Flow RGB 2024 White",
+    "mustMatch": [
+      "h5 flow",
+      "rgb",
+      "white"
+    ],
+    "mustNotMatch": [
+      "h51fw"
+    ],
+    "notes": "SPEC CHECK (unverified): NZXT support page for the 2024 H5 Flow lists 410 mm GPU / 170 mm cooler, while NZXT regional product pages list 365 / 165; the more restrictive 365/165 is kept. 2 fans (F120Q). AVAILABILITY: AU StaticICE shows only the H5 Flow RGB 2024 (CC-H52FW-R1) and the older CC-H51FW-01; the non-RGB 2024 white (CC-H52FW-01) was not found, so those are now excluded."
+  },
+  {
+    "id": "hyte-y40-white",
+    "slot": "case",
+    "name": "HYTE Y40 (Snow White)",
+    "brand": "HYTE",
+    "colour": "white",
+    "rgb": false,
+    "glass": true,
+    "quality": 4,
+    "specs": {
+      "boards": [
+        "ATX",
+        "mATX",
+        "ITX"
+      ],
+      "maxGpuMm": 422,
+      "maxCoolerMm": 183,
+      "psuFormFactors": [
+        "ATX"
+      ],
+      "includedFans": 2
+    },
+    "verified": false,
+    "query": "Hyte Y40 White",
+    "mustMatch": [
+      "y40",
+      "white"
+    ],
+    "notes": "Panoramic glass, GPU shown vertically: very 'pretty', but needs extra fans for best airflow. SPEC CHECK (unverified): GPU 422 mm / cooler 183 mm (was 180) from LDLC and HYTE store listing; Snow White ships with 2 FE12 fans per HYTE press release (one retailer says 7). AU: PLE $199 (CS-HYTE-Y40-WW) and Scorptec $149."
+  },
+  {
+    "id": "thermalright-pa120-se-argb-white",
+    "slot": "cooler",
+    "name": "Thermalright Peerless Assassin 120 SE ARGB (white)",
+    "brand": "Thermalright",
+    "colour": "white",
+    "rgb": true,
+    "quality": 5,
+    "specs": {
+      "heightMm": 155,
+      "sockets": [
+        "LGA1700",
+        "LGA1851",
+        "AM4",
+        "AM5"
+      ],
+      "ramClearanceMm": 54,
+      "ratedW": 245
+    },
+    "verified": false,
+    "query": "Thermalright Peerless Assassin 120 SE ARGB White",
+    "mustMatch": [
+      "peerless assassin",
+      "120 se",
+      "white"
+    ],
+    "mustNotMatch": [
+      "mini",
+      "vision",
+      "140"
+    ],
+    "notes": "SPEC CHECK (unverified): 155 mm height and LGA1851 support confirmed by retailer listings; RAM clearance (54 mm) and 245 W rating NOT confirmed (no source found). V2/V3 revisions exist. AU ~$59 PC Case Gear. Old filter matched Mini/Vision/140 white variants - fixed."
+  },
+  {
+    "id": "deepcool-ak400-g2-white",
+    "slot": "cooler",
+    "name": "DeepCool AK400 G2 (white)",
+    "brand": "DeepCool",
+    "colour": "white",
+    "rgb": false,
+    "quality": 4,
+    "specs": {
+      "heightMm": 155,
+      "sockets": [
+        "LGA1700",
+        "AM4",
+        "AM5"
+      ],
+      "ratedW": 220
+    },
+    "verified": false,
+    "query": "Deepcool AK400 G2 White",
+    "mustMatch": [
+      "ak400",
+      "g2"
+    ],
+    "mustNotMatch": [
+      "digital",
+      "black"
+    ],
+    "notes": "SPEC CHECK (unverified): replaces the original AK400 WH, which AU shops no longer stock. Height/sockets taken from the original AK400; confirm on DeepCool page."
+  },
+  {
+    "id": "samsung-990-evo-plus-1tb",
+    "slot": "ssd",
+    "name": "Samsung 990 EVO Plus 1TB",
+    "brand": "Samsung",
+    "colour": "other",
+    "rgb": false,
+    "quality": 4,
+    "specs": {
+      "pcieGen": 4,
+      "formFactor": "M.2 2280",
+      "capacityGB": 1000,
+      "nand": "TLC",
+      "dram": false
+    },
+    "verified": false,
+    "query": "Samsung 990 EVO Plus 1TB",
+    "mustMatch": [
+      "990 evo plus",
+      "1tb"
+    ],
+    "notes": "SPEC CHECK (unverified): Samsung lists PCIe 4.0 x4 / 5.0 x2, V-NAND 3-bit TLC; DRAM-less not explicitly stated in sources found (reviews describe it as DRAM-less/HMB). AU ~$349."
+  },
+  {
+    "id": "wd-black-sn7100-1tb",
+    "slot": "ssd",
+    "name": "WD_BLACK SN7100 1TB",
+    "brand": "WD",
+    "colour": "other",
+    "rgb": false,
+    "quality": 4,
+    "specs": {
+      "pcieGen": 4,
+      "formFactor": "M.2 2280",
+      "capacityGB": 1000,
+      "nand": "TLC",
+      "dram": false
+    },
+    "verified": false,
+    "query": "WD Black SN7100 1TB",
+    "mustMatch": [
+      "sn7100",
+      "1tb"
+    ],
+    "notes": "SPEC CHECK (unverified): TLC, DRAM-less (HMB), PCIe 4.0 x4 M.2 2280 confirmed by several reviews/retailers; sandisk page not read. AU ~$299 JW; JB Hi-Fi listings look stale."
+  },
+  {
+    "id": "kingston-kc3000-1tb",
+    "slot": "ssd",
+    "name": "Kingston KC3000 1TB",
+    "brand": "Kingston",
+    "colour": "other",
+    "rgb": false,
+    "quality": 5,
+    "specs": {
+      "pcieGen": 4,
+      "formFactor": "M.2 2280",
+      "capacityGB": 1024,
+      "nand": "TLC",
+      "dram": true
+    },
+    "verified": false,
+    "query": "Kingston KC3000 1TB",
+    "mustMatch": [
+      "kc3000"
+    ],
+    "mustNotMatch": [
+      "512",
+      "2tb",
+      "2048",
+      "4tb",
+      "4096"
+    ],
+    "notes": "SPEC CHECK (unverified): 1024 GB, PCIe 4.0 x4, Phison E18, 3D TLC confirmed; onboard DRAM not stated in the sources found (KC3000 is known to carry DRAM). mustMatch '1' matched any KC3000 - replaced with exclusions for other capacities. AU ~$364-$429."
+  },
+  {
+    "id": "crucial-p3-plus-1tb",
+    "slot": "ssd",
+    "name": "Crucial P3 Plus 1TB (QLC – budget)",
+    "brand": "Crucial",
+    "colour": "other",
+    "rgb": false,
+    "quality": 2,
+    "specs": {
+      "pcieGen": 4,
+      "formFactor": "M.2 2280",
+      "capacityGB": 1000,
+      "nand": "QLC",
+      "dram": false
+    },
+    "verified": false,
+    "query": "Crucial P3 Plus 1TB",
+    "mustMatch": [
+      "p3 plus",
+      "1tb"
+    ],
+    "notes": "QLC: slows down on big copies. Fine for games, but only worth it if much cheaper. SPEC CHECK (unverified): QLC and DRAM-less per ServeTheHome review (Crucial page just says 3D NAND); Gen4 x4, 220 TBW. AU ~$299 UMart/MSY."
+  },
+  {
+    "id": "windows-11-home",
+    "slot": "os",
+    "name": "Windows 11 Home (retail licence)",
+    "brand": "Microsoft",
+    "colour": "other",
+    "rgb": false,
+    "quality": 5,
+    "specs": {
+      "edition": "Home",
+      "retailOnly": true
+    },
+    "verified": true,
+    "query": "Windows 11 Home USB",
+    "mustMatch": [
+      "windows 11 home"
+    ],
+    "mustNotMatch": [
+      "oem key",
+      "cd key"
+    ],
+    "notes": "Only buy from Microsoft or a major retailer. Cheap 'keys' on marketplaces are grey-market and can be revoked. Windows also runs unactivated (with a watermark) if you want to wait."
+  }
+]

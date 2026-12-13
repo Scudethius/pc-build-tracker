@@ -1,0 +1,910 @@
+{
+ "updatedAt": "2026-12-13T03:09:49Z",
+ "sources": {
+  "staticice": {
+   "ok": true,
+   "at": "2026-12-13T03:09:49Z",
+   "count": 80
+  },
+  "danawa": {
+   "ok": false,
+   "at": "2026-12-13T03:09:49Z",
+   "error": "timeout"
+  },
+  "ozbargain": {
+   "ok": true,
+   "at": "2026-12-13T03:09:49Z"
+  }
+ },
+ "fx": {
+  "KRW_AUD": 0.00108,
+  "at": "2026-12-13"
+ },
+ "parts": {
+  "intel-i5-14400f": {
+   "offers": [
+    {
+     "retailer": "mwave",
+     "url": "https://example.com/mwave/intel-i5-14400f",
+     "priceAUD": 203,
+     "shippingAUD": 12,
+     "inStock": true,
+     "source": "staticice",
+     "seenAt": "2026-12-13T04:09:49Z"
+    },
+    {
+     "retailer": "msy",
+     "url": "https://example.com/msy/intel-i5-14400f",
+     "priceAUD": 193,
+     "shippingAUD": null,
+     "inStock": true,
+     "source": "staticice",
+     "seenAt": "2026-12-13T03:09:49Z"
+    },
+    {
+     "retailer": "scorptec",
+     "url": "https://example.com/scorptec/intel-i5-14400f",
+     "priceAUD": 195,
+     "shippingAUD": 12,
+     "inStock": true,
+     "source": "staticice",
+     "seenAt": "2026-12-13T02:09:49Z"
+    }
+   ],
+   "korea": {
+    "priceKRW": 177324,
+    "priceAUD": 174,
+    "url": "https://example.com/danawa",
+    "seenAt": "2026-12-13T03:09:49Z"
+   }
+  },
+  "kingston-fury-beast-rgb-ddr5-6000-2x8": {
+   "offers": [
+    {
+     "retailer": "msy",
+     "url": "https://example.com/msy/kingston-fury-beast-rgb-ddr5-6000-2x8",
+     "priceAUD": 139,
+     "shippingAUD": 12,
+     "inStock": true,
+     "source": "staticice",
+     "seenAt": "2026-12-13T04:09:49Z"
+    },
+    {
+     "retailer": "mwave",
+     "url": "https://example.com/mwave/kingston-fury-beast-rgb-ddr5-6000-2x8",
+     "priceAUD": 138,
+     "shippingAUD": null,
+     "inStock": true,
+     "source": "staticice",
+     "seenAt": "2026-12-13T03:09:49Z"
+    },
+    {
+     "retailer": "pccasegear",
+     "url": "https://example.com/pccasegear/kingston-fury-beast-rgb-ddr5-6000-2x8",
+     "priceAUD": 128,
+     "shippingAUD": 12,
+     "inStock": true,
+     "source": "staticice",
+     "seenAt": "2026-12-13T02:09:49Z"
+    }
+   ],
+   "korea": null
+  },
+  "msi-b760m-gaming-plus-wifi": {
+   "offers": [
+    {
+     "retailer": "mwave",
+     "url": "https://example.com/mwave/msi-b760m-gaming-plus-wifi",
+     "priceAUD": 214,
+     "shippingAUD": 12,
+     "inStock": true,
+     "source": "staticice",
+     "seenAt": "2026-12-13T04:09:49Z"
+    },
+    {
+     "retailer": "pccasegear",
+     "url": "https://example.com/pccasegear/msi-b760m-gaming-plus-wifi",
+     "priceAUD": 194,
+     "shippingAUD": null,
+     "inStock": true,
+     "source": "staticice",
+     "seenAt": "2026-12-13T03:09:49Z"
+    },
+    {
+     "retailer": "msy",
+     "url": "https://example.com/msy/msi-b760m-gaming-plus-wifi",
+     "priceAUD": 195,
+     "shippingAUD": 12,
+     "inStock": true,
+     "source": "staticice",
+     "seenAt": "2026-12-13T02:09:49Z"
+    }
+   ],
+   "korea": {
+    "priceKRW": 187765,
+    "priceAUD": 184,
+    "url": "https://example.com/danawa",
+    "seenAt": "2026-12-13T03:09:49Z"
+   }
+  },
+  "msi-pro-b760m-a-wifi": {
+   "offers": [
+    {
+     "retailer": "computeralliance",
+     "url": "https://example.com/computeralliance/msi-pro-b760m-a-wifi",
+     "priceAUD": 256,
+     "shippingAUD": 12,
+     "inStock": true,
+     "source": "staticice",
+     "seenAt": "2026-12-13T04:09:49Z"
+    },
+    {
+     "retailer": "umart",
+     "url": "https://example.com/umart/msi-pro-b760m-a-wifi",
+     "priceAUD": 247,
+     "shippingAUD": null,
+     "inStock": true,
+     "source": "staticice",
+     "seenAt": "2026-12-13T03:09:49Z"
+    },
+    {
+     "retailer": "scorptec",
+     "url": "https://example.com/scorptec/msi-pro-b760m-a-wifi",
+     "priceAUD": 231,
+     "shippingAUD": 12,
+     "inStock": true,
+     "source": "staticice",
+     "seenAt": "2026-12-13T02:09:49Z"
+    }
+   ],
+   "korea": null
+  },
+  "gigabyte-b760m-aorus-elite-ax": {
+   "offers": [
+    {
+     "retailer": "pccasegear",
+     "url": "https://example.com/pccasegear/gigabyte-b760m-aorus-elite-ax",
+     "priceAUD": 247,
+     "shippingAUD": 12,
+     "inStock": true,
+     "source": "staticice",
+     "seenAt": "2026-12-13T04:09:49Z"
+    },
+    {
+     "retailer": "umart",
+     "url": "https://example.com/umart/gigabyte-b760m-aorus-elite-ax",
+     "priceAUD": 235,
+     "shippingAUD": null,
+     "inStock": true,
+     "source": "staticice",
+     "seenAt": "2026-12-13T03:09:49Z"
+    },
+    {
+     "retailer": "scorptec",
+     "url": "https://example.com/scorptec/gigabyte-b760m-aorus-elite-ax",
+     "priceAUD": 227,
+     "shippingAUD": 12,
+     "inStock": true,
+     "source": "staticice",
+     "seenAt": "2026-12-13T02:09:49Z"
+    }
+   ],
+   "korea": null
+  },
+  "asrock-b760m-steel-legend-wifi": {
+   "offers": [
+    {
+     "retailer": "umart",
+     "url": "https://example.com/umart/asrock-b760m-steel-legend-wifi",
+     "priceAUD": 201,
+     "shippingAUD": 12,
+     "inStock": true,
+     "source": "staticice",
+     "seenAt": "2026-12-13T04:09:49Z"
+    },
+    {
+     "retailer": "scorptec",
+     "url": "https://example.com/scorptec/asrock-b760m-steel-legend-wifi",
+     "priceAUD": 215,
+     "shippingAUD": null,
+     "inStock": true,
+     "source": "staticice",
+     "seenAt": "2026-12-13T03:09:49Z"
+    },
+    {
+     "retailer": "computeralliance",
+     "url": "https://example.com/computeralliance/asrock-b760m-steel-legend-wifi",
+     "priceAUD": 200,
+     "shippingAUD": 12,
+     "inStock": true,
+     "source": "staticice",
+     "seenAt": "2026-12-13T02:09:49Z"
+    }
+   ],
+   "korea": null
+  },
+  "sapphire-pulse-rx9060xt-16g": {
+   "offers": [
+    {
+     "retailer": "mwave",
+     "url": "https://example.com/mwave/sapphire-pulse-rx9060xt-16g",
+     "priceAUD": 691,
+     "shippingAUD": 12,
+     "inStock": true,
+     "source": "staticice",
+     "seenAt": "2026-12-13T04:09:49Z"
+    },
+    {
+     "retailer": "pccasegear",
+     "url": "https://example.com/pccasegear/sapphire-pulse-rx9060xt-16g",
+     "priceAUD": 718,
+     "shippingAUD": null,
+     "inStock": true,
+     "source": "staticice",
+     "seenAt": "2026-12-13T03:09:49Z"
+    },
+    {
+     "retailer": "umart",
+     "url": "https://example.com/umart/sapphire-pulse-rx9060xt-16g",
+     "priceAUD": 681,
+     "shippingAUD": 12,
+     "inStock": true,
+     "source": "staticice",
+     "seenAt": "2026-12-13T02:09:49Z"
+    }
+   ],
+   "korea": null
+  },
+  "sapphire-pure-rx9060xt-16g": {
+   "offers": [
+    {
+     "retailer": "mwave",
+     "url": "https://example.com/mwave/sapphire-pure-rx9060xt-16g",
+     "priceAUD": 550,
+     "shippingAUD": 12,
+     "inStock": true,
+     "source": "staticice",
+     "seenAt": "2026-12-13T04:09:49Z"
+    },
+    {
+     "retailer": "computeralliance",
+     "url": "https://example.com/computeralliance/sapphire-pure-rx9060xt-16g",
+     "priceAUD": 592,
+     "shippingAUD": null,
+     "inStock": true,
+     "source": "staticice",
+     "seenAt": "2026-12-13T03:09:49Z"
+    },
+    {
+     "retailer": "msy",
+     "url": "https://example.com/msy/sapphire-pure-rx9060xt-16g",
+     "priceAUD": 580,
+     "shippingAUD": 12,
+     "inStock": true,
+     "source": "staticice",
+     "seenAt": "2026-12-13T02:09:49Z"
+    }
+   ],
+   "korea": null
+  },
+  "gigabyte-rtx5060ti-16g-windforce": {
+   "offers": [
+    {
+     "retailer": "scorptec",
+     "url": "https://example.com/scorptec/gigabyte-rtx5060ti-16g-windforce",
+     "priceAUD": 697,
+     "shippingAUD": 12,
+     "inStock": true,
+     "source": "staticice",
+     "seenAt": "2026-12-13T04:09:49Z"
+    },
+    {
+     "retailer": "msy",
+     "url": "https://example.com/msy/gigabyte-rtx5060ti-16g-windforce",
+     "priceAUD": 749,
+     "shippingAUD": null,
+     "inStock": true,
+     "source": "staticice",
+     "seenAt": "2026-12-13T03:09:49Z"
+    },
+    {
+     "retailer": "computeralliance",
+     "url": "https://example.com/computeralliance/gigabyte-rtx5060ti-16g-windforce",
+     "priceAUD": 757,
+     "shippingAUD": 12,
+     "inStock": true,
+     "source": "staticice",
+     "seenAt": "2026-12-13T02:09:49Z"
+    }
+   ],
+   "korea": null
+  },
+  "gigabyte-rtx5060ti-16g-aero": {
+   "offers": [
+    {
+     "retailer": "computeralliance",
+     "url": "https://example.com/computeralliance/gigabyte-rtx5060ti-16g-aero",
+     "priceAUD": 635,
+     "shippingAUD": 12,
+     "inStock": true,
+     "source": "staticice",
+     "seenAt": "2026-12-13T04:09:49Z"
+    },
+    {
+     "retailer": "pccasegear",
+     "url": "https://example.com/pccasegear/gigabyte-rtx5060ti-16g-aero",
+     "priceAUD": 654,
+     "shippingAUD": null,
+     "inStock": true,
+     "source": "staticice",
+     "seenAt": "2026-12-13T03:09:49Z"
+    },
+    {
+     "retailer": "umart",
+     "url": "https://example.com/umart/gigabyte-rtx5060ti-16g-aero",
+     "priceAUD": 655,
+     "shippingAUD": 12,
+     "inStock": true,
+     "source": "staticice",
+     "seenAt": "2026-12-13T02:09:49Z"
+    }
+   ],
+   "korea": null
+  },
+  "sapphire-pulse-rx9070-16g": {
+   "offers": [
+    {
+     "retailer": "msy",
+     "url": "https://example.com/msy/sapphire-pulse-rx9070-16g",
+     "priceAUD": 1056,
+     "shippingAUD": 12,
+     "inStock": true,
+     "source": "staticice",
+     "seenAt": "2026-12-13T04:09:49Z"
+    },
+    {
+     "retailer": "scorptec",
+     "url": "https://example.com/scorptec/sapphire-pulse-rx9070-16g",
+     "priceAUD": 990,
+     "shippingAUD": null,
+     "inStock": true,
+     "source": "staticice",
+     "seenAt": "2026-12-13T03:09:49Z"
+    },
+    {
+     "retailer": "computeralliance",
+     "url": "https://example.com/computeralliance/sapphire-pulse-rx9070-16g",
+     "priceAUD": 1052,
+     "shippingAUD": 12,
+     "inStock": true,
+     "source": "staticice",
+     "seenAt": "2026-12-13T02:09:49Z"
+    }
+   ],
+   "korea": null
+  },
+  "asrock-rx9070-steel-legend": {
+   "offers": [
+    {
+     "retailer": "pccasegear",
+     "url": "https://example.com/pccasegear/asrock-rx9070-steel-legend",
+     "priceAUD": 794,
+     "shippingAUD": 12,
+     "inStock": true,
+     "source": "staticice",
+     "seenAt": "2026-12-13T04:09:49Z"
+    },
+    {
+     "retailer": "msy",
+     "url": "https://example.com/msy/asrock-rx9070-steel-legend",
+     "priceAUD": 894,
+     "shippingAUD": null,
+     "inStock": true,
+     "source": "staticice",
+     "seenAt": "2026-12-13T03:09:49Z"
+    },
+    {
+     "retailer": "mwave",
+     "url": "https://example.com/mwave/asrock-rx9070-steel-legend",
+     "priceAUD": 888,
+     "shippingAUD": 12,
+     "inStock": true,
+     "source": "staticice",
+     "seenAt": "2026-12-13T02:09:49Z"
+    }
+   ],
+   "korea": null
+  },
+  "corsair-rm750e": {
+   "offers": [
+    {
+     "retailer": "msy",
+     "url": "https://example.com/msy/corsair-rm750e",
+     "priceAUD": 124,
+     "shippingAUD": 12,
+     "inStock": true,
+     "source": "staticice",
+     "seenAt": "2026-12-13T04:09:49Z"
+    },
+    {
+     "retailer": "umart",
+     "url": "https://example.com/umart/corsair-rm750e",
+     "priceAUD": 126,
+     "shippingAUD": null,
+     "inStock": true,
+     "source": "staticice",
+     "seenAt": "2026-12-13T03:09:49Z"
+    },
+    {
+     "retailer": "scorptec",
+     "url": "https://example.com/scorptec/corsair-rm750e",
+     "priceAUD": 123,
+     "shippingAUD": 12,
+     "inStock": true,
+     "source": "staticice",
+     "seenAt": "2026-12-13T02:09:49Z"
+    }
+   ],
+   "korea": null
+  },
+  "msi-mag-a750gl-pcie5": {
+   "offers": [
+    {
+     "retailer": "mwave",
+     "url": "https://example.com/mwave/msi-mag-a750gl-pcie5",
+     "priceAUD": 122,
+     "shippingAUD": 12,
+     "inStock": true,
+     "source": "staticice",
+     "seenAt": "2026-12-13T04:09:49Z"
+    },
+    {
+     "retailer": "pccasegear",
+     "url": "https://example.com/pccasegear/msi-mag-a750gl-pcie5",
+     "priceAUD": 117,
+     "shippingAUD": null,
+     "inStock": true,
+     "source": "staticice",
+     "seenAt": "2026-12-13T03:09:49Z"
+    },
+    {
+     "retailer": "umart",
+     "url": "https://example.com/umart/msi-mag-a750gl-pcie5",
+     "priceAUD": 113,
+     "shippingAUD": 12,
+     "inStock": true,
+     "source": "staticice",
+     "seenAt": "2026-12-13T02:09:49Z"
+    }
+   ],
+   "korea": null
+  },
+  "nzxt-c750-gold-2024": {
+   "offers": [
+    {
+     "retailer": "msy",
+     "url": "https://example.com/msy/nzxt-c750-gold-2024",
+     "priceAUD": 160,
+     "shippingAUD": 12,
+     "inStock": true,
+     "source": "staticice",
+     "seenAt": "2026-12-10T08:09:49Z"
+    },
+    {
+     "retailer": "umart",
+     "url": "https://example.com/umart/nzxt-c750-gold-2024",
+     "priceAUD": 165,
+     "shippingAUD": null,
+     "inStock": true,
+     "source": "staticice",
+     "seenAt": "2026-12-10T08:09:49Z"
+    },
+    {
+     "retailer": "pccasegear",
+     "url": "https://example.com/pccasegear/nzxt-c750-gold-2024",
+     "priceAUD": 149,
+     "shippingAUD": 12,
+     "inStock": true,
+     "source": "staticice",
+     "seenAt": "2026-12-10T08:09:49Z"
+    }
+   ],
+   "korea": null
+  },
+  "lian-li-lancool-207-white": {
+   "offers": [
+    {
+     "retailer": "umart",
+     "url": "https://example.com/umart/lian-li-lancool-207-white",
+     "priceAUD": 124,
+     "shippingAUD": 12,
+     "inStock": true,
+     "source": "staticice",
+     "seenAt": "2026-12-13T04:09:49Z"
+    },
+    {
+     "retailer": "computeralliance",
+     "url": "https://example.com/computeralliance/lian-li-lancool-207-white",
+     "priceAUD": 124,
+     "shippingAUD": null,
+     "inStock": true,
+     "source": "staticice",
+     "seenAt": "2026-12-13T03:09:49Z"
+    },
+    {
+     "retailer": "pccasegear",
+     "url": "https://example.com/pccasegear/lian-li-lancool-207-white",
+     "priceAUD": 124,
+     "shippingAUD": 12,
+     "inStock": true,
+     "source": "staticice",
+     "seenAt": "2026-12-13T02:09:49Z"
+    }
+   ],
+   "korea": null
+  },
+  "montech-xr-white": {
+   "offers": [
+    {
+     "retailer": "scorptec",
+     "url": "https://example.com/scorptec/montech-xr-white",
+     "priceAUD": 134,
+     "shippingAUD": 12,
+     "inStock": true,
+     "source": "staticice",
+     "seenAt": "2026-12-13T04:09:49Z"
+    },
+    {
+     "retailer": "pccasegear",
+     "url": "https://example.com/pccasegear/montech-xr-white",
+     "priceAUD": 125,
+     "shippingAUD": null,
+     "inStock": true,
+     "source": "staticice",
+     "seenAt": "2026-12-13T03:09:49Z"
+    },
+    {
+     "retailer": "mwave",
+     "url": "https://example.com/mwave/montech-xr-white",
+     "priceAUD": 139,
+     "shippingAUD": 12,
+     "inStock": true,
+     "source": "staticice",
+     "seenAt": "2026-12-13T02:09:49Z"
+    }
+   ],
+   "korea": null
+  },
+  "nzxt-h5-flow-2024-white": {
+   "offers": [
+    {
+     "retailer": "msy",
+     "url": "https://example.com/msy/nzxt-h5-flow-2024-white",
+     "priceAUD": 172,
+     "shippingAUD": 12,
+     "inStock": true,
+     "source": "staticice",
+     "seenAt": "2026-12-13T04:09:49Z"
+    },
+    {
+     "retailer": "pccasegear",
+     "url": "https://example.com/pccasegear/nzxt-h5-flow-2024-white",
+     "priceAUD": 173,
+     "shippingAUD": null,
+     "inStock": true,
+     "source": "staticice",
+     "seenAt": "2026-12-13T03:09:49Z"
+    },
+    {
+     "retailer": "computeralliance",
+     "url": "https://example.com/computeralliance/nzxt-h5-flow-2024-white",
+     "priceAUD": 161,
+     "shippingAUD": 12,
+     "inStock": true,
+     "source": "staticice",
+     "seenAt": "2026-12-13T02:09:49Z"
+    }
+   ],
+   "korea": null
+  },
+  "hyte-y40-white": {
+   "offers": [
+    {
+     "retailer": "mwave",
+     "url": "https://example.com/mwave/hyte-y40-white",
+     "priceAUD": 167,
+     "shippingAUD": 12,
+     "inStock": true,
+     "source": "staticice",
+     "seenAt": "2026-12-13T04:09:49Z"
+    },
+    {
+     "retailer": "computeralliance",
+     "url": "https://example.com/computeralliance/hyte-y40-white",
+     "priceAUD": 165,
+     "shippingAUD": null,
+     "inStock": true,
+     "source": "staticice",
+     "seenAt": "2026-12-13T03:09:49Z"
+    },
+    {
+     "retailer": "umart",
+     "url": "https://example.com/umart/hyte-y40-white",
+     "priceAUD": 160,
+     "shippingAUD": 12,
+     "inStock": true,
+     "source": "staticice",
+     "seenAt": "2026-12-13T02:09:49Z"
+    }
+   ],
+   "korea": null
+  },
+  "thermalright-pa120-se-argb-white": {
+   "offers": [
+    {
+     "retailer": "pccasegear",
+     "url": "https://example.com/pccasegear/thermalright-pa120-se-argb-white",
+     "priceAUD": 48,
+     "shippingAUD": 12,
+     "inStock": true,
+     "source": "staticice",
+     "seenAt": "2026-12-13T04:09:49Z"
+    },
+    {
+     "retailer": "scorptec",
+     "url": "https://example.com/scorptec/thermalright-pa120-se-argb-white",
+     "priceAUD": 43,
+     "shippingAUD": null,
+     "inStock": true,
+     "source": "staticice",
+     "seenAt": "2026-12-13T03:09:49Z"
+    },
+    {
+     "retailer": "mwave",
+     "url": "https://example.com/mwave/thermalright-pa120-se-argb-white",
+     "priceAUD": 48,
+     "shippingAUD": 12,
+     "inStock": true,
+     "source": "staticice",
+     "seenAt": "2026-12-13T02:09:49Z"
+    }
+   ],
+   "korea": null
+  },
+  "thermalright-phantom-spirit-120-se-argb-white": {
+   "offers": [
+    {
+     "retailer": "msy",
+     "url": "https://example.com/msy/thermalright-phantom-spirit-120-se-argb-white",
+     "priceAUD": 46,
+     "shippingAUD": 12,
+     "inStock": true,
+     "source": "staticice",
+     "seenAt": "2026-12-13T04:09:49Z"
+    },
+    {
+     "retailer": "pccasegear",
+     "url": "https://example.com/pccasegear/thermalright-phantom-spirit-120-se-argb-white",
+     "priceAUD": 48,
+     "shippingAUD": null,
+     "inStock": true,
+     "source": "staticice",
+     "seenAt": "2026-12-13T03:09:49Z"
+    },
+    {
+     "retailer": "mwave",
+     "url": "https://example.com/mwave/thermalright-phantom-spirit-120-se-argb-white",
+     "priceAUD": 50,
+     "shippingAUD": 12,
+     "inStock": true,
+     "source": "staticice",
+     "seenAt": "2026-12-13T02:09:49Z"
+    }
+   ],
+   "korea": null
+  },
+  "deepcool-ak400-white": {
+   "offers": [
+    {
+     "retailer": "computeralliance",
+     "url": "https://example.com/computeralliance/deepcool-ak400-white",
+     "priceAUD": 62,
+     "shippingAUD": 12,
+     "inStock": true,
+     "source": "staticice",
+     "seenAt": "2026-12-13T04:09:49Z"
+    },
+    {
+     "retailer": "pccasegear",
+     "url": "https://example.com/pccasegear/deepcool-ak400-white",
+     "priceAUD": 64,
+     "shippingAUD": null,
+     "inStock": true,
+     "source": "staticice",
+     "seenAt": "2026-12-13T03:09:49Z"
+    },
+    {
+     "retailer": "msy",
+     "url": "https://example.com/msy/deepcool-ak400-white",
+     "priceAUD": 58,
+     "shippingAUD": 12,
+     "inStock": true,
+     "source": "staticice",
+     "seenAt": "2026-12-13T02:09:49Z"
+    }
+   ],
+   "korea": null
+  },
+  "samsung-990-evo-plus-1tb": {
+   "offers": [
+    {
+     "retailer": "msy",
+     "url": "https://example.com/msy/samsung-990-evo-plus-1tb",
+     "priceAUD": 112,
+     "shippingAUD": 12,
+     "inStock": true,
+     "source": "staticice",
+     "seenAt": "2026-12-13T04:09:49Z"
+    },
+    {
+     "retailer": "mwave",
+     "url": "https://example.com/mwave/samsung-990-evo-plus-1tb",
+     "priceAUD": 114,
+     "shippingAUD": null,
+     "inStock": true,
+     "source": "staticice",
+     "seenAt": "2026-12-13T03:09:49Z"
+    },
+    {
+     "retailer": "scorptec",
+     "url": "https://example.com/scorptec/samsung-990-evo-plus-1tb",
+     "priceAUD": 111,
+     "shippingAUD": 12,
+     "inStock": true,
+     "source": "staticice",
+     "seenAt": "2026-12-13T02:09:49Z"
+    }
+   ],
+   "korea": null
+  },
+  "wd-black-sn7100-1tb": {
+   "offers": [
+    {
+     "retailer": "pccasegear",
+     "url": "https://example.com/pccasegear/wd-black-sn7100-1tb",
+     "priceAUD": 131,
+     "shippingAUD": 12,
+     "inStock": true,
+     "source": "staticice",
+     "seenAt": "2026-12-13T04:09:49Z"
+    },
+    {
+     "retailer": "computeralliance",
+     "url": "https://example.com/computeralliance/wd-black-sn7100-1tb",
+     "priceAUD": 137,
+     "shippingAUD": null,
+     "inStock": true,
+     "source": "staticice",
+     "seenAt": "2026-12-13T03:09:49Z"
+    },
+    {
+     "retailer": "msy",
+     "url": "https://example.com/msy/wd-black-sn7100-1tb",
+     "priceAUD": 136,
+     "shippingAUD": 12,
+     "inStock": true,
+     "source": "staticice",
+     "seenAt": "2026-12-13T02:09:49Z"
+    }
+   ],
+   "korea": null
+  },
+  "kingston-kc3000-1tb": {
+   "offers": [
+    {
+     "retailer": "computeralliance",
+     "url": "https://example.com/computeralliance/kingston-kc3000-1tb",
+     "priceAUD": 131,
+     "shippingAUD": 12,
+     "inStock": true,
+     "source": "staticice",
+     "seenAt": "2026-12-13T04:09:49Z"
+    },
+    {
+     "retailer": "umart",
+     "url": "https://example.com/umart/kingston-kc3000-1tb",
+     "priceAUD": 121,
+     "shippingAUD": null,
+     "inStock": true,
+     "source": "staticice",
+     "seenAt": "2026-12-13T03:09:49Z"
+    },
+    {
+     "retailer": "msy",
+     "url": "https://example.com/msy/kingston-kc3000-1tb",
+     "priceAUD": 120,
+     "shippingAUD": 12,
+     "inStock": true,
+     "source": "staticice",
+     "seenAt": "2026-12-13T02:09:49Z"
+    }
+   ],
+   "korea": null
+  },
+  "crucial-p3-plus-1tb": {
+   "offers": [
+    {
+     "retailer": "umart",
+     "url": "https://example.com/umart/crucial-p3-plus-1tb",
+     "priceAUD": 94,
+     "shippingAUD": 12,
+     "inStock": true,
+     "source": "staticice",
+     "seenAt": "2026-12-13T04:09:49Z"
+    },
+    {
+     "retailer": "scorptec",
+     "url": "https://example.com/scorptec/crucial-p3-plus-1tb",
+     "priceAUD": 100,
+     "shippingAUD": null,
+     "inStock": true,
+     "source": "staticice",
+     "seenAt": "2026-12-13T03:09:49Z"
+    },
+    {
+     "retailer": "mwave",
+     "url": "https://example.com/mwave/crucial-p3-plus-1tb",
+     "priceAUD": 103,
+     "shippingAUD": 12,
+     "inStock": true,
+     "source": "staticice",
+     "seenAt": "2026-12-13T02:09:49Z"
+    }
+   ],
+   "korea": null
+  },
+  "windows-11-home": {
+   "offers": [
+    {
+     "retailer": "umart",
+     "url": "https://example.com/umart/windows-11-home",
+     "priceAUD": 237,
+     "shippingAUD": 12,
+     "inStock": true,
+     "source": "staticice",
+     "seenAt": "2026-12-13T04:09:49Z"
+    },
+    {
+     "retailer": "pccasegear",
+     "url": "https://example.com/pccasegear/windows-11-home",
+     "priceAUD": 240,
+     "shippingAUD": null,
+     "inStock": true,
+     "source": "staticice",
+     "seenAt": "2026-12-13T03:09:49Z"
+    },
+    {
+     "retailer": "computeralliance",
+     "url": "https://example.com/computeralliance/windows-11-home",
+     "priceAUD": 231,
+     "shippingAUD": 12,
+     "inStock": true,
+     "source": "staticice",
+     "seenAt": "2026-12-13T02:09:49Z"
+    }
+   ],
+   "korea": null
+  }
+ },
+ "deals": [
+  {
+   "title": "Gigabyte RTX 5060 Ti 16GB AERO $749 delivered",
+   "url": "https://www.ozbargain.com.au/node/1",
+   "postedAt": "2026-12-12T10:09:49Z",
+   "partIds": [
+    "gigabyte-rtx5060ti-16g-aero"
+   ],
+   "retailer": "scorptec"
+  }
+ ]
+}

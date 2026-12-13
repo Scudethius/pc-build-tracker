@@ -1,0 +1,1406 @@
+{
+ "intel-i5-14400f": [
+  {
+   "date": "2026-11-13",
+   "bestAUD": 205,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-11-16",
+   "bestAUD": 208,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-11-19",
+   "bestAUD": 205,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-11-22",
+   "bestAUD": 204,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-11-25",
+   "bestAUD": 198,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-11-28",
+   "bestAUD": 198,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-12-01",
+   "bestAUD": 197,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-12-04",
+   "bestAUD": 196,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-12-07",
+   "bestAUD": 192,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-12-10",
+   "bestAUD": 195,
+   "retailer": "umart"
+  }
+ ],
+ "kingston-fury-beast-rgb-ddr5-6000-2x8": [
+  {
+   "date": "2026-11-13",
+   "bestAUD": 144,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-11-16",
+   "bestAUD": 144,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-11-19",
+   "bestAUD": 140,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-11-22",
+   "bestAUD": 135,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-11-25",
+   "bestAUD": 137,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-11-28",
+   "bestAUD": 135,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-12-01",
+   "bestAUD": 135,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-12-04",
+   "bestAUD": 137,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-12-07",
+   "bestAUD": 138,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-12-10",
+   "bestAUD": 140,
+   "retailer": "umart"
+  }
+ ],
+ "msi-b760m-gaming-plus-wifi": [
+  {
+   "date": "2026-11-13",
+   "bestAUD": 212,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-11-16",
+   "bestAUD": 215,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-11-19",
+   "bestAUD": 212,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-11-22",
+   "bestAUD": 212,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-11-25",
+   "bestAUD": 207,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-11-28",
+   "bestAUD": 205,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-12-01",
+   "bestAUD": 202,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-12-04",
+   "bestAUD": 198,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-12-07",
+   "bestAUD": 197,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-12-10",
+   "bestAUD": 196,
+   "retailer": "umart"
+  }
+ ],
+ "msi-pro-b760m-a-wifi": [
+  {
+   "date": "2026-11-13",
+   "bestAUD": 260,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-11-16",
+   "bestAUD": 264,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-11-19",
+   "bestAUD": 268,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-11-22",
+   "bestAUD": 266,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-11-25",
+   "bestAUD": 267,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-11-28",
+   "bestAUD": 260,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-12-01",
+   "bestAUD": 262,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-12-04",
+   "bestAUD": 261,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-12-07",
+   "bestAUD": 255,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-12-10",
+   "bestAUD": 246,
+   "retailer": "umart"
+  }
+ ],
+ "gigabyte-b760m-aorus-elite-ax": [
+  {
+   "date": "2026-11-13",
+   "bestAUD": 247,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-11-16",
+   "bestAUD": 249,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-11-19",
+   "bestAUD": 252,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-11-22",
+   "bestAUD": 242,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-11-25",
+   "bestAUD": 242,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-11-28",
+   "bestAUD": 233,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-12-01",
+   "bestAUD": 233,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-12-04",
+   "bestAUD": 229,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-12-07",
+   "bestAUD": 231,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-12-10",
+   "bestAUD": 236,
+   "retailer": "umart"
+  }
+ ],
+ "asrock-b760m-steel-legend-wifi": [
+  {
+   "date": "2026-11-13",
+   "bestAUD": 220,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-11-16",
+   "bestAUD": 216,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-11-19",
+   "bestAUD": 215,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-11-22",
+   "bestAUD": 209,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-11-25",
+   "bestAUD": 201,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-11-28",
+   "bestAUD": 203,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-12-01",
+   "bestAUD": 199,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-12-04",
+   "bestAUD": 203,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-12-07",
+   "bestAUD": 205,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-12-10",
+   "bestAUD": 202,
+   "retailer": "umart"
+  }
+ ],
+ "sapphire-pulse-rx9060xt-16g": [
+  {
+   "date": "2026-11-13",
+   "bestAUD": 713,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-11-16",
+   "bestAUD": 715,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-11-19",
+   "bestAUD": 697,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-11-22",
+   "bestAUD": 681,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-11-25",
+   "bestAUD": 694,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-11-28",
+   "bestAUD": 688,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-12-01",
+   "bestAUD": 683,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-12-04",
+   "bestAUD": 656,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-12-07",
+   "bestAUD": 646,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-12-10",
+   "bestAUD": 643,
+   "retailer": "umart"
+  }
+ ],
+ "sapphire-pure-rx9060xt-16g": [
+  {
+   "date": "2026-11-13",
+   "bestAUD": 619,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-11-16",
+   "bestAUD": 608,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-11-19",
+   "bestAUD": 609,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-11-22",
+   "bestAUD": 612,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-11-25",
+   "bestAUD": 588,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-11-28",
+   "bestAUD": 567,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-12-01",
+   "bestAUD": 567,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-12-04",
+   "bestAUD": 577,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-12-07",
+   "bestAUD": 563,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-12-10",
+   "bestAUD": 556,
+   "retailer": "umart"
+  }
+ ],
+ "gigabyte-rtx5060ti-16g-windforce": [
+  {
+   "date": "2026-11-13",
+   "bestAUD": 753,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-11-16",
+   "bestAUD": 758,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-11-19",
+   "bestAUD": 732,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-11-22",
+   "bestAUD": 739,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-11-25",
+   "bestAUD": 752,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-11-28",
+   "bestAUD": 753,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-12-01",
+   "bestAUD": 729,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-12-04",
+   "bestAUD": 722,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-12-07",
+   "bestAUD": 721,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-12-10",
+   "bestAUD": 704,
+   "retailer": "umart"
+  }
+ ],
+ "gigabyte-rtx5060ti-16g-aero": [
+  {
+   "date": "2026-11-13",
+   "bestAUD": 718,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-11-16",
+   "bestAUD": 708,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-11-19",
+   "bestAUD": 716,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-11-22",
+   "bestAUD": 694,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-11-25",
+   "bestAUD": 681,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-11-28",
+   "bestAUD": 680,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-12-01",
+   "bestAUD": 689,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-12-04",
+   "bestAUD": 680,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-12-07",
+   "bestAUD": 662,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-12-10",
+   "bestAUD": 640,
+   "retailer": "umart"
+  }
+ ],
+ "sapphire-pulse-rx9070-16g": [
+  {
+   "date": "2026-11-13",
+   "bestAUD": 1036,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-11-16",
+   "bestAUD": 1033,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-11-19",
+   "bestAUD": 1028,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-11-22",
+   "bestAUD": 1013,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-11-25",
+   "bestAUD": 1004,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-11-28",
+   "bestAUD": 1015,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-12-01",
+   "bestAUD": 1003,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-12-04",
+   "bestAUD": 1001,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-12-07",
+   "bestAUD": 978,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-12-10",
+   "bestAUD": 973,
+   "retailer": "umart"
+  }
+ ],
+ "asrock-rx9070-steel-legend": [
+  {
+   "date": "2026-11-13",
+   "bestAUD": 918,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-11-16",
+   "bestAUD": 905,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-11-19",
+   "bestAUD": 920,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-11-22",
+   "bestAUD": 935,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-11-25",
+   "bestAUD": 910,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-11-28",
+   "bestAUD": 914,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-12-01",
+   "bestAUD": 923,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-12-04",
+   "bestAUD": 923,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-12-07",
+   "bestAUD": 915,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-12-10",
+   "bestAUD": 894,
+   "retailer": "umart"
+  }
+ ],
+ "corsair-rm750e": [
+  {
+   "date": "2026-11-13",
+   "bestAUD": 140,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-11-16",
+   "bestAUD": 138,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-11-19",
+   "bestAUD": 135,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-11-22",
+   "bestAUD": 136,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-11-25",
+   "bestAUD": 134,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-11-28",
+   "bestAUD": 129,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-12-01",
+   "bestAUD": 128,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-12-04",
+   "bestAUD": 124,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-12-07",
+   "bestAUD": 123,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-12-10",
+   "bestAUD": 119,
+   "retailer": "umart"
+  }
+ ],
+ "msi-mag-a750gl-pcie5": [
+  {
+   "date": "2026-11-13",
+   "bestAUD": 119,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-11-16",
+   "bestAUD": 121,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-11-19",
+   "bestAUD": 120,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-11-22",
+   "bestAUD": 120,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-11-25",
+   "bestAUD": 118,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-11-28",
+   "bestAUD": 115,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-12-01",
+   "bestAUD": 114,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-12-04",
+   "bestAUD": 115,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-12-07",
+   "bestAUD": 111,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-12-10",
+   "bestAUD": 112,
+   "retailer": "umart"
+  }
+ ],
+ "nzxt-c750-gold-2024": [
+  {
+   "date": "2026-11-13",
+   "bestAUD": 164,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-11-16",
+   "bestAUD": 160,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-11-19",
+   "bestAUD": 158,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-11-22",
+   "bestAUD": 156,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-11-25",
+   "bestAUD": 154,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-11-28",
+   "bestAUD": 155,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-12-01",
+   "bestAUD": 149,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-12-04",
+   "bestAUD": 144,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-12-07",
+   "bestAUD": 139,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-12-10",
+   "bestAUD": 134,
+   "retailer": "umart"
+  }
+ ],
+ "lian-li-lancool-207-white": [
+  {
+   "date": "2026-11-13",
+   "bestAUD": 134,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-11-16",
+   "bestAUD": 134,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-11-19",
+   "bestAUD": 131,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-11-22",
+   "bestAUD": 128,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-11-25",
+   "bestAUD": 125,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-11-28",
+   "bestAUD": 121,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-12-01",
+   "bestAUD": 120,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-12-04",
+   "bestAUD": 120,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-12-07",
+   "bestAUD": 118,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-12-10",
+   "bestAUD": 114,
+   "retailer": "umart"
+  }
+ ],
+ "montech-xr-white": [
+  {
+   "date": "2026-11-13",
+   "bestAUD": 135,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-11-16",
+   "bestAUD": 135,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-11-19",
+   "bestAUD": 136,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-11-22",
+   "bestAUD": 133,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-11-25",
+   "bestAUD": 135,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-11-28",
+   "bestAUD": 133,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-12-01",
+   "bestAUD": 128,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-12-04",
+   "bestAUD": 125,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-12-07",
+   "bestAUD": 122,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-12-10",
+   "bestAUD": 121,
+   "retailer": "umart"
+  }
+ ],
+ "nzxt-h5-flow-2024-white": [
+  {
+   "date": "2026-11-13",
+   "bestAUD": 177,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-11-16",
+   "bestAUD": 178,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-11-19",
+   "bestAUD": 174,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-11-22",
+   "bestAUD": 171,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-11-25",
+   "bestAUD": 166,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-11-28",
+   "bestAUD": 167,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-12-01",
+   "bestAUD": 167,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-12-04",
+   "bestAUD": 170,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-12-07",
+   "bestAUD": 171,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-12-10",
+   "bestAUD": 171,
+   "retailer": "umart"
+  }
+ ],
+ "hyte-y40-white": [
+  {
+   "date": "2026-11-13",
+   "bestAUD": 166,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-11-16",
+   "bestAUD": 163,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-11-19",
+   "bestAUD": 162,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-11-22",
+   "bestAUD": 161,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-11-25",
+   "bestAUD": 161,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-11-28",
+   "bestAUD": 158,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-12-01",
+   "bestAUD": 159,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-12-04",
+   "bestAUD": 156,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-12-07",
+   "bestAUD": 158,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-12-10",
+   "bestAUD": 152,
+   "retailer": "umart"
+  }
+ ],
+ "thermalright-pa120-se-argb-white": [
+  {
+   "date": "2026-11-13",
+   "bestAUD": 49,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-11-16",
+   "bestAUD": 49,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-11-19",
+   "bestAUD": 47,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-11-22",
+   "bestAUD": 47,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-11-25",
+   "bestAUD": 48,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-11-28",
+   "bestAUD": 46,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-12-01",
+   "bestAUD": 45,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-12-04",
+   "bestAUD": 45,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-12-07",
+   "bestAUD": 45,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-12-10",
+   "bestAUD": 44,
+   "retailer": "umart"
+  }
+ ],
+ "thermalright-phantom-spirit-120-se-argb-white": [
+  {
+   "date": "2026-11-13",
+   "bestAUD": 50,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-11-16",
+   "bestAUD": 51,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-11-19",
+   "bestAUD": 50,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-11-22",
+   "bestAUD": 49,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-11-25",
+   "bestAUD": 49,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-11-28",
+   "bestAUD": 50,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-12-01",
+   "bestAUD": 51,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-12-04",
+   "bestAUD": 50,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-12-07",
+   "bestAUD": 50,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-12-10",
+   "bestAUD": 49,
+   "retailer": "umart"
+  }
+ ],
+ "deepcool-ak400-white": [
+  {
+   "date": "2026-11-13",
+   "bestAUD": 62,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-11-16",
+   "bestAUD": 63,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-11-19",
+   "bestAUD": 64,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-11-22",
+   "bestAUD": 63,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-11-25",
+   "bestAUD": 62,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-11-28",
+   "bestAUD": 62,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-12-01",
+   "bestAUD": 61,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-12-04",
+   "bestAUD": 59,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-12-07",
+   "bestAUD": 57,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-12-10",
+   "bestAUD": 57,
+   "retailer": "umart"
+  }
+ ],
+ "samsung-990-evo-plus-1tb": [
+  {
+   "date": "2026-11-13",
+   "bestAUD": 116,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-11-16",
+   "bestAUD": 118,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-11-19",
+   "bestAUD": 119,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-11-22",
+   "bestAUD": 117,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-11-25",
+   "bestAUD": 114,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-11-28",
+   "bestAUD": 115,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-12-01",
+   "bestAUD": 112,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-12-04",
+   "bestAUD": 111,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-12-07",
+   "bestAUD": 108,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-12-10",
+   "bestAUD": 107,
+   "retailer": "umart"
+  }
+ ],
+ "wd-black-sn7100-1tb": [
+  {
+   "date": "2026-11-13",
+   "bestAUD": 139,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-11-16",
+   "bestAUD": 137,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-11-19",
+   "bestAUD": 137,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-11-22",
+   "bestAUD": 139,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-11-25",
+   "bestAUD": 137,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-11-28",
+   "bestAUD": 137,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-12-01",
+   "bestAUD": 140,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-12-04",
+   "bestAUD": 138,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-12-07",
+   "bestAUD": 134,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-12-10",
+   "bestAUD": 131,
+   "retailer": "umart"
+  }
+ ],
+ "kingston-kc3000-1tb": [
+  {
+   "date": "2026-11-13",
+   "bestAUD": 130,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-11-16",
+   "bestAUD": 126,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-11-19",
+   "bestAUD": 127,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-11-22",
+   "bestAUD": 128,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-11-25",
+   "bestAUD": 130,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-11-28",
+   "bestAUD": 127,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-12-01",
+   "bestAUD": 128,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-12-04",
+   "bestAUD": 125,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-12-07",
+   "bestAUD": 124,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-12-10",
+   "bestAUD": 124,
+   "retailer": "umart"
+  }
+ ],
+ "crucial-p3-plus-1tb": [
+  {
+   "date": "2026-11-13",
+   "bestAUD": 104,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-11-16",
+   "bestAUD": 100,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-11-19",
+   "bestAUD": 98,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-11-22",
+   "bestAUD": 97,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-11-25",
+   "bestAUD": 93,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-11-28",
+   "bestAUD": 93,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-12-01",
+   "bestAUD": 94,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-12-04",
+   "bestAUD": 93,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-12-07",
+   "bestAUD": 90,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-12-10",
+   "bestAUD": 88,
+   "retailer": "umart"
+  }
+ ],
+ "windows-11-home": [
+  {
+   "date": "2026-11-13",
+   "bestAUD": 252,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-11-16",
+   "bestAUD": 252,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-11-19",
+   "bestAUD": 252,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-11-22",
+   "bestAUD": 248,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-11-25",
+   "bestAUD": 245,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-11-28",
+   "bestAUD": 245,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-12-01",
+   "bestAUD": 245,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-12-04",
+   "bestAUD": 249,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-12-07",
+   "bestAUD": 251,
+   "retailer": "umart"
+  },
+  {
+   "date": "2026-12-10",
+   "bestAUD": 242,
+   "retailer": "umart"
+  }
+ ]
+}
