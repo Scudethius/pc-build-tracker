@@ -38,6 +38,7 @@ const LEVEL_META: Record<Level, { label: string; icon: string; blurb: string }> 
 
 const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
 const byId = (id: string | null | undefined) => (id ? catalog.find(p => p.id === id) : undefined);
+const userNote = (n?: string) => (n ?? '').split(/\s*SPEC CHECK/)[0].trim();
 const prefsObj = (): Prefs => ({ colour: uiPrefs.white ? 'white' : null, rgb: uiPrefs.rgb });
 
 function loadLS<T>(key: string): T | null {
@@ -146,7 +147,7 @@ function slotCard(slot: Slot, d: Derived): string {
   return `<article class="card st-${st.status}" id="slot-${slot}" aria-labelledby="h-${slot}">
     <div class="card-head"><h3 id="h-${slot}">${SLOT_LABEL[slot]}</h3><span class="chip st-${st.status}">${STATUS_LABEL[st.status]}</span></div>
     ${part ? `<div><div class="part-name">${esc(part.name)}</div><div class="spec">${esc(specLine(part))}</div>${tagChips(part)}</div>` : ''}
-    ${part?.notes && st.status !== 'skip' ? `<p class="small muted">${esc(part.notes)}</p>` : ''}
+    ${userNote(part?.notes) && st.status !== 'skip' ? `<p class="small muted">${esc(userNote(part?.notes))}</p>` : ''}
     ${st.note ? `<p class="note">${esc(st.note)}</p>` : ''}
     ${body}
     ${histPart && st.status !== 'skip' ? historyChart(history, histPart.id) : ''}
@@ -287,7 +288,7 @@ function candHtml(c: Candidate, slot: Slot): string {
       ${c.part.colour !== 'other' ? `<span class="chip">${esc(c.part.colour)}</span>` : ''}${c.part.rgb ? '<span class="chip rgbtag">RGB</span>' : ''}${c.part.glass ? '<span class="chip">Glass panel</span>' : ''}</div>
     ${msgs.length ? `<ul class="msgs">${msgs.map(m => `<li class="lvl-${m.level}">${esc(m.message)}</li>`).join('')}</ul>` : c.checks.length ? '<p class="small" style="color:var(--mint)">Compatible with the parts you have chosen.</p>' : ''}
     ${c.why.length ? `<ul class="small muted" style="margin:0;padding-left:1.1rem">${c.why.map(w => `<li>${esc(w)}</li>`).join('')}</ul>` : ''}
-    ${c.part.notes ? `<p class="small muted">${esc(c.part.notes)}</p>` : ''}
+    ${userNote(c.part.notes) ? `<p class="small muted">${esc(userNote(c.part.notes))}</p>` : ''}
     <div class="actions"><button class="primary sm" data-act="plan" data-slot="${slot}" data-id="${esc(c.part.id)}"${cur && st.status === 'planned' ? ' disabled' : ''}>${cur && st.status === 'planned' ? 'Planned' : 'Plan this'}</button>
       <button class="sm" data-act="bought" data-slot="${slot}" data-id="${esc(c.part.id)}">Mark as bought</button></div></div>`;
 }
