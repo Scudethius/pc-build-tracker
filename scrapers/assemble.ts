@@ -2,15 +2,17 @@ import type { Deal, Offer, PricesFile, SourceStatus } from '../src/types';
 import { mergeDeals } from './ozbargain';
 
 export interface Results {
-  staticice: { ok: boolean; error?: string; offers: Record<string, Offer[]>; failed: string[]; count: number };
+  /** null/undefined = this tier did not run the source: previous status/data is kept untouched. */
+  staticice?: { ok: boolean; error?: string; offers: Record<string, Offer[]>; failed: string[]; count: number };
   shops?: { ok: boolean; error?: string; count: number } | null;
-  ozbargain: { ok: boolean; error?: string; deals: Deal[] };
-  fx: { ok: boolean; error?: string; fx?: { KRW_AUD: number; at: string } };
+  ozbargain?: { ok: boolean; error?: string; deals: Deal[]; /** HTTP 304: feed unchanged, previous deals kept */ notModified?: boolean } | null;
+  fx?: { ok: boolean; error?: string; fx?: { KRW_AUD: number; at: string } } | null;
 }
 
 /**
- * Build the new latest.json. A part that StaticICE did not successfully refresh keeps its previous
- * offers unchanged (old seenAt, so the site shows them as stale). Manual offers are always kept.
+ * Build the new latest.json by MERGING into the previous one. A part that was not (successfully) fetched this
+ * run keeps its previous offers and checkedAt untouched (old seenAt, so the site shows them as stale when old).
+ * A source that was not run keeps its previous status. Manual offers are always kept.
  */
 export function assemble(prev: PricesFile | null, partIds: string[], r: Results, now = new Date()): PricesFile {
   const at = now.toISOString();
@@ -20,21 +22,28 @@ export function assemble(prev: PricesFile | null, partIds: string[], r: Results,
   const parts: PricesFile['parts'] = {};
   for (const id of partIds) {
     const old = prev?.parts[id];
-    const fresh = r.staticice.offers[id];
+    const fresh = r.staticice?.offers[id];
     const offers = fresh
       ? [...fresh, ...(old?.offers ?? []).filter(o => o.source === 'manual')]
       : old?.offers ?? [];
-    parts[id] = { offers, korea: old?.korea ?? null };
+    const checkedAt = fresh ? at : old?.checkedAt;
+    parts[id] = { offers, korea: old?.korea ?? null, ...(checkedAt ? { checkedAt } : {}) };
   }
-  const sources: PricesFile['sources'] = { staticice: st(r.staticice, r.staticice.count) };
-  if (r.shops) sources.shops = st(r.shops, r.shops.count);
-  sources.ozbargain = st(r.ozbargain, r.ozbargain.deals.length);
-  sources.fx = st(r.fx);
+  // keep parts that left the catalog? No: the catalog is the source of truth.
+  const sources: PricesFile['sources'] = { ...(prev?.sources ?? {}) };
+  // counts cover the merged result (all parts), not just what this tier fetched
+  const total = (src: 'staticice' | 'shop') => Object.values(parts).reduce((n, p) => n + p.offers.filter(o => o.source === src).length, 0);
+  if (r.staticice) sources.staticice = st(r.staticice, total('staticice'));
+  if (r.shops) sources.shops = st(r.shops, total('shop'));
+  if (r.ozbargain) sources.ozbargain = st(r.ozbargain, r.ozbargain.notModified ? prev?.sources.ozbargain?.count ?? 0 : r.ozbargain.deals.length);
+  if (r.fx) sources.fx = st(r.fx);
   return {
     updatedAt: at,
     sources,
-    fx: r.fx.ok && r.fx.fx ? r.fx.fx : prev?.fx ?? null,
+    fx: r.fx?.ok && r.fx.fx ? r.fx.fx : prev?.fx ?? null,
     parts,
-    deals: mergeDeals(prev?.deals ?? [], r.ozbargain.ok ? r.ozbargain.deals : [], now),
+    deals: mergeDeals(prev?.deals ?? [], r.ozbargain?.ok ? r.ozbargain.deals : [], now),
+    ...(r.ozbargain?.ok ? { dealsCheckedAt: at } : prev?.dealsCheckedAt ? { dealsCheckedAt: prev.dealsCheckedAt } : {}),
+    ...(prev?.lastRun ? { lastRun: prev.lastRun } : {}),
   };
 }

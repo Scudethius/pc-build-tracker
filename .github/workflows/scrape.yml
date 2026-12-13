@@ -1,13 +1,32 @@
 name: scrape
 
+# Prices are written to the orphan `data` branch (never to main), as one force-pushed commit so the
+# branch cannot grow. The site reads them live via raw.githubusercontent.com.
+#   full   (UTC hour % 3 == 0, minute < 10): every part, shop pages, deals, fx
+#   needed (minute % 30 < 10): StaticICE for parts whose slot is not bought/skip, plus deals
+#   deals  (otherwise): OzBargain RSS only (fx at most every 6 h)
+# scrapers/tier.ts holds the logic (also promotes a run if a slot was missed because GitHub started it late).
+
 on:
   schedule:
-    - cron: '17 */6 * * *'
+    - cron: '*/10 * * * *'
   workflow_dispatch:
+    inputs:
+      part:
+        description: 'Optional part id (data/catalog.json): check only this part. Overrides tier.'
+        required: false
+        type: string
+      tier:
+        description: 'Tier ("auto" = pick by time of day)'
+        required: false
+        type: choice
+        default: auto
+        options: [auto, deals, needed, full]
 
 permissions:
   contents: write
   issues: write
+  actions: write
 
 concurrency:
   group: scrape
@@ -16,46 +35,92 @@ concurrency:
 jobs:
   scrape:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 10
+    env:
+      DATA_DIR: databranch
     steps:
       - uses: actions/checkout@v6
         with:
           ref: main
+          fetch-depth: 1
+
+      - name: Check out data branch (create from data/prices on first run)
+        run: |
+          if git ls-remote --exit-code --heads origin data >/dev/null 2>&1; then
+            git fetch --depth 1 origin data
+            git worktree add --detach databranch FETCH_HEAD
+          else
+            echo "data branch missing: seeding from data/prices on main"
+            git worktree add --detach databranch HEAD
+            git -C databranch rm -rq .
+            mkdir -p databranch/prices
+            cp data/prices/*.json databranch/prices/
+          fi
+
       - uses: actions/setup-node@v6
         with:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npm test
+
+      - name: Choose tier
+        id: tier
+        env:
+          INPUT_PART: ${{ inputs.part }}
+          INPUT_TIER: ${{ inputs.tier }}
+        run: npx tsx scrapers/tier.ts
+
+      - name: Tests (full tier only)
+        if: steps.tier.outputs.tier == 'full'
+        run: npm test
+
       - name: Scrape prices
-        run: npm run scrape
-      - name: Commit data
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/prices
-          if git diff --cached --quiet; then
-            echo "No data changes"
-            exit 0
-          fi
-          git commit -m "chore(data): update prices [skip ci]"
-          if ! git push origin HEAD:main; then
-            git pull --rebase origin main
-            git push origin HEAD:main
-          fi
+        env:
+          TIER: ${{ steps.tier.outputs.tier }}
+        run: npx tsx scrapers/run.ts
+
       - name: Price alerts
+        if: steps.tier.outputs.tier == 'needed' || steps.tier.outputs.tier == 'full'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           npm run --silent alerts | tee alerts.md
-          n=$(jq length data/prices/alerts.json)
+          n=$(jq length databranch/prices/alerts.json)
           [ "$n" -gt 0 ] || exit 0
-          jq -c '.[]' data/prices/alerts.json | while read -r a; do
+          existing=$(gh issue list --state all --limit 500 --json title --jq '.[].title')
+          jq -c '.[]' databranch/prices/alerts.json | while read -r a; do
             name=$(jq -r .name <<<"$a"); target=$(jq -r .targetAUD <<<"$a")
             title="Price alert: ${name} at or under \$${target}"
-            if gh issue list --state all --limit 500 --json title --jq '.[].title' | grep -Fxq "$title"; then
+            if grep -Fxq -- "$title" <<<"$existing"; then
               echo "Issue already exists: $title"; continue
             fi
             body=$(jq -r '"Best total **$\(.totalAUD)** at [\(.retailerName)](\(.url)) (target $\(.targetAUD)).\n\n" + (if .pickup then "Free Brisbane pickup." elif .shippingEstimated then "Shipping unknown: total includes an estimate." else "Shipping included." end)' <<<"$a")
             gh issue create --title "$title" --body "$body"
           done
+
+      - name: Publish to data branch (single force-pushed commit)
+        env:
+          TIER: ${{ steps.tier.outputs.tier }}
+        run: |
+          set -e
+          cd databranch
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet && git ls-remote --exit-code --heads origin data >/dev/null 2>&1; then
+            echo "No data changes"; exit 0
+          fi
+          # one orphan commit each time (the old history is dropped) so the branch never bloats
+          git checkout -q --orphan data-next
+          git commit -q -m "data: ${TIER} $(date -u +%FT%TZ)"
+          git push --force origin data-next:data
+
+      - name: Keepalive (weekly, full tier)
+        if: steps.tier.outputs.tier == 'full' && github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # GitHub disables scheduled workflows in public repos after 60 days without repo activity.
+          if [ "$(date -u +%u)" = "1" ] && [ "$(date -u +%H)" -lt 3 ]; then
+            gh api -X PUT "repos/${{ github.repository }}/actions/workflows/scrape.yml/enable"
+          fi

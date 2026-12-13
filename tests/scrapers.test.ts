@@ -11,6 +11,8 @@ import { matchesPart } from '../scrapers/match';
 import { dealsFromFeed, mergeDeals, parseFeed } from '../scrapers/ozbargain';
 import { parseProductJsonLd } from '../scrapers/shops/jsonld';
 import { listingsToOffers, parseStaticIce } from '../scrapers/staticice';
+import { chooseTier, parseTier, partsForTier, tierForTime } from '../scrapers/tier';
+import { fetchOzbargain } from '../scrapers/ozbargain';
 
 const fx = (f: string) => readFileSync(new URL(`./fixtures/${f}`, import.meta.url), 'utf8');
 const retailers: Retailer[] = JSON.parse(readFileSync(new URL('../data/retailers.json', import.meta.url), 'utf8'));
@@ -202,5 +204,144 @@ describe('alerts', () => {
     const parts = [{ id: 'x', name: 'X' }, { id: 'y', name: 'Y' }];
     expect(computeAlerts(p, retailers, parts, { x: 139, y: 500 }, NOW).map(a => a.partId)).toEqual(['x']);
     expect(computeAlerts(p, retailers, parts, { x: 138.99 }, NOW)).toEqual([]);
+  });
+});
+
+describe('tiers', () => {
+  const at = (iso: string) => new Date(iso);
+  it('picks the tier from the clock (UTC)', () => {
+    expect(tierForTime(at('2026-12-13T03:00:00Z'))).toEqual({ kind: 'full' });   // hour%3==0, minute<10
+    expect(tierForTime(at('2026-12-13T06:09:00Z'))).toEqual({ kind: 'full' });
+    expect(tierForTime(at('2026-12-13T04:00:00Z'), { lastFullAt: '2026-12-13T03:01:00Z' })).toEqual({ kind: 'needed' });
+    expect(tierForTime(at('2026-12-13T04:30:00Z'), { lastFullAt: '2026-12-13T03:01:00Z' })).toEqual({ kind: 'needed' });
+    expect(tierForTime(at('2026-12-13T03:30:00Z'), { lastFullAt: '2026-12-13T03:01:00Z' })).toEqual({ kind: 'needed' });
+    expect(tierForTime(at('2026-12-13T04:10:00Z'), { lastFullAt: '2026-12-13T03:01:00Z', lastNeededAt: '2026-12-13T04:01:00Z' })).toEqual({ kind: 'deals' });
+    expect(tierForTime(at('2026-12-13T04:50:00Z'), { lastFullAt: '2026-12-13T03:01:00Z', lastNeededAt: '2026-12-13T04:31:00Z' })).toEqual({ kind: 'deals' });
+  });
+  it('promotes a run when GitHub skipped or delayed the slot', () => {
+    // 03:00 slot missed entirely: at 04:20 the last full is > 3h45 old
+    expect(tierForTime(at('2026-12-13T04:20:00Z'), { lastFullAt: '2026-12-13T00:01:00Z', lastNeededAt: '2026-12-13T04:01:00Z' })).toEqual({ kind: 'full' });
+    // 'needed' slot delayed to :14 and nothing since :00 of the previous half hour
+    expect(tierForTime(at('2026-12-13T04:44:00Z'), { lastFullAt: '2026-12-13T03:01:00Z', lastNeededAt: '2026-12-13T03:40:00Z' })).toEqual({ kind: 'needed' });
+    // no meta at all (first run) => full
+    expect(tierForTime(at('2026-12-13T04:20:00Z'))).toEqual({ kind: 'full' });
+  });
+  it('manual inputs override the clock; part beats tier', () => {
+    const meta = { lastFullAt: '2026-12-13T03:01:00Z', lastNeededAt: '2026-12-13T04:01:00Z' };
+    const now = at('2026-12-13T04:20:00Z');
+    expect(chooseTier(now, meta, {})).toEqual({ kind: 'deals' });
+    expect(chooseTier(now, meta, { tier: 'auto' })).toEqual({ kind: 'deals' });
+    expect(chooseTier(now, meta, { tier: 'full' })).toEqual({ kind: 'full' });
+    expect(chooseTier(now, meta, { tier: 'full', part: 'corsair-rm750e' })).toEqual({ kind: 'part', partId: 'corsair-rm750e' });
+  });
+  it('parses and validates tier names (no shell/path tricks)', () => {
+    expect(parseTier('part:corsair-rm750e')).toEqual({ kind: 'part', partId: 'corsair-rm750e' });
+    expect(parseTier(undefined)).toEqual({ kind: 'full' });
+    expect(() => parseTier('part:x; rm -rf /')).toThrow();
+    expect(() => parseTier('hourly')).toThrow();
+  });
+  it('selects parts: needed skips bought/skip slots', () => {
+    const build = { slots: { cpu: { status: 'bought' }, ram: { status: 'bought' }, os: { status: 'skip' }, gpu: { status: 'needed' }, psu: { status: 'planned' } } } as any;
+    const needed = partsForTier({ kind: 'needed' }, catalog, build);
+    expect(needed.length).toBeGreaterThan(0);
+    expect(needed.some(p => ['cpu', 'ram', 'os'].includes(p.slot))).toBe(false);
+    expect(needed.some(p => p.slot === 'gpu') && needed.some(p => p.slot === 'psu')).toBe(true);
+    expect(partsForTier({ kind: 'full' }, catalog, build)).toHaveLength(catalog.length);
+    expect(partsForTier({ kind: 'deals' }, catalog, build)).toEqual([]);
+    expect(partsForTier({ kind: 'part', partId: 'corsair-rm750e' }, catalog, build).map(p => p.id)).toEqual(['corsair-rm750e']);
+    expect(() => partsForTier({ kind: 'part', partId: 'nope' }, catalog, build)).toThrow(/unknown part/);
+  });
+});
+
+describe('merge of partial runs', () => {
+  const mk = (price: number, seenAt: string): Offer => ({ retailer: 'umart', url: 'https://www.umart.com.au/p', priceAUD: price, shippingAUD: null, inStock: true, source: 'staticice', seenAt });
+  const oldA = mk(100, '2026-12-13T00:00:00Z'), oldB = mk(200, '2026-12-13T00:00:00Z');
+  const prev: PricesFile = {
+    updatedAt: '2026-12-13T00:00:00Z',
+    sources: { staticice: { ok: true, at: '2026-12-13T00:00:00Z', count: 2 }, fx: { ok: true, at: '2026-12-13T00:00:00Z' } },
+    fx: { KRW_AUD: 0.001, at: '2026-12-13T00:00:00Z' },
+    parts: { a: { offers: [oldA], korea: null, checkedAt: '2026-12-13T00:00:00Z' }, b: { offers: [oldB], korea: null, checkedAt: '2026-12-12T22:00:00Z' } },
+    deals: [{ title: 'd', url: 'https://www.ozbargain.com.au/node/5', postedAt: '2026-12-12T00:00:00Z', partIds: ['a'] }],
+    dealsCheckedAt: '2026-12-13T00:00:00Z', lastRun: { tier: 'full', at: '2026-12-13T00:00:00Z' },
+  };
+  it('fetched parts get checkedAt; unfetched keep offers AND checkedAt untouched', () => {
+    const fresh = mk(90, NOW.toISOString());
+    const out = assemble(prev, ['a', 'b'], { staticice: { ok: true, offers: { a: [fresh] }, failed: [], count: 1 } }, NOW);
+    expect(out.parts.a).toMatchObject({ offers: [fresh], checkedAt: NOW.toISOString() });
+    expect(out.parts.b).toEqual(prev.parts.b);
+    // sources that did not run keep their previous status/data
+    expect(out.sources.fx).toEqual(prev.sources.fx);
+    expect(out.fx).toEqual(prev.fx);
+    expect(out.deals).toEqual(prev.deals);
+    expect(out.dealsCheckedAt).toBe(prev.dealsCheckedAt);
+  });
+  it('a failed part keeps its checkedAt; deals-only run sets dealsCheckedAt and leaves parts alone', () => {
+    const out = assemble(prev, ['a', 'b'], { staticice: { ok: false, error: 'x', offers: {}, failed: ['a', 'b'], count: 0 } }, NOW);
+    expect(out.parts.a.checkedAt).toBe('2026-12-13T00:00:00Z');
+    const d = assemble(prev, ['a', 'b'], { ozbargain: { ok: true, deals: [], notModified: true } }, NOW);
+    expect(d.parts).toEqual(prev.parts);
+    expect(d.dealsCheckedAt).toBe(NOW.toISOString());
+    expect(d.deals).toEqual(prev.deals);          // 304: previous deals kept
+    expect(d.sources.staticice).toEqual(prev.sources.staticice);
+  });
+  it('history is only written for parts fetched this run', () => {
+    const p = assemble(prev, ['a', 'b'], { staticice: { ok: true, offers: { a: [mk(90, NOW.toISOString())] }, failed: [], count: 1 } }, NOW);
+    p.parts.b.offers = [mk(200, NOW.toISOString())];
+    const h = updateHistory({}, p, retailers, NOW, ['a']);
+    expect(Object.keys(h)).toEqual(['a']);
+  });
+});
+
+describe('conditional GET', () => {
+  const run = (handler: (u: string, init: RequestInit) => { status: number; body: string; headers?: Record<string, string> }) => {
+    const calls: { url: string; headers: Record<string, string> }[] = [];
+    const c = new PoliteClient({ delayMs: () => 0, sleep: async () => {}, fetchImpl: (async (u: string, init: RequestInit) => {
+      calls.push({ url: u, headers: init.headers as Record<string, string> });
+      const r = handler(u, init); return new Response(r.status === 304 ? null : r.body, { status: r.status, headers: r.headers });
+    }) as any });
+    return { c, calls };
+  };
+  const feed = '<rss><channel><item><title>Corsair RM750e PSU $120 @ Umart</title><link>https://www.ozbargain.com.au/node/1</link><pubDate>Sat, 12 Dec 2026 10:00:00 +1000</pubDate></item></channel></rss>';
+  const robots = (u: string) => u.endsWith('/robots.txt') ? { status: 404, body: '' } : null;
+  it('sends validators and treats 304 as no change', async () => {
+    const { c, calls } = run(u => robots(u) ?? { status: 304, body: '' });
+    const r = await fetchOzbargain(c, catalog, retailers, { etag: 'W/"abc"', lastModified: 'Sat, 12 Dec 2026 00:00:00 GMT' });
+    expect(r).toMatchObject({ notModified: true, deals: [], etag: 'W/"abc"' });
+    const feedCall = calls.find(x => x.url.includes('/deals/feed'))!;
+    expect(feedCall.headers['If-None-Match']).toBe('W/"abc"');
+    expect(feedCall.headers['If-Modified-Since']).toBe('Sat, 12 Dec 2026 00:00:00 GMT');
+  });
+  it('on 200 returns deals and the new validators; no validators => unconditional', async () => {
+    const { c, calls } = run(u => robots(u) ?? { status: 200, body: feed, headers: { ETag: 'W/"new"', 'Last-Modified': 'Sun, 13 Dec 2026 00:00:00 GMT' } });
+    const r = await fetchOzbargain(c, catalog, retailers, {});
+    expect(r.notModified).toBe(false);
+    expect(r.deals.map(d => d.partIds)).toEqual([['corsair-rm750e']]);
+    expect(r).toMatchObject({ etag: 'W/"new"', lastModified: 'Sun, 13 Dec 2026 00:00:00 GMT' });
+    expect(calls.find(x => x.url.includes('/deals/feed'))!.headers['If-None-Match']).toBeUndefined();
+  });
+  it('a 429 on the conditional request still blocks the host', async () => {
+    const { c } = run(u => robots(u) ?? { status: 429, body: '' });
+    await expect(fetchOzbargain(c, catalog, retailers, { etag: 'x' })).rejects.toThrow(/blocked/);
+    await expect(c.get('https://www.ozbargain.com.au/other')).rejects.toThrow(/blocked/);
+  });
+  it('reuses a cached robots.txt instead of re-requesting it', async () => {
+    const { c, calls } = run(u => robots(u) ?? { status: 200, body: 'ok' });
+    const c2 = new PoliteClient({ delayMs: () => 0, sleep: async () => {}, robotsCache: { 'https://h.test': { at: new Date().toISOString(), text: 'User-agent: *\nDisallow: /no' } }, fetchImpl: (async (u: string) => { calls.push({ url: u, headers: {} }); return new Response('ok'); }) as any });
+    expect(await c2.get('https://h.test/yes')).toBe('ok');
+    await expect(c2.get('https://h.test/no')).rejects.toThrow(/robots/);
+    expect(calls.some(x => x.url.endsWith('robots.txt'))).toBe(false);
+    void c;
+  });
+  it('different hosts overlap; one host never does', async () => {
+    let active = 0, maxA = 0, maxAll = 0; const perHost: Record<string, number> = {}, maxHost: Record<string, number> = {};
+    const c = new PoliteClient({ delayMs: () => 0, sleep: async () => {}, fetchImpl: (async (u: string) => {
+      const h = new URL(u).host; active++; perHost[h] = (perHost[h] ?? 0) + 1;
+      maxAll = Math.max(maxAll, active); maxHost[h] = Math.max(maxHost[h] ?? 0, perHost[h]);
+      await new Promise(r => setTimeout(r, 15)); active--; perHost[h]--;
+      return new Response(u.endsWith('robots.txt') ? '' : 'ok', { status: u.endsWith('robots.txt') ? 404 : 200 });
+    }) as any });
+    await Promise.all([1, 2, 3].flatMap(i => [c.get(`https://a.test/${i}`), c.get(`https://b.test/${i}`)]));
+    expect(maxHost['a.test']).toBe(1); expect(maxHost['b.test']).toBe(1);
+    expect(maxAll).toBe(2); void maxA;
   });
 });

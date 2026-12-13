@@ -66,7 +66,7 @@ export function listingsToOffers(listings: Listing[], part: Pick<Part, 'mustMatc
 
 export interface StaticIceResult { ok: boolean; error?: string; offers: Record<string, Offer[]>; failed: string[]; count: number }
 
-export async function scrapeStaticIce(client: PoliteClient, parts: Part[], retailers: Retailer[], now = new Date(), log: (s: string) => void = () => {}): Promise<StaticIceResult> {
+export async function scrapeStaticIce(client: PoliteClient, parts: Part[], retailers: Retailer[], now = new Date(), log: (s: string) => void = () => {}, onPart?: (id: string, offers: Offer[]) => void): Promise<StaticIceResult> {
   const res: StaticIceResult = { ok: true, offers: {}, failed: [], count: 0 };
   const errors: string[] = [];
   for (const part of parts) {
@@ -82,6 +82,7 @@ export async function scrapeStaticIce(client: PoliteClient, parts: Part[], retai
       }
       const offers = listingsToOffers(listings, part, retailers, now);
       res.offers[part.id] = offers; res.count += offers.length;
+      onPart?.(part.id, offers);
       log(`staticice ${part.id}: ${listings.length} listings -> ${offers.length} offers`);
     } catch (e) {
       res.failed.push(part.id); errors.push(`${part.id}: ${errMsg(e)}`);

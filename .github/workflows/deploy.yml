@@ -1,12 +1,19 @@
 name: deploy
 
+# The live site reads prices from the `data` branch (raw.githubusercontent.com); a deploy is only
+# needed when the site itself changes. The build bundles the data branch as a fallback snapshot.
 on:
   push:
     branches: [main]
+    paths:
+      - 'site/**'
+      - 'src/**'
+      - 'data/catalog.json'
+      - 'data/retailers.json'
+      - 'data/build.json'
+      - 'package*.json'
+      - '.github/workflows/deploy.yml'
   workflow_dispatch:
-  workflow_run:
-    workflows: [scrape]
-    types: [completed]
 
 permissions:
   contents: read
@@ -19,8 +26,6 @@ concurrency:
 
 jobs:
   build:
-    # workflow_run: only after a successful scrape (GITHUB_TOKEN pushes do not trigger push workflows)
-    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
@@ -31,6 +36,14 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - name: Fallback price snapshot from the data branch
+        run: |
+          if git fetch --depth 1 origin data; then
+            mkdir -p data
+            git archive FETCH_HEAD prices | tar -x -C data || echo "could not unpack data branch; keeping data/prices from main"
+          else
+            echo "no data branch yet: using data/prices from main"
+          fi
       - run: npm run build
       - uses: actions/upload-pages-artifact@v4
         with:

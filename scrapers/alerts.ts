@@ -23,14 +23,14 @@ export function alertsMarkdown(alerts: Alert[]): string {
     `- ${a.pickup ? 'Free Brisbane pickup' : a.shippingEstimated ? 'Shipping unknown: includes an estimate' : 'Shipping included'}\n`).join('\n');
 }
 
-export async function runAlerts(root = 'data') {
-  const prices = await readJson<PricesFile | null>(`${root}/prices/latest.json`, null);
+export async function runAlerts(root = 'data', dataDir = process.env.DATA_DIR || root) {
+  const prices = await readJson<PricesFile | null>(`${dataDir}/prices/latest.json`, null);
   if (!prices) throw new Error('no latest.json');
   const retailers = await readJson<Retailer[]>(`${root}/retailers.json`, []);
   const parts = await readJson<Part[]>(`${root}/catalog.json`, []);
   const build = await readJson<BuildState>(`${root}/build.json`, { targets: {} } as BuildState);
   const alerts = computeAlerts(prices, retailers, parts, build.targets ?? {});
-  await writeJson(`${root}/prices/alerts.json`, alerts);
+  await writeJson(`${dataDir}/prices/alerts.json`, alerts);
   console.log(alertsMarkdown(alerts));
   return alerts;
 }

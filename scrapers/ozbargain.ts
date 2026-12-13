@@ -1,5 +1,5 @@
 import type { Deal, Part, Retailer } from '../src/types';
-import type { PoliteClient } from './http';
+import type { Conditional, PoliteClient } from './http';
 import { matchesPart } from './match';
 import { decodeEntities } from './util';
 
@@ -42,4 +42,13 @@ export function mergeDeals(prev: Deal[], fresh: Deal[], now: Date): Deal[] {
 
 export async function scrapeOzbargain(client: PoliteClient, parts: Part[], retailers: Retailer[]): Promise<Deal[]> {
   return dealsFromFeed(await client.get(FEED_URL, 'application/rss+xml,application/xml;q=0.9'), parts, retailers);
+}
+
+export interface OzbargainFetch extends Conditional { notModified: boolean; deals: Deal[] }
+
+/** Conditional GET of the feed. 304 => notModified (deals empty, caller keeps what it has). */
+export async function fetchOzbargain(client: PoliteClient, parts: Part[], retailers: Retailer[], cond: Conditional = {}): Promise<OzbargainFetch> {
+  const r = await client.getConditional(FEED_URL, cond, 'application/rss+xml,application/xml;q=0.9');
+  if (r.status === 304) return { notModified: true, deals: [], etag: r.etag, lastModified: r.lastModified };
+  return { notModified: false, deals: dealsFromFeed(r.body, parts, retailers), etag: r.etag, lastModified: r.lastModified };
 }
