@@ -8,7 +8,14 @@ import { errMsg } from '../util';
 
 export const SHOP_RETAILERS = ['umart', 'msy'];
 
-export function parseProductJsonLd(html: string): { priceAUD: number; inStock: boolean | null } | null {
+/** First https image URL from a schema.org `image` value (string, array, or ImageObject). */
+export function pickImage(v: unknown): string | undefined {
+  const first = Array.isArray(v) ? v[0] : v;
+  const url = typeof first === 'string' ? first : (first as { url?: unknown } | undefined)?.url;
+  return typeof url === 'string' && /^https:\/\/[^\s"'<>]+$/i.test(url) ? url : undefined;
+}
+
+export function parseProductJsonLd(html: string): { priceAUD: number; inStock: boolean | null; imageUrl?: string } | null {
   for (const m of html.matchAll(/<script[^>]*application\/ld\+json[^>]*>([\s\S]*?)<\/script>/gi)) {
     let j: any; try { j = JSON.parse(m[1]); } catch { continue; }
     for (const node of Array.isArray(j) ? j : [j]) {
@@ -17,7 +24,8 @@ export function parseProductJsonLd(html: string): { priceAUD: number; inStock: b
       const price = Number(o?.price ?? o?.lowPrice);
       if (!o || !(price > 0) || (o.priceCurrency && o.priceCurrency !== 'AUD')) continue;
       const a = String(o.availability ?? '');
-      return { priceAUD: price, inStock: /InStock|LimitedAvailability/i.test(a) ? true : /OutOfStock|SoldOut|Discontinued/i.test(a) ? false : null };
+      const imageUrl = pickImage(node.image);
+      return { priceAUD: price, inStock: /InStock|LimitedAvailability/i.test(a) ? true : /OutOfStock|SoldOut|Discontinued/i.test(a) ? false : null, ...(imageUrl ? { imageUrl } : {}) };
     }
   }
   return null;
@@ -33,7 +41,7 @@ export async function checkShops(client: PoliteClient, offersByPart: Record<stri
       try {
         const info = parseProductJsonLd(await client.get(o.url));
         if (!info) { errors.push(`${o.retailer}: no JSON-LD at ${o.url}`); continue; }
-        offers[i] = { ...o, priceAUD: info.priceAUD, inStock: info.inStock, source: 'shop', seenAt: now.toISOString() };
+        offers[i] = { ...o, priceAUD: info.priceAUD, inStock: info.inStock, source: 'shop', seenAt: now.toISOString(), ...(info.imageUrl ? { imageUrl: info.imageUrl } : {}) };
         checked++; log(`shop ${pid} ${o.retailer}: $${info.priceAUD} stock=${info.inStock}`);
       } catch (e) {
         errors.push(`${o.retailer}: ${errMsg(e)}`);

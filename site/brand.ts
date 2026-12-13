@@ -44,6 +44,17 @@ export function ringSvg(state: RingState, icon: string, issue: 'warn' | 'fail' |
   return `<span class="ring ring-${state}${issue ? ' ring-' + issue : ''}" aria-hidden="true"><svg viewBox="0 0 40 40" width="40" height="40">${ring}</svg>${icon}</span>`;
 }
 
+/**
+ * Product photo on a light tile, with the status ring as a small badge (the brand signature stays).
+ * Falls back to the plain ring + icon if there is no photo or it fails to load.
+ * Photos are the shop's own published image, hotlinked (never copied into the repo).
+ */
+export function thumbHtml(state: RingState, icon: string, issue: 'warn' | 'fail' | null, url: string | undefined, alt: string): string {
+  const ok = !!url && /^https:\/\//.test(url);
+  const img = ok ? `<img src="${url!.replace(/"/g, '%22')}" alt="${alt.replace(/"/g, '&quot;')}" width="56" height="56" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.classList.add('noimg')">` : '';
+  return `<span class="thumb${ok ? '' : ' noimg'}${issue ? ' thumb-' + issue : ''}">${img}<span class="thumb-ic">${icon}</span><span class="thumb-badge">${ringSvg(state, '', issue)}</span></span>`;
+}
+
 /** Brand price styling: tabular figures, whole dollars, a quiet currency sign. */
 export const priceHtml = (n: number | null | undefined, cls = '') =>
   n === null || n === undefined || !Number.isFinite(n) ? `<span class="price none${cls ? ' ' + cls : ''}">–</span>`

@@ -5,7 +5,8 @@ import {
   type Alternative, type Candidate, type Preset, type PresetKey, type Prefs, type SwapDelta, type Theme, type Tier,
 } from '../src/recommend';
 import { dataUrl, SLOTS, type AnyPart, type BuildState, type HistoryFile, type PricesFile, type Retailer, type Slot, type SlotState } from '../src/types';
-import { ICON, lockupSvg, markSvg, priceHtml, ringSvg, SLOT_ICON, type RingState } from './brand';
+import { ICON, lockupSvg, markSvg, priceHtml, ringSvg, SLOT_ICON, thumbHtml, type RingState } from './brand';
+const imgOf = (id: string | undefined) => (id ? prices?.parts[id]?.image?.url : undefined);
 import { chartSlot, drawCharts, wireCharts } from './chart';
 import { compareHtml, drawScatter, MAX_PICK, newCmp, shortName, type CmpCtx, type CmpState, type SortKey } from './compare';
 import { initRig, updateRig, type RigState } from './rig3d';
@@ -418,7 +419,7 @@ function rowHtml(r: Row): string {
   const summary = `${SLOT_LABEL[slot]}, ${statusWord(r).toLowerCase()}: ${nameOf(r)}${price !== null ? `, ${money(Math.round(price))}${shop ? ` at ${shop}` : ''}` : ''}${r.issue ? `. ${r.issue === 'fail' ? 'Won’t fit' : 'Check fit'}` : ''}`;
   return `<div class="prow st-${st.status}${open ? ' open' : ''}${r.previewing ? ' previewing' : ''}${r.stale && st.status !== 'bought' ? ' is-stale' : ''}" id="row-${slot}">
     <button class="pline" data-act="open" data-slot="${slot}" data-k="open-${slot}" aria-expanded="${open}" aria-label="${esc(summary)}">
-      ${ringSvg(ringState(r), SLOT_ICON[slot]!, r.issue)}
+      ${thumbHtml(ringState(r), SLOT_ICON[slot]!, r.issue, imgOf(shownPart?.id), '')}
       <span class="pmain"><span class="pslot">${esc(SLOT_LABEL[slot])}<span class="pst">${esc(statusWord(r))}</span></span>
         <span class="pname">${esc(nameOf(r))}</span>${open ? '' : rowHint(r)}</span>
       <span class="pfig">${price !== null ? `<span ${shownPart ? `data-flash="${esc(shownPart.id)}"` : ''}>${priceHtml(price)}</span>` : ''}
@@ -515,7 +516,7 @@ function renderSheet() {
   const price = r.st.status === 'bought' ? r.st.paidAUD ?? 0 : r.offer && r.st.status !== 'skip' ? r.offer.totalAUD : null;
   const keep = el.querySelector('.dlg-body')?.scrollTop ?? 0;
   const key = (document.activeElement as HTMLElement | null)?.dataset?.k;
-  el.innerHTML = `<div class="grab" aria-hidden="true"></div><header class="dlg-head part-head">${ringSvg(ringState(r), SLOT_ICON[r.slot]!, r.issue)}
+  el.innerHTML = `<div class="grab" aria-hidden="true"></div><header class="dlg-head part-head">${thumbHtml(ringState(r), SLOT_ICON[r.slot]!, r.issue, imgOf(r.shownPart?.id), '')}
     <div class="ph-t"><p class="pslot">${esc(SLOT_LABEL[r.slot])}<span class="pst">${esc(statusWord(r))}</span></p><h2 id="part-title">${esc(nameOf(r))}</h2></div>
     ${price !== null ? priceHtml(price, 'ph-price') : ''}<button class="icon-btn" data-act="close" aria-label="Close">${ICON.close}</button></header>
     <div class="dlg-body">${detailHtml(r)}</div>`;

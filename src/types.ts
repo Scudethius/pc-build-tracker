@@ -74,6 +74,8 @@ export interface Offer {
   source: 'staticice' | 'shop' | 'manual';
   seenAt: string;            // ISO time
   title?: string;
+  /** Product photo URL published by the shop in its own page data (hotlinked, never copied). */
+  imageUrl?: string;
 }
 export interface KoreaPrice { priceKRW: number; priceAUD: number; url: string; seenAt: string; title?: string }
 export interface Deal { title: string; url: string; postedAt: string; partIds: string[]; retailer?: string }
@@ -83,7 +85,7 @@ export interface PricesFile {
   sources: Record<string, SourceStatus>;
   fx: { KRW_AUD: number; at: string } | null;
   /** checkedAt = when this part's prices were last fetched (tiers check parts at different rates). */
-  parts: Record<string, { offers: Offer[]; korea: KoreaPrice | null; checkedAt?: string }>;
+  parts: Record<string, { offers: Offer[]; korea: KoreaPrice | null; checkedAt?: string; image?: { url: string; retailer: string } }>;
   deals: Deal[];
   /** When the deals feed was last read. */
   dealsCheckedAt?: string;

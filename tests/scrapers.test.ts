@@ -9,7 +9,7 @@ import { updateHistory } from '../scrapers/history';
 import { PoliteClient, parseRobots, robotsAllows } from '../scrapers/http';
 import { matchesPart } from '../scrapers/match';
 import { dealsFromFeed, mergeDeals, parseFeed } from '../scrapers/ozbargain';
-import { parseProductJsonLd } from '../scrapers/shops/jsonld';
+import { parseProductJsonLd, pickImage } from '../scrapers/shops/jsonld';
 import { listingsToOffers, parseStaticIce } from '../scrapers/staticice';
 import { chooseTier, parseTier, partsForTier, tierForTime } from '../scrapers/tier';
 import { fetchOzbargain } from '../scrapers/ozbargain';
@@ -88,6 +88,14 @@ describe('shop JSON-LD', () => {
     expect(parseProductJsonLd(html)).toEqual({ priceAUD: 139, inStock: true });
     expect(parseProductJsonLd(html.replace('InStock', 'OutOfStock'))!.inStock).toBe(false);
     expect(parseProductJsonLd('<html></html>')).toBeNull();
+  });
+  it('picks only https product images', () => {
+    expect(pickImage('https://assets.umart.com.au/a.jpg')).toBe('https://assets.umart.com.au/a.jpg');
+    expect(pickImage(['https://x.com/1.jpg', 'https://x.com/2.jpg'])).toBe('https://x.com/1.jpg');
+    expect(pickImage({ url: 'https://x.com/o.png' })).toBe('https://x.com/o.png');
+    expect(pickImage('http://x.com/a.jpg')).toBeUndefined();
+    expect(pickImage('javascript:alert(1)')).toBeUndefined();
+    expect(pickImage('https://x.com/a.jpg" onerror="x')).toBeUndefined();
   });
 });
 
