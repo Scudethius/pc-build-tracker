@@ -89,7 +89,7 @@ export async function main(o: RunOptions = {}) {
   // Quality-score research: weekly, on a full run (or when RESEARCH=1).
   const researchDue = tier.kind === 'full' && (process.env.RESEARCH === '1' || !meta.researchAt || now.getTime() - new Date(meta.researchAt).getTime() >= RESEARCH_EVERY_MS);
   if (researchDue) tasks.push((async () => {
-    try { results.research = await fetchResearch(client, catalog as AnyPart[], now, log); if (!results.research.errors) newMeta.researchAt = now.toISOString(); }
+    try { results.research = await fetchResearch(client, catalog as AnyPart[], now, log); newMeta.researchAt = now.toISOString(); } // a failed source keeps last week's data (assemble merges)
     catch (e) { log(`research FAILED ${errMsg(e)}`); }
   })());
 

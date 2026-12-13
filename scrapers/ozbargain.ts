@@ -40,10 +40,6 @@ export function mergeDeals(prev: Deal[], fresh: Deal[], now: Date): Deal[] {
     .sort((a, b) => b.postedAt.localeCompare(a.postedAt));
 }
 
-export async function scrapeOzbargain(client: PoliteClient, parts: Part[], retailers: Retailer[]): Promise<Deal[]> {
-  return dealsFromFeed(await client.get(FEED_URL, 'application/rss+xml,application/xml;q=0.9'), parts, retailers);
-}
-
 export interface OzbargainFetch extends Conditional { notModified: boolean; deals: Deal[] }
 
 /** Conditional GET of the feed. 304 => notModified (deals empty, caller keeps what it has). */

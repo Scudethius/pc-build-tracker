@@ -300,6 +300,14 @@ describe('merge of partial runs', () => {
     expect(d.deals).toEqual(prev.deals);          // 304: previous deals kept
     expect(d.sources.staticice).toEqual(prev.sources.staticice);
   });
+  it('a StaticICE-only run keeps the shop page offer (its stock is the truth)', () => {
+    const shop: Offer = { retailer: 'umart', url: 'https://www.umart.com.au/p/1', priceAUD: 100, shippingAUD: null, inStock: false, source: 'shop', seenAt: '2026-12-13T01:00:00Z' };
+    const p2: PricesFile = { ...prev, parts: { ...prev.parts, a: { offers: [shop], korea: null } } };
+    const si: Offer = { ...shop, priceAUD: 95, inStock: null, source: 'staticice', seenAt: NOW.toISOString() };
+    const other: Offer = { ...si, retailer: 'pccg', url: 'https://www.pccasegear.com/x' };
+    const out = assemble(p2, ['a'], { staticice: { ok: true, offers: { a: [si, other] }, failed: [], count: 2 } }, NOW);
+    expect(out.parts.a.offers).toEqual([shop, other]);
+  });
   it('history is only written for parts fetched this run', () => {
     const p = assemble(prev, ['a', 'b'], { staticice: { ok: true, offers: { a: [mk(90, NOW.toISOString())] }, failed: [], count: 1 } }, NOW);
     p.parts.b.offers = [mk(200, NOW.toISOString())];

@@ -96,8 +96,6 @@ export class PoliteClient {
     this.robotsTtlMs = o.robotsTtlMs ?? 24 * 3600e3;
   }
 
-  isBlocked(host: string) { return this.blocked.has(host); }
-
   private raw(url: string, accept: string, extra: Record<string, string>): Promise<{ status: number; body: string; headers: Headers }> {
     const host = new URL(url).host;
     const job = (this.chains.get(host) ?? Promise.resolve()).catch(() => {}).then(() => this.rawNow(url, host, accept, extra));

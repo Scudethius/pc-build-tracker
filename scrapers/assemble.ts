@@ -24,7 +24,9 @@ export function assemble(prev: PricesFile | null, partIds: string[], r: Results,
   const parts: PricesFile['parts'] = {};
   for (const id of partIds) {
     const old = prev?.parts[id];
-    const fresh = r.staticice?.offers[id];
+    // StaticICE-only runs (needed tier) must not replace a shop page offer: its price/stock is the shop's own.
+    const shopOld = new Map((old?.offers ?? []).filter(o => o.source === 'shop').map(o => [o.retailer, o]));
+    const fresh = r.staticice?.offers[id]?.map(o => (o.source === 'staticice' && shopOld.get(o.retailer)) || o);
     const offers = fresh
       ? [...fresh, ...(old?.offers ?? []).filter(o => o.source === 'manual')]
       : old?.offers ?? [];
