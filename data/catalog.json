@@ -196,7 +196,7 @@
     "brand": "Sapphire",
     "colour": "black",
     "rgb": false,
-    "perf": 100,
+    "perf": 93,
     "quality": 4,
     "specs": {
       "lengthMm": 240,
@@ -229,7 +229,7 @@
     "brand": "Sapphire",
     "colour": "white",
     "rgb": true,
-    "perf": 101,
+    "perf": 94,
     "quality": 4,
     "specs": {
       "lengthMm": 240,
@@ -342,7 +342,10 @@
     "mustMatch": [
       "rm750e"
     ],
-    "notes": "SPEC CHECK (unverified): ATX 3.1, one native 12V-2x6, 3x PCIe 8-pin (6+2) outputs per Corsair/Tom's/AnandTech summaries; cables supplied vary by SKU (AU SKU CP-9020295-AU ~$139). Efficiency is Cybenetics Gold (Corsair markets it that way), not an 80 PLUS Gold label. Tier not checked."
+    "notes": "SPEC CHECK (unverified): ATX 3.1, one native 12V-2x6, 3x PCIe 8-pin (6+2) outputs per Corsair/Tom's/AnandTech summaries; cables supplied vary by SKU (AU SKU CP-9020295-AU ~$139). Efficiency is Cybenetics Gold (Corsair markets it that way), not an 80 PLUS Gold label. Tier not checked.",
+    "mustNotMatch": [
+      "white"
+    ]
   },
   {
     "id": "msi-mag-a750gl-pcie5",
@@ -688,5 +691,1089 @@
       "cd key"
     ],
     "notes": "Only buy from Microsoft or a major retailer. Cheap 'keys' on marketplaces are grey-market and can be revoked. Windows also runs unactivated (with a watermark) if you want to wait."
+  },
+  {
+    "id": "nzxt-n7-z790-white",
+    "slot": "motherboard",
+    "name": "NZXT N7 Z790 (DDR5, white)",
+    "brand": "NZXT",
+    "colour": "white",
+    "rgb": false,
+    "quality": 4,
+    "specs": {
+      "socket": "LGA1700",
+      "chipset": "Z790",
+      "formFactor": "ATX",
+      "memType": "DDR5",
+      "memSlots": 4,
+      "m2Slots": 3,
+      "wifi": true,
+      "biosFlashback": false
+    },
+    "verified": false,
+    "query": "NZXT N7 Z790 White",
+    "mustMatch": [
+      "n7",
+      "z790"
+    ],
+    "mustNotMatch": [
+      "ddr4",
+      "d4"
+    ],
+    "notes": "The one properly white LGA1700 DDR5 board AU shops still list: white cover and heatsinks, ATX size, Wi-Fi built in. Z790 lets you overclock, but your locked i5-14400F will not use that, so you pay a little extra for the looks. SPEC CHECK (unverified; nzxt.com product page 404s and the Incapsula-protected page was not bypassed): DDR5, ATX, Z790, Wi-Fi from memory of NZXT's launch spec; M.2 slot count (3) and BIOS flashback (false) are NOT confirmed. AU: $229 MSY / UMart."
+  },
+  {
+    "id": "msi-mag-b760-tomahawk-wifi",
+    "slot": "motherboard",
+    "name": "MSI MAG B760 Tomahawk WiFi (DDR5)",
+    "brand": "MSI",
+    "colour": "black",
+    "rgb": false,
+    "quality": 4,
+    "specs": {
+      "socket": "LGA1700",
+      "chipset": "B760",
+      "formFactor": "ATX",
+      "memType": "DDR5",
+      "memSlots": 4,
+      "m2Slots": 3,
+      "wifi": true,
+      "biosFlashback": true
+    },
+    "verified": false,
+    "query": "MSI MAG B760 Tomahawk WiFi",
+    "mustMatch": [
+      "b760",
+      "tomahawk",
+      "wifi"
+    ],
+    "mustNotMatch": [
+      "ddr4",
+      "d4",
+      "b760m"
+    ],
+    "notes": "Full-size ATX B760 board with strong power delivery and 3 M.2 slots: a solid mid-range pick if you want room to grow. Black, minimal lighting. SPEC CHECK (unverified; MSI blocks bots so the spec page was not read): ATX / B760 / DDR5 from the AU listing titles (MAG B760 TOMAHAWK WIFI DDR5 LGA 1700 ATX); 3x M.2, Wi-Fi 6E and Flash BIOS button are from memory, not confirmed. AU: $249 MSY / UMart."
+  },
+  {
+    "id": "gigabyte-b760m-gaming-x-ax-ddr5",
+    "slot": "motherboard",
+    "name": "Gigabyte B760M Gaming X AX (DDR5)",
+    "brand": "Gigabyte",
+    "colour": "black",
+    "rgb": false,
+    "quality": 3,
+    "specs": {
+      "socket": "LGA1700",
+      "chipset": "B760",
+      "formFactor": "mATX",
+      "memType": "DDR5",
+      "memSlots": 4,
+      "m2Slots": 2,
+      "wifi": true,
+      "biosFlashback": false
+    },
+    "verified": false,
+    "query": "Gigabyte B760M Gaming X AX DDR5",
+    "mustMatch": [
+      "b760m",
+      "gaming x ax",
+      "ddr5"
+    ],
+    "mustNotMatch": [
+      "ddr4",
+      "d4",
+      "gaming x ax d4"
+    ],
+    "notes": "Budget pick: the cheapest DDR5 + Wi-Fi LGA1700 board found, fine for an i5-14400F. Plain black, no RGB, fewer extras. A DDR4 version has a near-identical name, so the match requires 'DDR5'. SPEC CHECK (unverified; Gigabyte spec page not read): mATX / B760 / DDR5 / Wi-Fi ('AX') from AU listing titles; 2x M.2 and no Q-Flash Plus button are NOT confirmed. AU: $179 Computer Alliance, $199 PC Case Gear, $225 UMart/MSY."
+  },
+  {
+    "id": "asus-prime-b760m-a-wifi-csm",
+    "slot": "motherboard",
+    "name": "ASUS PRIME B760M-A WIFI-CSM (DDR5)",
+    "brand": "ASUS",
+    "colour": "black",
+    "rgb": false,
+    "quality": 4,
+    "specs": {
+      "socket": "LGA1700",
+      "chipset": "B760",
+      "formFactor": "mATX",
+      "memType": "DDR5",
+      "memSlots": 4,
+      "m2Slots": 2,
+      "wifi": true,
+      "biosFlashback": true
+    },
+    "verified": false,
+    "query": "ASUS Prime B760M-A WIFI CSM",
+    "mustMatch": [
+      "b760m a",
+      "wifi"
+    ],
+    "mustNotMatch": [
+      "ddr4",
+      "d4"
+    ],
+    "notes": "Budget-to-mid mATX board from ASUS with Wi-Fi, a neutral black/silver look and no RGB. The '-CSM' suffix is only the corporate SKU, same board. SPEC CHECK (unverified; asus.com is not reachable from this session): mATX / B760 / Wi-Fi from AU listing titles; DDR5 (the DDR4 board is sold as 'D4'), 2x M.2 and BIOS FlashBack are NOT confirmed. AU: $199 Scorptec / UMart / MSY."
+  },
+  {
+    "id": "asus-tuf-gaming-b760m-plus-wifi-ii",
+    "slot": "motherboard",
+    "name": "ASUS TUF GAMING B760M-PLUS WIFI II (DDR5)",
+    "brand": "ASUS",
+    "colour": "black",
+    "rgb": false,
+    "quality": 4,
+    "specs": {
+      "socket": "LGA1700",
+      "chipset": "B760",
+      "formFactor": "mATX",
+      "memType": "DDR5",
+      "memSlots": 4,
+      "m2Slots": 2,
+      "wifi": true,
+      "biosFlashback": true
+    },
+    "verified": false,
+    "query": "ASUS TUF Gaming B760M-Plus WiFi II",
+    "mustMatch": [
+      "tuf",
+      "b760m plus wifi ii"
+    ],
+    "mustNotMatch": [
+      "ddr4",
+      "d4"
+    ],
+    "notes": "Tough mATX board with good VRM cooling and Wi-Fi: a step up from the budget boards, dark with subtle yellow accents. SPEC CHECK (unverified; asus.com is not reachable from this session): mATX / B760 / Wi-Fi from AU listing titles; DDR5, 2x M.2 and BIOS FlashBack are NOT confirmed. AU: $249 UMart / MSY."
+  },
+  {
+    "id": "asus-tuf-gaming-z790-plus-wifi",
+    "slot": "motherboard",
+    "name": "ASUS TUF GAMING Z790-PLUS WIFI (DDR5)",
+    "brand": "ASUS",
+    "colour": "black",
+    "rgb": false,
+    "quality": 4,
+    "specs": {
+      "socket": "LGA1700",
+      "chipset": "Z790",
+      "formFactor": "ATX",
+      "memType": "DDR5",
+      "memSlots": 4,
+      "m2Slots": 4,
+      "wifi": true,
+      "biosFlashback": true
+    },
+    "verified": false,
+    "query": "ASUS TUF Gaming Z790-Plus WiFi",
+    "mustMatch": [
+      "tuf",
+      "z790 plus",
+      "wifi"
+    ],
+    "mustNotMatch": [
+      "ddr4",
+      "d4",
+      "wifi d4"
+    ],
+    "notes": "Premium pick: ATX Z790 with 4 M.2 slots and Wi-Fi. More than a locked i5-14400F needs, so only worth it if you plan a big CPU upgrade (e.g. i7/i9 K) later. Priced well above the B760 boards. SPEC CHECK (unverified; asus.com not reachable): ATX / Z790 / DDR5 / Wi-Fi from AU listing title (UMart: 'TUF Gaming Z790-Plus WiFi DDR5'); 4x M.2 and BIOS FlashBack from memory, NOT confirmed. AU: $399 Scorptec, $469 UMart / MSY."
+  },
+  {
+    "id": "asrock-arc-b580-challenger-12g-oc",
+    "slot": "gpu",
+    "name": "ASRock Intel Arc B580 Challenger 12GB OC",
+    "brand": "ASRock",
+    "colour": "black",
+    "rgb": false,
+    "perf": 70,
+    "quality": 3,
+    "specs": {
+      "fans": 2,
+      "lengthMm": 272,
+      "slotWidth": 2,
+      "boardPowerW": 190,
+      "recommendedPsuW": 600,
+      "connectors": {
+        "type": "8pin",
+        "count": 1
+      },
+      "vramGB": 12
+    },
+    "verified": false,
+    "query": "ASRock Arc B580 Challenger 12GB OC",
+    "mustMatch": [
+      "b580",
+      "challenger"
+    ],
+    "mustNotMatch": [
+      "pc ",
+      "gaming pc"
+    ],
+    "notes": "Budget option with 12 GB of VRAM that beats the 8 GB cards at the same price, but Intel drivers are less polished in older games and it leans on a strong CPU (the 14400F is fine). About 30% slower than the 16 GB mainstream cards. SPEC CHECK (unverified; asrock.com serves a bot challenge, not bypassed): 12 GB and 2 fans from the title/product family; length 272 mm, 2-slot, 190 W, 600 W PSU, 1x 8-pin are from memory, NOT confirmed. Perf 70 is an estimate (Arc B580 roughly 70% of an RTX 5060 Ti 16GB at 1440p in TechSpot / Tom's Hardware style reviews). AU: $479 Scorptec."
+  },
+  {
+    "id": "asus-dual-rtx5060ti-16g-white-oc",
+    "slot": "gpu",
+    "name": "ASUS Dual GeForce RTX 5060 Ti 16GB White OC",
+    "brand": "ASUS",
+    "colour": "white",
+    "rgb": false,
+    "perf": 101,
+    "quality": 4,
+    "specs": {
+      "fans": 2,
+      "lengthMm": 230,
+      "slotWidth": 2.5,
+      "boardPowerW": 180,
+      "recommendedPsuW": 650,
+      "connectors": {
+        "type": "8pin",
+        "count": 1
+      },
+      "vramGB": 16
+    },
+    "verified": false,
+    "query": "ASUS Dual RTX 5060 Ti 16GB White OC",
+    "mustMatch": [
+      "5060 ti",
+      "dual",
+      "white"
+    ],
+    "mustNotMatch": [
+      "8gb",
+      "8g "
+    ],
+    "notes": "White, compact two-fan 16 GB card: the easiest way to get the Nvidia 5060 Ti in a white build, no RGB. SPEC CHECK (unverified; asus.com not reachable): 16 GB / 2 fans / white from the product name; length ~230 mm, ~2.5 slot, 180 W, 650 W PSU and 1x 8-pin are from memory, NOT confirmed. Perf 101 assumes OC edition about 1% over the 5060 Ti 16GB baseline. AU: $1299 Scorptec / JW."
+  },
+  {
+    "id": "sapphire-pulse-rx9070xt-16g",
+    "slot": "gpu",
+    "name": "Sapphire PULSE Radeon RX 9070 XT 16GB",
+    "brand": "Sapphire",
+    "colour": "black",
+    "rgb": false,
+    "perf": 161,
+    "quality": 4,
+    "specs": {
+      "heightMm": 120.25,
+      "lengthMm": 320,
+      "slotWidth": 3,
+      "boardPowerW": 304,
+      "recommendedPsuW": 750,
+      "connectors": {
+        "type": "8pin",
+        "count": 2
+      },
+      "vramGB": 16
+    },
+    "verified": true,
+    "query": "Sapphire Pulse RX 9070 XT 16GB",
+    "mustMatch": [
+      "9070 xt",
+      "pulse"
+    ],
+    "mustNotMatch": [
+      "8gb"
+    ],
+    "notes": "Big, quiet upper-tier card, roughly 60% faster than the 5060 Ti at 1440p. It is 3 slots thick and 320 mm long, so check the case; needs a 750 W PSU with two 8-pin cables. SPEC CHECK: Sapphire product page: 320 x 120.25 x 61.6 mm, 3 slot, 304 W typical board power, minimum 750 W PSU, 2x 8-pin, 16GB GDDR6; fan count not read so 'fans' is omitted. Perf from averaging TechSpot (9070 XT = 62% faster than 5060 Ti at 1440p, 52 games) and PC Gamer 1440p table (82 fps vs 5070 Ti 84). TechPowerUp blocked bots, so not used. AU: $1439 UMart / MSY.",
+    "specSource": "https://www.sapphiretech.com/en/consumer/pulse-radeon-rx-9070-xt-16g-gddr6"
+  },
+  {
+    "id": "asus-prime-rx9070xt-16g-white-oc",
+    "slot": "gpu",
+    "name": "ASUS Prime Radeon RX 9070 XT 16GB White OC",
+    "brand": "ASUS",
+    "colour": "white",
+    "rgb": false,
+    "perf": 162,
+    "quality": 4,
+    "specs": {
+      "fans": 3,
+      "lengthMm": 304,
+      "slotWidth": 2.5,
+      "boardPowerW": 304,
+      "recommendedPsuW": 750,
+      "connectors": {
+        "type": "8pin",
+        "count": 2
+      },
+      "vramGB": 16
+    },
+    "verified": false,
+    "query": "ASUS Prime RX 9070 XT 16G White OC",
+    "mustMatch": [
+      "9070 xt",
+      "prime",
+      "white"
+    ],
+    "mustNotMatch": [
+      "8gb"
+    ],
+    "notes": "Upper-tier white card with a plain, clean look (no RGB). Needs a 750 W+ PSU with two 8-pin cables. SPEC CHECK (unverified; asus.com not reachable): 16 GB / white / 3 fans from product name and family; ~304 mm, ~2.5 slot, 304 W, 2x 8-pin are from memory, NOT confirmed. Perf from TechSpot (9070 XT +62% over 5060 Ti at 1440p) and PC Gamer 1440p table; TechPowerUp was blocked. AU: $1399 UMart / MSY / Scorptec."
+  },
+  {
+    "id": "palit-rtx5070-12g-white-oc",
+    "slot": "gpu",
+    "name": "Palit GeForce RTX 5070 White OC 12GB",
+    "brand": "Palit",
+    "colour": "white",
+    "rgb": false,
+    "perf": 134,
+    "quality": 3,
+    "specs": {
+      "fans": 2,
+      "lengthMm": 242,
+      "slotWidth": 2.5,
+      "boardPowerW": 250,
+      "recommendedPsuW": 650,
+      "connectors": {
+        "type": "12v-2x6",
+        "count": 1
+      },
+      "vramGB": 12
+    },
+    "verified": false,
+    "query": "Palit RTX 5070 White OC 12GB",
+    "mustMatch": [
+      "5070",
+      "white",
+      "palit"
+    ],
+    "mustNotMatch": [
+      "5070 ti",
+      "ti ",
+      "8gb"
+    ],
+    "notes": "White upper-mid card, roughly a third faster than the 5060 Ti at 1440p but with only 12 GB VRAM. Palit coolers are decent but the brand is less premium. SPEC CHECK (unverified): 12 GB / white from the title; length ~242 mm, 250 W, 650 W PSU and a 12V-2x6 plug (a 2x 8-pin adapter usually ships) are from memory, NOT confirmed. Perf from PC Gamer 1440p table (5070 = 68 fps vs 9070 XT 82) scaled to TechSpot's 9070 XT figure. AU: $1379 Scorptec."
+  },
+  {
+    "id": "zotac-rtx5070ti-16g-solid-core-oc-white",
+    "slot": "gpu",
+    "name": "ZOTAC GAMING GeForce RTX 5070 Ti SOLID CORE OC White 16GB",
+    "brand": "ZOTAC",
+    "colour": "white",
+    "rgb": false,
+    "perf": 166,
+    "quality": 4,
+    "specs": {
+      "fans": 3,
+      "lengthMm": 304,
+      "slotWidth": 2.5,
+      "boardPowerW": 300,
+      "recommendedPsuW": 750,
+      "connectors": {
+        "type": "12v-2x6",
+        "count": 1
+      },
+      "vramGB": 16
+    },
+    "verified": false,
+    "query": "Zotac RTX 5070 Ti Solid Core OC White 16GB",
+    "mustMatch": [
+      "5070 ti",
+      "solid core",
+      "white"
+    ],
+    "mustNotMatch": [
+      "sff",
+      "8gb"
+    ],
+    "notes": "Top-tier option: about 65% faster than the 5060 Ti at 1440p, white and plain. Needs a 750 W PSU and a 12V-2x6 cable, a big card. SPEC CHECK (unverified): 16 GB / white / SOLID CORE from the title; ~304 mm, ~2.5 slot, 300 W, 750 W and 12V-2x6 are from memory, NOT confirmed (the SOLID SFF variant is much smaller and is excluded). Perf from PC Gamer 1440p table (5070 Ti 84 fps vs 9070 XT 82) and TechSpot (9070 XT +62%). AU: $1999 Scorptec."
+  },
+  {
+    "id": "corsair-cx750-white",
+    "slot": "psu",
+    "name": "Corsair CX750 (ATX 3.1, white)",
+    "brand": "Corsair",
+    "colour": "white",
+    "rgb": false,
+    "quality": 3,
+    "specs": {
+      "watts": 750,
+      "formFactor": "ATX",
+      "atx3": true,
+      "has12v2x6": true,
+      "pcie8pinCount": 3,
+      "efficiency": "Cybenetics Gold"
+    },
+    "verified": false,
+    "query": "Corsair CX750 White ATX 3.1",
+    "mustMatch": [
+      "cx750",
+      "white"
+    ],
+    "notes": "Cheapest white ATX 3.1 option that still has a 12V-2x6 cable. Entry-level Corsair: fine for a 9060 XT / 5060 Ti class build, not what you want next to a 300 W GPU. SPEC CHECK (unverified; Corsair blocks bots): 750 W / ATX 3.1 / white / Cybenetics Gold from AU listing titles (CP-9020329-AU); 12V-2x6 present and 8-pin count (3 assumed, may be higher) NOT confirmed; SPL tier not checked. AU: $109 PC Case Gear / Scorptec."
+  },
+  {
+    "id": "phanteks-amp-gh-750-white",
+    "slot": "psu",
+    "name": "Phanteks AMP GH 750W (ATX 3.1, white)",
+    "brand": "Phanteks",
+    "colour": "white",
+    "rgb": false,
+    "quality": 4,
+    "specs": {
+      "watts": 750,
+      "formFactor": "ATX",
+      "atx3": true,
+      "has12v2x6": true,
+      "pcie8pinCount": 3,
+      "efficiency": "80+ Gold"
+    },
+    "verified": false,
+    "query": "Phanteks AMP GH 750W White",
+    "mustMatch": [
+      "amp gh",
+      "750",
+      "white"
+    ],
+    "notes": "Fully modular white PSU with a good name for build quality, a nice middle option for a white build. SPEC CHECK (unverified): 750 W / ATX 3.1 / Gold / white from the PC Case Gear title; native 12V-2x6 and 8-pin count assumed, SPL tier not checked. AU: $129 PC Case Gear (black is $159)."
+  },
+  {
+    "id": "msi-mag-a850gl-white",
+    "slot": "psu",
+    "name": "MSI MAG A850GL (ATX 3.1, white)",
+    "brand": "MSI",
+    "colour": "white",
+    "rgb": false,
+    "quality": 4,
+    "specs": {
+      "watts": 850,
+      "formFactor": "ATX",
+      "atx3": true,
+      "has12v2x6": true,
+      "pcie8pinCount": 3,
+      "efficiency": "80+ Gold"
+    },
+    "verified": false,
+    "query": "MSI MAG A850GL White",
+    "mustMatch": [
+      "a850gl",
+      "white"
+    ],
+    "mustNotMatch": [
+      "a850gls",
+      "black"
+    ],
+    "notes": "850 W headroom for the bigger GPUs (9070 XT / 5070 Ti) in white. SPEC CHECK (unverified; MSI blocks bots): 850 W / ATX 3.1 / 80 PLUS Gold / white from the PC Case Gear title; 12V-2x6 plug and 8-pin count (3 assumed) NOT confirmed; SPL tier not checked. AU: $159 PC Case Gear."
+  },
+  {
+    "id": "deepcool-pq850g-wh",
+    "slot": "psu",
+    "name": "DeepCool PQ850G WH (ATX 3.1, white)",
+    "brand": "DeepCool",
+    "colour": "white",
+    "rgb": false,
+    "quality": 4,
+    "specs": {
+      "watts": 850,
+      "formFactor": "ATX",
+      "atx3": true,
+      "has12v2x6": true,
+      "pcie8pinCount": 3,
+      "efficiency": "80+ Gold"
+    },
+    "verified": false,
+    "query": "DeepCool PQ850G WH",
+    "mustMatch": [
+      "pq850g"
+    ],
+    "mustNotMatch": [
+      "bk",
+      "black"
+    ],
+    "notes": "850 W white PSU with 10-year warranty reputation from DeepCool; good for the higher GPU tiers. SPEC CHECK (unverified): 850 W / ATX 3.1 / PCIe 5.1 / Gold / white from the JB Hi-Fi title; 12V-2x6 and 8-pin count (3 assumed) NOT confirmed; SPL tier not checked. AU: $165 JB Hi-Fi, $174 JW."
+  },
+  {
+    "id": "corsair-rm750e-white",
+    "slot": "psu",
+    "name": "Corsair RM750e (ATX 3.1, white)",
+    "brand": "Corsair",
+    "colour": "white",
+    "rgb": false,
+    "quality": 5,
+    "specs": {
+      "watts": 750,
+      "formFactor": "ATX",
+      "atx3": true,
+      "has12v2x6": true,
+      "pcie8pinCount": 3,
+      "efficiency": "Cybenetics Gold",
+      "tier": "A"
+    },
+    "verified": false,
+    "query": "Corsair RM750e White CP-9020292-AU",
+    "mustMatch": [
+      "rm750e",
+      "white"
+    ],
+    "notes": "The same well-reviewed RM750e as the black one, in white, for about $40 more. SPEC CHECK (unverified; Corsair blocks bots): the white SKU is CP-9020292-AU; specs assumed identical to the black RM750e (ATX 3.1, 12V-2x6, 3x 8-pin, Cybenetics Gold); tier A copied from the black model, not re-checked. AU: $179 PC Case Gear / Scorptec / PLE."
+  },
+  {
+    "id": "lian-li-lancool-216rw",
+    "slot": "case",
+    "name": "Lian Li LANCOOL 216 RGB (white)",
+    "brand": "Lian Li",
+    "colour": "white",
+    "rgb": true,
+    "glass": true,
+    "quality": 4,
+    "specs": {
+      "dimensionsMm": {
+        "h": 491.7,
+        "w": 235,
+        "d": 480.9
+      },
+      "glass": "side",
+      "boards": [
+        "ATX",
+        "mATX",
+        "ITX"
+      ],
+      "maxGpuMm": 392,
+      "maxCoolerMm": 180,
+      "psuFormFactors": [
+        "ATX"
+      ],
+      "includedFans": 3
+    },
+    "verified": true,
+    "query": "Lian Li Lancool 216RW White",
+    "mustMatch": [
+      "lancool 216",
+      "white"
+    ],
+    "mustNotMatch": [
+      "module",
+      "control",
+      "216rc"
+    ],
+    "notes": "Big airflow case with two 160 mm RGB front fans: stays cool and shows the build through the glass side. Not cheap but easy to build in. SPEC CHECK: Lian Li product page: 480.9 x 235 x 491.7 mm (D x W x H), E-ATX/ATX/mATX/ITX, GPU 392 mm, CPU cooler 180.5 mm, ATX PSU under 220 mm, 2x160 mm front + 1x140 mm rear fans included, tempered-glass side panel; radiators up to 360 mm top/front.",
+    "specSource": "https://lian-li.com/product/lancool-216/"
+  },
+  {
+    "id": "corsair-3500x-white",
+    "slot": "case",
+    "name": "Corsair 3500X (white)",
+    "brand": "Corsair",
+    "colour": "white",
+    "rgb": false,
+    "glass": true,
+    "quality": 4,
+    "specs": {
+      "dimensionsMm": {
+        "h": 506,
+        "w": 240,
+        "d": 460
+      },
+      "glass": "panoramic",
+      "boards": [
+        "ATX",
+        "mATX",
+        "ITX"
+      ],
+      "maxGpuMm": 410,
+      "maxCoolerMm": 170,
+      "psuFormFactors": [
+        "ATX"
+      ],
+      "includedFans": 0
+    },
+    "verified": false,
+    "query": "Corsair 3500X White",
+    "mustMatch": [
+      "3500x",
+      "white"
+    ],
+    "mustNotMatch": [
+      "argb",
+      "rgb",
+      "lx",
+      "rs"
+    ],
+    "notes": "Corner-wrap glass front and side so the whole build is visible, in white, with no lighting of its own (you add your own fans). Good value around $130. SPEC CHECK (unverified; Corsair blocks bots, figures from Tom's Hardware / Guru3D / retailer listings via search): 506 x 240 x 460 mm (Guru3D shows 450 x 235 x 506, so depth uncertain), GPU 410 mm, CPU cooler 170 mm, ATX PSU up to 180 mm; included fans NOT confirmed (assumed 0 for this non-RGB SKU - the ARGB models ship with fans), E-ATX boards also fit. AU: $112 JB Hi-Fi, $126 MSY, $129 UMart/Scorptec."
+  },
+  {
+    "id": "fractal-pop-2-air-tg-rgb-white",
+    "slot": "case",
+    "name": "Fractal Design Pop 2 Air TG RGB (white)",
+    "brand": "Fractal Design",
+    "colour": "white",
+    "rgb": true,
+    "glass": true,
+    "quality": 4,
+    "specs": {
+      "dimensionsMm": {
+        "h": 437,
+        "w": 215,
+        "d": 467
+      },
+      "glass": "side",
+      "boards": [
+        "ATX",
+        "mATX",
+        "ITX"
+      ],
+      "maxGpuMm": 407,
+      "maxCoolerMm": 170,
+      "psuFormFactors": [
+        "ATX"
+      ],
+      "includedFans": 4
+    },
+    "verified": false,
+    "query": "Fractal Design Pop 2 Air TG RGB White",
+    "mustMatch": [
+      "pop 2 air",
+      "white"
+    ],
+    "mustNotMatch": [
+      "black",
+      "io panel",
+      "left side"
+    ],
+    "notes": "Good-looking, easy-to-build mid-tower with a mesh front for airflow and a tinted glass side panel. SPEC CHECK (unverified; fractal-design.com product sheet not fully read, figures from search results): three 120 mm RGB front fans + 1 rear fan = 4 assumed (the search only confirmed the 3 front fans); GPU 407 mm per Fractal's product sheet (PC Case Gear says 416 mm), CPU cooler 170 mm, dimensions 467 x 215 x 437 mm (D x W x H) from a German Fractal listing. AU: $139 PC Case Gear, $142 Scorptec."
+  },
+  {
+    "id": "lian-li-o11-vision-m-white",
+    "slot": "case",
+    "name": "Lian Li O11 Vision-M (white)",
+    "brand": "Lian Li",
+    "colour": "white",
+    "rgb": false,
+    "glass": true,
+    "quality": 5,
+    "specs": {
+      "dimensionsMm": {
+        "h": 395.2,
+        "w": 275.1,
+        "d": 419.6
+      },
+      "glass": "panoramic",
+      "boards": [
+        "mATX",
+        "ITX"
+      ],
+      "maxGpuMm": 410,
+      "maxCoolerMm": 162,
+      "psuFormFactors": [
+        "ATX"
+      ],
+      "includedFans": 1
+    },
+    "verified": true,
+    "query": "Lian Li O11 Vision-M White",
+    "mustMatch": [
+      "o11 vision",
+      "white"
+    ],
+    "mustNotMatch": [
+      "lcd",
+      "screen",
+      "display",
+      "ips"
+    ],
+    "notes": "Compact micro-ATX 'fish tank': glass on the front and side, premium build, small footprint. The best-looking small option, but only mATX/ITX boards and it needs good fans for airflow. SPEC CHECK: Lian Li product page: 419.6 x 275.1 x 395.2 mm (D x W x H), M-ATX/Mini-ITX, GPU 410 mm, CPU cooler 162 mm, ATX PSU under 182 mm, 360/240 mm radiator top, 1x pre-installed 140 mm fan, 4 mm + 3 mm tempered glass panels (front/top/side). The optional 9.2 inch LCD is a separate part and is excluded.",
+    "specSource": "https://lian-li.com/product/o11-vision-m/"
+  },
+  {
+    "id": "montech-air-100-argb-white",
+    "slot": "case",
+    "name": "Montech AIR 100 ARGB (white, mATX)",
+    "brand": "Montech",
+    "colour": "white",
+    "rgb": true,
+    "glass": true,
+    "quality": 4,
+    "specs": {
+      "dimensionsMm": {
+        "h": 425,
+        "w": 210,
+        "d": 405
+      },
+      "glass": "side",
+      "boards": [
+        "mATX",
+        "ITX"
+      ],
+      "maxGpuMm": 330,
+      "maxCoolerMm": 160,
+      "psuFormFactors": [
+        "ATX"
+      ],
+      "includedFans": 4
+    },
+    "verified": false,
+    "query": "Montech Air 100 ARGB White",
+    "mustMatch": [
+      "air 100",
+      "argb",
+      "white"
+    ],
+    "mustNotMatch": [
+      "lite"
+    ],
+    "notes": "Small, cheap micro-ATX case with four ARGB fans and a glass side. Fits a mATX board and mid-size GPU (max 330 mm). SPEC CHECK (unverified; Montech blocks bots, figures from Tom's Hardware/Caseking/Newegg via search): 405 x 210 x 425 mm, mATX/ITX, GPU 330 mm, CPU cooler 160-161 mm, ATX PSU up to 160 mm, 4x120 mm ARGB fans. Check the card length: 330 mm excludes the biggest cards. AU: $99 Scorptec."
+  },
+  {
+    "id": "arctic-freezer-36-argb-white",
+    "slot": "cooler",
+    "name": "ARCTIC Freezer 36 A-RGB (white)",
+    "brand": "ARCTIC",
+    "colour": "white",
+    "rgb": true,
+    "quality": 4,
+    "specs": {
+      "fans": 2,
+      "fanMm": 120,
+      "heightMm": 159,
+      "sockets": [
+        "LGA1700",
+        "LGA1851",
+        "AM4",
+        "AM5"
+      ]
+    },
+    "verified": false,
+    "query": "ARCTIC Freezer 36 A-RGB White",
+    "mustMatch": [
+      "freezer 36",
+      "white"
+    ],
+    "mustNotMatch": [
+      "black",
+      "duo"
+    ],
+    "notes": "Budget white tower cooler with two A-RGB fans: cheap and quiet enough, performs like pricier coolers. SPEC CHECK (unverified; arctic.de not read): 159 mm height, 2x120 mm fans and LGA1700 support from memory/AU title; RAM clearance and rated watts not checked. AU: $45 Scorptec."
+  },
+  {
+    "id": "deepcool-ak620-g2-white",
+    "slot": "cooler",
+    "name": "DeepCool AK620 G2 (white)",
+    "brand": "DeepCool",
+    "colour": "white",
+    "rgb": false,
+    "quality": 4,
+    "specs": {
+      "fans": 2,
+      "fanMm": 120,
+      "heightMm": 160,
+      "sockets": [
+        "LGA1700",
+        "LGA1851",
+        "AM4",
+        "AM5"
+      ]
+    },
+    "verified": false,
+    "query": "DeepCool AK620 G2 White",
+    "mustMatch": [
+      "ak620 g2",
+      "white"
+    ],
+    "mustNotMatch": [
+      "digital",
+      "black"
+    ],
+    "notes": "Dual-tower white air cooler: handles any 65 W CPU quietly and looks tidy, no RGB. About 160 mm tall: check the case's CPU cooler limit. SPEC CHECK (unverified; the deepcool.com page guess returned 404): height 160 mm, 2x120 mm and sockets from memory, NOT confirmed. AU: $89 Scorptec."
+  },
+  {
+    "id": "thermalright-aqua-elite-360-v3-white",
+    "slot": "cooler",
+    "name": "Thermalright Aqua Elite 360 ARGB V3 (white AIO)",
+    "brand": "Thermalright",
+    "colour": "white",
+    "rgb": true,
+    "quality": 4,
+    "specs": {
+      "fans": 3,
+      "fanMm": 120,
+      "heightMm": 58,
+      "sockets": [
+        "LGA1700",
+        "LGA1851",
+        "AM4",
+        "AM5"
+      ]
+    },
+    "verified": false,
+    "query": "Thermalright Aqua Elite 360 ARGB White V3",
+    "mustMatch": [
+      "aqua elite",
+      "360",
+      "white",
+      "v3"
+    ],
+    "mustNotMatch": [
+      "black",
+      "v2"
+    ],
+    "notes": "360 mm white liquid cooler with an ARGB pump: the case MUST support a 360 mm radiator (usually top or front) - the O11 Vision-M and LANCOOL 216 here do. Heights below are the pump block, not the radiator. SPEC CHECK (unverified; the thermalright.com page guess returned 404): 3x120 mm and 360 mm radiator from the title; pump block height ~58 mm is an estimate, sockets assumed LGA1700/1851 + AM4/AM5. AU: $79 PC Case Gear."
+  },
+  {
+    "id": "arctic-liquid-freezer-iii-pro-240-white",
+    "slot": "cooler",
+    "name": "ARCTIC Liquid Freezer III Pro 240 A-RGB (white AIO)",
+    "brand": "ARCTIC",
+    "colour": "white",
+    "rgb": true,
+    "quality": 5,
+    "specs": {
+      "fans": 2,
+      "fanMm": 120,
+      "heightMm": 52,
+      "sockets": [
+        "LGA1700",
+        "LGA1851",
+        "AM4",
+        "AM5"
+      ]
+    },
+    "verified": false,
+    "query": "ARCTIC Liquid Freezer III Pro 240 White",
+    "mustMatch": [
+      "liquid freezer iii",
+      "pro",
+      "240",
+      "white"
+    ],
+    "mustNotMatch": [
+      "demo",
+      "black",
+      "280",
+      "360",
+      "420"
+    ],
+    "notes": "240 mm white AIO with a top reputation for cooling and noise, also good value; the case MUST support a 240 mm radiator. Height is the pump block, not the radiator. SPEC CHECK (unverified; arctic.de not read): 2x120 mm A-RGB and 240 mm radiator from the title; ~52 mm pump block height is an estimate, sockets assumed LGA1700/1851 + AM4/AM5. AU: $129 PC Case Gear, $145 Scorptec."
+  },
+  {
+    "id": "samsung-990-evo-plus-2tb",
+    "slot": "ssd",
+    "name": "Samsung 990 EVO Plus 2TB",
+    "brand": "Samsung",
+    "colour": "other",
+    "rgb": false,
+    "quality": 4,
+    "specs": {
+      "pcieGen": 4,
+      "formFactor": "M.2 2280",
+      "capacityGB": 2000,
+      "nand": "TLC",
+      "dram": false
+    },
+    "verified": true,
+    "query": "Samsung 990 EVO Plus 2TB",
+    "mustMatch": [
+      "990 evo plus",
+      "2tb"
+    ],
+    "notes": "Roomy 2 TB drive from a brand with a strong warranty. DRAM-less (uses the PC's memory as cache), fine for games. SPEC CHECK: Samsung AU product page (MZ-V9S2T0BW): PCIe 4.0 x4 / 5.0 x2, M.2 2280, 2,000GB, V-NAND TLC, cache = HMB only (no onboard DRAM). AU: $589 Computer Alliance, $599 UMart / MSY / Scorptec.",
+    "specSource": "https://www.samsung.com/au/memory-storage/nvme-ssd/990-evo-plus-2tb-nvme-pcie-gen-4-mz-v9s2t0bw/"
+  },
+  {
+    "id": "samsung-990-pro-1tb",
+    "slot": "ssd",
+    "name": "Samsung 990 PRO 1TB",
+    "brand": "Samsung",
+    "colour": "other",
+    "rgb": false,
+    "quality": 5,
+    "specs": {
+      "pcieGen": 4,
+      "formFactor": "M.2 2280",
+      "capacityGB": 1000,
+      "nand": "TLC",
+      "dram": true
+    },
+    "verified": true,
+    "query": "Samsung 990 PRO 1TB",
+    "mustMatch": [
+      "990 pro",
+      "1tb"
+    ],
+    "mustNotMatch": [
+      "heatsink",
+      "4tb",
+      "2tb"
+    ],
+    "notes": "Premium Gen4 drive with onboard DRAM and top sustained speed: more than games need, but a safe, fast pick. SPEC CHECK: Samsung AU product page (MZ-V9P1T0BW): PCIe 4.0 x4, M.2 2280, 1,000GB, Samsung V-NAND 3-bit (TLC), 1GB LPDDR4 cache. AU: $389 UMart / MSY.",
+    "specSource": "https://www.samsung.com/au/memory-storage/nvme-ssd/990-pro-1tb-nvme-pcie-gen-4-mz-v9p1t0bw/"
+  },
+  {
+    "id": "kingston-kc3000-2tb",
+    "slot": "ssd",
+    "name": "Kingston KC3000 2TB",
+    "brand": "Kingston",
+    "colour": "other",
+    "rgb": false,
+    "quality": 5,
+    "specs": {
+      "pcieGen": 4,
+      "formFactor": "M.2 2280",
+      "capacityGB": 2048,
+      "nand": "TLC",
+      "dram": true
+    },
+    "verified": false,
+    "query": "Kingston KC3000 2TB",
+    "mustMatch": [
+      "kc3000"
+    ],
+    "mustNotMatch": [
+      "512g",
+      "1tb",
+      "1024g",
+      "4tb",
+      "4096g"
+    ],
+    "notes": "2 TB Gen4 drive with DRAM and a heatsink-friendly design; best value of the 2 TB options seen. SPEC CHECK (unverified; Kingston blocks bots): 2048 GB, PCIe 4.0 x4, 3D TLC and onboard DRAM from AU listing titles and the KC3000 family; not read from the maker page. AU: $535 MSY / UMart, $559 Scorptec."
+  },
+  {
+    "id": "lexar-nm790-1tb",
+    "slot": "ssd",
+    "name": "Lexar NM790 1TB",
+    "brand": "Lexar",
+    "colour": "other",
+    "rgb": false,
+    "quality": 4,
+    "specs": {
+      "pcieGen": 4,
+      "formFactor": "M.2 2280",
+      "capacityGB": 1000,
+      "nand": "TLC",
+      "dram": false
+    },
+    "verified": false,
+    "query": "Lexar NM790 1TB",
+    "mustMatch": [
+      "nm790",
+      "1tb"
+    ],
+    "mustNotMatch": [
+      "2tb",
+      "4tb"
+    ],
+    "notes": "Cheapest TLC 1 TB drive found, with strong reviews for the price. DRAM-less, fine for games. SPEC CHECK (unverified; lexar.com not read): PCIe 4.0 x4, TLC and HMB (no DRAM) from reviews, not the maker page. AU: $285 Scorptec, $269 PLE."
+  },
+  {
+    "id": "crucial-t500-1tb",
+    "slot": "ssd",
+    "name": "Crucial T500 1TB",
+    "brand": "Crucial",
+    "colour": "other",
+    "rgb": false,
+    "quality": 4,
+    "specs": {
+      "pcieGen": 4,
+      "formFactor": "M.2 2280",
+      "capacityGB": 1000,
+      "nand": "TLC",
+      "dram": true
+    },
+    "verified": false,
+    "query": "Crucial T500 1TB",
+    "mustMatch": [
+      "t500",
+      "1tb"
+    ],
+    "mustNotMatch": [
+      "2tb",
+      "4tb",
+      "500gb"
+    ],
+    "notes": "Fast Gen4 TLC drive with DRAM. The listing with a heatsink (CT1000T500SSD5) is the cheapest ($369) and fine in most boards. SPEC CHECK (unverified; Crucial blocks bots): PCIe 4.0 x4, TLC, DRAM from reviews, not the maker page. AU: $369 UMart / MSY."
+  },
+  {
+    "id": "corsair-vengeance-rgb-ddr5-6000-2x16-white",
+    "slot": "ram",
+    "name": "Corsair Vengeance RGB DDR5-6000 32GB (2×16GB, white)",
+    "brand": "Corsair",
+    "colour": "white",
+    "rgb": true,
+    "quality": 5,
+    "specs": {
+      "type": "DDR5",
+      "speedMT": 6000,
+      "capacityGB": 32,
+      "modules": 2,
+      "heightMm": 51
+    },
+    "verified": false,
+    "query": "Corsair Vengeance RGB White DDR5 6000 32GB 2x16GB",
+    "mustMatch": [
+      "vengeance",
+      "rgb",
+      "6000",
+      "32gb",
+      "white"
+    ],
+    "mustNotMatch": [
+      "64gb",
+      "2x32",
+      "expo"
+    ],
+    "notes": "Optional upgrade: 16 GB is fine for Overwatch, 32 GB helps multitasking (Discord, browser, streaming). Matches a white build, but you'd have to sell or reuse the 2×8GB kit you already have (or add it later and run all four slots at lower speed). SPEC CHECK (unverified; Corsair blocks bots): 32GB (2x16GB) DDR5-6000 CL38 white from AU titles (CMH32GX5M2D6000Z38W); height 51 mm is from memory, NOT confirmed. AU: $769 Scorptec, $799 JW."
+  },
+  {
+    "id": "silicon-power-xpower-zenith-rgb-ddr5-6000-2x16-white",
+    "slot": "ram",
+    "name": "Silicon Power XPOWER Zenith RGB DDR5-6000 32GB (2×16GB, white)",
+    "brand": "Silicon Power",
+    "colour": "white",
+    "rgb": true,
+    "quality": 3,
+    "specs": {
+      "type": "DDR5",
+      "speedMT": 6000,
+      "capacityGB": 32,
+      "modules": 2,
+      "heightMm": 44
+    },
+    "verified": false,
+    "query": "Silicon Power XPOWER Zenith RGB White 32GB DDR5 6000",
+    "mustMatch": [
+      "zenith",
+      "rgb",
+      "white",
+      "6000",
+      "32gb"
+    ],
+    "mustNotMatch": [
+      "64gb",
+      "2x32"
+    ],
+    "notes": "Optional upgrade: cheaper-brand white RGB kit; 16 GB is fine for Overwatch, 32 GB helps multitasking. SPEC CHECK (unverified): 32GB (2x16GB) DDR5-6000 CL36 white RGB from the Scorptec title (SP032GXLWU60FFDH); module height (44 mm) is an estimate, NOT confirmed. The non-RGB Zenith White is a different SKU and is excluded by requiring 'RGB'. AU: $799 Scorptec."
+  },
+  {
+    "id": "kingston-fury-beast-rgb-ddr5-6000-2x16-white",
+    "slot": "ram",
+    "name": "Kingston FURY Beast RGB DDR5-6000 32GB (2×16GB, white)",
+    "brand": "Kingston",
+    "colour": "white",
+    "rgb": true,
+    "quality": 4,
+    "specs": {
+      "type": "DDR5",
+      "speedMT": 6000,
+      "capacityGB": 32,
+      "modules": 2,
+      "heightMm": 42.23
+    },
+    "verified": false,
+    "query": "Kingston Fury Beast RGB White DDR5 6000 32GB 2x16GB",
+    "mustMatch": [
+      "fury",
+      "beast",
+      "rgb",
+      "6000",
+      "32gb",
+      "white"
+    ],
+    "mustNotMatch": [
+      "64gb",
+      "128gb",
+      "kf560c30"
+    ],
+    "notes": "Optional upgrade: same family as the kit you already bought, in white, 2×16GB. 16 GB is fine for Overwatch, 32 GB helps multitasking. Turn on XMP in the BIOS. SPEC CHECK (unverified; Kingston blocks bots): 32GB (2x16GB) DDR5-6000 CL36 white (KF560C36BWE2AK2-32) from AU titles; 42.23 mm height only seen for the same family. AU: $979 PC Case Gear, $998 JB Hi-Fi, $999 JW."
   }
 ]
