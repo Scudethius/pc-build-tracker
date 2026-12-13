@@ -1,24 +1,24 @@
 {
-  "updatedAt": "2026-12-13T06:17:25.744Z",
+  "updatedAt": "2026-12-13T06:30:19.460Z",
   "sources": {
     "staticice": {
       "ok": true,
-      "at": "2026-12-13T06:17:25.744Z",
+      "at": "2026-12-13T06:30:19.460Z",
       "count": 76
     },
     "shops": {
       "ok": true,
-      "at": "2026-12-13T06:17:25.744Z",
+      "at": "2026-12-13T06:30:19.460Z",
       "count": 26
     },
     "ozbargain": {
       "ok": true,
-      "at": "2026-12-13T06:17:25.744Z",
+      "at": "2026-12-13T06:30:19.460Z",
       "count": 0
     },
     "fx": {
       "ok": true,
-      "at": "2026-12-13T06:17:25.744Z"
+      "at": "2026-12-13T06:30:19.460Z"
     }
   },
   "fx": {
@@ -35,7 +35,7 @@
           "shippingAUD": null,
           "inStock": true,
           "source": "shop",
-          "seenAt": "2026-12-13T06:17:25.744Z",
+          "seenAt": "2026-12-13T06:30:19.460Z",
           "title": "BX8071514400F Intel Core i5-14400F 10 Core 4.70 GHz LGA 1700 Boxe"
         },
         {
@@ -45,7 +45,7 @@
           "shippingAUD": null,
           "inStock": true,
           "source": "shop",
-          "seenAt": "2026-12-13T06:17:25.744Z",
+          "seenAt": "2026-12-13T06:30:19.460Z",
           "title": "BX8071514400F Intel Core i5-14400F 10 Core 4.70 GHz LGA 1700 Boxe"
         },
         {
@@ -55,7 +55,7 @@
           "shippingAUD": null,
           "inStock": null,
           "source": "staticice",
-          "seenAt": "2026-12-13T06:17:25.744Z",
+          "seenAt": "2026-12-13T06:30:19.460Z",
           "title": "Intel Core i5-14400F LGA 1700 CPU Processor"
         },
         {
@@ -65,7 +65,7 @@
           "shippingAUD": null,
           "inStock": null,
           "source": "staticice",
-          "seenAt": "2026-12-13T06:17:25.744Z",
+          "seenAt": "2026-12-13T06:30:19.460Z",
           "title": "Intel Core i5-14400F 10 Core 4.70 GHz LGA 1700 Boxed CPU Processor (BX8071514400F)"
         }
       ],
@@ -80,7 +80,7 @@
           "shippingAUD": null,
           "inStock": null,
           "source": "staticice",
-          "seenAt": "2026-12-13T06:17:25.744Z",
+          "seenAt": "2026-12-13T06:30:19.460Z",
           "title": "[KF560C36BBEAK2-16] Kingston Fury Beast RGB Black 16GB (2x8GB) 6000MHz DDR5"
         },
         {
@@ -90,7 +90,7 @@
           "shippingAUD": null,
           "inStock": null,
           "source": "staticice",
-          "seenAt": "2026-12-13T06:17:25.744Z",
+          "seenAt": "2026-12-13T06:30:19.460Z",
           "title": "Kingston Fury Beast RGB 16GB (2x8GB) 6000Mhz CL36 DDR5 Black [KF560C36BBEAK2-16] [Avail: In Stock]"
         }
       ],
@@ -105,7 +105,7 @@
           "shippingAUD": null,
           "inStock": true,
           "source": "shop",
-          "seenAt": "2026-12-13T06:17:25.744Z",
+          "seenAt": "2026-12-13T06:30:19.460Z",
           "title": "B760M GAMING PLUS WIFI MSI B760M Gaming Plus WiFi LGA 1700 mATX M"
         },
         {
@@ -115,7 +115,7 @@
           "shippingAUD": null,
           "inStock": true,
           "source": "shop",
-          "seenAt": "2026-12-13T06:17:25.744Z",
+          "seenAt": "2026-12-13T06:30:19.460Z",
           "title": "B760M GAMING PLUS WIFI MSI B760M Gaming Plus WiFi LGA 1700 mATX M"
         },
         {
@@ -125,7 +125,7 @@
           "shippingAUD": null,
           "inStock": null,
           "source": "staticice",
-          "seenAt": "2026-12-13T06:17:25.744Z",
+          "seenAt": "2026-12-13T06:30:19.460Z",
           "title": "MSI B760M Gaming Plus WiFi LGA 1700 mATX Motherboard (B760M GAMING PLUS WIFI)"
         },
         {
@@ -135,7 +135,7 @@
           "shippingAUD": null,
           "inStock": null,
           "source": "staticice",
-          "seenAt": "2026-12-13T06:17:25.744Z",
+          "seenAt": "2026-12-13T06:30:19.460Z",
           "title": "MSI B760M Gaming Plus WIFI LGA 1700 Micro-ATX Motherboard"
         }
       ],
@@ -150,7 +150,7 @@
           "shippingAUD": null,
           "inStock": true,
           "source": "shop",
-          "seenAt": "2026-12-13T06:17:25.744Z",
+          "seenAt": "2026-12-13T06:30:19.460Z",
           "title": "PRO B760M-A WIFI MSI Pro B760M-A WiFi DDR5 LGA 1700 mATX Motherbo"
         },
         {
@@ -160,7 +160,7 @@
           "shippingAUD": null,
           "inStock": null,
           "source": "staticice",
-          "seenAt": "2026-12-13T06:17:25.744Z",
+          "seenAt": "2026-12-13T06:30:19.460Z",
           "title": "MSI PRO B760M-A WIFI DDR5 Motherboard"
         },
         {
@@ -170,7 +170,7 @@
           "shippingAUD": null,
           "inStock": true,
           "source": "shop",
-          "seenAt": "2026-12-13T06:17:25.744Z",
+          "seenAt": "2026-12-13T06:30:19.460Z",
           "title": "PRO B760M-A WIFI MSI Pro B760M-A WiFi DDR5 LGA 1700 mATX Motherbo"
         },
         {
@@ -180,7 +180,7 @@
           "shippingAUD": null,
           "inStock": null,
           "source": "staticice",
-          "seenAt": "2026-12-13T06:17:25.744Z",
+          "seenAt": "2026-12-13T06:30:19.460Z",
           "title": "MSI S1700 MicroATX PRO B760M-A WIFI DDR5 Motherboard"
         },
         {
@@ -190,7 +190,7 @@
           "shippingAUD": null,
           "inStock": null,
           "source": "staticice",
-          "seenAt": "2026-12-13T06:17:25.744Z",
+          "seenAt": "2026-12-13T06:30:19.460Z",
           "title": "MSI Pro B760M-A WiFi DDR5 LGA 1700 mATX Motherboard (PRO B760M-A WIFI)"
         },
         {
@@ -200,7 +200,7 @@
           "shippingAUD": null,
           "inStock": null,
           "source": "staticice",
-          "seenAt": "2026-12-13T06:17:25.744Z",
+          "seenAt": "2026-12-13T06:30:19.460Z",
           "title": "MSI PRO B760M-A WIFI DDR5 Micro-ATX Motherboard"
         }
       ],
@@ -215,7 +215,7 @@
           "shippingAUD": null,
           "inStock": true,
           "source": "shop",
-          "seenAt": "2026-12-13T06:17:25.744Z",
+          "seenAt": "2026-12-13T06:30:19.460Z",
           "title": "B760M-AORUS-ELITE-AX Gigabyte B760M Aorus Elite AX LGA 1700 mATX"
         },
         {
@@ -225,7 +225,7 @@
           "shippingAUD": null,
           "inStock": true,
           "source": "shop",
-          "seenAt": "2026-12-13T06:17:25.744Z",
+          "seenAt": "2026-12-13T06:30:19.460Z",
           "title": "B760M-AORUS-ELITE-AX Gigabyte B760M Aorus Elite AX LGA 1700 mATX"
         },
         {
@@ -235,7 +235,7 @@
           "shippingAUD": null,
           "inStock": null,
           "source": "staticice",
-          "seenAt": "2026-12-13T06:17:25.744Z",
+          "seenAt": "2026-12-13T06:30:19.460Z",
           "title": "Gigabyte B760M Aorus Elite AX LGA 1700 mATX Motherboard (B760M-AORUS-ELITE-AX)"
         }
       ],
@@ -250,7 +250,7 @@
           "shippingAUD": null,
           "inStock": null,
           "source": "staticice",
-          "seenAt": "2026-12-13T06:17:25.744Z",
+          "seenAt": "2026-12-13T06:30:19.460Z",
           "title": "ASRock B760M Steel Legend WiFi Motherboard"
         }
       ],
@@ -265,7 +265,7 @@
           "shippingAUD": null,
           "inStock": null,
           "source": "staticice",
-          "seenAt": "2026-12-13T06:17:25.744Z",
+          "seenAt": "2026-12-13T06:30:19.460Z",
           "title": "[11350-03-20G] Sapphire PULSE Radeon RX 9060 XT GAMING OC 16GB"
         },
         {
@@ -275,7 +275,7 @@
           "shippingAUD": null,
           "inStock": null,
           "source": "staticice",
-          "seenAt": "2026-12-13T06:17:25.744Z",
+          "seenAt": "2026-12-13T06:30:19.460Z",
           "title": "11350-03-20G Sapphire PULSE AMD Radeon RX 9060 XT 16GB OC Graphics Card"
         },
         {
@@ -285,7 +285,7 @@
           "shippingAUD": null,
           "inStock": true,
           "source": "shop",
-          "seenAt": "2026-12-13T06:17:25.744Z",
+          "seenAt": "2026-12-13T06:30:19.460Z",
           "title": "11350-03-20G Sapphire Pulse AMD Radeon RX 9060 XT Gaming OC 16GB"
         },
         {
@@ -295,7 +295,7 @@
           "shippingAUD": null,
           "inStock": true,
           "source": "shop",
-          "seenAt": "2026-12-13T06:17:25.744Z",
+          "seenAt": "2026-12-13T06:30:19.460Z",
           "title": "11350-03-20G Sapphire Pulse AMD Radeon RX 9060 XT Gaming OC 16GB"
         }
       ],
@@ -310,7 +310,7 @@
           "shippingAUD": null,
           "inStock": true,
           "source": "shop",
-          "seenAt": "2026-12-13T06:17:25.744Z",
+          "seenAt": "2026-12-13T06:30:19.460Z",
           "title": "11350-02-20G Sapphire Pure AMD Radeon RX 9060 XT Gaming OC 16GB D"
         },
         {
@@ -320,7 +320,7 @@
           "shippingAUD": null,
           "inStock": true,
           "source": "shop",
-          "seenAt": "2026-12-13T06:17:25.744Z",
+          "seenAt": "2026-12-13T06:30:19.460Z",
           "title": "11350-02-20G Sapphire Pure AMD Radeon RX 9060 XT Gaming OC 16GB D"
         },
         {
@@ -330,7 +330,7 @@
           "shippingAUD": null,
           "inStock": null,
           "source": "staticice",
-          "seenAt": "2026-12-13T06:17:25.744Z",
+          "seenAt": "2026-12-13T06:30:19.460Z",
           "title": "11350-02-20G Sapphire PURE AMD Radeon RX 9060 XT 16GB OC Graphics Card"
         },
         {
@@ -340,7 +340,7 @@
           "shippingAUD": null,
           "inStock": null,
           "source": "staticice",
-          "seenAt": "2026-12-13T06:17:25.744Z",
+          "seenAt": "2026-12-13T06:30:19.460Z",
           "title": "[11350-02-20G] Sapphire PURE Radeon RX 9060 XT Gaming OC 16GB"
         }
       ],
@@ -355,7 +355,7 @@
           "shippingAUD": null,
           "inStock": true,
           "source": "shop",
-          "seenAt": "2026-12-13T06:17:25.744Z",
+          "seenAt": "2026-12-13T06:30:19.460Z",
           "title": "GV-N506TWF2OC-16GD Gigabyte GeForce RTX 5060 Ti Windforce 2X OC 1"
         },
         {
@@ -365,7 +365,7 @@
           "shippingAUD": null,
           "inStock": true,
           "source": "shop",
-          "seenAt": "2026-12-13T06:17:25.744Z",
+          "seenAt": "2026-12-13T06:30:19.460Z",
           "title": "GV-N506TWF2OC-16GD Gigabyte GeForce RTX 5060 Ti Windforce 2X OC 1"
         },
         {
@@ -375,7 +375,7 @@
           "shippingAUD": null,
           "inStock": null,
           "source": "staticice",
-          "seenAt": "2026-12-13T06:17:25.744Z",
+          "seenAt": "2026-12-13T06:30:19.460Z",
           "title": "[GV-N506TWF2-16GD] Gigabyte GeForce RTX 5060 Ti WINDFORCE 16G"
         },
         {
@@ -385,7 +385,7 @@
           "shippingAUD": null,
           "inStock": null,
           "source": "staticice",
-          "seenAt": "2026-12-13T06:17:25.744Z",
+          "seenAt": "2026-12-13T06:30:19.460Z",
           "title": "Gigabyte GeForce RTX 5060 Ti WINDFORCE OC 16G Graphics Card"
         },
         {
@@ -395,7 +395,7 @@
           "shippingAUD": null,
           "inStock": null,
           "source": "staticice",
-          "seenAt": "2026-12-13T06:17:25.744Z",
+          "seenAt": "2026-12-13T06:30:19.460Z",
           "title": "N506TWF2OC-16GD Gigabyte GeForce RTX 5060 Ti WINDFORCE OC 16G Graphics Card"
         }
       ],
@@ -410,7 +410,7 @@
           "shippingAUD": null,
           "inStock": true,
           "source": "shop",
-          "seenAt": "2026-12-13T06:17:25.744Z",
+          "seenAt": "2026-12-13T06:30:19.460Z",
           "title": "GV-N506TAERO OC-16GD Gigabyte GeForce RTX 5060 Ti Aero OC 16G Gra"
         },
         {
@@ -420,7 +420,7 @@
           "shippingAUD": null,
           "inStock": true,
           "source": "shop",
-          "seenAt": "2026-12-13T06:17:25.744Z",
+          "seenAt": "2026-12-13T06:30:19.460Z",
           "title": "GV-N506TAERO OC-16GD Gigabyte GeForce RTX 5060 Ti Aero OC 16G Gra"
         },
         {
@@ -430,7 +430,7 @@
           "shippingAUD": null,
           "inStock": null,
           "source": "staticice",
-          "seenAt": "2026-12-13T06:17:25.744Z",
+          "seenAt": "2026-12-13T06:30:19.460Z",
           "title": "[GV-N506TAERO OC-16GD] Gigabyte GeForce RTX 5060 Ti AERO OC 16G"
         },
         {
@@ -440,7 +440,7 @@
           "shippingAUD": null,
           "inStock": null,
           "source": "staticice",
-          "seenAt": "2026-12-13T06:17:25.744Z",
+          "seenAt": "2026-12-13T06:30:19.460Z",
           "title": "N506TAERO OC-16GD Gigabyte GeForce RTX 5060 Ti AERO OC 16G Graphics Card"
         }
       ],
@@ -455,7 +455,7 @@
           "shippingAUD": null,
           "inStock": true,
           "source": "shop",
-          "seenAt": "2026-12-13T06:17:25.744Z",
+          "seenAt": "2026-12-13T06:30:19.460Z",
           "title": "CP-9020295-AU Corsair 750W RMe Series RM750e Fully Modular Cybene"
         },
         {
@@ -465,7 +465,7 @@
           "shippingAUD": null,
           "inStock": true,
           "source": "shop",
-          "seenAt": "2026-12-13T06:17:25.744Z",
+          "seenAt": "2026-12-13T06:30:19.460Z",
           "title": "CP-9020295-AU Corsair 750W RMe Series RM750e Fully Modular Cybene"
         },
         {
@@ -475,7 +475,7 @@
           "shippingAUD": null,
           "inStock": null,
           "source": "staticice",
-          "seenAt": "2026-12-13T06:17:25.744Z",
+          "seenAt": "2026-12-13T06:30:19.460Z",
           "title": "Corsair RM750e Fully Modular Cybernetics Gold ATX 3.1 Power Supply Unit"
         },
         {
@@ -485,7 +485,7 @@
           "shippingAUD": null,
           "inStock": null,
           "source": "staticice",
-          "seenAt": "2026-12-13T06:17:25.744Z",
+          "seenAt": "2026-12-13T06:30:19.460Z",
           "title": "CP-9020295-AU 750 Watt Corsair RM750e Gold ATX 3.1 Modular Power Supply Bla..."
         },
         {
@@ -495,7 +495,7 @@
           "shippingAUD": null,
           "inStock": null,
           "source": "staticice",
-          "seenAt": "2026-12-13T06:17:25.744Z",
+          "seenAt": "2026-12-13T06:30:19.460Z",
           "title": "Corsair RM750e 750W 80+ Gold ATX 3.1 Fully Modular Power Supply"
         },
         {
@@ -505,7 +505,7 @@
           "shippingAUD": null,
           "inStock": null,
           "source": "staticice",
-          "seenAt": "2026-12-13T06:17:25.744Z",
+          "seenAt": "2026-12-13T06:30:19.460Z",
           "title": "Corsair RM750e Gold Modular ATX 3.1 750W Power Supply [CP-9020295-AU] [Avail: In Stock]"
         },
         {
@@ -515,7 +515,7 @@
           "shippingAUD": null,
           "inStock": null,
           "source": "staticice",
-          "seenAt": "2026-12-13T06:17:25.744Z",
+          "seenAt": "2026-12-13T06:30:19.460Z",
           "title": "[CP-9020295-AU] Corsair RMe Series RM750e (2025) 750W Power Supply ATX 3.1, PCIe 5.1"
         }
       ],
@@ -530,7 +530,7 @@
           "shippingAUD": null,
           "inStock": true,
           "source": "shop",
-          "seenAt": "2026-12-13T06:17:25.744Z",
+          "seenAt": "2026-12-13T06:30:19.460Z",
           "title": "MAG A750GL PCIE5 MSI 750W MAG A750GL 80+ Gold Modular PCIe 5.1 AT"
         },
         {
@@ -540,7 +540,7 @@
           "shippingAUD": null,
           "inStock": true,
           "source": "shop",
-          "seenAt": "2026-12-13T06:17:25.744Z",
+          "seenAt": "2026-12-13T06:30:19.460Z",
           "title": "MAG A750GL PCIE5 MSI 750W MAG A750GL 80+ Gold Modular PCIe 5.1 AT"
         },
         {
@@ -550,7 +550,7 @@
           "shippingAUD": null,
           "inStock": null,
           "source": "staticice",
-          "seenAt": "2026-12-13T06:17:25.744Z",
+          "seenAt": "2026-12-13T06:30:19.460Z",
           "title": "MSI MAG A750GL ATX 3.1 80 Plus Gold 750W Power Supply [MAG-A750GL-PCIE5] [Avail: In Stock]"
         },
         {
@@ -560,7 +560,7 @@
           "shippingAUD": null,
           "inStock": null,
           "source": "staticice",
-          "seenAt": "2026-12-13T06:17:25.744Z",
+          "seenAt": "2026-12-13T06:30:19.460Z",
           "title": "MSI MAG A750GL PCIE5 750W 80 Gold ATX Power Supply Unit"
         },
         {
@@ -570,7 +570,7 @@
           "shippingAUD": null,
           "inStock": null,
           "source": "staticice",
-          "seenAt": "2026-12-13T06:17:25.744Z",
+          "seenAt": "2026-12-13T06:30:19.460Z",
           "title": "MSI MAG A750GL PCIE5 750W Power Supply"
         }
       ],
@@ -585,7 +585,7 @@
           "shippingAUD": null,
           "inStock": null,
           "source": "staticice",
-          "seenAt": "2026-12-13T06:17:25.744Z",
+          "seenAt": "2026-12-13T06:30:19.460Z",
           "title": "Lian Li Lancool 207 A-RGB Case White [LAN207RW] [Avail: In Stock]"
         },
         {
@@ -595,7 +595,7 @@
           "shippingAUD": null,
           "inStock": null,
           "source": "staticice",
-          "seenAt": "2026-12-13T06:17:25.744Z",
+          "seenAt": "2026-12-13T06:30:19.460Z",
           "title": "PC-LAN207RW Lian Li Lancool 207RW MID-Tower Chassis RGB White"
         },
         {
@@ -605,7 +605,7 @@
           "shippingAUD": null,
           "inStock": null,
           "source": "staticice",
-          "seenAt": "2026-12-13T06:17:25.744Z",
+          "seenAt": "2026-12-13T06:30:19.460Z",
           "title": "Lian Li lancool 207RX MID-Tower Chassis RGB White"
         }
       ],
@@ -620,7 +620,7 @@
           "shippingAUD": null,
           "inStock": null,
           "source": "staticice",
-          "seenAt": "2026-12-13T06:17:25.744Z",
+          "seenAt": "2026-12-13T06:30:19.460Z",
           "title": "[XR (W)] Montech XR White Mid Tower ATX Case, Tempered Glass Panels, NO PSU"
         }
       ],
@@ -635,7 +635,7 @@
           "shippingAUD": null,
           "inStock": null,
           "source": "staticice",
-          "seenAt": "2026-12-13T06:17:25.744Z",
+          "seenAt": "2026-12-13T06:30:19.460Z",
           "title": "NZXT ATX H5 Flow RGB 2024 White Case CC-H52FW-R1"
         }
       ],
@@ -650,7 +650,7 @@
           "shippingAUD": null,
           "inStock": null,
           "source": "staticice",
-          "seenAt": "2026-12-13T06:17:25.744Z",
+          "seenAt": "2026-12-13T06:30:19.460Z",
           "title": "[CS-HYTE-Y40-BW] HYTE Y40 White Mid Tower ATX Case, T/G Side Panels, NO PSU"
         }
       ],
@@ -665,7 +665,7 @@
           "shippingAUD": null,
           "inStock": null,
           "source": "staticice",
-          "seenAt": "2026-12-13T06:17:25.744Z",
+          "seenAt": "2026-12-13T06:30:19.460Z",
           "title": "Thermalright Peerless Assassin 120 SE ARGB CPU Air Cooler White [PEERLESS-ASSASSIN-120-SE-ARGB-..."
         }
       ],
@@ -680,7 +680,7 @@
           "shippingAUD": null,
           "inStock": null,
           "source": "staticice",
-          "seenAt": "2026-12-13T06:17:25.744Z",
+          "seenAt": "2026-12-13T06:30:19.460Z",
           "title": "DeepCool AK400 G2 WH White Single Tower CPU Cooler"
         }
       ],
@@ -695,7 +695,7 @@
           "shippingAUD": null,
           "inStock": true,
           "source": "shop",
-          "seenAt": "2026-12-13T06:17:25.744Z",
+          "seenAt": "2026-12-13T06:30:19.460Z",
           "title": "MZ-V9S1T0BW Samsung 1TB 990 EVO Plus M.2 2280 NVMe PCIe SSD"
         },
         {
@@ -705,7 +705,7 @@
           "shippingAUD": null,
           "inStock": null,
           "source": "staticice",
-          "seenAt": "2026-12-13T06:17:25.744Z",
+          "seenAt": "2026-12-13T06:30:19.460Z",
           "title": "MZ-V9S1T0BW 1TB Samsung 990 EVO PLUS M.2 NVMe Gen4 SSD"
         },
         {
@@ -715,7 +715,7 @@
           "shippingAUD": null,
           "inStock": true,
           "source": "shop",
-          "seenAt": "2026-12-13T06:17:25.744Z",
+          "seenAt": "2026-12-13T06:30:19.460Z",
           "title": "MZ-V9S1T0BW Samsung 1TB 990 EVO Plus M.2 2280 NVMe PCIe SSD"
         },
         {
@@ -725,7 +725,7 @@
           "shippingAUD": null,
           "inStock": null,
           "source": "staticice",
-          "seenAt": "2026-12-13T06:17:25.744Z",
+          "seenAt": "2026-12-13T06:30:19.460Z",
           "title": "Samsung 990 EVO PLUS 1TB M.2 NVMe PCIe SSD"
         },
         {
@@ -735,7 +735,7 @@
           "shippingAUD": null,
           "inStock": null,
           "source": "staticice",
-          "seenAt": "2026-12-13T06:17:25.744Z",
+          "seenAt": "2026-12-13T06:30:19.460Z",
           "title": "Samsung 990 EVO Plus NVMe PCIe Gen5 SSD 1TB [MZ-V9S1T0BW]"
         },
         {
@@ -745,7 +745,7 @@
           "shippingAUD": null,
           "inStock": null,
           "source": "staticice",
-          "seenAt": "2026-12-13T06:17:25.744Z",
+          "seenAt": "2026-12-13T06:30:19.460Z",
           "title": "Samsung 1TB MZ-V9S1T0BW 990 EVO Plus M.2 2280 NVMe PCIe SSD"
         },
         {
@@ -755,7 +755,7 @@
           "shippingAUD": null,
           "inStock": null,
           "source": "staticice",
-          "seenAt": "2026-12-13T06:17:25.744Z",
+          "seenAt": "2026-12-13T06:30:19.460Z",
           "title": "[MZ-V9S1T0BW] Samsung 990 EVO PLUS 1TB M.2 2280 NVMe 2.0 PCIe 4.0/5.0 SSD"
         }
       ],
@@ -770,7 +770,7 @@
           "shippingAUD": null,
           "inStock": null,
           "source": "staticice",
-          "seenAt": "2026-12-13T06:17:25.744Z",
+          "seenAt": "2026-12-13T06:30:19.460Z",
           "title": "WD Black SN7100 1TB M.2 2280 NVMe PCIe 4.0 SSD"
         },
         {
@@ -780,7 +780,7 @@
           "shippingAUD": null,
           "inStock": null,
           "source": "staticice",
-          "seenAt": "2026-12-13T06:17:25.744Z",
+          "seenAt": "2026-12-13T06:30:19.460Z",
           "title": "WD BLACK SN7100 1TB PCIe Gen4 M.2 2280 NVMe SSD 1"
         }
       ],
@@ -795,7 +795,7 @@
           "shippingAUD": null,
           "inStock": null,
           "source": "staticice",
-          "seenAt": "2026-12-13T06:17:25.744Z",
+          "seenAt": "2026-12-13T06:30:19.460Z",
           "title": "[SKC3000S/1024G] Kingston KC3000 1TB PCIe 4.0 NVMe M.2 SSD"
         },
         {
@@ -805,7 +805,7 @@
           "shippingAUD": null,
           "inStock": null,
           "source": "staticice",
-          "seenAt": "2026-12-13T06:17:25.744Z",
+          "seenAt": "2026-12-13T06:30:19.460Z",
           "title": "Kingston KC3000 NVMe PCIe Gen4 SSD 1TB [SKC3000S/1024G] [Avail: In Stock]"
         }
       ],
@@ -820,7 +820,7 @@
           "shippingAUD": null,
           "inStock": false,
           "source": "shop",
-          "seenAt": "2026-12-13T06:17:25.744Z",
+          "seenAt": "2026-12-13T06:30:19.460Z",
           "title": "CT1000P3PSSD8 Crucial P3 Plus 1TB PCIe Gen4 M.2 2280 NVMe SSD"
         },
         {
@@ -830,7 +830,7 @@
           "shippingAUD": null,
           "inStock": true,
           "source": "shop",
-          "seenAt": "2026-12-13T06:17:25.744Z",
+          "seenAt": "2026-12-13T06:30:19.460Z",
           "title": "CT1000P3PSSD8 Crucial P3 Plus 1TB PCIe Gen4 M.2 2280 NVMe SSD"
         }
       ],
@@ -845,7 +845,7 @@
           "shippingAUD": null,
           "inStock": true,
           "source": "shop",
-          "seenAt": "2026-12-13T06:17:25.744Z",
+          "seenAt": "2026-12-13T06:30:19.460Z",
           "title": "HAJ-00090 Microsoft Windows 11 Home 64bit Retail USB"
         },
         {
@@ -855,7 +855,7 @@
           "shippingAUD": null,
           "inStock": true,
           "source": "shop",
-          "seenAt": "2026-12-13T06:17:25.744Z",
+          "seenAt": "2026-12-13T06:30:19.460Z",
           "title": "HAJ-00090 Microsoft Windows 11 Home 64bit Retail USB"
         },
         {
@@ -865,7 +865,7 @@
           "shippingAUD": null,
           "inStock": null,
           "source": "staticice",
-          "seenAt": "2026-12-13T06:17:25.744Z",
+          "seenAt": "2026-12-13T06:30:19.460Z",
           "title": "[HAJ-00090] Microsoft Windows 11 Home, 64 Bit, USB Drive, Retail Pack"
         },
         {
@@ -875,7 +875,7 @@
           "shippingAUD": null,
           "inStock": null,
           "source": "staticice",
-          "seenAt": "2026-12-13T06:17:25.744Z",
+          "seenAt": "2026-12-13T06:30:19.460Z",
           "title": "Microsoft Windows 11 Home USB - Retail"
         },
         {
@@ -885,7 +885,7 @@
           "shippingAUD": null,
           "inStock": null,
           "source": "staticice",
-          "seenAt": "2026-12-13T06:17:25.744Z",
+          "seenAt": "2026-12-13T06:30:19.460Z",
           "title": "Microsoft Windows 11 Home USB Drive [HAJ-00090] [Avail: In Stock]"
         },
         {
@@ -895,7 +895,7 @@
           "shippingAUD": null,
           "inStock": null,
           "source": "staticice",
-          "seenAt": "2026-12-13T06:17:25.744Z",
+          "seenAt": "2026-12-13T06:30:19.460Z",
           "title": "Microsoft Windows 11 Home Retail USB Flash Drive HAJ-00090"
         }
       ],

@@ -25,7 +25,12 @@
       "14400F"
     ],
     "danawaQuery": "i5-14400F",
-    "notes": "No built-in graphics (F model): the PC needs a graphics card to show anything. SPEC CHECK (unverified): base 65 W / max turbo 148 W confirmed via Intel ARK search result; memory support (DDR4 and DDR5) not confirmed from the ARK page text (the search snippet only showed DDR4 3200); iGPU none (F) and box cooler (Intel box cooler is included for 14400F) not read directly. AU: in stock (~$229-279 on StaticICE)."
+    "notes": "No built-in graphics (F model): the PC needs a graphics card to show anything. SPEC CHECK (unverified): base 65 W / max turbo 148 W confirmed via Intel ARK search result; memory support (DDR4 and DDR5) not confirmed from the ARK page text (the search snippet only showed DDR4 3200); iGPU none (F) and box cooler (Intel box cooler is included for 14400F) not read directly. AU: in stock (~$229-279 on StaticICE).",
+    "mustNotMatch": [
+      "omen",
+      "ram",
+      "ssd"
+    ]
   },
   {
     "id": "kingston-fury-beast-rgb-ddr5-6000-2x8",
@@ -204,7 +209,7 @@
       },
       "vramGB": 16
     },
-    "verified": false,
+    "verified": true,
     "query": "Sapphire Pulse RX 9060 XT 16GB",
     "mustMatch": [
       "9060 xt",
@@ -212,10 +217,10 @@
       "pulse"
     ],
     "mustNotMatch": [
-      "8gb",
-      "8g "
+      "8gb"
     ],
-    "notes": "SPEC CHECK (unverified): 240 mm, 8-pin x1, 450 W PSU rec, 2.3-slot from Newegg/BuildCores/Digit listings; 170 W from Sapphire JP page/Newegg (AMD reference is 160 W); no official English TBP found. Some AU titles write '9060XT' with no space and would miss '9060 xt'. AU: ~$800-$899."
+    "notes": "Compact 2.3-slot, 240 mm card with one 8-pin power connector; Sapphire recommends a 450 W PSU. SPEC CHECK: Sapphire product page: 240x111.25x46.08 mm, 2.3 slot, 170 W typical board power, min 450 W PSU, 1x 8-pin, 16GB GDDR6.",
+    "specSource": "https://www.sapphiretech.com/en/consumer/pulse-radeon-rx-9060-xt-16g-gddr6"
   },
   {
     "id": "sapphire-pure-rx9060xt-16g",
@@ -229,7 +234,7 @@
     "specs": {
       "lengthMm": 240,
       "slotWidth": 2.3,
-      "boardPowerW": 180,
+      "boardPowerW": 170,
       "recommendedPsuW": 450,
       "connectors": {
         "type": "8pin",
@@ -237,7 +242,7 @@
       },
       "vramGB": 16
     },
-    "verified": false,
+    "verified": true,
     "query": "Sapphire Pure RX 9060 XT 16GB",
     "mustMatch": [
       "9060 xt",
@@ -247,7 +252,8 @@
     "mustNotMatch": [
       "8gb"
     ],
-    "notes": "SPEC CHECK (unverified): length 240 mm / 2.3 slot (BuildCores listing for the PURE OC) and 450 W PSU rec (Digit listing) replace the memory values 270 mm/2.5 slot/550 W; Sapphire's own page gave no figures. boardPowerW 180 W NOT confirmed (likely ~170 W like the Pulse). AU: ~$789-$899."
+    "notes": "Same size as the PULSE (240 mm, 2.3 slots) with one 8-pin connector; Sapphire recommends a 450 W PSU. SPEC CHECK: Sapphire product page: 240x124x46.1 mm, 2.3 slot, 170 W typical board power (was 180), min 450 W PSU, 1x 8-pin, 16GB GDDR6.",
+    "specSource": "https://www.sapphiretech.com/en/consumer/pure-radeon-rx-9060-xt-16g-gddr6"
   },
   {
     "id": "gigabyte-rtx5060ti-16g-windforce",
@@ -278,7 +284,6 @@
     ],
     "mustNotMatch": [
       "8gb",
-      "8g ",
       "windforce max"
     ],
     "notes": "SPEC CHECK (unverified): Gigabyte page (via search summary) lists L=208 W=120 H=40 mm, 8-pin x1, 650 W PSU rec. boardPowerW 180 W (reference) not confirmed for this OC model. AU listing is titled 'Windforce 2X OC 16G' (GV-N506TWF2OC-16GD, ~$1299); 'Windforce Max OC' is a different, larger card and is now excluded."
@@ -390,7 +395,7 @@
       ],
       "includedFans": 4
     },
-    "verified": false,
+    "verified": true,
     "query": "Lian Li Lancool 207 White",
     "mustMatch": [
       "lancool 207",
@@ -399,7 +404,8 @@
     "mustNotMatch": [
       "digital"
     ],
-    "notes": "SPEC CHECK (unverified): Lian Li/retailers: GPU 375 mm, CPU cooler 180 mm (was 170), 4 fans (2x140 front + 2x120 bottom), ATX PSU. TechPowerUp review lists different numbers (167 mm / 410 mm) - maker figures used. AU titles are 'Lancool 207RW / A-RGB White' (~$129-159)."
+    "notes": "Fits graphics cards up to 375 mm and CPU coolers up to 180 mm. The PSU sits at the front: ATX PSUs under 160 mm long only. SPEC CHECK: Lian Li product page: ATX/mATX/ITX, GPU 375 mm max, CPU height 180 mm max, ATX PSU (under 160 mm), 2x140 front ARGB + 2x120 above PSU shroud = 4 fans. Maker does not state whether 375 mm assumes front fans; no other readable source.",
+    "specSource": "https://lian-li.com/product/lancool-207/"
   },
   {
     "id": "montech-xr-white",
@@ -426,8 +432,7 @@
     "verified": false,
     "query": "Montech XR White",
     "mustMatch": [
-      "montech",
-      "xr",
+      "montech xr",
       "white"
     ],
     "mustNotMatch": [
@@ -467,7 +472,7 @@
     "mustNotMatch": [
       "h51fw"
     ],
-    "notes": "SPEC CHECK (unverified): NZXT support page for the 2024 H5 Flow lists 410 mm GPU / 170 mm cooler, while NZXT regional product pages list 365 / 165; the more restrictive 365/165 is kept. 2 fans (F120Q). AVAILABILITY: AU StaticICE shows only the H5 Flow RGB 2024 (CC-H52FW-R1) and the older CC-H51FW-01; the non-RGB 2024 white (CC-H52FW-01) was not found, so those are now excluded."
+    "notes": "SPEC CHECK (unverified; NZXT current H5 Flow RGB page https://nzxt.com/product/h5-flow-rgb lists GPU 410 mm / cooler 170 mm / PSU 200 mm, 1 F360 RGB Core single-frame fan + 1 F120Q, but it appears to be a newer revision than the 2024 model, whose page now 404s, so it was not used): NZXT support page for the 2024 H5 Flow lists 410 mm GPU / 170 mm cooler, while NZXT regional product pages list 365 / 165; the more restrictive 365/165 is kept. 2 fans (F120Q). AVAILABILITY: AU StaticICE shows only the H5 Flow RGB 2024 (CC-H52FW-R1) and the older CC-H51FW-01; the non-RGB 2024 white (CC-H52FW-01) was not found, so those are now excluded."
   },
   {
     "id": "hyte-y40-white",
@@ -491,13 +496,14 @@
       ],
       "includedFans": 2
     },
-    "verified": false,
+    "verified": true,
     "query": "Hyte Y40 White",
     "mustMatch": [
       "y40",
       "white"
     ],
-    "notes": "Panoramic glass, GPU shown vertically: very 'pretty', but needs extra fans for best airflow. SPEC CHECK (unverified): GPU 422 mm / cooler 183 mm (was 180) from LDLC and HYTE store listing; Snow White ships with 2 FE12 fans per HYTE press release (one retailer says 7). AU: PLE $199 (CS-HYTE-Y40-WW) and Scorptec $149."
+    "notes": "Panoramic glass, GPU shown vertically: very pretty, but needs extra fans for best airflow. Max GPU 422 mm long (94 mm tall; 80 mm or less recommended for cooling), CPU cooler up to 183 mm, ATX PSU up to 224 mm. SPEC CHECK: HYTE store page (Y40 Snow White CS-HYTE-Y40-WW): ITX/mATX/ATX, GPU 422 mm, cooler 183 mm, ATX PSU, 2x 120 mm fans included (side/bottom + rear).",
+    "specSource": "https://hyte.com/store/y40/cs-hyte-y40-ww"
   },
   {
     "id": "thermalright-pa120-se-argb-white",
@@ -530,7 +536,7 @@
       "vision",
       "140"
     ],
-    "notes": "SPEC CHECK (unverified): 155 mm height and LGA1851 support confirmed by retailer listings; RAM clearance (54 mm) and 245 W rating NOT confirmed (no source found). V2/V3 revisions exist. AU ~$59 PC Case Gear. Old filter matched Mini/Vision/140 white variants - fixed."
+    "notes": "SPEC CHECK: PARTLY VERIFIED on thermalright.com (Peerless Assassin 120 SE ARGB WHITE V2 page, https://www.thermalright.com/product/peerless-assassin-120-se-argb-white/): height 155 mm (without fan) and sockets LGA115X/1200/1700/1851, AM4/AM5 confirmed. RAM clearance (54 mm) and 245 W rating are NOT on the maker page (retailers quote 265 W, 245 W or 220 W) - unconfirmed, so verified stays false. Maker page is the V2 revision; check which version a shop ships."
   },
   {
     "id": "deepcool-ak400-g2-white",
@@ -541,9 +547,10 @@
     "rgb": false,
     "quality": 4,
     "specs": {
-      "heightMm": 155,
+      "heightMm": 156,
       "sockets": [
         "LGA1700",
+        "LGA1851",
         "AM4",
         "AM5"
       ],
@@ -552,14 +559,13 @@
     "verified": false,
     "query": "Deepcool AK400 G2 White",
     "mustMatch": [
-      "ak400",
-      "g2"
+      "ak400 g2"
     ],
     "mustNotMatch": [
       "digital",
       "black"
     ],
-    "notes": "SPEC CHECK (unverified): replaces the original AK400 WH, which AU shops no longer stock. Height/sockets taken from the original AK400; confirm on DeepCool page."
+    "notes": "Single-tower cooler, 156 mm tall overall. SPEC CHECK: PARTLY VERIFIED on deepcool.com (AK400 G2 WH, https://www.deepcool.com/products/Cooling/cpuaircoolers/AK400-G2-WH-Wood-Grain-Top-Cover-CPU-Cooler/2025/21909.shtml): product height 156 mm (heatsink 151 mm; was 155), sockets LGA1851/1700/1200/115X and AM5/AM4 (LGA1851 added). The 220 W rating is NOT on the maker page (only a retailer quotes it) - unconfirmed, so verified stays false. Maker page lists a wood-grain top cover on the WH model."
   },
   {
     "id": "samsung-990-evo-plus-1tb",
@@ -576,13 +582,14 @@
       "nand": "TLC",
       "dram": false
     },
-    "verified": false,
+    "verified": true,
     "query": "Samsung 990 EVO Plus 1TB",
     "mustMatch": [
       "990 evo plus",
       "1tb"
     ],
-    "notes": "SPEC CHECK (unverified): Samsung lists PCIe 4.0 x4 / 5.0 x2, V-NAND 3-bit TLC; DRAM-less not explicitly stated in sources found (reviews describe it as DRAM-less/HMB). AU ~$349."
+    "notes": "SPEC CHECK: Samsung AU product page (MZ-V9S1T0BW): PCIe 4.0 x4 / 5.0 x2, M.2 2280, 1,000GB, V-NAND TLC, cache = HMB only (no onboard DRAM listed).",
+    "specSource": "https://www.samsung.com/au/memory-storage/nvme-ssd/990-evo-plus-1tb-nvme-pcie-gen-4-mz-v9s1t0bw/"
   },
   {
     "id": "wd-black-sn7100-1tb",
@@ -628,13 +635,13 @@
       "kc3000"
     ],
     "mustNotMatch": [
-      "512",
+      "512g",
       "2tb",
-      "2048",
+      "2048g",
       "4tb",
-      "4096"
+      "4096g"
     ],
-    "notes": "SPEC CHECK (unverified): 1024 GB, PCIe 4.0 x4, Phison E18, 3D TLC confirmed; onboard DRAM not stated in the sources found (KC3000 is known to carry DRAM). mustMatch '1' matched any KC3000 - replaced with exclusions for other capacities. AU ~$364-$429."
+    "notes": "SPEC CHECK (unverified): 1024 GB, PCIe 4.0 x4, Phison E18, 3D TLC confirmed; onboard DRAM not stated in the sources found (KC3000 is known to carry DRAM). Capacity exclusions use '512g'/'2048g'/'4096g' so SKUs like SKC3000S/512G are excluded. AU ~$364-$429."
   },
   {
     "id": "crucial-p3-plus-1tb",
