@@ -1,17 +1,15 @@
-import { checkBuild, estimateDrawW, worst, type Check, type Level, type Selection } from '../src/compat';
+import { checkBuild, estimateDrawW, worst, type Check, type Selection } from '../src/compat';
 import { bestOffer, rankOffers, STALE_HOURS, type RankedOffer } from '../src/pricing';
 import {
-  betterDeals, buildPresets, candidatesFor, estimateFps, perfLabel, pickDefault, selectionFrom, swapDelta, tiersFor,
-  type Candidate, type Preset, type Prefs, type SwapDelta, type Tier, type TierKey,
+  buildPresets, candidatesFor, estimateFps, meaningfulAlternatives, pickDefault, PRETTY_THEME, selectionFrom, swapDelta, tiersFor,
+  type Alternative, type Candidate, type Preset, type PresetKey, type Prefs, type SwapDelta, type Theme, type Tier,
 } from '../src/recommend';
 import { dataUrl, SLOTS, type AnyPart, type BuildState, type HistoryFile, type PricesFile, type Retailer, type Slot, type SlotState } from '../src/types';
-import { ICON, markSvg, SLOT_ICON, wordmarkSvg } from './brand';
+import { ICON, lockupSvg, markSvg, priceHtml, ringSvg, SLOT_ICON, type RingState } from './brand';
 import { chartSlot, drawCharts, wireCharts } from './chart';
 import { compareHtml, drawScatter, MAX_PICK, newCmp, shortName, type CmpCtx, type CmpState, type SortKey } from './compare';
 import { initRig, updateRig, type RigState } from './rig3d';
-import {
-  badge, ext, LEVEL_META, LEVELS, liveUrl, moneyDelta, pctDelta, pickupTag, plural, SLOT_LABEL, specLine, STATUS_LABEL, tags, userNote,
-} from './ui';
+import { ext, liveUrl, plural, SLOT_LABEL, specLine, userNote } from './ui';
 import { ago, agoShort, dateLabel, DEFAULT_REPO, dispatchWorkflow, esc, guessRepo, hoursAgo, money, safeUrl, saveFileToGitHub, todayISO } from './util';
 
 // ================= state =================
@@ -50,6 +48,8 @@ const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getEleme
 const dlg = (id: string) => $<HTMLDialogElement>(id);
 const byId = (id: string | null | undefined) => (id ? catalog.find(p => p.id === id) : undefined);
 const prefsObj = (): Prefs => ({ colour: uiPrefs.white ? 'white' : null, rgb: uiPrefs.rgb });
+/** Looks count toward "worth a look" only when the build is going white. */
+const theme = (): Theme => (uiPrefs.white ? PRETTY_THEME : { colour: null, rgb: false, glass: false });
 const shopName = (id: string) => retailers.find(r => r.id === id)?.name ?? id;
 const repoRef = () => {
   const g = guessRepo();
@@ -176,13 +176,18 @@ interface Row {
   tiers: Tier[];
   offers: RankedOffer[];     // for shownPart
   offer: RankedOffer | null; // best fresh offer, else the newest stale one
-  level: Level | null;
+  /** Worst fit problem for shownPart against the whole shown build (only warn/fail matter by default). */
+  issue: 'warn' | 'fail' | null;
   fit: Check[];              // compatibility checks that involve shownPart
+  /** 0–2 alternatives that really win (see meaningfulAlternatives). */
+  alts: Alternative[];
   checkedAt: string | null;
   stale: boolean;
 }
 interface Derived {
   sel: Selection; rigSel: Selection; now: Date; checks: Check[];
+  /** Checks over everything shown (bought, planned, suggested, previewed). */
+  fitChecks: Check[];
   rows: Record<Slot, Row>;
   price: Map<string, number>;
   estimate: number; missing: number; spent: number;
@@ -219,24 +224,29 @@ function derive(): Derived {
     const baseSel: Selection = base ? withPart(chosen, base) : chosen;
     const delta = previewing && pv ? swapDelta(baseSel, pv, priceOf) : null;
     if (previewing && delta) previewDelta = delta.priceAUD;
-    let level: Level | null = null, fit: Check[] = [];
-    if (part || previewing) {
-      fit = checks.filter(c => c.partIds.includes(shownPart!.id));
-      level = fit.length ? worst(fit) : null;
-    } else if (sugg) { fit = sugg.checks; level = sugg.checks.length ? sugg.level : null; }
     if (shownPart && !rigSel[slot] && st.status !== 'skip') (rigSel as Record<string, AnyPart>)[slot] = shownPart;
     const offers = shownPart ? rankOffers(prices?.parts[shownPart.id]?.offers ?? [], retailers, now) : [];
     const offer = offers.find(o => !o.stale) ?? offers[0] ?? null;
     const checkedAt = shownPart ? checkedAtFor(shownPart.id) : null;
     const stale = checkedAt ? hoursAgo(checkedAt, now) > STALE_HOURS : false;
-    rows[slot] = { slot, st, part, base, shownPart, previewing, baseSel, delta, cands, tiers, offers, offer, level, fit, checkedAt, stale };
+    const baseCand = base ? cands.find(c => c.part.id === base.id) : undefined;
+    const alts = st.status === 'bought' || st.status === 'skip' ? [] : meaningfulAlternatives(baseCand, cands, theme());
+    rows[slot] = { slot, st, part, base, shownPart, previewing, baseSel, delta, cands, tiers, offers, offer, issue: null, fit: [], alts, checkedAt, stale };
     if (st.status === 'bought') spent += st.paidAUD ?? 0;
     else if (st.status !== 'skip') {
       const fresh = offer && !offer.stale ? offer : null;
       if (fresh) estimate += fresh.totalAUD; else missing++;
     }
   }
-  const d = { sel, rigSel, now, checks, rows, price, estimate, missing, spent, previewDelta };
+  const fitChecks = checkBuild(rigSel);
+  for (const slot of SLOTS) {
+    const r = rows[slot];
+    if (!r.shownPart || r.st.status === 'skip') continue;
+    r.fit = fitChecks.filter(c => c.partIds.includes(r.shownPart!.id));
+    const w = r.fit.length ? worst(r.fit) : null;
+    r.issue = w === 'fail' || w === 'warn' ? w : null;
+  }
+  const d = { sel, rigSel, now, checks, fitChecks, rows, price, estimate, missing, spent, previewDelta };
   lastD = d;
   return d;
 }
@@ -256,441 +266,333 @@ function tickLabels() {
     const s = Math.max(0, Math.round((Date.now() - Number(el.dataset.elapsed)) / 1000));
     el.textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
   });
+  const fd = document.querySelector<HTMLElement>('.fresh-dot');
+  if (fd && prices) fd.setAttribute('aria-label', `Prices checked ${ago(prices.updatedAt, now)}. Show sources`);
 }
+const signedMoney = (n: number) => `${n < 0 ? '−' : '+'}${money(Math.abs(Math.round(n)))}`;
+const nameOf = (r: Row) => (r.shownPart ? r.shownPart.name : r.st.status === 'skip' ? 'Not buying this one' : 'Nothing that fits has a price yet');
 
 // ================= top bar =================
-function meterHtml(d: Derived, cls = ''): string {
-  const bud = build.budgetAUD && build.budgetAUD > 0 ? build.budgetAUD : null;
-  const total = d.spent + d.estimate;
-  const segs: string[] = [];
-  for (const slot of SLOTS) {
-    const r = d.rows[slot];
-    if (r.st.status === 'bought' && r.st.paidAUD) segs.push(`<i class="seg paid" style="flex-grow:${r.st.paidAUD}" title="${esc(`${SLOT_LABEL[slot]}: ${money(r.st.paidAUD)} paid`)}"></i>`);
-  }
-  for (const slot of SLOTS) {
-    const r = d.rows[slot];
-    if ((r.st.status === 'planned' || r.st.status === 'needed') && r.offer && !r.offer.stale)
-      segs.push(`<i class="seg est" style="flex-grow:${r.offer.totalAUD}" title="${esc(`${SLOT_LABEL[slot]}: about ${money(r.offer.totalAUD)} to go`)}"></i>`);
-  }
-  if (bud && bud > total) segs.push(`<i class="seg rest" style="flex-grow:${bud - total}" title="${esc(`${money(bud - total)} left in the budget`)}"></i>`);
-  if (!segs.length) segs.push('<i class="seg rest" style="flex-grow:1"></i>');
-  const over = bud && total > bud ? total - bud : 0;
-  const marker = over ? `<b class="meter-over" style="left:${(bud! / total * 100).toFixed(2)}%" title="${esc(money(over))} over budget"></b>` : '';
-  const label = bud
-    ? `Spent ${money(d.spent)} and about ${money(d.estimate)} to finish, against a ${money(bud)} budget${over ? `: ${money(over)} over` : `: ${money(bud - total)} to spare`}.`
-    : `Spent ${money(d.spent)} and about ${money(d.estimate)} to finish. No budget set.`;
-  return `<div class="meter ${cls}${over ? ' over' : ''}" role="img" aria-label="${esc(label)}"><div class="meter-bar">${segs.join('')}${marker}</div></div>`;
-}
-function budgetCaption(d: Derived): string {
-  const bud = build.budgetAUD && build.budgetAUD > 0 ? build.budgetAUD : null;
-  const total = d.spent + d.estimate;
-  if (!bud) return '<button class="linkish" data-act="settings" data-k="set-budget">Set a budget</button>';
-  const over = total - bud;
-  return over > 0 ? `<span class="over-txt">${money(over)} over the ${money(bud)} budget</span>` : `<span>${money(-over)} under the ${money(bud)} budget</span>`;
-}
-function freshState(now: Date): { cls: string } {
-  if (!prices) return { cls: 'none' };
+function freshState(now: Date): string {
+  if (!prices) return 'none';
   const h = hoursAgo(prices.updatedAt, now);
-  return { cls: h > STALE_HOURS ? 'stale' : pricesFrom === 'live' ? 'live' : 'cached' };
+  return h > STALE_HOURS ? 'stale' : pricesFrom === 'live' ? 'live' : 'cached';
 }
-const previewFig = (d: Derived) => (d.previewDelta !== null && Math.round(d.previewDelta) !== 0
-  ? `<span class="fig-d" title="Change if you use the part you're previewing">${moneyDelta(d.previewDelta)}</span>` : '');
 function topbarHtml(d: Derived): string {
-  const fs = freshState(d.now);
-  const fresh = prices
-    ? `<span class="dot dot-${fs.cls}" aria-hidden="true"></span><span class="fresh-txt"><span class="lbl-long">Prices </span>${agoSpan(prices.updatedAt, 'long', d.now)}</span>`
-    : `<span class="dot dot-none" aria-hidden="true"></span><span class="fresh-txt">No prices yet</span>`;
-  const hasToken = !!settings.token;
-  const dirty = isDirty();
-  const save = dirty
-    ? hasToken ? `<button class="btn primary sm tb-save" data-act="save-gh" data-k="save-gh">${ICON.save}<span>Save to GitHub</span></button>`
-      : `<button class="chip-btn tb-save" data-act="settings" data-k="dirty" title="Your edits are saved in this browser. Download build.json or add a GitHub token in Settings to keep them elsewhere.">Edits in this browser</button>`
-    : '';
   const total = d.spent + d.estimate;
+  const fs = freshState(d.now);
+  const dirty = isDirty();
+  const bud = build.budgetAUD && build.budgetAUD > 0 ? build.budgetAUD : null;
+  const over = bud !== null && total > bud;
+  const pv = d.previewDelta !== null && Math.round(d.previewDelta) !== 0
+    ? `<span class="tb-d ${d.previewDelta < 0 ? 'good' : ''}">${esc(signedMoney(d.previewDelta))}</span>` : '';
+  const freshLabel = prices ? `Prices checked ${ago(prices.updatedAt, d.now)}. Show sources` : 'No prices yet. Show sources';
   return `<div class="tb-inner">
-    <a class="brand" href="#top" aria-label="OptiRig, back to top">${markSvg(26)}${wordmarkSvg(17)}</a>
-    <dl class="tb-figs">
-      <div class="fig"><dt>Spent</dt><dd class="num">${money(d.spent)}</dd></div>
-      <div class="fig"><dt>To finish</dt><dd class="num">${d.estimate === 0 && d.missing ? '–' : money(d.estimate)}</dd></div>
-      <div class="fig fig-proj${d.previewDelta !== null ? ' is-prev' : ''}"><dt>Projected</dt><dd class="num">${money(total)}${previewFig(d)}</dd></div>
-      <div class="fig fig-bud"><dt>Budget</dt><dd class="num">${build.budgetAUD ? `<span class="${total > build.budgetAUD ? 'over-txt' : ''}">${money(build.budgetAUD)}</span>` : '<button class="linkish" data-act="settings" data-k="tb-budget">Set one</button>'}</dd></div>
-    </dl>
-    <button class="fresh" data-act="sources" data-k="sources" aria-label="Price freshness and sources">${fresh}</button>
-    ${save}
-    <button class="icon-btn gear${dirty ? ' has-dot' : ''}" data-act="settings" data-k="settings" aria-label="Settings${dirty ? ' (you have edits not saved to GitHub)' : ''}">${ICON.gear}</button>
-  </div>${meterHtml(d, 'tb-strip')}`;
+    <a class="brand" href="#top" aria-label="OptiRig, back to top">${lockupSvg(26)}</a>
+    <button class="tb-total${over ? ' over' : ''}" data-act="costs" data-k="costs" aria-haspopup="dialog" aria-label="${esc(`Projected total ${money(total)}${over ? ', over budget' : ''}. Show breakdown`)}">
+      <span class="tb-l">${d.previewDelta !== null ? 'If you swap' : over ? 'Over budget' : 'Projected'}</span><span class="tb-v">${priceHtml(total)}${pv}</span></button>
+    <button class="icon-btn fresh-dot" data-act="sources" data-k="sources" aria-label="${esc(freshLabel)}" title="${esc(freshLabel.replace('. Show sources', ''))}"><span class="dot dot-${fs}" aria-hidden="true"></span></button>
+    <button class="icon-btn gear${dirty ? ' has-dot' : ''}" data-act="settings" data-k="settings" aria-label="Settings${dirty ? ' (edits not saved to GitHub)' : ''}">${ICON.gear}</button>
+  </div>`;
+}
+function costsPop(d: Derived): string {
+  const bud = build.budgetAUD && build.budgetAUD > 0 ? build.budgetAUD : null;
+  const total = d.spent + d.estimate;
+  const line = (k: string, v: string, cls = '') => `<div class="pop-row${cls ? ' ' + cls : ''}"><span>${k}</span>${v}</div>`;
+  return `<div class="pop-body">
+    ${line('Spent', priceHtml(d.spent))}
+    ${line('To finish', d.estimate === 0 && d.missing ? '<span class="price none">–</span>' : priceHtml(d.estimate))}
+    ${d.missing ? `<p class="pop-note">${esc(plural(d.missing, 'part'))} without a current price.</p>` : ''}
+    ${bud ? line(total > bud ? 'Over budget by' : 'Left in budget', priceHtml(Math.abs(bud - total)), total > bud ? 'bad' : '') : ''}
+    <button class="mi" data-act="settings" data-k="pop-budget">${bud ? `Budget ${esc(money(bud))}: change` : 'Set a budget'}</button></div>`;
 }
 
-// ================= parts list =================
-type ChipKey = TierKey | 'alt';
-/** Unique candidates from the tier picks, in tier order, each with all the tiers it holds;
- *  topped up with next-best-value "runner-up" parts so there are up to 3 alternatives besides the current one. */
-function chipList(r: Row): { c: Candidate; keys: ChipKey[] }[] {
-  const out: { c: Candidate; keys: ChipKey[] }[] = [];
-  for (const t of r.tiers) {
-    const e = out.find(x => x.c.part.id === t.candidate.part.id);
-    if (e) e.keys.push(t.key); else out.push({ c: t.candidate, keys: [t.key] });
+// ================= hero =================
+function heroHtml(d: Derived): string {
+  const active = SLOTS.filter(s => build.slots[s].status !== 'skip');
+  const bought = active.filter(s => build.slots[s].status === 'bought').length;
+  const needed = active.filter(s => build.slots[s].status === 'needed').length;
+  const nextPlanned = active.find(s => build.slots[s].status === 'planned');
+  let line: string, cta = '';
+  if (bought === active.length) line = 'Every part is bought. Time to build.';
+  else if (needed) line = `${bought} of ${active.length} parts bought. Pick a starting point for the other ${needed}.`;
+  else {
+    line = `${bought} of ${active.length} parts bought. Next up: the ${SLOT_LABEL[nextPlanned!].toLowerCase()}.`;
+    cta = `<button class="btn primary" data-act="open" data-slot="${nextPlanned}" data-k="hero-next">Buy the ${esc(SLOT_LABEL[nextPlanned!].toLowerCase())}</button>`;
   }
-  const others = () => out.filter(x => x.c.part.id !== r.base?.id).length;
-  for (const c of r.cands) {
-    if (others() >= 3) break;
-    if (c.level === 'fail' || !c.best || c.part.id === r.base?.id || out.some(x => x.c.part.id === c.part.id)) continue;
-    out.push({ c, keys: ['alt'] });
-  }
-  // Alternatives first; the current/suggested part closes the strip as the reference point.
-  return [...out.filter(x => x.c.part.id !== r.base?.id), ...out.filter(x => x.c.part.id === r.base?.id)];
-}
-const CHIP_TIER: Record<ChipKey, string> = { budget: 'Budget', value: 'Best value', premium: 'Premium', pretty: 'Prettiest', alt: 'Runner-up' };
-/** Shorter words when a chip holds several labels, so it stays two lines tall. */
-const CHIP_TIER_SHORT: Record<ChipKey, string> = { budget: 'Budget', value: 'Value', premium: 'Premium', pretty: 'Pretty', alt: 'Runner-up' };
-
-function boughtLine(r: Row): string {
-  const paid = r.st.paidAUD ?? 0;
-  const now = r.offer && !r.offer.stale ? r.offer : null;
-  let verdict = '';
-  if (now) {
-    const diff = now.totalAUD - paid;
-    verdict = diff >= 5 ? `<span class="verdict v-good">${ICON.check}Great deal: ${esc(money(diff))} under today's best</span>`
-      : diff <= -5 ? `<span class="verdict v-warn">Price dropped ${esc(money(-diff))} since. Ask ${esc(r.st.boughtFrom || 'the shop')} for a price-match refund if it's within their policy.</span>`
-        : '<span class="verdict">About what it costs today</span>';
-  }
-  return `<div class="palts paid-line"><span>You paid <b class="num">${money(paid)}</b>${r.st.boughtFrom ? ` at ${esc(r.st.boughtFrom)}` : ''}</span>${now ? `<span class="dim">Now <span class="num">${money(now.totalAUD)}</span> at ${esc(now.retailerName)}</span>` : ''}${verdict}</div>`;
+  const fps = needed ? null : estimateFps(d.rigSel);
+  return `<h1 id="h-build">${esc(build.name)}</h1><p class="lede">${esc(line)}</p>
+    ${fps ? `<p class="perf">Overwatch at 1440p: about <span class="num">${fps}</span> fps</p>` : ''}${cta ? `<div class="hero-act">${cta}</div>` : ''}`;
 }
 
-function altsHtml(r: Row): string {
-  if (r.st.status === 'skip') return '';
-  if (r.st.status === 'bought') return boughtLine(r);
-  const chips = chipList(r);
-  const basePrice = r.base ? lastD?.price.get(r.base.id) ?? null : null;
-  const html = chips.map(({ c, keys }) => {
-    const p = c.part;
-    const isBase = r.base?.id === p.id;
-    const isPrev = r.previewing && r.shownPart?.id === p.id;
-    const tiersTxt = keys.map(k => CHIP_TIER[k]).join(' + ');
-    const pr = c.best?.totalAUD ?? null;
-    const dPrice = !isBase && pr !== null && basePrice !== null ? pr - basePrice : null;
-    const dPerf = !isBase && p.perf && r.base?.perf ? (p.perf / r.base.perf - 1) * 100 : null;
-    const fig = `<span class="alt-fig"><b class="num">${pr !== null ? money(pr) : '–'}</b>${isBase ? '' : `<span class="alt-d">${moneyDelta(dPrice)}${pctDelta(dPerf)}</span>`}</span>`;
-    const inner = `<span class="alt-tiers">${keys.map(k => `<span class="tier tier-${k}">${(keys.length > 1 ? CHIP_TIER_SHORT : CHIP_TIER)[k]}</span>`).join('')}</span>${fig}<span class="alt-name">${isBase ? `<span class="alt-cur">${esc(baseLabel(r))}</span>` : ''}${esc(shortName(p))}</span>`;
-    const label = `${tiersTxt}: ${p.name}, ${pr !== null ? money(pr) : 'no price'}`;
-    if (isBase && !r.previewing) return `<div class="alt is-base" title="${esc(p.name)}"><span class="sr">${esc(label)} (${esc(baseLabel(r).toLowerCase())})</span><span aria-hidden="true" class="alt-in">${inner}</span></div>`;
-    if (isBase) return `<button class="alt is-base" data-act="cancel-preview" data-slot="${r.slot}" data-k="alt-${r.slot}-${esc(p.id)}" title="${esc(p.name)}" aria-label="${esc(`Back to ${p.name}`)}"><span class="alt-in">${inner}</span></button>`;
-    return `<button class="alt${isPrev ? ' is-prev' : ''}${keys.includes('pretty') ? ' alt-pretty' : ''}" data-act="preview" data-slot="${r.slot}" data-id="${esc(p.id)}" data-k="alt-${r.slot}-${esc(p.id)}" aria-pressed="${isPrev}" title="${esc(p.name)}" aria-label="${esc(`Preview ${label}`)}"><span class="alt-in">${inner}</span></button>`;
+// ================= presets =================
+let presetSel: PresetKey = 'balanced';
+let presetsOpen = false;
+function presetsHtml(d: Derived): string {
+  lastPresets = buildPresets(build, catalog, prices, retailers, d.now);
+  const open = SLOTS.filter(s => build.slots[s].status === 'needed' || build.slots[s].status === 'planned');
+  if (!open.length) return '';
+  const needed = SLOTS.some(s => build.slots[s].status === 'needed');
+  if (!needed && !presetsOpen) return `<button class="btn ghost sm presets-toggle" data-act="presets" data-k="presets-open">Try a preset</button>`;
+  const total = d.spent + d.estimate;
+  const matches = (p: Preset) => (Object.entries(p.picks) as [Slot, AnyPart][]).every(([s, part]) => d.rows[s].base?.id === part.id) && !p.missing.length;
+  const segs = lastPresets.map(p => {
+    const m = matches(p);
+    const delta = p.totalAUD - total;
+    const sub = m ? 'Current' : Math.abs(delta) < 1 ? 'Same price' : signedMoney(delta);
+    const on = p.key === presetSel;
+    return `<button class="pseg${on ? ' on' : ''}" role="radio" aria-checked="${on}" data-act="preset" data-preset="${p.key}" data-k="preset-${p.key}">
+      <span class="pseg-n">${esc(p.label)}</span><span class="pseg-d${!m && delta < -0.5 ? ' good' : ''}">${esc(sub)}</span></button>`;
   }).join('');
-  const n = r.cands.length;
-  if (chips.length === 1 && chips[0]!.c.part.id === r.base?.id && !r.previewing)
-    return `<div class="palts palts-one"><span class="dim">${n > 1 ? `The ${esc(baseLabel(r).toLowerCase())} part is the budget, best-value and premium pick here.` : 'The only option in the catalogue for this slot.'}</span>${n > 1 ? `<button class="alt-more" data-act="pick" data-slot="${r.slot}" data-k="cmp-${r.slot}">Compare all ${n}</button>` : ''}</div>`;
-  return `<div class="palts" role="group" aria-label="${esc(`Alternatives for ${SLOT_LABEL[r.slot]}`)}">${html}
-    <button class="alt-more" data-act="pick" data-slot="${r.slot}" data-k="cmp-${r.slot}">Compare all ${n}<span class="sr"> ${esc(SLOT_LABEL[r.slot].toLowerCase())} options</span></button></div>`;
-}
-
-const hw = (w: number | null) => (w === null ? '–' : `${w} W`);
-function confirmHtml(r: Row): string {
-  const d = r.delta, p = r.shownPart!;
-  if (!d) return '';
-  const fit = (l: Level | null) => (l ? `${badge(l)}<span>${esc(LEVEL_META[l].label)}</span>` : '<span class="dim">No checks yet</span>');
+  const p = lastPresets.find(x => x.key === presetSel) ?? lastPresets[0]!;
+  const m = matches(p);
+  const changes = (Object.entries(p.picks) as [Slot, AnyPart][]).filter(([s, part]) => !(build.slots[s].status === 'planned' && build.slots[s].partId === part.id)).length;
   const facts = [
-    `<li><span class="pc-k">Price</span><span class="pc-v">${moneyDelta(d.priceAUD) || '<span class="dim">unknown</span>'}</span></li>`,
-    d.perfPct !== null ? `<li><span class="pc-k">Speed</span><span class="pc-v">${pctDelta(d.perfPct) || '<span class="d d-0">same</span>'}</span></li>` : '',
-    `<li><span class="pc-k">Fit</span><span class="pc-v pc-fit">${!d.fit.from && !d.fit.to ? '<span class="dim">Nothing to check it against yet</span>'
-      : `${r.base && d.fit.from !== d.fit.to ? `${fit(d.fit.from)}<span class="arrow" aria-label="becomes">→</span>` : ''}${fit(d.fit.to)}`}</span></li>`,
-    d.headroomW.to !== null ? `<li><span class="pc-k">Power to spare</span><span class="pc-v num">${d.headroomW.from !== null && d.headroomW.delta ? `${hw(d.headroomW.from)} <span class="arrow" aria-label="becomes">→</span> ` : ''}<b>${hw(d.headroomW.to)}</b></span></li>` : '',
-    `<li><span class="pc-k">Looks</span><span class="pc-v">${d.looks.notes.length ? d.looks.notes.map(n => `<span class="d ${/breaks|No /.test(n) ? 'd-cost' : 'd-good'}">${esc(n)}</span>`).join(' ') : '<span class="d d-0">no change</span>'}</span></li>`,
-  ].join('');
-  return `<div class="pconfirm" role="region" aria-label="${esc(`Previewing ${p.name}`)}">
-    <p class="pc-head">${r.base ? `Swap <b>${esc(shortName(r.base))}</b> for <b>${esc(shortName(p))}</b>?` : `Use <b>${esc(p.name)}</b>?`} <span class="dim">Totals, fit checks and the rig above show it now.</span></p>
-    <ul class="pc-facts">${facts}</ul>
-    <div class="pc-act"><button class="btn primary sm" data-act="confirm-preview" data-slot="${r.slot}" data-k="pc-use-${r.slot}">Use this</button>
-      <button class="btn sm" data-act="cancel-preview" data-slot="${r.slot}" data-k="pc-cancel-${r.slot}">${r.base ? `Keep ${esc(shortName(r.base))}` : 'Cancel'}</button>
-      <button class="btn sm ghost" data-act="pick" data-slot="${r.slot}" data-k="pc-cmp-${r.slot}">Compare all</button></div></div>`;
+    p.fps ? `Overwatch about <span class="num">${p.fps}</span> fps` : esc(p.perfLabel),
+    p.looks.of ? `<span class="num">${p.looks.white}</span> of <span class="num">${p.looks.of}</span> parts white` : '',
+    p.level === 'fail' ? '<span class="bad">Something won’t fit</span>' : p.level === 'warn' ? '<span class="warn">One thing to check</span>' : '',
+  ].filter(Boolean).map(f => `<li>${f}</li>`).join('');
+  const act = changes === 0 ? '<span class="cap">This is your plan.</span>'
+    : `<button class="btn primary preset-apply" data-act="apply-preset" data-preset="${p.key}" data-k="apply-${p.key}">${m ? `Plan these ${plural(changes, 'part')}` : `Use ${esc(p.label)}`}</button>`;
+  return `<section class="presets" aria-labelledby="h-presets"><h2 id="h-presets" class="sr">Start from a preset</h2>
+    <div class="psegs" role="radiogroup" aria-label="Presets">${segs}</div>
+    <div class="pdet"><p class="pblurb">${esc(p.blurb)}</p><ul class="pfacts">${facts}</ul><div class="pact">${act}</div></div></section>`;
 }
 
-function rowHtml(r: Row, d: Derived): string {
-  const { slot, st, part, shownPart, offer } = r;
-  const open = openRows.has(slot);
-  const busy = shownPart && pending.has(shownPart.id);
-  let name: string;
-  if (r.previewing && shownPart) name = `<span class="pname">${esc(shownPart.name)}</span>`;
-  else if (part) name = `<span class="pname">${esc(part.name)}</span>`;
-  else if (st.status === 'skip') name = '<span class="pname dim">Not buying this one</span>';
-  else if (shownPart) name = `<span class="pname sugg"><span class="pre">Suggested:</span> ${esc(shownPart.name)}</span>`;
-  else name = `<span class="pname dim">${prices ? 'No in-stock price for a part that fits yet' : 'Not chosen yet'}</span>`;
+// ================= fit =================
+function fitHtml(d: Derived): string {
+  const checks = d.fitChecks;
+  if (!checks.length) return '';
+  const bad = checks.filter(c => c.level === 'fail'), warn = checks.filter(c => c.level === 'warn');
+  const unv = new Set(checks.filter(c => c.level === 'unverified').flatMap(c => c.partIds)).size;
+  const draw = estimateDrawW(d.rigSel);
+  const sum = bad.length ? `${plural(bad.length, 'thing')} won’t work together` : warn.length ? `${plural(warn.length, 'thing')} to check` : unv ? `Should fit · ${plural(unv, 'part')} to double-check` : 'Everything fits';
+  const lvl = bad.length ? 'fail' : warn.length ? 'warn' : unv ? 'unverified' : 'ok';
+  const items = [...bad, ...warn].map(c => `<li class="m-${c.level}">${esc(c.message)}</li>`).join('');
+  const pv = preview ? byId(preview.partId) : undefined;
+  return `<details class="fit fit-${lvl}" data-keep="fit"${openDetails.has('fit') || bad.length ? ' open' : ''}>
+    <summary><span class="fit-ic" aria-hidden="true">${lvl === 'ok' ? ICON.check : lvl === 'unverified' ? '?' : '!'}</span><span class="fit-t">${esc(sum)}</span>${pv ? `<span class="cap">with ${esc(shortName(pv))}</span>` : ''}<span class="chev" aria-hidden="true">${ICON.chevron}</span></summary>
+    <div class="fit-body">${items ? `<ul class="fit-list">${items}</ul>` : ''}
+      ${draw !== null && d.rigSel.psu ? `<p>Peak power about <span class="num">${draw}</span> W, from a <span class="num">${d.rigSel.psu.specs.watts}</span> W power supply.</p>` : ''}
+      ${unv ? `<p>${esc(plural(unv, 'part'))} still ${unv === 1 ? 'has' : 'have'} specs we haven’t confirmed on the maker’s page. They should fit; check the exact model on the shop page before you pay.</p>` : ''}
+    </div></details>`;
+}
 
-  let price = '<span class="dim">–</span>', plabel = '';
-  if (st.status === 'bought') { price = money(st.paidAUD ?? 0); plabel = 'paid'; }
-  else if (st.status !== 'skip' && offer) { price = money(offer.totalAUD); plabel = r.previewing ? 'if swapped' : part ? (offer.shippingEstimated ? 'est. ship' : 'total') : 'best value'; }
-  else if (st.status !== 'skip' && prices) plabel = 'no price';
+// ================= deals banner =================
+function relevantDeals() {
+  return (prices?.deals ?? []).filter(x => x.partIds.some(id => byId(id))).sort((a, b) => b.postedAt.localeCompare(a.postedAt));
+}
+function dealsBanner(): string {
+  const deals = relevantDeals();
+  if (!deals.length) return '';
+  return `<button class="banner" data-act="more" data-k="deals-banner">${ICON.tag}<span>${deals.length === 1 ? esc(deals[0]!.title) : `${deals.length} deals on your parts`}</span>${ICON.right}</button>`;
+}
 
-  const shopTxt = st.status === 'bought' ? `<span class="shopname">${esc(st.boughtFrom ?? '')}</span>`
-    : st.status !== 'skip' && offer ? `<span class="shopname">${esc(offer.retailerName)}</span>${offer.pickup ? pickupTag : ''}` : '';
-  const fresh = busy ? `<span class="checking"><i aria-hidden="true"></i>Checking</span>`
-    : st.status !== 'skip' && st.status !== 'bought' && r.checkedAt ? `<span class="${r.stale ? 'stale-txt' : ''}">${r.stale ? 'Stale ' : ''}${agoSpan(r.checkedAt, 'short', d.now)}</span>` : '';
-  const status = r.previewing ? '<span class="pill pill-prev">Preview</span>'
-    : `<span class="pill pill-${st.status}">${STATUS_LABEL[st.status]}</span>`;
-  const summary = `${SLOT_LABEL[slot]}: ${r.previewing ? `previewing ${shownPart!.name}` : part ? part.name : st.status === 'skip' ? 'skipped' : shownPart ? `suggested ${shownPart.name}` : 'not chosen yet'}. ${st.status === 'bought' ? `Paid ${money(st.paidAUD ?? 0)}` : offer && st.status !== 'skip' ? `${money(offer.totalAUD)} at ${offer.retailerName}` : ''}`;
-  const mini = r.previewing ? 'preview' : st.status === 'needed' ? (shownPart ? 'suggested' : '') : STATUS_LABEL[st.status].toLowerCase();
+// ================= parts =================
+const ringState = (r: Row): RingState => (r.st.status === 'skip' ? 'skip' : r.st.status === 'bought' ? 'bought' : r.st.status === 'planned' && !r.previewing ? 'planned' : 'suggested');
+const statusWord = (r: Row) => (r.previewing ? 'Previewing' : r.st.status === 'bought' ? 'Bought' : r.st.status === 'planned' ? 'Planned' : r.st.status === 'skip' ? 'Skipped' : r.shownPart ? 'Suggested' : 'To choose');
+
+function rowHint(r: Row): string {
+  const busy = r.shownPart && pending.has(r.shownPart.id);
+  if (busy) return '<span class="hint"><i class="spin" aria-hidden="true"></i>Checking prices</span>';
+  if (r.st.status === 'bought') {
+    const now = r.offer && !r.offer.stale ? r.offer.totalAUD : null;
+    const paid = r.st.paidAUD ?? 0;
+    return now !== null && paid - now >= 5 ? `<span class="hint warn">Now ${esc(money(Math.round(paid - now)))} cheaper: ask for a price match</span>` : '';
+  }
+  if (r.st.status === 'skip' || r.previewing) return '';
+  const a = r.alts[0];
+  if (a) return `<span class="hint ${a.kind === 'upgrade' ? '' : 'good'}">${a.kind === 'better-for-less' ? ICON.sparkle : ''}${esc(a.headline)}</span>`;
+  if (r.stale) return '<span class="hint">Price may be out of date</span>';
+  return '';
+}
+
+function rowHtml(r: Row): string {
+  const { slot, st, shownPart, offer } = r;
+  const open = openRows.has(slot) && !isPhone();
+  const price = st.status === 'bought' ? st.paidAUD ?? 0 : st.status !== 'skip' && offer ? offer.totalAUD : null;
+  const shop = st.status === 'bought' ? st.boughtFrom ?? '' : st.status !== 'skip' && offer ? offer.retailerName : '';
+  const pickup = st.status !== 'bought' && st.status !== 'skip' && offer?.pickup;
+  const summary = `${SLOT_LABEL[slot]}, ${statusWord(r).toLowerCase()}: ${nameOf(r)}${price !== null ? `, ${money(Math.round(price))}${shop ? ` at ${shop}` : ''}` : ''}${r.issue ? `. ${r.issue === 'fail' ? 'Won’t fit' : 'Check fit'}` : ''}`;
   return `<div class="prow st-${st.status}${open ? ' open' : ''}${r.previewing ? ' previewing' : ''}${r.stale && st.status !== 'bought' ? ' is-stale' : ''}" id="row-${slot}">
-    <div class="pline">
-      <button class="phit" data-act="toggle" data-slot="${slot}" data-k="toggle-${slot}" aria-expanded="${open}" aria-controls="det-${slot}"><span class="sr">${esc(summary)}. Show details</span></button>
-      <span class="c-ic">${SLOT_ICON[slot]}</span>
-      <span class="c-part"><span class="slot-name">${SLOT_LABEL[slot]}<span class="st-mini st-mini-${r.previewing ? 'prev' : st.status}">${mini}</span></span>${name}</span>
-      <span class="c-status">${status}</span>
-      <span class="c-price"><span class="num pr" ${shownPart ? `data-flash="${esc(shownPart.id)}"` : ''}>${price}</span><span class="plabel">${plabel}</span></span>
-      <span class="c-shop">${shopTxt}</span>
-      <span class="c-fresh">${fresh}</span>
-      <span class="c-compat">${r.level ? badge(r.level) : ''}</span>
-      <span class="c-more"><button class="icon-btn sm" data-act="menu" data-slot="${slot}" data-k="menu-${slot}" aria-haspopup="menu" aria-label="More actions for ${esc(SLOT_LABEL[slot])}">${ICON.more}</button></span>
-      <span class="c-chev" aria-hidden="true">${ICON.chevron}</span>
-    </div>
-    ${altsHtml(r)}
-    ${r.previewing ? confirmHtml(r) : ''}
-    ${open ? `<div class="prow-det" id="det-${slot}">${detailHtml(r, d)}</div>` : ''}
+    <button class="pline" data-act="open" data-slot="${slot}" data-k="open-${slot}" aria-expanded="${open}" aria-label="${esc(summary)}">
+      ${ringSvg(ringState(r), SLOT_ICON[slot]!, r.issue)}
+      <span class="pmain"><span class="pslot">${esc(SLOT_LABEL[slot])}<span class="pst">${esc(statusWord(r))}</span></span>
+        <span class="pname">${esc(nameOf(r))}</span>${open ? '' : rowHint(r)}</span>
+      <span class="pfig">${price !== null ? `<span ${shownPart ? `data-flash="${esc(shownPart.id)}"` : ''}>${priceHtml(price)}</span>` : ''}
+        ${shop ? `<span class="pshop">${esc(shop)}${pickup ? `<span class="pick" title="Free pickup in Brisbane">${ICON.pin}<span class="sr">, free Brisbane pickup</span></span>` : ''}</span>` : ''}</span>
+      <span class="pchev" aria-hidden="true">${ICON.chevron}</span>
+    </button>
+    ${open ? `<div class="prow-det" id="det-${slot}">${detailHtml(r)}</div>` : ''}
   </div>`;
 }
 
+function confirmHtml(r: Row): string {
+  const d = r.delta, p = r.shownPart!;
+  if (!d) return '';
+  const notes: string[] = [];
+  if (d.fit.to === 'fail') notes.push('<span class="bad">Won’t fit with your parts</span>');
+  else if (d.fit.to === 'warn') notes.push('<span class="warn">Needs a fit check</span>');
+  else notes.push('Fits');
+  notes.push(...d.looks.notes.map(n => esc(n)));
+  return `<div class="pconfirm" role="region" aria-label="${esc(`Previewing ${p.name}`)}">
+    <p class="pc-head">${r.base ? `Swap to <b>${esc(shortName(p))}</b>?` : `Use <b>${esc(p.name)}</b>?`}</p>
+    <p class="pc-notes">${notes.join('<span class="sep" aria-hidden="true"></span>')}</p>
+    <div class="pc-act"><button class="btn primary" data-act="confirm-preview" data-slot="${r.slot}" data-k="pc-use-${r.slot}">Use this</button>
+      <button class="btn" data-act="cancel-preview" data-slot="${r.slot}" data-k="pc-cancel-${r.slot}">${r.base ? `Keep ${esc(shortName(r.base))}` : 'Cancel'}</button></div></div>`;
+}
+
+function optsHtml(r: Row): string {
+  if (r.st.status === 'skip' || r.st.status === 'bought') return '';
+  const n = r.cands.length;
+  const cmp = n > 1 ? `<button class="linkish" data-act="pick" data-slot="${r.slot}" data-k="cmp-${r.slot}">Compare all ${n}</button>` : '';
+  const shown = r.alts.map(a => {
+    const p = a.candidate.part;
+    const on = r.previewing && r.shownPart?.id === p.id;
+    return `<button class="opt${on ? ' on' : ''}" data-act="preview" data-slot="${r.slot}" data-id="${esc(p.id)}" data-k="opt-${r.slot}-${esc(p.id)}" aria-pressed="${on}" aria-label="${esc(`Preview ${p.name}: ${a.headline}`)}">
+      <span class="opt-n">${esc(shortName(p))}</span><span class="opt-h ${on || a.kind === 'upgrade' ? '' : 'good'}">${on ? 'Previewing' : esc(a.headline)}</span></button>`;
+  }).join('');
+  if (!shown) return `<div class="opts none"><p class="cap">Nothing here beats it right now.</p>${cmp}</div>`;
+  return `<div class="opts" role="group" aria-label="Worth a look"><p class="cap">Worth a look</p>${shown}${cmp}</div>`;
+}
+
 function offersTable(offers: RankedOffer[], d: Derived): string {
-  if (!offers.length) return `<p class="empty">${prices ? 'No in-stock offers from trusted shops right now.' : 'Waiting for the first price check.'}</p>`;
-  return `<div class="table-wrap"><table class="offers"><thead><tr><th>Shop</th><th class="num hide-s">Item</th><th class="num hide-s">Shipping</th><th class="num">Total</th><th class="hide-s">Seen</th><th><span class="sr">Link</span></th></tr></thead><tbody>
-    ${offers.map((o, i) => `<tr class="${o.stale ? 'stale' : ''}${i === 0 && !o.stale ? ' best' : ''}"><td><span class="shop">${esc(o.retailerName)}</span>${o.pickup ? `<span class="show-s">${pickupTag}</span>` : ''}</td>
-      <td class="num hide-s">${money(o.priceAUD)}</td>
-      <td class="num hide-s">${o.pickup ? pickupTag : o.shippingEstimated ? '<span class="muted" title="Shipping cost unknown: $15 estimate added">~$15</span>' : money(o.shippingAUD ?? 0)}</td>
-      <td class="num"><b>${money(o.totalAUD)}</b>${o.stale ? '<span class="stale-txt small"> old</span>' : ''}</td>
-      <td class="hide-s muted">${agoSpan(o.seenAt, 'short', d.now)}</td>
-      <td class="lnk"><a class="btn sm ghost" href="${esc(safeUrl(o.url))}" ${ext} aria-label="Open ${esc(o.retailerName)} listing in a new tab">Open${ICON.external}</a></td></tr>`).join('')}
+  if (!offers.length) return `<p class="cap">${prices ? 'No in-stock offers from trusted shops right now.' : 'Waiting for the first price check.'}</p>`;
+  return `<div class="table-wrap"><table class="offers"><thead><tr><th>Shop</th><th class="num">Total</th><th class="hide-s">Checked</th><th><span class="sr">Link</span></th></tr></thead><tbody>
+    ${offers.map((o, i) => `<tr class="${o.stale ? 'stale' : ''}${i === 0 && !o.stale ? ' best' : ''}"><td>${esc(o.retailerName)}${o.pickup ? ` <span class="pick" title="Free pickup in Brisbane">${ICON.pin}<span class="sr">free Brisbane pickup</span></span>` : ''}</td>
+      <td class="num">${money(o.totalAUD)}${o.shippingEstimated ? '<span class="cap" title="Shipping unknown: $15 estimate included"> est.</span>' : ''}${o.stale ? '<span class="cap"> old</span>' : ''}</td>
+      <td class="hide-s cap">${agoSpan(o.seenAt, 'short', d.now)}</td>
+      <td class="lnk"><a class="icon-btn sm" href="${esc(safeUrl(o.url))}" ${ext} aria-label="Open ${esc(o.retailerName)} listing in a new tab">${ICON.external}</a></td></tr>`).join('')}
     </tbody></table></div>`;
 }
 
-function detailHtml(r: Row, d: Derived): string {
-  const { slot, st, part, shownPart, offers, offer } = r;
+function detailHtml(r: Row): string {
+  const d = lastD!;
+  const { slot, st, part, shownPart: p, offers, offer } = r;
   if (st.status === 'skip') {
-    return `<p class="muted">You're not buying a ${esc(SLOT_LABEL[slot].toLowerCase())}. ${st.note ? esc(st.note) : ''}</p>
-      <div class="det-actions"><button class="btn primary sm" data-act="needed" data-slot="${slot}" data-k="d-need-${slot}">I need this after all</button></div>`;
+    return `<p class="cap">${st.note ? esc(st.note) : `You’re not buying a ${esc(SLOT_LABEL[slot].toLowerCase())}.`}</p>
+      <div class="det-act"><button class="btn primary" data-act="needed" data-slot="${slot}" data-k="d-need-${slot}">I need this after all</button></div>`;
   }
-  const p = shownPart;
+  const more = `<button class="icon-btn" data-act="menu" data-slot="${slot}" data-k="menu-${slot}" aria-haspopup="menu" aria-label="More for ${esc(SLOT_LABEL[slot].toLowerCase())}">${ICON.more}</button>`;
+  const shopLink = offer && p ? `<a class="btn${st.status === 'planned' && !r.previewing ? ' primary' : ''}" href="${esc(safeUrl(offer.url))}" ${ext}>Open at ${esc(offer.retailerName)}${ICON.external}</a>` : '';
+  let acts = '';
+  if (r.previewing) acts = shopLink;
+  else if (st.status === 'bought') acts = `<button class="btn" data-act="bought" data-slot="${slot}" data-id="${esc(part!.id)}" data-k="d-bought-${slot}">Edit purchase</button>`;
+  else if (st.status === 'planned') acts = `${shopLink}<button class="btn" data-act="bought" data-slot="${slot}" data-id="${esc(part!.id)}" data-k="d-bought-${slot}">Mark as bought</button>`;
+  else if (p) acts = `<button class="btn primary" data-act="plan" data-slot="${slot}" data-id="${esc(p.id)}" data-k="d-plan-${slot}">Plan this</button>${shopLink}`;
+  const paid = st.status === 'bought' ? `<p class="det-line">Paid at ${esc(st.boughtFrom || 'the shop')}${st.boughtOn ? ` on ${esc(dateLabel(st.boughtOn))}` : ''}.${offer && !offer.stale ? ` Today’s best: ${esc(money(Math.round(offer.totalAUD)))} at ${esc(offer.retailerName)}.` : ''}</p>` : '';
+  const where = st.status !== 'bought' && offer ? `<p class="det-line">${offer.stale ? `Last seen ${agoSpan(offer.seenAt, 'long', d.now)} at ${esc(offer.retailerName)}` : `Best price at ${esc(offer.retailerName)}${offer.pickup ? ', free Brisbane pickup' : offer.shippingEstimated ? ', shipping estimated' : ', shipping included'}`}.</p>`
+    : st.status !== 'bought' ? `<p class="det-line">${prices ? 'No current price from a trusted shop.' : 'Waiting for the first price check.'}</p>` : '';
+  const issues = r.fit.filter(c => c.level === 'fail' || c.level === 'warn');
   const busyAt = p ? pending.get(p.id) : undefined;
-  const valueTier = r.tiers.find(t => t.key === 'value');
-  const intro = !part && p && !r.previewing ? `<p class="det-intro">Best value for your build right now: <b>${esc(p.name)}</b>.${valueTier ? ` ${esc(valueTier.reason)}` : ''}</p>` : '';
-  const bought = st.status === 'bought'
-    ? `<p class="det-intro">Paid <b class="num">${money(st.paidAUD ?? 0)}</b>${st.boughtFrom ? ` at ${esc(st.boughtFrom)}` : ''}${st.boughtOn ? ` on ${esc(dateLabel(st.boughtOn))}` : ''}.${offer ? ` Today's best is <b class="num">${money(offer.totalAUD)}</b> at ${esc(offer.retailerName)}${!offer.stale && st.paidAUD && offer.totalAUD < st.paidAUD - 5 ? ', so ask the shop about a price-drop refund' : ''}.` : ''}</p>` : '';
-  const fitList = r.fit.length ? `<ul class="fitlist">${LEVELS.flatMap(l => r.fit.filter(c => c.level === l)).map(c => `<li>${badge(c.level)}<span>${esc(c.message)}</span></li>`).join('')}</ul>` : '';
-  const meta = p ? `<div class="det-meta"><p class="spec"><span class="spec-k">Specs</span> ${esc(specLine(p))}</p>${tags(p)}${userNote(p.notes) ? `<p class="note">${esc(userNote(p.notes))}</p>` : ''}${st.note ? `<p class="note mine">${esc(st.note)}</p>` : ''}${fitList}</div>` : st.note ? `<p class="note mine">${esc(st.note)}</p>` : '';
-  const fresh = p && r.checkedAt ? `<span class="det-fresh${r.stale ? ' stale-txt' : ''}">${r.stale ? `Out of date: last checked ${esc(ago(r.checkedAt, d.now))}` : agoSpan(r.checkedAt, 'long', d.now, 'Checked ')}</span>` : '';
-  const actions = [
-    offer && st.status !== 'bought' ? `<a class="btn primary sm" href="${esc(safeUrl(offer.url))}" ${ext}>Open at ${esc(offer.retailerName)}${ICON.external}</a>` : '',
-    !part && p && !r.previewing ? `<button class="btn sm" data-act="plan" data-slot="${slot}" data-id="${esc(p.id)}" data-k="d-plan-${slot}">Plan this</button>` : '',
-    `<button class="btn sm" data-act="pick" data-slot="${slot}" data-k="d-pick-${slot}">Compare all</button>`,
-    p ? `<a class="btn sm" href="${esc(liveUrl(p))}" ${ext} title="Real-time prices on StaticICE, opened in your browser">${ICON.live}Live prices</a>` : '',
-    p ? busyAt ? `<button class="btn sm" disabled data-k="d-check-${slot}"><span class="spin" aria-hidden="true"></span>Checking <span data-elapsed="${busyAt}">0:00</span></button>`
-      : `<button class="btn sm" data-act="check" data-id="${esc(p.id)}" data-k="d-check-${slot}">${ICON.refresh}Check now</button>` : '',
-    p && st.status !== 'bought' ? `<button class="btn sm" data-act="bought" data-slot="${slot}" data-id="${esc(p.id)}" data-k="d-bought-${slot}">Mark as bought</button>` : '',
-    part && st.status === 'bought' ? `<button class="btn sm" data-act="bought" data-slot="${slot}" data-id="${esc(part.id)}" data-k="d-bought-${slot}">Edit purchase</button>` : '',
-  ].filter(Boolean).join('');
-  return `${intro}${bought}
-    <div class="det-grid">
-      <section class="det-block"><h3 class="det-h">Where to buy ${fresh}</h3>${offersTable(offers, d)}</section>
-      <section class="det-block"><h3 class="det-h">Price history</h3>${p ? chartSlot(history, p.id, shopName, build.targets?.[p.id]) : '<p class="hist-empty">Choose a part to see its price history.</p>'}</section>
-    </div>${meta}
-    <div class="det-actions">${actions}</div>`;
+  return `${r.previewing ? confirmHtml(r) : ''}
+    ${paid}${where}
+    <div class="det-act">${acts}${busyAt ? `<span class="cap"><i class="spin" aria-hidden="true"></i> Checking <span data-elapsed="${busyAt}">0:00</span></span>` : ''}${more}</div>
+    ${issues.length ? `<ul class="fit-list">${issues.map(c => `<li class="m-${c.level}">${esc(c.message)}</li>`).join('')}</ul>` : ''}
+    ${optsHtml(r)}
+    ${p ? `<details class="sub" data-keep="shops-${slot}"${openDetails.has(`shops-${slot}`) ? ' open' : ''}><summary>All shops<span class="count">${offers.length}</span>${ICON.chevron}</summary>${offersTable(offers, d)}</details>
+    <details class="sub" data-keep="hist-${slot}"${openDetails.has(`hist-${slot}`) ? ' open' : ''}><summary>Price history${ICON.chevron}</summary>${chartSlot(history, p.id, shopName, build.targets?.[p.id])}</details>
+    <details class="sub" data-keep="spec-${slot}"${openDetails.has(`spec-${slot}`) ? ' open' : ''}><summary>Specs${ICON.chevron}</summary><p class="det-line">${esc(specLine(p))}</p>${userNote(p.notes) ? `<p class="det-line">${esc(userNote(p.notes))}</p>` : ''}${st.note ? `<p class="det-line mine">${esc(st.note)}</p>` : ''}</details>` : ''}`;
 }
 
 function partsHtml(d: Derived): string {
   return `<section class="parts" aria-labelledby="h-parts">
-    <div class="sec-head"><h2 id="h-parts">Parts</h2><p class="sec-sub">Best total price from trusted shops, including shipping or free Brisbane pickup. Tap an option under a part to preview the swap.</p></div>
-    <div class="ptable" role="list">
-      <div class="phead" aria-hidden="true"><span></span><span>Part</span><span>Status</span><span class="r">Price</span><span>Shop</span><span>Checked</span><span title="Compatibility">Fit</span></div>
-      ${SLOTS.map(s => `<div role="listitem">${rowHtml(d.rows[s], d)}</div>`).join('')}
-    </div></section>`;
+    <h2 id="h-parts" class="h2">Parts</h2>
+    ${fitHtml(d)}
+    <div class="plist" role="list">${SLOTS.map(s => `<div role="listitem">${rowHtml(d.rows[s])}</div>`).join('')}</div></section>`;
 }
 
-// ================= hero: intro, rig bar, 3D rig =================
-/** The rig bar: one block per part, sized by price, so the build reads like a receipt. */
-function rigHtml(d: Derived): string {
-  const bud = build.budgetAUD && build.budgetAUD > 0 ? build.budgetAUD : null;
-  const total = d.spent + d.estimate;
-  const blocks: string[] = [];
-  const block = (cls: string, v: number, name: string, sub: string) =>
-    `<div class="rseg ${cls}" style="flex-grow:${v}" title="${esc(`${name}: ${money(v)} ${sub}`)}"><i></i><span class="rseg-l"><b class="num">${money(v)}</b><span>${esc(name)}</span></span></div>`;
-  for (const slot of SLOTS) {
-    const r = d.rows[slot];
-    if (r.st.status === 'bought' && r.st.paidAUD) blocks.push(block('paid', r.st.paidAUD, SLOT_LABEL[slot], 'paid'));
+// ================= part sheet (phones) =================
+const isPhone = () => matchMedia('(max-width: 860px)').matches;
+let sheetSlot: Slot | null = null;
+function renderSheet() {
+  const el = dlg('dlg-part');
+  if (!sheetSlot || !el.open || !lastD) return;
+  closeMenu();
+  const r = lastD.rows[sheetSlot];
+  const price = r.st.status === 'bought' ? r.st.paidAUD ?? 0 : r.offer && r.st.status !== 'skip' ? r.offer.totalAUD : null;
+  const keep = el.querySelector('.dlg-body')?.scrollTop ?? 0;
+  const key = (document.activeElement as HTMLElement | null)?.dataset?.k;
+  el.innerHTML = `<div class="grab" aria-hidden="true"></div><header class="dlg-head part-head">${ringSvg(ringState(r), SLOT_ICON[r.slot]!, r.issue)}
+    <div class="ph-t"><p class="pslot">${esc(SLOT_LABEL[r.slot])}<span class="pst">${esc(statusWord(r))}</span></p><h2 id="part-title">${esc(nameOf(r))}</h2></div>
+    ${price !== null ? priceHtml(price, 'ph-price') : ''}<button class="icon-btn" data-act="close" aria-label="Close">${ICON.close}</button></header>
+    <div class="dlg-body">${detailHtml(r)}</div>`;
+  const b = el.querySelector('.dlg-body'); if (b) b.scrollTop = keep;
+  drawCharts(el, history, shopName);
+  if (key) el.querySelector<HTMLElement>(`[data-k="${CSS.escape(key)}"]`)?.focus({ preventScroll: true });
+}
+function openRow(slot: Slot) {
+  if (isPhone()) {
+    sheetSlot = slot;
+    const el = dlg('dlg-part');
+    if (!el.open) { el.innerHTML = ''; el.showModal(); }
+    renderSheet();
+    el.querySelector<HTMLElement>('.dlg-body .btn, .dlg-body .icon-btn')?.focus({ preventScroll: true });
+    return;
   }
-  for (const slot of SLOTS) {
-    const r = d.rows[slot];
-    if ((r.st.status === 'planned' || r.st.status === 'needed') && r.offer && !r.offer.stale)
-      blocks.push(block(`est${r.previewing ? ' prev' : ''}`, r.offer.totalAUD, SLOT_LABEL[slot], r.previewing ? 'if swapped' : r.part ? 'best price' : 'best value'));
-  }
-  if (bud && bud > total) blocks.push(block('rest', bud - total, 'Budget left', 'left in the budget'));
-  const over = bud && total > bud ? total - bud : 0;
-  const pos = over ? (bud! / total * 100).toFixed(2) : '0';
-  const marker = over ? `<b class="rig-over" style="left:${pos}%" title="${esc(money(over))} over budget"></b><b class="budget-mark" style="left:${pos}%"><span>Budget ${esc(money(bud!))}</span></b>` : '';
-  const label = bud
-    ? `Spent ${money(d.spent)} and about ${money(d.estimate)} to finish, against a ${money(bud)} budget${over ? `: ${money(over)} over` : `: ${money(bud - total)} to spare`}.`
-    : `Spent ${money(d.spent)} and about ${money(d.estimate)} to finish. No budget set.`;
-  if (!blocks.length) return `<p class="fine">The rig bar fills in as parts get prices.</p>`;
-  return `<div class="rig${over ? ' over' : ''}" role="img" aria-label="${esc(label)}">${blocks.join('')}${marker}</div>`;
+  if (openRows.has(slot)) openRows.delete(slot); else { openRows.clear(); openRows.add(slot); }
+  render();
 }
 
-function introHtml(d: Derived): string {
-  const active = SLOTS.filter(s => build.slots[s].status !== 'skip');
-  const bought = active.filter(s => build.slots[s].status === 'bought').length;
-  const left = active.length - bought;
-  let line: string;
-  if (!left) line = 'Every part is bought. Time to build!';
-  else {
-    line = `${bought} of ${active.length} parts bought.`;
-    if (d.estimate) line += ` About <b class="num">${money(d.estimate)}</b> to finish with the parts below`;
-    line += d.missing ? `${d.estimate ? ',' : ''} ${plural(d.missing, 'part')} still without a price.` : d.estimate ? '.' : '';
-  }
-  const total = d.spent + d.estimate;
-  const fps = estimateFps(d.rigSel);
-  return `<div class="intro-text"><h1 id="h-build">${esc(build.name)}</h1><p class="lede">${line}</p>
-      ${fps ? `<p class="perfline"><span class="perf-fps num">≈${fps} fps</span><span>Overwatch at 1440p High. ${esc(perfLabel(fps))}. <span class="dim">Rough estimate.</span></span></p>` : ''}</div>
-    <dl class="figs">
-      <div class="fig"><dt>Spent</dt><dd class="num">${money(d.spent)}</dd></div>
-      <div class="fig"><dt>To finish</dt><dd class="num">${d.estimate === 0 && d.missing ? '–' : money(d.estimate)}</dd></div>
-      <div class="fig fig-proj"><dt>Projected</dt><dd class="num">${money(total)}${previewFig(d)}</dd></div>
-    </dl>
-    ${rigHtml(d)}
-    <div class="meter-key"><span><i class="k paid"></i>Spent</span><span><i class="k est"></i>To finish</span>${build.budgetAUD ? '<span><i class="k rest"></i>Budget left</span>' : ''}<span class="meter-cap${build.budgetAUD ? '' : ' nobud'}">${budgetCaption(d)}</span></div>`;
+// ================= guides sheet =================
+function openMore() {
+  const el = dlg('dlg-more');
+  const d = lastD ?? derive();
+  const deals = relevantDeals();
+  const dealList = deals.length ? `<ul class="deals">${deals.map(x => `<li><a href="${esc(safeUrl(x.url))}" ${ext}>${esc(x.title)}</a>
+      <span class="cap">${x.retailer ? esc(shopName(x.retailer)) + ', ' : ''}${agoSpan(x.postedAt, 'long', d.now)}</span></li>`).join('')}</ul>
+      <p class="cap">From OzBargain. Check the exact model before you buy.</p>`
+    : `<p class="cap">${prices ? 'No deals on your parts right now.' : 'Deals appear after the first price check.'}</p>`;
+  const todo = catalog.filter(p => p.slot !== 'os' && build.slots[p.slot].status !== 'bought' && build.slots[p.slot].status !== 'skip');
+  const korea = todo.length ? `<div class="table-wrap"><table><thead><tr><th>Part</th><th class="num">Best here</th><th><span class="sr">Korea link</span></th></tr></thead><tbody>${todo.map(p => {
+    const au = d.price.get(p.id);
+    const url = `https://search.danawa.com/dsearch.php?query=${encodeURIComponent(p.danawaQuery ?? p.query)}`;
+    return `<tr><td>${esc(p.name)}</td><td class="num">${au ? money(au) : '–'}</td><td class="lnk"><a href="${esc(url)}" ${ext}>Danawa</a></td></tr>`;
+  }).join('')}</tbody></table></div>` : '<p class="cap">Nothing left to buy.</p>';
+  el.innerHTML = `<div class="grab" aria-hidden="true"></div><header class="dlg-head"><h2 id="more-title">Guides</h2><button class="icon-btn" data-act="close" aria-label="Close">${ICON.close}</button></header>
+    <div class="dlg-body">
+      <section class="g-sec"><h3 class="h3">${ICON.tag}Deals on your parts</h3>${dealList}</section>
+      <section class="g-sec"><h3 class="h3">${ICON.bulb}Save money, build right</h3><ul class="tips">
+        <li><b>Ask for a price match.</b> Many Australian PC shops will match a cheaper competitor. Ask before you pay.</li>
+        <li><b>Use cashback.</b> ShopBack and Cashrewards are free and return a few percent.</li>
+        <li><b>Update the BIOS first.</b> A 14th-gen Intel chip needs it before you install Windows.</li>
+        <li><b>Buy Windows from a trusted seller.</b> Cheap marketplace keys can be revoked.</li>
+        <li><b>Turn on XMP.</b> One BIOS switch so the memory runs at its rated speed.</li></ul></section>
+      <details class="g-sec sub" data-keep="korea"${openDetails.has('korea') ? ' open' : ''}><summary><span class="h3">${ICON.globe}Buying in Korea?</span>${ICON.chevron}</summary>
+        <p class="cap">Danawa blocks automatic checks, so open it yourself.${prices?.fx ? ` 1,000 KRW is about ${esc(money(prices.fx.KRW_AUD * 1000))}.` : ''} You can bring back AU$900 of goods duty-free; Korean warranties may not apply here.</p>${korea}</details>
+    </div>`;
+  if (!el.open) el.showModal();
 }
 
+// ================= shell + render =================
 const LOOK_SLOTS: Slot[] = ['case', 'gpu', 'cooler', 'ram', 'motherboard', 'psu'];
 /** 2D stand-in for the 3D rig: the visible parts as colour tiles (white/black, RGB ring, glass sheen). */
 function rigFallbackHtml(sel: Selection): string {
   const tiles = LOOK_SLOTS.map(s => {
     const p = sel[s] as AnyPart | undefined;
-    if (!p) return `<li class="lt lt-none"><span class="lt-ic">${SLOT_ICON[s]}</span><span class="lt-t">${esc(SLOT_LABEL[s])}</span><span class="lt-s">Not chosen</span></li>`;
-    const words = [p.colour !== 'other' ? p.colour : '', p.rgb ? 'RGB' : '', p.glass ? 'glass' : ''].filter(Boolean).join(', ') || 'neutral';
-    return `<li class="lt lt-${p.colour}${p.rgb ? ' lt-rgb' : ''}${p.glass ? ' lt-glass' : ''}" title="${esc(p.name)}"><span class="lt-ic">${SLOT_ICON[s]}</span><span class="lt-t">${esc(SLOT_LABEL[s])}</span><span class="lt-s">${esc(words)}</span></li>`;
+    if (!p) return `<li class="lt lt-none"><span class="lt-ic">${SLOT_ICON[s]}</span><span class="lt-t">${esc(SLOT_LABEL[s])}</span></li>`;
+    return `<li class="lt lt-${p.colour}${p.rgb ? ' lt-rgb' : ''}${p.glass ? ' lt-glass' : ''}" title="${esc(p.name)}"><span class="lt-ic">${SLOT_ICON[s]}</span><span class="lt-t">${esc(SLOT_LABEL[s])}</span></li>`;
   }).join('');
   return `<ul class="lineup" aria-label="Colour line-up of the visible parts">${tiles}</ul>`;
-}
-function rigCaption(sel: Selection): string {
-  const vis = LOOK_SLOTS.map(s => sel[s] as AnyPart | undefined).filter((p): p is AnyPart => !!p);
-  const white = vis.filter(p => p.colour === 'white').length, rgb = vis.filter(p => p.rgb).length;
-  return `<b>Your rig</b><span>${vis.length ? `${white} of ${vis.length} visible parts white, ${rgb} with RGB. ` : ''}Bought, planned and suggested parts. Hover or tap an option to try it here.</span>`;
 }
 function onRigState(s: RigState) {
   const host = $('rig3d'); if (!host) return;
   host.dataset.state = s;
-  const note = host.querySelector<HTMLElement>('.hr-note');
-  if (note) note.textContent = s === 'loading' ? 'Loading 3D preview…' : s === 'failed' ? '3D preview couldn\'t start on this device, so here is the colour line-up.' : s === 'missing' ? '' : '';
 }
 
-// ================= presets =================
-function presetsHtml(d: Derived): string {
-  lastPresets = buildPresets(build, catalog, prices, retailers, d.now);
-  const open = SLOTS.filter(s => build.slots[s].status === 'needed' || build.slots[s].status === 'planned');
-  if (!open.length) return '';
-  const cards = lastPresets.map(p => {
-    const changes = (Object.entries(p.picks) as [Slot, AnyPart][]).filter(([s, part]) => !(build.slots[s].status === 'planned' && build.slots[s].partId === part.id)).length;
-    const active = changes === 0 && !p.missing.length && Object.keys(p.picks).length > 0;
-    return `<article class="pcard pc-${p.key}${active ? ' active' : ''}" data-preset="${p.key}" aria-labelledby="pc-h-${p.key}">
-      <h3 id="pc-h-${p.key}">${esc(p.label)}</h3><p class="pblurb">${esc(p.blurb)}</p>
-      <p class="ptotal num">${money(p.totalAUD)}</p>
-      <p class="psub"><span class="num">${money(p.toBuyAUD)}</span> still to buy${p.missing.length ? `, ${plural(p.missing.length, 'part')} without a price` : ''}</p>
-      <dl class="pstats">
-        <div><dt>Overwatch 1440p</dt><dd>${p.fps ? `<b class="num">≈${p.fps} fps</b> ${esc(p.perfLabel.replace('Smooth on a ', '').replace(' screen', ''))}` : esc(p.perfLabel)}</dd></div>
-        <div><dt>Looks</dt><dd><span class="num">${p.looks.white}/${p.looks.of}</span> white, <span class="num">${p.looks.rgb}</span> RGB</dd></div>
-        <div><dt>Fit</dt><dd>${badge(p.level, true)}</dd></div>
-      </dl>
-      <div class="pc-foot">${active ? `<span class="pill pill-planned">Your current plan</span>`
-        : `<button class="btn sm${p.key === 'balanced' ? ' primary' : ''}" data-act="apply-preset" data-preset="${p.key}" data-k="preset-${p.key}">Apply ${esc(p.label)}</button><span class="pchg">${plural(changes, 'change')}</span>`}</div>
-    </article>`;
-  }).join('');
-  return `<section class="presets" aria-labelledby="h-presets">
-    <div class="sec-head"><h2 id="h-presets">Start from a preset</h2><p class="sec-sub">Each keeps the parts you've bought and fills the rest with parts that fit them. Apply one, then fine-tune any slot below.</p></div>
-    <div class="pcards">${cards}</div></section>`;
-}
-
-// ================= rail =================
-function bannerHtml(): string {
-  const sug = betterDeals(build, catalog, prices, retailers);
-  if (!sug.length) return '';
-  return `<section class="better" aria-labelledby="h-better"><h2 id="h-better">${ICON.sparkle}Better for less</h2><ul>${sug.map(s =>
-    `<li><span>${esc(s.message)}</span><span class="better-act"><button class="btn sm" data-act="preview" data-slot="${s.slot}" data-id="${esc(s.betterId)}" data-k="better-pv-${s.slot}">Preview swap</button><button class="btn sm ghost" data-act="pick" data-slot="${s.slot}" data-k="better-${s.slot}">Compare</button></span></li>`).join('')}</ul></section>`;
-}
-
-function compatHtml(d: Derived): string {
-  const checks = d.checks;
-  const w = worst(checks);
-  const draw = estimateDrawW(d.sel);
-  const groups = LEVELS.map(l => ({ l, items: checks.filter(c => c.level === l) })).filter(g => g.items.length);
-  const sum = !checks.length ? 'Pick a few parts and we\'ll check they play nicely together.' :
-    w === 'fail' ? 'Something here won\'t work together.' : w === 'warn' ? 'It works, with a few things to watch.' :
-      w === 'unverified' ? 'Looks compatible. A few specs still need confirming on the maker\'s page.' : 'Everything clicks into place.';
-  const grp = (g: { l: Level; items: Check[] }) => {
-    const list = `<ul class="msgs">${g.items.map(c => `<li>${esc(c.message)}</li>`).join('')}</ul>`;
-    const head = `${badge(g.l, true)}<span class="count">${g.items.length}</span>`;
-    const key = `compat-${g.l}`;
-    const open = g.l === 'fail' || g.l === 'warn' || openDetails.has(key);
-    return `<details class="cgroup" data-keep="${key}"${open ? ' open' : ''}><summary>${head}</summary>${list}</details>`;
-  };
-  const pv = preview ? byId(preview.partId) : undefined;
-  return `<section class="panel${pv ? ' is-prev' : ''}" id="compat" aria-labelledby="h-compat">
-    <h2 id="h-compat">${ICON.plug}Will it all fit?</h2>
-    ${pv ? `<p class="prev-note">Including the ${esc(shortName(pv))} you're previewing.</p>` : ''}
-    <div class="csum">${checks.length ? badge(w) : ''}<p>${sum}</p></div>
-    <p class="power">${draw !== null ? `Estimated peak power draw <b class="num">${draw} W</b>` : 'Power draw is estimated once a processor and graphics card are chosen.'}</p>
-    ${groups.map(grp).join('')}
-    <details class="legend" data-keep="legend"${openDetails.has('legend') ? ' open' : ''}><summary>What do these labels mean?</summary><dl>${LEVELS.map(l =>
-      `<div><dt>${badge(l, true)}</dt><dd>${LEVEL_META[l].blurb}${l === 'unverified' ? ' Treat it as probably fine and re-check the exact model on the shop page before buying.' : ''}</dd></div>`).join('')}</dl></details>
-  </section>`;
-}
-
-function dealsHtml(d: Derived): string {
-  const deals = (prices?.deals ?? []).filter(x => x.partIds.some(id => byId(id))).sort((a, b) => b.postedAt.localeCompare(a.postedAt));
-  const list = deals.length ? `<ul class="deals">${deals.map(x => `<li><a href="${esc(safeUrl(x.url))}" ${ext}>${esc(x.title)}</a>
-      <span class="deal-meta">${x.retailer ? esc(shopName(x.retailer)) + ', posted ' : 'Posted '}${agoSpan(x.postedAt, 'long', d.now)}</span>
-      <span class="tags">${x.partIds.map(id => byId(id)).filter(Boolean).map(p => `<span class="tag">${esc(p!.name)}</span>`).join('')}</span></li>`).join('')}</ul>`
-    : `<p class="empty">${prices ? 'No deals on your parts right now. We\'ll keep an eye on OzBargain.' : 'Deals appear after the first price check.'}</p>`;
-  const checked = prices?.dealsCheckedAt ? `<p class="fine">Deals feed checked ${agoSpan(prices.dealsCheckedAt, 'long', d.now)}.</p>` : '';
-  return `<section class="panel" id="deals" aria-labelledby="h-deals"><h2 id="h-deals">${ICON.tag}Deals on your parts</h2>${list}
-    <p class="fine">Community deals from OzBargain. Check the deal is still live and the exact model matches before buying.</p>${checked}</section>`;
-}
-
-function koreaHtml(d: Derived): string {
-  // Danawa blocks automated requests, so we link to its search for you to open yourself.
-  const todo = catalog.filter(p => p.slot !== 'os' && build.slots[p.slot].status !== 'bought' && build.slots[p.slot].status !== 'skip');
-  const rows = todo.map(p => {
-    const au = d.price.get(p.id);
-    const url = `https://search.danawa.com/dsearch.php?query=${encodeURIComponent(p.danawaQuery ?? p.query)}`;
-    return `<tr><td>${esc(p.name)}</td><td class="num">${au ? money(au) : '–'}</td><td class="lnk"><a href="${esc(url)}" ${ext}>Danawa</a></td></tr>`;
-  }).join('');
-  const table = rows ? `<div class="table-wrap"><table><thead><tr><th>Part</th><th class="num">Best AU</th><th><span class="sr">Korea link</span></th></tr></thead><tbody>${rows}</tbody></table></div>`
-    : '<p class="empty">Nothing left to buy.</p>';
-  return `<section class="panel" id="korea"><details data-keep="korea"${openDetails.has('korea') ? ' open' : ''}><summary><h2>${ICON.globe}Buying in Korea?</h2><span class="sum-note">For reference</span></summary>
-    <div class="korea-body">
-    <p class="fine">Danawa, Korea's main price site, doesn't allow automatic checks, so open it yourself to compare.${prices?.fx ? ` 1,000 KRW is about ${money(prices.fx.KRW_AUD * 1000)} (rate from ${esc(dateLabel(prices.fx.at))}).` : ''}</p>
-    ${table}
-    <ul class="tips compact"><li>You can bring back up to <b>AU$900</b> of goods duty-free per person. Above that you pay GST and possibly duty.</li>
-    <li>A Korean warranty may not be honoured in Australia.</li>
-    <li>Korean-market Windows and keyboards differ from Australian ones.</li></ul></div></details></section>`;
-}
-
-const tipsHtml = () => `<section class="panel" id="tips" aria-labelledby="h-tips"><h2 id="h-tips">${ICON.bulb}Save money, build right</h2><ul class="tips">
-  <li><b>Ask for a price match.</b> Many Australian PC shops will match a competitor's lower price. Ask before you pay.</li>
-  <li><b>Use cashback.</b> ShopBack and Cashrewards are free and can return a few percent on PC parts.</li>
-  <li><b>Update the BIOS first.</b> With a 14th-gen Intel processor, update the motherboard BIOS before installing Windows.</li>
-  <li><b>Buy Windows from a trusted seller.</b> Only from Microsoft or a major retailer. Cheap marketplace keys can be revoked.</li>
-  <li><b>Turn on XMP.</b> Enable XMP (or EXPO) in the BIOS so the memory runs at its advertised speed.</li></ul></section>`;
-
-// ================= render =================
 /** The page shell is built once so the 3D preview (mounted in #rig3d-stage) survives re-renders. */
 function ensureShell() {
   if ($('hero')) return;
   $('app').innerHTML = `<main id="main" class="page" tabindex="-1">
-    <section class="hero" id="hero" aria-labelledby="h-build">
-      <div class="hero-main"><div class="intro" id="hero-text"></div><div id="presets"></div></div>
-      <figure class="hero-rig" id="rig3d" aria-labelledby="rig3d-cap">
-        <div class="hr-box"><div class="hr-stage" id="rig3d-stage"></div><div class="hr-fb" id="rig3d-fb"></div><p class="hr-note" aria-live="polite"></p></div>
-        <figcaption id="rig3d-cap"></figcaption></figure>
-    </section>
-    <div class="grid">
-      <div class="col-main" id="col-main"></div>
-      <aside class="rail" id="rail" aria-label="Checks, deals and tips"></aside>
+    <div class="col-text">
+      <section class="hero" id="hero" aria-labelledby="h-build"><div id="hero-text"></div><div id="presets"></div></section>
+      <div id="col-main"></div>
+      <footer class="foot"><button class="foot-link" data-act="more" data-k="guides">${ICON.guide}<span>Guides: deals, money tips, buying in Korea</span>${ICON.right}</button>
+        <p class="cap">${markSvg(16)}No ads, no tracking. Prices from trusted Australian shops; confirm on the shop’s page before you pay.</p></footer>
     </div>
-    <footer class="foot">${markSvg(18)}<p><b>OptiRig.</b> Build smarter. Pay less. No ads, no tracking, no accounts. Prices come only from trusted Australian shops and can change at checkout, so confirm the exact model and price on the shop's page.</p></footer>
+    <figure class="hero-rig" id="rig3d" aria-label="Your rig in 3D">
+      <div class="hr-box"><div class="hr-stage" id="rig3d-stage"></div><div class="hr-fb" id="rig3d-fb"></div></div>
+    </figure>
   </main>`;
 }
 
@@ -698,20 +600,19 @@ function render() {
   ensureShell();
   const d = derive();
   const active = document.activeElement as HTMLElement | null;
-  const key = active?.dataset?.k;
+  const key = active?.closest('dialog') ? undefined : active?.dataset?.k;
   const y = window.scrollY;
   $('topbar').innerHTML = topbarHtml(d);
-  $('hero-text').innerHTML = introHtml(d);
+  $('hero-text').innerHTML = heroHtml(d);
   $('rig3d-fb').innerHTML = rigFallbackHtml(d.rigSel);
-  $('rig3d-cap').innerHTML = rigCaption(d.rigSel);
   $('presets').innerHTML = presetsHtml(d);
-  $('col-main').innerHTML = `${bannerHtml()}${partsHtml(d)}`;
-  $('rail').innerHTML = `${compatHtml(d)}${dealsHtml(d)}${tipsHtml()}${koreaHtml(d)}`;
+  $('col-main').innerHTML = `${dealsBanner()}${partsHtml(d)}`;
   drawCharts(document, history, shopName);
   updateRig(d.rigSel);
   window.scrollTo(0, y);
   if (key) document.querySelector<HTMLElement>(`[data-k="${CSS.escape(key)}"]`)?.focus({ preventScroll: true });
   if (cmp && dlg('dlg-compare').open) renderCompare();
+  renderSheet();
   closeMenu();
 }
 
@@ -747,30 +648,32 @@ function openCompare(slot: Slot) {
 }
 
 // ================= preview =================
+/** Preview a part in its slot: totals, fit and the 3D rig show it; the opened row (or sheet) asks to confirm. */
 function startPreview(slot: Slot, id: string, fromDialog = false) {
   if (preview?.slot === slot && preview.partId === id) { cancelPreview(); return; }
   const r = lastD?.rows[slot];
   if (r?.base?.id === id) { cancelPreview(); return; }
   preview = { slot, partId: id };
   if (fromDialog) dlg('dlg-compare').close();
+  if (isPhone()) { sheetSlot = slot; if (!dlg('dlg-part').open) dlg('dlg-part').showModal(); }
+  else { openRows.clear(); openRows.add(slot); }
   render();
-  const row = $(`row-${slot}`);
-  row?.querySelector<HTMLElement>('.alt.is-prev')?.scrollIntoView({ inline: 'nearest', block: 'nearest' });
-  if (fromDialog || !row?.querySelector(':focus')) row?.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-  if (fromDialog) document.querySelector<HTMLElement>(`[data-k="pc-use-${slot}"]`)?.focus({ preventScroll: true });
+  const host = isPhone() ? dlg('dlg-part') : $(`row-${slot}`);
+  if (!isPhone()) host?.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  if (isPhone()) host?.querySelector('.dlg-body')?.scrollTo(0, 0);
+  if (fromDialog) host?.querySelector<HTMLElement>(`[data-k="pc-use-${slot}"]`)?.focus({ preventScroll: true });
 }
 function cancelPreview() {
   if (!preview) return;
-  const slot = preview.slot;
+  const slot = preview.slot, id = preview.partId;
   preview = null;
   render();
-  const r = lastD?.rows[slot];
-  document.querySelector<HTMLElement>(`[data-k="alt-${slot}-${CSS.escape(r?.tiers[0]?.candidate.part.id ?? '')}"]`)?.focus({ preventScroll: true })
-    ?? $(`row-${slot}`)?.querySelector<HTMLElement>('.alt, .alt-more')?.focus({ preventScroll: true });
+  document.querySelector<HTMLElement>(`[data-k="opt-${slot}-${CSS.escape(id)}"]`)?.focus({ preventScroll: true });
 }
 function planPart(slot: Slot, id: string) {
   preview = null;
   dlg('dlg-compare').close();
+  dlg('dlg-part').close();
   const p = byId(id);
   undoable(`Planned: ${p?.name ?? ''}.`, () => { setSlotRaw(slot, { status: 'planned', partId: id }); });
 }
@@ -814,17 +717,23 @@ function openBought(slot: Slot, partId: string) {
 function openSettings() {
   const el = dlg('dlg-settings');
   const g = repoRef();
+  const dirty = isDirty(), tok = !!settings.token;
+  const edits = dirty
+    ? `<div class="set-edits"><p>${tok ? 'You have edits that aren’t on GitHub yet.' : 'Your edits are saved in this browser only.'}</p>
+        ${tok ? '<button type="button" class="btn primary" data-act="save-gh" data-k="save-gh">Save to GitHub</button>' : ''}</div>` : '';
   el.innerHTML = `<form id="settings-form"><div class="grab" aria-hidden="true"></div><header class="dlg-head"><h2 id="settings-title">Settings</h2><button type="button" class="icon-btn" data-act="close" aria-label="Close">${ICON.close}</button></header><div class="dlg-body">
+    ${edits}
     <div class="form-grid"><div class="field"><label for="s-name">Build name</label><input id="s-name" value="${esc(build.name)}"></div>
-      <div class="field"><label for="s-budget">Budget (AUD, optional)</label><input id="s-budget" type="number" min="0" step="10" inputmode="decimal" value="${build.budgetAUD ?? ''}" placeholder="e.g. 2000"></div></div>
-    <h3 class="form-h">GitHub (optional)</h3>
-    <p class="callout">Without a token your edits stay in this browser and you can download build.json. With a token, OptiRig can save build.json to your repository and start price checks. The token is stored only in this browser and is sent only to api.github.com. Use a fine-grained token for this one repository with Contents and Actions read/write access.</p>
-    <div class="form-grid"><div class="field"><label for="s-owner">Owner</label><input id="s-owner" value="${esc(settings.owner)}" placeholder="${esc(g.owner)}" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
-      <div class="field"><label for="s-repo">Repository</label><input id="s-repo" value="${esc(settings.repo)}" placeholder="${esc(g.repo)}" autocomplete="off" autocapitalize="off" spellcheck="false"></div></div>
-    <div class="field"><label for="s-token">Personal access token</label><input id="s-token" type="password" value="${esc(settings.token)}" autocomplete="off" placeholder="github_pat_…" spellcheck="false"></div>
-    <div class="dlg-foot"><button class="btn primary" type="submit">Save settings</button><button type="button" class="btn" data-act="download">Download build.json</button><button type="button" class="btn" data-act="import">Import build.json</button>
-      <button type="button" class="btn ghost danger" data-act="reset">Discard my edits</button></div></div></form>`;
-  el.showModal();
+      <div class="field"><label for="s-budget">Budget in AUD (optional)</label><input id="s-budget" type="number" min="0" step="10" inputmode="decimal" value="${build.budgetAUD ?? ''}" placeholder="e.g. 2000"></div></div>
+    <details class="sub" data-keep="gh"${openDetails.has('gh') || tok ? ' open' : ''}><summary>GitHub sync${ICON.chevron}</summary>
+      <p class="cap">Optional. A token lets OptiRig save your build to the repository and run price checks. It stays in this browser and is only sent to api.github.com. Use a fine-grained token for this repository with Contents and Actions read/write.</p>
+      <div class="form-grid"><div class="field"><label for="s-owner">Owner</label><input id="s-owner" value="${esc(settings.owner)}" placeholder="${esc(g.owner)}" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+        <div class="field"><label for="s-repo">Repository</label><input id="s-repo" value="${esc(settings.repo)}" placeholder="${esc(g.repo)}" autocomplete="off" autocapitalize="off" spellcheck="false"></div></div>
+      <div class="field"><label for="s-token">Personal access token</label><input id="s-token" type="password" value="${esc(settings.token)}" autocomplete="off" placeholder="github_pat_…" spellcheck="false"></div></details>
+    <div class="dlg-foot"><button class="btn${dirty && tok ? '' : ' primary'}" type="submit">Save settings</button></div>
+    <div class="set-files"><button type="button" class="btn ghost" data-act="download">Download build.json</button><button type="button" class="btn ghost" data-act="import">Import build.json</button>
+      ${dirty ? '<button type="button" class="btn ghost danger" data-act="reset">Discard my edits</button>' : ''}</div></div></form>`;
+  if (!el.open) el.showModal();
 }
 
 const SOURCE_LABEL: Record<string, string> = { staticice: 'StaticICE', shops: 'Shop websites', ozbargain: 'OzBargain deals', fx: 'Exchange rate' };
@@ -854,20 +763,41 @@ function openCheckHelp(partId: string) {
 }
 
 // ================= overflow menu =================
-let menuFor: Slot | null = null;
+let menuFor: Slot | 'costs' | null = null;
 let menuScrollY = 0;
 function closeMenu() {
-  const m = $('menu'); if (m.hidden) return;
+  const m = $('menu');
+  if (m.parentElement !== document.body) document.body.append(m);
+  if (m.hidden) return;
   m.hidden = true; menuFor = null;
+}
+function placeMenu(btn: HTMLElement, align: 'right' | 'left' = 'right') {
+  const m = $('menu');
+  m.hidden = false; menuScrollY = window.scrollY;
+  const b = btn.getBoundingClientRect();
+  const mw = m.offsetWidth, mh = m.offsetHeight;
+  const top = b.bottom + 6 + mh > innerHeight ? Math.max(8, b.top - mh - 6) : b.bottom + 6;
+  m.style.top = `${top}px`;
+  m.style.left = `${Math.max(8, Math.min(innerWidth - mw - 8, align === 'right' ? b.right - mw : b.left))}px`;
+  m.querySelector<HTMLElement>('.mi')?.focus({ preventScroll: true });
+}
+function openCosts(btn: HTMLElement) {
+  if (menuFor === 'costs') { closeMenu(); return; }
+  const m = $('menu');
+  m.className = 'menu pop'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-label', 'Cost breakdown');
+  m.innerHTML = costsPop(lastD ?? derive());
+  menuFor = 'costs';
+  placeMenu(btn);
 }
 function openMenu(slot: Slot, btn: HTMLElement) {
   if (menuFor === slot) { closeMenu(); return; }
-  const d = derive();
+  const d = lastD ?? derive();
   const r = d.rows[slot];
   const p = r.shownPart;
   const items: string[] = [];
   const item = (act: string, label: string, extra = '') => `<button role="menuitem" class="mi" data-act="${act}" data-slot="${slot}" ${extra}>${label}</button>`;
-  items.push(item('pick', r.part ? 'Compare and change' : 'Compare options'));
+  items.push(item('pick', `Compare all ${r.cands.length}`));
+  if (!r.part && p && r.st.status === 'needed') items.push(item('bought', 'Mark as bought', `data-id="${esc(p.id)}"`));
   if (r.part && r.st.status === 'planned') items.push(item('bought', 'Mark as bought', `data-id="${esc(r.part.id)}"`));
   if (r.part && r.st.status === 'bought') items.push(item('bought', 'Edit purchase', `data-id="${esc(r.part.id)}"`));
   if (p && r.st.status !== 'skip') {
@@ -878,14 +808,13 @@ function openMenu(slot: Slot, btn: HTMLElement) {
   if (r.st.status !== 'skip' && r.st.status !== 'bought') items.push(item('skip', 'Skip this slot'));
   if (r.st.status === 'skip') items.push(item('needed', 'I need this after all'));
   const m = $('menu');
+  m.className = 'menu'; m.setAttribute('role', 'menu'); m.removeAttribute('aria-label');
+  // Inside a sheet the menu must live in the dialog's top layer to be visible and clickable.
+  const host = btn.closest('dialog') ?? document.body;
+  if (m.parentElement !== host) host.append(m);
   m.innerHTML = items.join('');
-  m.hidden = false; menuFor = slot; menuScrollY = window.scrollY;
-  const b = btn.getBoundingClientRect();
-  const mw = m.offsetWidth, mh = m.offsetHeight;
-  const top = b.bottom + 6 + mh > innerHeight ? Math.max(8, b.top - mh - 6) : b.bottom + 6;
-  m.style.top = `${top}px`;
-  m.style.left = `${Math.max(8, Math.min(innerWidth - mw - 8, b.right - mw))}px`;
-  m.querySelector<HTMLElement>('.mi')?.focus({ preventScroll: true });
+  menuFor = slot;
+  placeMenu(btn);
 }
 
 // ================= actions =================
@@ -902,7 +831,7 @@ function applyPreset(key: string) {
   const p = lastPresets.find(x => x.key === key); if (!p) return;
   const picks = Object.entries(p.picks) as [Slot, AnyPart][];
   preview = null;
-  undoable(`Applied the ${p.label} preset: ${plural(picks.length, 'part')} planned.`, () => {
+  undoable(`Planned ${plural(picks.length, 'part')} from ${p.label}.`, () => {
     for (const [slot, part] of picks) setSlotRaw(slot, { status: 'planned', partId: part.id });
   });
 }
@@ -964,7 +893,7 @@ function startTickers() {
 
 document.addEventListener('click', e => {
   const target = e.target as Element;
-  if (!target.closest('#menu') && !target.closest('[data-act="menu"]')) closeMenu();
+  if (!target.closest('#menu') && !target.closest('[data-act="menu"], [data-act="costs"]')) closeMenu();
   // Clicking the dimmed backdrop closes a dialog.
   if (target instanceof HTMLDialogElement && target.open) {
     const r = target.getBoundingClientRect();
@@ -981,9 +910,11 @@ document.addEventListener('click', e => {
   if (el.closest('#menu')) closeMenu();
   switch (act) {
     case 'close': el.closest('dialog')?.close(); break;
-    case 'toggle':
-      if (openRows.has(slot!)) openRows.delete(slot!); else openRows.add(slot!);
-      render(); break;
+    case 'open': openRow(slot!); break;
+    case 'costs': openCosts(el); break;
+    case 'more': openMore(); break;
+    case 'preset': presetSel = el.dataset.preset as PresetKey; render(); break;
+    case 'presets': presetsOpen = true; render(); document.querySelector<HTMLElement>('.pseg.on')?.focus(); break;
     case 'menu': openMenu(slot!, el); break;
     case 'pick': openCompare(slot!); break;
     case 'preview': startPreview(slot!, id!, inCmp); break;
@@ -993,7 +924,7 @@ document.addEventListener('click', e => {
     case 'apply-preset': applyPreset(el.dataset.preset!); break;
     case 'undo': { const u = toastUndo; toastUndo = null; $('toast').className = 'toast'; u?.(); break; }
     case 'bought': dlg('dlg-compare').close(); openBought(slot!, id!); break;
-    case 'skip': setSlot(slot!, { status: 'skip', partId: null }); dlg('dlg-compare').close(); toast(`${SLOT_LABEL[slot!]} skipped.`); break;
+    case 'skip': setSlot(slot!, { status: 'skip', partId: null }); dlg('dlg-compare').close(); dlg('dlg-part').close(); toast(`${SLOT_LABEL[slot!]} skipped.`); break;
     case 'needed': setSlot(slot!, { status: 'needed', partId: null }); dlg('dlg-compare').close(); break;
     case 'check': void checkNow(id!, el); break;
     case 'settings': dlg('dlg-check').close(); openSettings(); break;
@@ -1015,7 +946,7 @@ document.addEventListener('click', e => {
       const { owner, repo } = repoRef();
       const text = buildJson();
       await saveFileToGitHub(settings.token, owner, repo, 'data/build.json', text, 'Update build from OptiRig');
-      published = text; render(); toast('Saved to GitHub.');
+      published = text; render(); dlg('dlg-settings').close(); toast('Saved to GitHub.');
     }); break;
     // ---- compare view
     case 'cmp-filter': if (cmp) { const f = el.dataset.f as keyof CmpState['f']; cmp.f[f] = !cmp.f[f]; renderCompare(); } break;
@@ -1044,9 +975,9 @@ document.addEventListener('click', e => {
 // Hovering or focusing an option shows it on the 3D rig without committing anything.
 function hoverSel(t: Element | null): Selection | null {
   const d = lastD; if (!d || !t) return null;
-  const alt = t.closest<HTMLElement>('.alt[data-id], .crow[data-id]');
+  const alt = t.closest<HTMLElement>('.opt[data-id], .crow[data-id]');
   if (alt?.dataset.id && !alt.closest('dialog')) { const p = byId(alt.dataset.id); if (p) return withPart(d.rigSel, p); }
-  const pc = t.closest<HTMLElement>('.pcard[data-preset]');
+  const pc = t.closest<HTMLElement>('.pseg[data-preset], .preset-apply[data-preset]');
   if (pc) { const p = lastPresets.find(x => x.key === pc.dataset.preset); if (p) return { ...d.rigSel, ...p.sel }; }
   return null;
 }
@@ -1080,7 +1011,10 @@ document.addEventListener('keydown', e => {
 });
 document.addEventListener('toggle', e => {
   const t = e.target as HTMLElement;
-  if (t instanceof HTMLDetailsElement && t.dataset.keep) { if (t.open) openDetails.add(t.dataset.keep); else openDetails.delete(t.dataset.keep); }
+  if (t instanceof HTMLDetailsElement && t.dataset.keep) {
+    if (t.open) openDetails.add(t.dataset.keep); else openDetails.delete(t.dataset.keep);
+    if (t.open) drawCharts(t, history, shopName);
+  }
 }, true);
 // Live price slider: filter rows in place while dragging; re-render (scatter, counts) when released.
 document.addEventListener('input', e => {
@@ -1104,6 +1038,7 @@ document.addEventListener('change', e => {
     renderCompare(); return;
   }
   if (cmp && t.dataset.cmp === 'diffOnly') { cmp.diffOnly = t.checked; renderCompare(); return; }
+  if (cmp && t.dataset.cmp === 'more') { cmp.more = t.checked; renderCompare(); return; }
   if (t.id === 'import-file' && t.files?.[0]) {
     void t.files[0].text().then(txt => {
       try {
@@ -1142,6 +1077,13 @@ dlgCloseHook();
 function dlgCloseHook() {
   // Closing the compare view returns focus to the row that opened it.
   document.addEventListener('close', e => {
+    closeMenu();
+    if ((e.target as HTMLElement).id === 'dlg-part') {
+      const slot = sheetSlot; sheetSlot = null;
+      if (preview && preview.slot === slot && !dlg('dlg-compare').open) { preview = null; render(); }
+      if (slot) document.querySelector<HTMLElement>(`[data-k="open-${slot}"]`)?.focus({ preventScroll: true });
+      return;
+    }
     if ((e.target as HTMLElement).id !== 'dlg-compare' || !cmp) return;
     const slot = cmp.slot;
     if (!preview || preview.slot !== slot) document.querySelector<HTMLElement>(`[data-k="cmp-${slot}"]`)?.focus({ preventScroll: true });

@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { checkBuild, worst, type Selection } from '../src/compat';
 import { rankOffers, bestOffer } from '../src/pricing';
-import { candidatesFor, betterDeals, selectionFrom, pickDefault, tiersFor, swapDelta, buildPresets, lookScore, estimateFps, perfLabel, valueFrontier } from '../src/recommend';
+import { candidatesFor, betterDeals, selectionFrom, pickDefault, tiersFor, swapDelta, buildPresets, lookScore, estimateFps, perfLabel, valueFrontier, meaningfulAlternatives, type Alternative, type Candidate } from '../src/recommend';
 import type { AnyPart, BuildState, PricesFile, Retailer } from '../src/types';
 
 const catalog: AnyPart[] = JSON.parse(readFileSync('data/catalog.json', 'utf8'));
@@ -255,5 +255,77 @@ describe('best value, tiers, swaps and presets', () => {
       { id: 'd', price: 1340, perf: 103 }, { id: 'e', price: 900, perf: 99 }, { id: 'f', price: 700, perf: 95 }];
     expect(valueFrontier(pts).map(p => p.id)).toEqual(['a', 'b', 'c', 'd']);
     expect(valueFrontier([])).toEqual([]);
+  });
+});
+
+describe('meaningful alternatives', () => {
+  // Fixture parts only: the rules must hold whatever the live catalogue and prices say.
+  const fx = (id: string, o: { price: number | null; perf?: number; quality?: number; colour?: string; rgb?: boolean; glass?: boolean; level?: string; score?: number }) => ({
+    part: { id, slot: 'gpu', name: id, brand: 'X', colour: o.colour ?? 'black', rgb: !!o.rgb, glass: !!o.glass, perf: o.perf, quality: o.quality ?? 4,
+      specs: {}, verified: true, query: id, mustMatch: [] },
+    checks: [], level: o.level ?? 'ok', why: [],
+    best: o.price === null ? null : { totalAUD: o.price, retailerName: 'Shop', pickup: false, stale: false },
+    score: o.score ?? (o.price === null ? null : Math.round(o.price * 100 / (o.perf ?? 100))),
+  }) as any as Candidate;
+  const base = fx('base', { price: 500, perf: 100 });
+  const ids = (a: Alternative[]) => a.map(x => x.candidate.part.id);
+
+  it('offers nothing when no option wins meaningfully', () => {
+    const cands = [base, fx('same', { price: 495, perf: 101 }), fx('tiny', { price: 505, perf: 102 })];
+    expect(meaningfulAlternatives(base, cands)).toEqual([]);
+  });
+  it('keeps a $10+ saving and a 3%+ speed-up, drops smaller wins', () => {
+    const cands = [base, fx('save9', { price: 491, perf: 100 }), fx('save10', { price: 490, perf: 100 }), fx('fast2', { price: 520, perf: 102 }), fx('fast10', { price: 600, perf: 110 })];
+    const a = meaningfulAlternatives(base, cands);
+    expect(ids(a)).toEqual(['save10', 'fast10']);
+    expect(a[0]!.kind).toBe('better-for-less');
+    expect(a[0]!.headline).toBe('Save $10');
+    expect(a[1]!.kind).toBe('upgrade');
+    expect(a[1]!.headline).toBe('10% faster for $100 more');
+  });
+  it('never offers a dominated part (pricier and slower, or pricier and lower-rated)', () => {
+    const cands = [base, fx('worse', { price: 550, perf: 95, quality: 5 }), fx('cheap-q', { price: 600, perf: 104, quality: 3 })];
+    expect(meaningfulAlternatives(base, cands)).toEqual([]);
+  });
+  it('labels a cheaper but slower part as a trade-off', () => {
+    const a = meaningfulAlternatives(base, [base, fx('slow', { price: 400, perf: 90 })]);
+    expect(a[0]!.kind).toBe('save');
+    expect(a[0]!.headline).toBe('Save $100, 10% slower');
+    const q = meaningfulAlternatives(base, [base, fx('q3', { price: 470, perf: 100, quality: 3 })]);
+    expect(q[0]!.headline).toBe('Save $30, lower rated');
+  });
+  it('counts better looks and better build quality as upgrades', () => {
+    const cands = [base, fx('white', { price: 510, perf: 100, colour: 'white', rgb: true })];
+    expect(meaningfulAlternatives(base, cands)[0]!.headline).toBe('Prettier for $10 more');
+    const q = meaningfulAlternatives(base, [base, fx('q5', { price: 530, perf: 100, quality: 5 })]);
+    expect(q[0]!.wins).toEqual(['quality']);
+    expect(q[0]!.headline).toBe('Better built for $30 more');
+  });
+  it('skips parts that will not fit or have no price, and returns at most two', () => {
+    const cands = [base, fx('fail', { price: 300, perf: 120, level: 'fail' }), fx('noprice', { price: null, perf: 130 }),
+      fx('warn', { price: 300, perf: 120, level: 'warn' }),
+      fx('a', { price: 450, perf: 100 }), fx('b', { price: 440, perf: 100 }), fx('c', { price: 700, perf: 130 }), fx('d', { price: 650, perf: 120 })];
+    const a = meaningfulAlternatives(base, cands);
+    expect(a.length).toBe(2);
+    expect(ids(a)).not.toContain('fail');
+    expect(ids(a)).not.toContain('noprice');
+    expect(ids(a)).not.toContain('warn');
+  });
+  it('prefers "better for less" over a plain saving', () => {
+    const cands = [base, fx('cheapslow', { price: 300, perf: 80, score: 375 }), fx('bfl', { price: 480, perf: 106, score: 453 })];
+    const a = meaningfulAlternatives(base, cands);
+    expect(a[0]!.candidate.part.id).toBe('bfl');
+    expect(a[0]!.headline).toBe('6% faster and $20 cheaper');
+  });
+  it('a cheaper part with a worse value score is a trade-off, not "better for less"', () => {
+    const b = { ...fx('b', { price: 500, perf: 100, score: 500 }), why: [] };
+    const nf = { ...fx('nf', { price: 490, perf: 100, score: 529 }), why: ['No BIOS Flashback'] } as Candidate;
+    const a = meaningfulAlternatives(b as Candidate, [b as Candidate, nf]);
+    expect(a[0]!.kind).toBe('save');
+    expect(a[0]!.headline).toBe('Save $10, harder BIOS update');
+  });
+  it('returns nothing without a priced base part', () => {
+    expect(meaningfulAlternatives(null, [base])).toEqual([]);
+    expect(meaningfulAlternatives(fx('nop', { price: null }), [base])).toEqual([]);
   });
 });

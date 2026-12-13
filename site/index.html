@@ -19,8 +19,8 @@
 </head>
 <body>
   <a class="skip" href="#main">Skip to the parts</a>
-  <header id="topbar" class="topbar"><div class="tb-inner"><span class="brand"><svg class="mark" width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><path d="M18.85 26.6A11 11 0 1 1 26.6 18.85" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M10 15l3.6 3.6 3.6-3.6 10.1 10.1" fill="none" stroke="var(--acc)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="27.3" cy="25.1" r="2.6" fill="var(--acc)"/></svg><svg class="wordmark" height="17" width="56.2" viewBox="0 0 86 26" role="img" aria-label="OptiRig"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="8.2" cy="11" r="6.8"/><path d="M20.6 8.2V23.4"/><circle cx="25.3" cy="13.2" r="4.7"/><path d="M35 4.6V14.8Q35 18 38.2 18H38.8M32.2 8.4H38.6"/><path d="M43.4 8.4V18"/><path d="M49.8 18V4.4H55.4A4.3 4.3 0 0 1 55.4 13H49.8M54.6 13L59.6 18"/><path d="M64.4 8.4V18"/><circle cx="74.3" cy="12.9" r="4.7"/><path d="M79 8.2V19.8A4 4 0 0 1 75 23.8H71.2"/></g><g fill="var(--acc)"><circle cx="43.4" cy="4" r="1.7"/><circle cx="64.4" cy="4" r="1.7"/></g></svg></span></div></header>
-  <div id="app"><div class="boot"><p>Fetching today's prices…</p><p class="fine">Build smarter. Pay less.</p></div></div>
+  <header id="topbar" class="topbar"><div class="tb-inner"><span class="brand"><svg class="mark" width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><path d="M18.85 26.6A11 11 0 1 1 26.6 18.85" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M10 15l3.6 3.6 3.6-3.6 10.1 10.1" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="27.3" cy="25.1" r="2.6" fill="var(--accent)"/></svg><svg class="wordmark" height="17" width="56.2" viewBox="0 0 86 26" role="img" aria-label="OptiRig"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="8.2" cy="11" r="6.8"/><path d="M20.6 8.2V23.4"/><circle cx="25.3" cy="13.2" r="4.7"/><path d="M35 4.6V14.8Q35 18 38.2 18H38.8M32.2 8.4H38.6"/><path d="M43.4 8.4V18"/><path d="M49.8 18V4.4H55.4A4.3 4.3 0 0 1 55.4 13H49.8M54.6 13L59.6 18"/><path d="M64.4 8.4V18"/><circle cx="74.3" cy="12.9" r="4.7"/><path d="M79 8.2V19.8A4 4 0 0 1 75 23.8H71.2"/></g><g fill="var(--accent)"><circle cx="43.4" cy="4" r="1.7"/><circle cx="64.4" cy="4" r="1.7"/></g></svg></span></div></header>
+  <div id="app"><div class="boot"><p>Fetching today’s prices…</p></div></div>
   <div id="menu" class="menu" role="menu" hidden></div>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <dialog id="dlg-compare" class="sheet drawer" aria-labelledby="compare-title"></dialog>
@@ -28,6 +28,8 @@
   <dialog id="dlg-settings" class="sheet" aria-labelledby="settings-title"></dialog>
   <dialog id="dlg-sources" class="sheet" aria-labelledby="sources-title"></dialog>
   <dialog id="dlg-check" class="sheet" aria-labelledby="check-title"></dialog>
+  <dialog id="dlg-part" class="sheet" aria-labelledby="part-title"></dialog>
+  <dialog id="dlg-more" class="sheet" aria-labelledby="more-title"></dialog>
   <input id="import-file" type="file" accept="application/json,.json" hidden>
   <script type="module" src="./main.ts"></script>
 </body>

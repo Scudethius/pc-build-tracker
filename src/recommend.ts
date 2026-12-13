@@ -351,3 +351,79 @@ export function valueFrontier<T extends { price: number; perf: number }>(pts: T[
   for (const p of sorted) if (p.perf > best) { out.push(p); best = p.perf; }
   return out;
 }
+
+// ================= meaningful alternatives =================
+/** Thresholds for an alternative to be worth showing at all. */
+export const ALT_MIN_SAVING_AUD = 10;
+export const ALT_MIN_PERF_PCT = 3;
+export const ALT_MAX = 2;
+
+export type AltWin = 'cheaper' | 'faster' | 'quality' | 'looks';
+export interface Alternative {
+  candidate: Candidate;
+  /** 'better-for-less': cheaper AND at least as good; 'save': cheaper with a trade-off; 'upgrade': costs more (or the same) but wins elsewhere. */
+  kind: 'better-for-less' | 'save' | 'upgrade';
+  wins: AltWin[];
+  /** alternative − base, AUD (negative = cheaper). */
+  priceDelta: number;
+  /** % speed change, only when both parts have a perf rating. */
+  perfPct: number | null;
+  /** One short, plain hint, e.g. "Save $105" or "10% faster for $550 more". */
+  headline: string;
+}
+
+/**
+ * Alternatives worth a look for one slot, compared with `base` (the chosen or suggested part).
+ * An alternative is kept only if it wins meaningfully on at least one axis (≥ $10 cheaper, ≥ 3% faster,
+ * +1 quality, or better looks for the theme) and is not dominated (pricier while slower or lower-rated).
+ * Parts that won't fit are never offered, and a "check this" part only when the base needs checking too.
+ * Returns 0–2: the best "for less" option and the best upgrade, in that order. Pure.
+ */
+export function meaningfulAlternatives(base: Candidate | null | undefined, cands: Candidate[],
+  theme: Theme = PRETTY_THEME, max = ALT_MAX): Alternative[] {
+  if (!base?.best) return [];
+  const bp = base.best.totalAUD;
+  const bLook = lookScore(base.part, theme);
+  const out: Alternative[] = [];
+  for (const c of cands) {
+    if (c.part.id === base.part.id || !c.best || c.level === 'fail') continue;
+    if (c.level === 'warn' && base.level !== 'warn' && base.level !== 'fail') continue;
+    const priceDelta = Math.round((c.best.totalAUD - bp) * 100) / 100;
+    const perfPct = c.part.perf && base.part.perf ? (c.part.perf / base.part.perf - 1) * 100 : null;
+    const dq = c.part.quality - base.part.quality;
+    const dl = lookScore(c.part, theme) - bLook;
+    const wins: AltWin[] = [];
+    if (-priceDelta >= ALT_MIN_SAVING_AUD) wins.push('cheaper');
+    if (perfPct !== null && perfPct >= ALT_MIN_PERF_PCT) wins.push('faster');
+    if (dq >= 1) wins.push('quality');
+    if (dl > 0 && theme.colour !== null) wins.push('looks');
+    if (!wins.length) continue;
+    const slower = perfPct !== null && perfPct <= -ALT_MIN_PERF_PCT;
+    const worse = slower || dq < 0;
+    const pricier = priceDelta > 0;
+    if (pricier && worse) continue;                  // dominated
+    if (pricier && !wins.some(w => w !== 'cheaper')) continue;
+    // "As good" also needs the overall value score not to be worse (it carries e.g. the BIOS Flashback penalty).
+    const scoreOk = c.score === null || base.score === null || c.score <= base.score * (1 + TIE_FRACTION);
+    const asGood = !slower && dq >= 0 && dl >= 0 && scoreOk;
+    const kind = wins.includes('cheaper') ? (asGood ? 'better-for-less' : 'save') : 'upgrade';
+    out.push({ candidate: c, kind, wins, priceDelta, perfPct: perfPct === null ? null : Math.round(perfPct * 10) / 10, headline: altHeadline(kind, wins, priceDelta, perfPct, dq, dl, c.why.includes('No BIOS Flashback') && !base.why.includes('No BIOS Flashback')) });
+  }
+  const rank: Record<Alternative['kind'], number> = { 'better-for-less': 0, save: 1, upgrade: 2 };
+  const forLess = out.filter(a => a.kind !== 'upgrade')
+    .sort((a, b) => rank[a.kind] - rank[b.kind] || byValue(a.candidate, b.candidate) || a.priceDelta - b.priceDelta)[0];
+  const upgrade = out.filter(a => a.kind === 'upgrade').sort((a, b) => byValue(a.candidate, b.candidate) || a.priceDelta - b.priceDelta)[0];
+  return [forLess, upgrade].filter((a): a is Alternative => !!a).slice(0, max);
+}
+
+function altHeadline(kind: Alternative['kind'], wins: AltWin[], priceDelta: number, perfPct: number | null, dq = 0, dl = 0, noFlashback = false): string {
+  const $d = $(Math.abs(priceDelta));
+  const fast = perfPct !== null && perfPct >= ALT_MIN_PERF_PCT ? `${Math.round(perfPct)}% faster` : '';
+  if (kind === 'better-for-less') return fast ? `${fast} and ${$d} cheaper` : `Save ${$d}`;
+  if (kind === 'save') {
+    const cost = perfPct !== null && perfPct <= -ALT_MIN_PERF_PCT ? `${Math.round(-perfPct)}% slower` : dq < 0 ? 'lower rated' : noFlashback ? 'harder BIOS update' : dl < 0 ? 'plainer looks' : '';
+    return cost ? `Save ${$d}, ${cost}` : `Save ${$d}`;
+  }
+  const gain = fast || (wins.includes('looks') ? 'Prettier' : 'Better built');
+  return Math.abs(priceDelta) < 1 ? `${gain}, same price` : `${gain} for ${$d} more`;
+}

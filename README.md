@@ -15,7 +15,7 @@ A free, self-updating tracker for one PC build: what's bought, what's left, the 
 | Compatibility rules | `src/compat.ts` |
 | Price ranking (shipping, Brisbane pickup, stale prices) | `src/pricing.ts` |
 | Recommendations / "better part for less" | `src/recommend.ts` |
-| Website | `site/` |
+| Website | `site/` (brand rules and design tokens: `BRAND.md`) |
 
 ## Commands
 ```bash

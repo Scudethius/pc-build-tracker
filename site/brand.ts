@@ -3,8 +3,8 @@
 /** The mark: an open ring (the rig, seen from the front) with a falling price line leaving through the gap. */
 export const markSvg = (size = 28, cls = 'mark') => `<svg class="${cls}" width="${size}" height="${size}" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
   <path d="M18.85 26.6A11 11 0 1 1 26.6 18.85" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
-  <path d="M10 15l3.6 3.6 3.6-3.6 10.1 10.1" fill="none" stroke="var(--acc)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle cx="27.3" cy="25.1" r="2.6" fill="var(--acc)"/>
+  <path d="M10 15l3.6 3.6 3.6-3.6 10.1 10.1" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="27.3" cy="25.1" r="2.6" fill="var(--accent)"/>
 </svg>`;
 
 /**
@@ -23,9 +23,31 @@ export const wordmarkSvg = (height = 18) => {
     <path d="M64.4 8.4V18"/>
     <circle cx="74.3" cy="12.9" r="4.7"/><path d="M79 8.2V19.8A4 4 0 0 1 75 23.8H71.2"/>
   </g>
-  <g fill="var(--acc)"><circle cx="43.4" cy="4" r="1.7"/><circle cx="64.4" cy="4" r="1.7"/></g>
+  <g fill="var(--accent)"><circle cx="43.4" cy="4" r="1.7"/><circle cx="64.4" cy="4" r="1.7"/></g>
 </svg>`;
 };
+
+/** The lockup: mark + wordmark at the BRAND.md ratio (wordmark ≈ 0.66 × mark height, gap 0.35 × mark height). */
+export const lockupSvg = (h = 26) =>
+  `<span class="lockup" style="--lk-gap:${Math.round(h * 0.35)}px">${markSvg(h)}${wordmarkSvg(Math.round(h * 0.66))}</span>`;
+
+export type RingState = 'bought' | 'planned' | 'suggested' | 'skip';
+/**
+ * The signature ring around a slot icon: closed = bought, open (the logo's gap) = planned, dashed = suggested.
+ * `issue` tints it amber/red when the part has a fit problem.
+ */
+export function ringSvg(state: RingState, icon: string, issue: 'warn' | 'fail' | null = null): string {
+  // r=17 → circumference ≈ 106.8. The planned gap sits at the lower right, like the mark's.
+  const dash = state === 'planned' ? 'stroke-dasharray="88 18.8" transform="rotate(62 20 20)"'
+    : state === 'suggested' ? 'stroke-dasharray="2.6 4.07"' : '';
+  const ring = state === 'skip' ? '' : `<circle cx="20" cy="20" r="17" fill="none" stroke="currentColor" stroke-width="${state === 'bought' ? 2.2 : 1.6}" stroke-linecap="round" ${dash}/>`;
+  return `<span class="ring ring-${state}${issue ? ' ring-' + issue : ''}" aria-hidden="true"><svg viewBox="0 0 40 40" width="40" height="40">${ring}</svg>${icon}</span>`;
+}
+
+/** Brand price styling: tabular figures, whole dollars, a quiet currency sign. */
+export const priceHtml = (n: number | null | undefined, cls = '') =>
+  n === null || n === undefined || !Number.isFinite(n) ? `<span class="price none${cls ? ' ' + cls : ''}">–</span>`
+    : `<span class="price${cls ? ' ' + cls : ''}"><span class="cur">$</span>${Math.round(n).toLocaleString('en-AU')}</span>`;
 
 const ic = (body: string) => `<svg class="ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${body}</g></svg>`;
 
@@ -58,4 +80,10 @@ export const ICON = {
   check: ic('<path d="M5 12.5l4.5 4.5L19 7.5"/>'),
   sparkle: ic('<path d="M12 3.5l1.9 5.1 5.1 1.9-5.1 1.9-1.9 5.1-1.9-5.1L5 10.5l5.1-1.9zM18.5 16l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/>'),
   save: ic('<path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19.5h14"/>'),
+  cube: ic('<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/>'),
+  explode: ic('<rect x="8.5" y="8.5" width="7" height="7" rx="1.2"/><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>'),
+  reset: ic('<path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3L4.5 9"/><path d="M4.5 4.5V9H9"/>'),
+  light: ic('<circle cx="12" cy="12" r="3.2"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M5.6 18.4l1.8-1.8M16.6 7.4l1.8-1.8"/>'),
+  right: ic('<path d="M10 7l5 5-5 5"/>'),
+  guide: ic('<path d="M5 4.5h9.5a3 3 0 0 1 3 3V20H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h9.5"/>'),
 };
