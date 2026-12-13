@@ -9,7 +9,9 @@ name: scrape
 
 on:
   schedule:
-    - cron: '*/10 * * * *'
+    # Minutes 3,13,23...: off the :00 rush, when GitHub drops scheduled runs. GitHub runs a schedule as whoever
+    # last edited this line, so it must be the repo owner or a collaborator (it never fired as the bot).
+    - cron: '3-59/10 * * * *'
   workflow_dispatch:
     inputs:
       part:
