@@ -51,6 +51,20 @@ export interface Part<S extends Slot = Slot> {
   notes?: string;
   /** Researched quality inputs for the score (see docs/SCORING.md). Every number has a source. */
   review?: ReviewData;
+  /** CPU/GPU only: the chip's names in Blender Open Data, for the weekly research (scrapers/research.ts). */
+  chip?: ChipRef;
+}
+
+/** Device names exactly as Blender Open Data lists them. prev = the same maker's chip it replaced; next = its
+ *  successor once released; rival = the other maker's equivalent. */
+export interface ChipRef { blender: string; prev?: string; next?: string; rival?: string }
+
+// ---------- research (research.json on the data branch, written weekly by scrapers/research.ts) ----------
+export interface ResearchEntry { classPerf?: number; classNote?: string; generation?: number; generationNote?: string }
+export interface ResearchFile {
+  updatedAt: string;
+  sources: Record<string, SourceStatus & { name: string; url: string }>;
+  parts: Record<string, ResearchEntry>;
 }
 
 export interface ReviewSource { name: string; url: string; /** normalised 0–10 */ score?: number; note?: string }
@@ -61,6 +75,7 @@ export interface ReviewData {
   experts: ReviewSource[];
   /** 0–10: performance against everything else in the same category */
   classPerf?: number;
+  classNote?: string;
   /** 0–10: vs predecessor, successor and the competitor's equivalent (5 = par) */
   generation?: number;
   generationNote?: string;

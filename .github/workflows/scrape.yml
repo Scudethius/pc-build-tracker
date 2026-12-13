@@ -22,6 +22,11 @@ on:
         type: choice
         default: auto
         options: [auto, deals, needed, full]
+      research:
+        description: 'Redo the weekly quality-score research now (Blender Open Data)'
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -78,6 +83,12 @@ jobs:
         env:
           TIER: ${{ steps.tier.outputs.tier }}
         run: npx tsx scrapers/run.ts
+
+      - name: Research for quality scores (weekly; skips itself when fresh)
+        if: steps.tier.outputs.tier == 'full' || inputs.research
+        env:
+          FORCE_RESEARCH: ${{ inputs.research && '1' || '0' }}
+        run: npx tsx scrapers/research.ts
 
       - name: Price alerts
         if: steps.tier.outputs.tier == 'needed' || steps.tier.outputs.tier == 'full'

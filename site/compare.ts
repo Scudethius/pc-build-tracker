@@ -54,7 +54,7 @@ export const shortName = (p: AnyPart) =>
 export const scoreBtn = (id: string, q: Quality, open: boolean) =>
   `<button class="score sc-${q.score >= 8 ? 'hi' : q.score >= 6.5 ? 'mid' : 'lo'}${q.confidence === 'low' ? ' sc-est' : ''}" data-act="score" data-id="${esc(id)}" data-k="sc-${esc(id)}" aria-expanded="${open}" aria-label="${esc(`Quality score ${q.score} out of 10${q.confidence === 'low' ? ', early estimate' : ''}. Show how it was worked out`)}"><b class="num">${q.score.toFixed(1)}</b><span class="sc-of">/10</span></button>`;
 
-const CONF_WORD = { high: 'High confidence', medium: 'Medium confidence', low: 'Early estimate: research pending' } as const;
+const CONF_WORD = { high: 'High confidence', medium: 'Medium confidence', low: 'Early estimate: expert reviews pending' } as const;
 export function scoreBreakdown(q: Quality): string {
   return `<div class="sbd"><p class="sbd-h"><b>${q.score.toFixed(1)}/10</b> · ${esc(CONF_WORD[q.confidence])}${q.researchedAt ? ` · researched ${esc(q.researchedAt)}` : ''}</p>
     <ul class="sbd-f">${q.factors.map(f => `<li><span class="sbd-l">${esc(f.label)}<span class="dim"> · ${Math.round(f.weight * 100)}%</span></span><span class="sbd-bar" aria-hidden="true"><i style="width:${f.value * 10}%"></i></span><b class="num">${f.value.toFixed(1)}</b>${f.detail ? `<span class="sbd-d">${esc(f.detail)}</span>` : ''}</li>`).join('')}</ul>

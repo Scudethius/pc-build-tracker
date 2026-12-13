@@ -30,7 +30,12 @@
       "omen",
       "ram",
       "ssd"
-    ]
+    ],
+    "chip": {
+      "blender": "Intel Core i5-14400F",
+      "prev": "13th Gen Intel Core i5-13400F",
+      "rival": "AMD Ryzen 5 7600 6-Core Processor"
+    }
   },
   {
     "id": "kingston-fury-beast-rgb-ddr5-6000-2x8",
@@ -220,7 +225,12 @@
       "8gb"
     ],
     "notes": "Compact 2.3-slot, 240 mm card with one 8-pin power connector; Sapphire recommends a 450 W PSU. SPEC CHECK: Sapphire product page: 240x111.25x46.08 mm, 2.3 slot, 170 W typical board power, min 450 W PSU, 1x 8-pin, 16GB GDDR6.",
-    "specSource": "https://www.sapphiretech.com/en/consumer/pulse-radeon-rx-9060-xt-16g-gddr6"
+    "specSource": "https://www.sapphiretech.com/en/consumer/pulse-radeon-rx-9060-xt-16g-gddr6",
+    "chip": {
+      "blender": "AMD Radeon RX 9060 XT",
+      "prev": "AMD Radeon RX 7600 XT",
+      "rival": "NVIDIA GeForce RTX 5060 Ti"
+    }
   },
   {
     "id": "sapphire-pure-rx9060xt-16g",
@@ -253,7 +263,12 @@
       "8gb"
     ],
     "notes": "Same size as the PULSE (240 mm, 2.3 slots) with one 8-pin connector; Sapphire recommends a 450 W PSU. SPEC CHECK: Sapphire product page: 240x124x46.1 mm, 2.3 slot, 170 W typical board power (was 180), min 450 W PSU, 1x 8-pin, 16GB GDDR6.",
-    "specSource": "https://www.sapphiretech.com/en/consumer/pure-radeon-rx-9060-xt-16g-gddr6"
+    "specSource": "https://www.sapphiretech.com/en/consumer/pure-radeon-rx-9060-xt-16g-gddr6",
+    "chip": {
+      "blender": "AMD Radeon RX 9060 XT",
+      "prev": "AMD Radeon RX 7600 XT",
+      "rival": "NVIDIA GeForce RTX 5060 Ti"
+    }
   },
   {
     "id": "gigabyte-rtx5060ti-16g-windforce",
@@ -286,7 +301,12 @@
       "8gb",
       "windforce max"
     ],
-    "notes": "SPEC CHECK (unverified): Gigabyte page (via search summary) lists L=208 W=120 H=40 mm, 8-pin x1, 650 W PSU rec. boardPowerW 180 W (reference) not confirmed for this OC model. AU listing is titled 'Windforce 2X OC 16G' (GV-N506TWF2OC-16GD, ~$1299); 'Windforce Max OC' is a different, larger card and is now excluded."
+    "notes": "SPEC CHECK (unverified): Gigabyte page (via search summary) lists L=208 W=120 H=40 mm, 8-pin x1, 650 W PSU rec. boardPowerW 180 W (reference) not confirmed for this OC model. AU listing is titled 'Windforce 2X OC 16G' (GV-N506TWF2OC-16GD, ~$1299); 'Windforce Max OC' is a different, larger card and is now excluded.",
+    "chip": {
+      "blender": "NVIDIA GeForce RTX 5060 Ti",
+      "prev": "NVIDIA GeForce RTX 4060 Ti",
+      "rival": "AMD Radeon RX 9060 XT"
+    }
   },
   {
     "id": "gigabyte-rtx5060ti-16g-aero",
@@ -318,7 +338,12 @@
     "mustNotMatch": [
       "8gb"
     ],
-    "notes": "SPEC CHECK (unverified): Gigabyte page (via search summary) lists L=281 W=117 H=40 mm (so ~2-slot, was 2.5), 8-pin x1, 650 W PSU rec. boardPowerW 180 W not confirmed for this OC model. AU: ~$1419 PLE only found - limited stock."
+    "notes": "SPEC CHECK (unverified): Gigabyte page (via search summary) lists L=281 W=117 H=40 mm (so ~2-slot, was 2.5), 8-pin x1, 650 W PSU rec. boardPowerW 180 W not confirmed for this OC model. AU: ~$1419 PLE only found - limited stock.",
+    "chip": {
+      "blender": "NVIDIA GeForce RTX 5060 Ti",
+      "prev": "NVIDIA GeForce RTX 4060 Ti",
+      "rival": "AMD Radeon RX 9060 XT"
+    }
   },
   {
     "id": "corsair-rm750e",
@@ -909,7 +934,12 @@
       "pc ",
       "gaming pc"
     ],
-    "notes": "Budget option with 12 GB of VRAM that beats the 8 GB cards at the same price, but Intel drivers are less polished in older games and it leans on a strong CPU (the 14400F is fine). About 30% slower than the 16 GB mainstream cards. SPEC CHECK (unverified; asrock.com serves a bot challenge, not bypassed): 12 GB and 2 fans from the title/product family; length 272 mm, 2-slot, 190 W, 600 W PSU, 1x 8-pin are from memory, NOT confirmed. Perf 70 is an estimate (Arc B580 roughly 70% of an RTX 5060 Ti 16GB at 1440p in TechSpot / Tom's Hardware style reviews). AU: $479 Scorptec."
+    "notes": "Budget option with 12 GB of VRAM that beats the 8 GB cards at the same price, but Intel drivers are less polished in older games and it leans on a strong CPU (the 14400F is fine). About 30% slower than the 16 GB mainstream cards. SPEC CHECK (unverified; asrock.com serves a bot challenge, not bypassed): 12 GB and 2 fans from the title/product family; length 272 mm, 2-slot, 190 W, 600 W PSU, 1x 8-pin are from memory, NOT confirmed. Perf 70 is an estimate (Arc B580 roughly 70% of an RTX 5060 Ti 16GB at 1440p in TechSpot / Tom's Hardware style reviews). AU: $479 Scorptec.",
+    "chip": {
+      "blender": "Intel Arc B580 Graphics",
+      "prev": "Intel Arc A750 Graphics",
+      "rival": "NVIDIA GeForce RTX 5060"
+    }
   },
   {
     "id": "asus-dual-rtx5060ti-16g-white-oc",
@@ -943,7 +973,12 @@
       "8gb",
       "8g "
     ],
-    "notes": "White, compact two-fan 16 GB card: the easiest way to get the Nvidia 5060 Ti in a white build, no RGB. SPEC CHECK (unverified; asus.com not reachable): 16 GB / 2 fans / white from the product name; length ~230 mm, ~2.5 slot, 180 W, 650 W PSU and 1x 8-pin are from memory, NOT confirmed. Perf 101 assumes OC edition about 1% over the 5060 Ti 16GB baseline. AU: $1299 Scorptec / JW."
+    "notes": "White, compact two-fan 16 GB card: the easiest way to get the Nvidia 5060 Ti in a white build, no RGB. SPEC CHECK (unverified; asus.com not reachable): 16 GB / 2 fans / white from the product name; length ~230 mm, ~2.5 slot, 180 W, 650 W PSU and 1x 8-pin are from memory, NOT confirmed. Perf 101 assumes OC edition about 1% over the 5060 Ti 16GB baseline. AU: $1299 Scorptec / JW.",
+    "chip": {
+      "blender": "NVIDIA GeForce RTX 5060 Ti",
+      "prev": "NVIDIA GeForce RTX 4060 Ti",
+      "rival": "AMD Radeon RX 9060 XT"
+    }
   },
   {
     "id": "sapphire-pulse-rx9070xt-16g",
@@ -976,7 +1011,12 @@
       "8gb"
     ],
     "notes": "Big, quiet upper-tier card, roughly 60% faster than the 5060 Ti at 1440p. It is 3 slots thick and 320 mm long, so check the case; needs a 750 W PSU with two 8-pin cables. SPEC CHECK: Sapphire product page: 320 x 120.25 x 61.6 mm, 3 slot, 304 W typical board power, minimum 750 W PSU, 2x 8-pin, 16GB GDDR6; fan count not read so 'fans' is omitted. Perf from averaging TechSpot (9070 XT = 62% faster than 5060 Ti at 1440p, 52 games) and PC Gamer 1440p table (82 fps vs 5070 Ti 84). TechPowerUp blocked bots, so not used. AU: $1439 UMart / MSY.",
-    "specSource": "https://www.sapphiretech.com/en/consumer/pulse-radeon-rx-9070-xt-16g-gddr6"
+    "specSource": "https://www.sapphiretech.com/en/consumer/pulse-radeon-rx-9070-xt-16g-gddr6",
+    "chip": {
+      "blender": "AMD Radeon RX 9070 XT",
+      "prev": "AMD Radeon RX 7800 XT",
+      "rival": "NVIDIA GeForce RTX 5070 Ti"
+    }
   },
   {
     "id": "asus-prime-rx9070xt-16g-white-oc",
@@ -1009,7 +1049,12 @@
     "mustNotMatch": [
       "8gb"
     ],
-    "notes": "Upper-tier white card with a plain, clean look (no RGB). Needs a 750 W+ PSU with two 8-pin cables. SPEC CHECK (unverified; asus.com not reachable): 16 GB / white / 3 fans from product name and family; ~304 mm, ~2.5 slot, 304 W, 2x 8-pin are from memory, NOT confirmed. Perf from TechSpot (9070 XT +62% over 5060 Ti at 1440p) and PC Gamer 1440p table; TechPowerUp was blocked. AU: $1399 UMart / MSY / Scorptec."
+    "notes": "Upper-tier white card with a plain, clean look (no RGB). Needs a 750 W+ PSU with two 8-pin cables. SPEC CHECK (unverified; asus.com not reachable): 16 GB / white / 3 fans from product name and family; ~304 mm, ~2.5 slot, 304 W, 2x 8-pin are from memory, NOT confirmed. Perf from TechSpot (9070 XT +62% over 5060 Ti at 1440p) and PC Gamer 1440p table; TechPowerUp was blocked. AU: $1399 UMart / MSY / Scorptec.",
+    "chip": {
+      "blender": "AMD Radeon RX 9070 XT",
+      "prev": "AMD Radeon RX 7800 XT",
+      "rival": "NVIDIA GeForce RTX 5070 Ti"
+    }
   },
   {
     "id": "palit-rtx5070-12g-white-oc",
@@ -1044,7 +1089,12 @@
       "ti ",
       "8gb"
     ],
-    "notes": "White upper-mid card, roughly a third faster than the 5060 Ti at 1440p but with only 12 GB VRAM. Palit coolers are decent but the brand is less premium. SPEC CHECK (unverified): 12 GB / white from the title; length ~242 mm, 250 W, 650 W PSU and a 12V-2x6 plug (a 2x 8-pin adapter usually ships) are from memory, NOT confirmed. Perf from PC Gamer 1440p table (5070 = 68 fps vs 9070 XT 82) scaled to TechSpot's 9070 XT figure. AU: $1379 Scorptec."
+    "notes": "White upper-mid card, roughly a third faster than the 5060 Ti at 1440p but with only 12 GB VRAM. Palit coolers are decent but the brand is less premium. SPEC CHECK (unverified): 12 GB / white from the title; length ~242 mm, 250 W, 650 W PSU and a 12V-2x6 plug (a 2x 8-pin adapter usually ships) are from memory, NOT confirmed. Perf from PC Gamer 1440p table (5070 = 68 fps vs 9070 XT 82) scaled to TechSpot's 9070 XT figure. AU: $1379 Scorptec.",
+    "chip": {
+      "blender": "NVIDIA GeForce RTX 5070",
+      "prev": "NVIDIA GeForce RTX 4070",
+      "rival": "AMD Radeon RX 9070"
+    }
   },
   {
     "id": "zotac-rtx5070ti-16g-solid-core-oc-white",
@@ -1078,7 +1128,12 @@
       "sff",
       "8gb"
     ],
-    "notes": "Top-tier option: about 65% faster than the 5060 Ti at 1440p, white and plain. Needs a 750 W PSU and a 12V-2x6 cable, a big card. SPEC CHECK (unverified): 16 GB / white / SOLID CORE from the title; ~304 mm, ~2.5 slot, 300 W, 750 W and 12V-2x6 are from memory, NOT confirmed (the SOLID SFF variant is much smaller and is excluded). Perf from PC Gamer 1440p table (5070 Ti 84 fps vs 9070 XT 82) and TechSpot (9070 XT +62%). AU: $1999 Scorptec."
+    "notes": "Top-tier option: about 65% faster than the 5060 Ti at 1440p, white and plain. Needs a 750 W PSU and a 12V-2x6 cable, a big card. SPEC CHECK (unverified): 16 GB / white / SOLID CORE from the title; ~304 mm, ~2.5 slot, 300 W, 750 W and 12V-2x6 are from memory, NOT confirmed (the SOLID SFF variant is much smaller and is excluded). Perf from PC Gamer 1440p table (5070 Ti 84 fps vs 9070 XT 82) and TechSpot (9070 XT +62%). AU: $1999 Scorptec.",
+    "chip": {
+      "blender": "NVIDIA GeForce RTX 5070 Ti",
+      "prev": "NVIDIA GeForce RTX 4070 Ti",
+      "rival": "AMD Radeon RX 9070 XT"
+    }
   },
   {
     "id": "corsair-cx750-white",

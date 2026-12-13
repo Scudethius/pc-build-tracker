@@ -4,7 +4,8 @@ import {
   candidatesFor, estimateFps, meaningfulAlternatives, selectionFrom, swapDelta,
   type Alternative, type Candidate, type SwapDelta,
 } from '../src/recommend';
-import { dataUrl, SLOTS, type AnyPart, type BuildState, type HistoryFile, type PricesFile, type Retailer, type Slot, type SlotState } from '../src/types';
+import { dataUrl, SLOTS, type AnyPart, type BuildState, type HistoryFile, type PricesFile, type ResearchFile, type Retailer, type Slot, type SlotState } from '../src/types';
+import { withResearch } from '../src/score';
 import { ICON, lockupSvg, markSvg, priceHtml, ringSvg, SLOT_ICON, thumbHtml, type RingState } from './brand';
 const imgOf = (id: string | undefined) => (id ? prices?.parts[id]?.image?.url : undefined);
 import { chartSlot, drawCharts, wireCharts } from './chart';
@@ -1054,12 +1055,15 @@ async function boot() {
   const [cat, ret, pub, pr] = await Promise.all([
     fetchJson<AnyPart[]>('./catalog.json'), fetchJson<Retailer[]>('./retailers.json'), fetchJson<BuildState>('./build.json'), loadPrices(),
   ]);
+  // Weekly research for the quality score; optional (scores still work from specs and prices without it).
+  const { owner, repo } = repoRef();
+  const research = (await fetchJson<ResearchFile>(dataUrl(owner, repo, 'research.json') + `?t=${minuteStamp()}`)) ?? (await fetchJson<ResearchFile>('./research.json'));
   if (!cat || !ret || !pub) {
     $('app').innerHTML = '<div class="boot"><p>Couldn\'t load the build data (catalog, shops and build files). Check your connection and reload.</p></div>';
     return;
   }
   lastFetch = Date.now();
-  catalog = cat; retailers = ret; published = JSON.stringify(pub, null, 2);
+  catalog = withResearch(cat, research); retailers = ret; published = JSON.stringify(pub, null, 2);
   pricesRaw = pr.text ?? '';
   const p = parse<PricesFile>(pr.text);
   prices = validPrices(p) ? p : null;

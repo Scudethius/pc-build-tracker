@@ -3,7 +3,8 @@ import { readFileSync } from 'node:fs';
 import { checkBuild, worst, type Selection } from '../src/compat';
 import { rankOffers, bestOffer } from '../src/pricing';
 import { candidatesFor, betterDeals, selectionFrom, byQuality, swapDelta, estimateFps, perfLabel, valueFrontier, meaningfulAlternatives, type Alternative, type Candidate } from '../src/recommend';
-import { qualityOf, shopStars } from '../src/score';
+import { qualityOf, shopStars, specClassPerf, withResearch } from '../src/score';
+import { buildResearch, parseBlender, researchPart, shortChip } from '../src/research';
 import type { AnyPart, BuildState, PricesFile, Retailer } from '../src/types';
 
 const catalog: AnyPart[] = JSON.parse(readFileSync('data/catalog.json', 'utf8'));
@@ -304,5 +305,74 @@ describe('quality score', () => {
   it('byQuality sorts parts that fit first, then by score', () => {
     const mk = (id: string, score: number, level = 'ok') => ({ part: { id }, level, best: null, q: { score } }) as any as Candidate;
     expect([mk('a', 6), mk('b', 9, 'fail'), mk('c', 8)].sort(byQuality).map(c => c.part.id)).toEqual(['c', 'a', 'b']);
+  });
+});
+
+describe('weekly research (Blender Open Data)', () => {
+  // 60 filler desktop CPUs (scores 100..159) so the table passes the size check, plus the chips we tag.
+  const rows: [string, number, number][] = [
+    ...Array.from({ length: 60 }, (_, i) => [`AMD Ryzen 5 ${1000 + i} 6-Core Processor`, 100 + i, 20] as [string, number, number]),
+    ['Intel Core i5-14400F', 180, 25], ['13th Gen Intel Core i5-13400F', 190, 18], ['AMD Ryzen 5 7600 6-Core Processor', 200, 66],
+    ['AMD Radeon RX 9060 XT', 1260, 51], ['AMD Radeon RX 7600 XT', 1000, 20], ['AMD  Radeon RX 7600 XT', 1000, 20],
+    ['NVIDIA GeForce RTX 5060 Ti', 4300, 289], ['Intel Arc A580 Graphics', 1800, 2], ['Intel Core i9-14900HX', 400, 50],
+  ];
+  const bench = parseBlender({ columns: [], rows });
+  it('parses rows, merges spacing variants and rejects broken data', () => {
+    expect(bench.get('amd radeon rx 7600 xt')).toEqual({ score: 1000, runs: 40 });
+    expect(() => parseBlender({ rows: [] })).toThrow();
+    expect(() => parseBlender('<html>')).toThrow();
+  });
+  it('shortens chip names', () => {
+    expect(shortChip('13th Gen Intel Core i5-13400F')).toBe('Core i5-13400F');
+    expect(shortChip('AMD Ryzen 5 7600 6-Core Processor')).toBe('Ryzen 5 7600');
+    expect(shortChip('NVIDIA GeForce RTX 5060 Ti')).toBe('RTX 5060 Ti');
+  });
+  it('scores a CPU against desktop CPUs, its predecessor and its rival (laptop chips excluded)', () => {
+    const r = researchPart(get('intel-i5-14400f'), bench, catalog)!;
+    expect(r.classNote).toMatch(/^Faster than 95% of 63 desktop CPUs/);  // 60 fillers + itself, 13400F, 7600; not the HX laptop chip
+    expect(r.classPerf).toBe(9.5);
+    expect(r.generation).toBeLessThan(5);                        // slower than both
+    expect(r.generationNote).toMatch(/^5% slower than the Core i5-13400F it replaced; 10% slower than its rival, the Ryzen 5 7600$/);
+  });
+  it('compares GPUs with their own maker in Blender and with the rival on gaming speed', () => {
+    const r = researchPart(get('sapphire-pulse-rx9060xt-16g'), bench, catalog)!;
+    expect(r.generationNote).toMatch(/26% faster than the RX 7600 XT it replaced \(3D rendering\)/);
+    expect(r.generationNote).toMatch(/its rival, the RTX 5060 Ti \(1440p games\)/);
+    expect(r.classPerf).toBeUndefined();
+  });
+  it('skips chips with too few benchmark runs and parts without chip tags', () => {
+    expect(researchPart({ ...get('asrock-arc-b580-challenger-12g-oc'), chip: { blender: 'Intel Arc A580 Graphics' } }, bench, catalog)).toBeNull();
+    expect(researchPart(get('corsair-rm750e'), bench, catalog)).toBeNull();
+  });
+  it('penalises a part once a faster successor is out', () => {
+    const base = { ...get('intel-i5-14400f'), chip: { blender: 'Intel Core i5-14400F', prev: '13th Gen Intel Core i5-13400F' } };
+    const a = researchPart(base, bench, catalog)!, b = researchPart({ ...base, chip: { ...base.chip, next: 'AMD Ryzen 5 7600 6-Core Processor' } }, bench, catalog)!;
+    expect(b.generation!).toBeLessThan(a.generation!);
+    expect(b.generationNote).toMatch(/faster successor \(Ryzen 5 7600\) is out/);
+  });
+  it('feeds the score, with hand-researched values winning and Blender listed as a source', () => {
+    const res = buildResearch(catalog, bench, new Date('2026-12-13T00:00:00Z'));
+    const merged = withResearch(catalog, res);
+    const cpu = merged.find(p => p.id === 'intel-i5-14400f')!;
+    const q = qualityOf(cpu, null, [], []);
+    expect(q.factors.map(f => f.key)).toEqual(['reviews', 'classPerf', 'generation']);
+    expect(q.sources.map(s => s.name)).toEqual(['Blender Open Data']);
+    const hand = withResearch([{ ...get('intel-i5-14400f'), review: { researchedAt: '2026-01-01', experts: [], generation: 9 } }], res)[0]!;
+    expect(hand.review!.generation).toBe(9);
+    expect(withResearch(catalog, null)).toBe(catalog);
+  });
+});
+
+describe('spec-based class scores', () => {
+  it('ranks parts in their class from checked specs alone', () => {
+    const v = (id: string) => specClassPerf(get(id))!.value;
+    expect(v('kingston-fury-beast-rgb-ddr5-6000-2x16-white')).toBeGreaterThan(v('kingston-fury-beast-rgb-ddr5-6000-2x8'));
+    expect(v('kingston-kc3000-1tb')).toBeGreaterThan(v('crucial-p3-plus-1tb'));
+    expect(v('corsair-rm750e')).toBeGreaterThan(v('msi-mag-a750gl-pcie5'));
+    expect(v('msi-b760m-gaming-plus-wifi')).toBeGreaterThan(v('msi-pro-b760m-a-wifi'));   // BIOS Flashback
+    expect(v('thermalright-aqua-elite-360-v3-white')).toBeGreaterThan(v('arctic-liquid-freezer-iii-pro-240-white'));
+    expect(specClassPerf(get('lian-li-o11-vision-m-white'))!.detail).toMatch(/1 fan included/);
+    for (const p of catalog) { const s = specClassPerf(p); if (s) { expect(s.value).toBeGreaterThanOrEqual(0); expect(s.value).toBeLessThanOrEqual(10); } }
+    expect(specClassPerf(get('windows-11-home'))).toBeNull();
   });
 });

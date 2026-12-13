@@ -1,6 +1,6 @@
 // OptiRig quality score, 0–10. Spec: docs/SCORING.md. Pure and deterministic: catalog + live prices in, score out.
 // Looks never count. Missing factors are left out and their weight spread over the rest (never scored as zero).
-import type { AnyPart, PricesFile, ShopRating } from './types';
+import type { AnyPart, PricesFile, ResearchFile, ShopRating } from './types';
 
 export type FactorKey = 'reviews' | 'classPerf' | 'generation' | 'price' | 'reliability';
 export const WEIGHTS: Record<FactorKey, number> = { reviews: 0.35, classPerf: 0.25, generation: 0.15, price: 0.15, reliability: 0.10 };
@@ -64,8 +64,10 @@ export function qualityOf(part: AnyPart, price: number | null, peers: { part: An
     raw.push({ key: 'reviews', value, detail: bits.join(' + ') });
   }
   const topPerf = Math.max(0, ...peers.map(x => x.part.perf ?? 0), part.perf ?? 0);
-  if (typeof rv?.classPerf === 'number') raw.push({ key: 'classPerf', value: rv.classPerf, detail: part.perf ? `${Math.round(part.perf)}% of an RTX 5060 Ti` : 'From review test results' });
+  const spec = specClassPerf(part);
+  if (typeof rv?.classPerf === 'number') raw.push({ key: 'classPerf', value: rv.classPerf, detail: rv.classNote ?? (part.perf ? `${Math.round(part.perf)}% of an RTX 5060 Ti` : 'From review test results') });
   else if (part.perf && topPerf) raw.push({ key: 'classPerf', value: part.perf / topPerf * 10, detail: `Speed ${Math.round(part.perf)} (fastest here: ${Math.round(topPerf)})` });
+  else if (spec) raw.push({ key: 'classPerf', ...spec });
   if (typeof rv?.generation === 'number') raw.push({ key: 'generation', value: rv.generation, detail: rv.generationNote ?? '' });
   const pf = price !== null ? priceFactor(part, price, peers) : null;
   if (pf) raw.push({ key: 'price', ...pf });
@@ -80,6 +82,54 @@ export function qualityOf(part: AnyPart, price: number | null, peers: { part: An
   const nSrc = experts.length + (shop ? 1 : 0);
   const confidence = !nSrc ? 'low' : raw.length >= 4 && nSrc >= 3 ? 'high' : raw.length >= 3 ? 'medium' : 'low';
   return { score, confidence, factors, sources: (rv?.experts ?? []).map(e => ({ name: e.name, url: e.url })), ...(rv ? { researchedAt: rv.researchedAt } : {}) };
+}
+
+/** 0–10 "performance in its class" worked out from checked specs alone (no research needed). Rules: docs/SCORING.md. */
+export function specClassPerf(p: AnyPart): { value: number; detail: string } | null {
+  const pts = (bits: [boolean | number, number, string][]) => {
+    const value = bits.reduce((s, [v, w]) => s + (typeof v === 'number' ? Math.min(1, Math.max(0, v)) : v ? 1 : 0) * w, 0);
+    return { value, detail: 'From specs: ' + bits.filter(([v]) => v === true || (typeof v === 'number' && v > 0)).map(b => b[2]).join(', ') };
+  };
+  switch (p.slot) {
+    case 'ram': return pts([[p.specs.speedMT / 6000, 5, `${p.specs.type}-${p.specs.speedMT}`], [p.specs.capacityGB / 32, 5, `${p.specs.capacityGB} GB`]]);
+    case 'motherboard': return pts([[p.specs.wifi, 2.5, 'Wi-Fi'], [p.specs.m2Slots / 4, 2.5, `${p.specs.m2Slots} M.2 slots`], [p.specs.biosFlashback, 2, 'BIOS Flashback'],
+      [p.specs.memSlots / 4, 1, `${p.specs.memSlots} RAM slots`], [/^Z/.test(p.specs.chipset) ? 1 : 0.5, 2, `${p.specs.chipset} chipset`]]);
+    case 'psu': {
+      const s = p.specs, eff = /titanium/i.test(s.efficiency) ? 9 : /platinum/i.test(s.efficiency) ? 8 : /gold/i.test(s.efficiency) ? 6.5 : /bronze/i.test(s.efficiency) ? 4.5 : 3;
+      const tier = s.tier ? ({ S: 10, A: 9, B: 7, C: 5, D: 3 } as Record<string, number>)[s.tier.toUpperCase()] : undefined;
+      const modern = s.atx3 && s.has12v2x6;
+      return { value: Math.min(10, (tier ?? eff) + (modern ? 0.5 : 0)), detail: `From specs: ${tier ? `quality tier ${s.tier}` : s.efficiency}${modern ? ', ATX 3 with 12V-2x6 cable' : ''}` };
+    }
+    case 'case': return pts([[p.specs.includedFans / 4, 5, `${p.specs.includedFans} fan${p.specs.includedFans === 1 ? '' : 's'} included`], [p.specs.maxGpuMm / 400, 2.5, `${p.specs.maxGpuMm} mm GPU room`], [p.specs.maxCoolerMm / 175, 2.5, `${p.specs.maxCoolerMm} mm cooler room`]]);
+    case 'cooler': {
+      const s = p.specs;
+      if (s.ratedW) return { value: Math.min(10, s.ratedW / 260 * 10), detail: `From specs: rated for ${s.ratedW} W` };
+      if (!s.fans || !s.fanMm) return null;
+      const aio = s.heightMm < 80, rad = s.fans * s.fanMm;
+      return aio ? { value: Math.min(10, 7 + (rad - 240) / 120 * 1.5 + 1.5), detail: `From specs: ${rad} mm liquid cooler` }
+        : { value: s.fans >= 2 ? 8 : 6.5, detail: `From specs: air cooler, ${s.fans} fan${s.fans > 1 ? 's' : ''}` };
+    }
+    case 'ssd': {
+      const s = p.specs;
+      return { value: (s.nand === 'TLC' ? 4 : 1.5) + (s.dram ? 2.5 : 1.5) + (s.pcieGen >= 5 ? 3 : s.pcieGen === 4 ? 2.5 : 1.5) + (s.capacityGB >= 2000 ? 1 : 0),
+        detail: `From specs: ${s.nand}, ${s.dram ? 'DRAM cache' : 'no DRAM cache'}, PCIe ${s.pcieGen}` };
+    }
+    default: return null;
+  }
+}
+
+/** Merge weekly research (research.json) into each part's review data. Hand-researched values win. */
+export function withResearch(catalog: AnyPart[], research: ResearchFile | null): AnyPart[] {
+  if (!research?.parts) return catalog;
+  const src = Object.values(research.sources ?? {}).filter(s => s.ok !== false).map(s => ({ name: s.name, url: s.url }));
+  return catalog.map(p => {
+    const r = research.parts[p.id];
+    if (!r) return p;
+    const rv = p.review;
+    const experts = [...(rv?.experts ?? []), ...src.filter(s => !rv?.experts.some(e => e.url === s.url))];
+    return { ...p, review: { ...r, ...rv, researchedAt: rv?.researchedAt ?? research.updatedAt.slice(0, 10), experts,
+      classPerf: rv?.classPerf ?? r.classPerf, classNote: rv?.classNote ?? r.classNote, generation: rv?.generation ?? r.generation, generationNote: rv?.generationNote ?? r.generationNote } } as AnyPart;
+  });
 }
 
 /** Shop ratings for a part from the prices file. */
