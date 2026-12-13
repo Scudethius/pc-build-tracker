@@ -13,10 +13,10 @@ export type PowerConnector = '8pin' | '12v-2x6';
 export interface CpuSpecs { socket: string; memTypes: MemType[]; basePowerW: number; maxPowerW: number; hasIgpu: boolean; boxCooler: boolean; generation: number }
 export interface RamSpecs { type: MemType; speedMT: number; capacityGB: number; modules: number; heightMm: number }
 export interface BoardSpecs { socket: string; chipset: string; formFactor: FormFactor; memType: MemType; memSlots: number; m2Slots: number; wifi: boolean; biosFlashback: boolean }
-export interface GpuSpecs { lengthMm: number; slotWidth: number; boardPowerW: number; recommendedPsuW: number; connectors: { type: PowerConnector; count: number }; vramGB: number }
+export interface GpuSpecs { /** card height (bracket to top edge) for 3D preview */ heightMm?: number; fans?: number; lengthMm: number; slotWidth: number; boardPowerW: number; recommendedPsuW: number; connectors: { type: PowerConnector; count: number }; vramGB: number }
 export interface PsuSpecs { watts: number; formFactor: 'ATX' | 'SFX'; atx3: boolean; has12v2x6: boolean; pcie8pinCount: number; efficiency: string; tier?: string }
-export interface CaseSpecs { boards: FormFactor[]; maxGpuMm: number; maxCoolerMm: number; psuFormFactors: ('ATX' | 'SFX')[]; includedFans: number }
-export interface CoolerSpecs { heightMm: number; sockets: string[]; ramClearanceMm?: number; ratedW?: number }
+export interface CaseSpecs { /** outside size for 3D preview: height × width × depth */ dimensionsMm?: { h: number; w: number; d: number }; /** 'side' = glass side panel; 'panoramic' = glass front+side */ glass?: 'side' | 'panoramic' | 'none'; boards: FormFactor[]; maxGpuMm: number; maxCoolerMm: number; psuFormFactors: ('ATX' | 'SFX')[]; includedFans: number }
+export interface CoolerSpecs { fans?: number; fanMm?: number; heightMm: number; sockets: string[]; ramClearanceMm?: number; ratedW?: number }
 export interface SsdSpecs { pcieGen: number; formFactor: 'M.2 2280'; capacityGB: number; nand: 'TLC' | 'QLC'; dram: boolean }
 export interface OsSpecs { edition: string; retailOnly: true }
 
