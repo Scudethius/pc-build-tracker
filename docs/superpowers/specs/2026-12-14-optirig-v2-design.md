@@ -103,7 +103,9 @@ archived copies of the page (section 8), so backfill costs no extra parsing code
 ## 5. Data model
 
 ### 5.1 Product identity (automatic)
-Product id = `brand-slug + normalised MPN`. Keys: normalised MPN, GTIN (check digit verified), shop SKU, joined by
+Product id = `brand-slug + normalised MPN` (brand slug = lower-case letters and digits only, so "Cooler Master" and
+"CoolerMaster" match). A product is created **only from a maker part number**, so its id never changes; barcodes and
+shop codes only attach to it. Keys: normalised MPN, GTIN (check digit verified), shop SKU, joined by
 union-find, so shops that show only a barcode (Mwave, JB Hi-Fi) join shops that show only a part number (PCCG, Umart)
 through shops that show both (Centre Com, JW). Bundles, combos, open-box and refurbished listings never join.
 A group with two different MPNs of one brand is a **conflict**: kept as separate products automatically, counted in
@@ -124,10 +126,11 @@ are rejected (e.g. GPU length 100–450 mm). Status is automatic:
   smallest clearance) and the part page says "sources disagree".
 
 ### 5.3 Published data
-On the `data` branch under `v2/` (until v1 retires), and copied into the site at each build:
+On its own orphan branch `data-v2` (v1 keeps `data`, so the two jobs never overwrite each other), under `au/`, and
+copied into the site at each build:
 - `catalog/<category>.json`: products, specs, score inputs. `prices/<category>.json`: offers, best price, usual range,
   deal fields. `history/<category>.json`: own change points + archive points. `index.json`: counts, freshness, health.
-- Money as integer cents with a currency; shops carry a country; days are local calendar days of the shop's region.
+- Money as integer cents; one currency per region (in `index.json`); days are local calendar days of the region.
 
 ## 6. The maths
 
@@ -166,7 +169,7 @@ like a "deal" every week.
 ### 6.3 "Parts with similar performance usually cost $X–$Y" (GPUs, CPUs, SSDs)
 - Merit = one performance index per category (6.5). Fit log(price) = a + b·log(merit) by Theil–Sen over the category
   (prices = each product's M_med where known, else B); s = 1.4826·MAD of residuals; band = E·e^(±0.674 s).
-- Labelled as a fact about *similar parts*, never "usual" for this part. Powers the Value sort and the tier-drop booster.
+- Labelled as a fact about *similar parts*, never "usual" for this part. Powers the Value sort.
 
 ### 6.4 Compatibility (automatic)
 Data-driven rules (socket, memory type, form factor, clearances, power, connectors, BIOS), each reporting the status of
@@ -203,8 +206,8 @@ SCORING.md's hand-researched factors (expert reviews, reliability) and its price
   the evidence. There is no fixed waiting period.
 - Labels: "lowest we've seen in N days" when B < every observed price in W (N = observed span, never overstated).
 
-**Booster: tier drop** (categories with merit). B ≤ 1.05 × the median M_med of the next tier down (merit 10–30% lower,
-≥ 3 such products) lowers the δ threshold to 0.04. Never enough on its own (δ ≥ 0.04 and B ≤ P10 still apply).
+**Deferred: tier-drop booster** (a lower δ threshold when a part costs what the tier below usually costs). It needs
+Phase B's performance data and adds a second threshold path; revisit after the first backtest.
 
 **Guards** (all must pass):
 1. **Stock:** the cheapest counting offer is in stock, or another counting offer within 5% is.
@@ -222,11 +225,11 @@ SCORING.md's hand-researched factors (expert reviews, reliability) and its price
   "Best deal up to $1,150 · see Enthusiast deals". A shopper browsing $500 cards is never shown a $3,000 Pick by
   default, and someone filtering to RTX 5090s gets the best 5090 deal.
 
-**Ranking:** U = δ · c · r. c = confidence from evidence: n_W 14–29 → 0.7, 30–59 → 0.85, ≥ 60 → 1.0.
-r = reputation factor 0.8–1.0 (linear in Bayesian rating from 3.5 to 5; 0.9 when unrated). Ties → larger δ, then lower
-landed price, then id (deterministic on every device). No candidate → "No special find in this view right now".
+**Ranking:** U = δ · c. c = confidence from evidence: n_W 14–29 → 0.7, 30–59 → 0.85, ≥ 60 → 1.0. Reputation is a guard
+(above), not a multiplier. Ties → larger δ, then higher Bayesian rating, then lower landed price, then id
+(deterministic on every device). No candidate → "No special find in this view right now".
 
-**Stability:** a product enters deal state when it qualifies and stays while δ ≥ entry threshold − 0.02, B ≤ P15 and
+**Stability:** a product enters deal state when it qualifies and stays while δ ≥ 0.06, B ≤ P15 and
 guards 1–4 pass (like a thermostat, so it doesn't flicker). State lives in the published data, so shared links and new
 devices see the same Pick.
 
@@ -279,17 +282,19 @@ Evidence: phase 1 reports (`docs/research/phase1/`) and fixtures, 2026-12-14.
 | Internet Archive | **history backfill** | public CDX API + raw snapshots of the same shop pages | as the shop | as the shop | Umart GPU category: 53 snapshot days since 2025; PCCG product pages: thousands of snapshot days; others to check (archive timed out during the test) |
 | PriceHipster | **excluded** | – | – | – | terms forbid display/mirroring |
 
-**Schedule** (GitHub Actions, free on public repos; all automatic):
-| Job | Every | What | Requests/run (approx.) |
+**Schedule:** **one** hourly GitHub Actions job (free on public repos) that picks its passes from the hour, like v1's
+`tier.ts`. Hosts run in parallel; each host stays polite on its own.
+| Pass | When | What | Requests (approx.) |
 |---|---|---|---|
-| sweep | 2 h | all bulk shops, all categories, hosts in parallel | ~450 (each host ≤ 1 req / 20 s on average over the day) |
-| hot | 1 h | re-check products in deal state (shop pages; StaticICE per model for non-bulk shops) | ≤ 60 |
-| family | 6 h | StaticICE model-family queries for non-bulk shops | ≤ 80 |
-| enrich | 6 h | product-page queue for new products (MPN/GTIN/specs/rating), ≤ 60 per host | ≤ 300 |
-| backfill | nightly until done, then weekly | Internet Archive snapshots, newest products first | ≤ 1,500 at ≤ 1 req / 3 s |
+| hot | every run | re-check products in deal state | ≤ 60 |
+| sweep | even hours | all bulk shops, all categories | ~450 (each host ≤ 1 req / 20 s averaged over the day) |
+| family | every 6 h | StaticICE model-family queries for non-bulk shops | ≤ 80 |
+| enrich | every 6 h | product pages of new products (MPN/GTIN/specs/rating), ≤ 60 per host | ≤ 300 |
+| backfill | every run until done, then weekly | Internet Archive snapshots, 1 req / 3 s | ≤ 250 |
 | reference | weekly | Blender Open Data, NewMaxx sheet | 3 |
-| deals | 10 min | OzBargain RSS (badge + early re-check trigger) | 1 |
-| heartbeat | weekly | keeps scheduled jobs alive (GitHub disables them after 60 days without repo activity) and raises an issue if any data is > 6 h stale | 0 |
+v1's 10-minute OzBargain/StaticICE job keeps running on the `data` branch until cut-over. GitHub disables schedules
+after 60 days without repo activity: the hourly job pushes every hour and re-enables its own workflow each run; the
+site shows each price's age, so a stop is visible to anyone.
 
 ## 9. Measures of success
 | Metric | Target | Measured by |
@@ -309,7 +314,7 @@ Evidence: phase 1 reports (`docs/research/phase1/`) and fixtures, 2026-12-14.
 Exact filter sets per category; component structure; chart details; fixture refresh cadence; edge cases of model grouping.
 
 ## 11. What happens to v1 (my calls)
-- **Price history:** v1 records the bare item price from now on (Phase A, Task A0); those rows seed v2.
+- **Price history:** not imported (v1 has ~2 days of shipping-inclusive totals; the archive backfill gives far more).
 - **Owner's build:** `build.json` becomes the first saved build, with bought parts marked.
 - **Price-target alerts** (GitHub Issues): kept for the owner's watchlist (`data/watch.json`).
 - **OzBargain:** an "on OzBargain" badge and an early re-check trigger; not a Pick signal.

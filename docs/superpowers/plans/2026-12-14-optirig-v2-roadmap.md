@@ -21,11 +21,11 @@ A  Pipeline + archive backfill ─┬─> B  Enrichment (specs, scores, shipping
 
 | Phase | Plan | Done when | Measures |
 |---|---|---|---|
-| **A** Pipeline | `2026-12-14-phase-a-pipeline.md` | 2-hourly sweep publishes catalogue/prices/history for all 8 hardware categories; archive backfill running nightly | ≥ 4 bulk shops live; products per category ≥ 150 (GPU, PSU, case, board), ≥ 60 (others); cross-shop match ≥ 80%; fresh price ≥ 95%; scheduled runs firing ≥ 95% over 7 days; archive coverage reported |
+| **A** Pipeline | `2026-12-14-phase-a-pipeline.md` | 2-hourly sweep publishes catalogue/prices/history for all 8 hardware categories; archive backfill running every hour until done | own `data-v2` branch, one hourly job; ≥ 4 bulk shops live; products per category ≥ 150 (GPU, PSU, case, board), ≥ 60 (others); cross-shop match ≥ 80%; fresh price ≥ 95%; scheduled runs firing ≥ 95% over 7 days; archive coverage reported |
 | **B** Enrichment | written after A | specs with automatic status, scores, shipping rules | compat-critical fields ≥ 95% filled, ≥ 60% confirmed; scored products ≥ 90% (weighted by listings); GPU reference table covers every current chip; every shop has a shipping rule; match rate ≥ 90% |
 | **C** Deal maths | `2026-12-14-phase-c-deal-maths.md` | Pick maths complete; deal fields published; hourly hot pass | every formula unit- and property-tested; backtest runs on own + archive history |
 | **D** Site v2 | written after the owner picks mockups | pre-rendered builder, category and part pages on v2 data | build page parity with v1; every part/category page pre-rendered with structured data; first category view < 300 KB; interactive < 2 s on a mid-range phone; WCAG AA; 44 px targets |
-| **E** Cut-over + ops | written with D | v2 replaces v1; free host without GitHub Pages' limits | owner's build imported; track-record page live; Pick regret ≤ 20% and ≤ half baseline; heartbeat and stale-data alarm live; zero manual or AI steps in daily operation |
+| **E** Cut-over + ops | written with D | v2 replaces v1; free host without GitHub Pages' limits | owner's build imported; track-record page live; Pick regret ≤ 20% and ≤ half baseline; schedule self-re-enable and price-age display live; zero manual or AI steps in daily operation |
 
 ## How the work runs
 - **General before specific:** adapters and rules, never hand-researching single parts.
