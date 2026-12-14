@@ -4,7 +4,8 @@
 
 **Goal:** A scheduled job that reads whole categories from the bulk-readable trusted shops (plus StaticICE for the
 rest), joins listings into products by maker part number and barcode, and publishes sharded catalogue, price and
-change-point history files every 6 hours, so price history starts accumulating before the new site exists.
+change-point history files every 2 hours, and backfills past prices from the Internet Archive, so the site has price
+history from day one. Everything runs automatically: no AI and no manual steps in operation.
 
 **Architecture:** Pure core in `src/` (model types, series codec, identity), I/O in `scrapers/` (one adapter per shop
 behind a common interface, merge, publish). v1's files and workflow keep running untouched; v2 writes to a `v2/`
@@ -21,7 +22,8 @@ regexes over saved fixtures, as `scrapers/staticice.ts` already does.
 - Polite: honest `USER_AGENT`, one request at a time per host, ≥ 1.5 s gap, robots.txt obeyed including `Crawl-delay`.
 - No CAPTCHA solving, no bot-detection evasion, no embedded private API keys (Algolia keys seen at JB Hi-Fi/JW are not used).
 - Scorptec is blocked (Cloudflare challenge): its prices come only via StaticICE.
-- Money is stored as integer cents in v2 files.
+- Money is stored as integer cents with a currency (`'AUD'`); files live under `v2/au/` so other countries can follow.
+- No AI and no manual step in any scheduled job (owner's rule, 2026-12-15).
 - Days are `Australia/Brisbane` calendar days.
 - Product photos are hotlinked URLs, never downloaded into the repo.
 - v1 (`prices/latest.json`, `history.json`, site) must keep working until Phase E.
@@ -42,18 +44,20 @@ regexes over saved fixtures, as `scrapers/staticice.ts` already does.
 | File | Responsibility |
 |---|---|
 | `src/model.ts` (new) | v2 types: `Category`, `Listing`, `Product`, `SpecValue`, `PriceEntry`, `Series` |
-| `src/series.ts` (new) | Brisbane day index, change-point append, window segments, v1 history import |
+| `src/series.ts` (new) | Brisbane day index, change-point append, window segments, archive points, v1 history import |
 | `src/identity.ts` (new) | MPN normalisation, GTIN validation, title-MPN match, exclusion rules, union-find graph |
 | `scrapers/http.ts` (modify) | robots `Crawl-delay`, 429 backoff with `Retry-After` |
 | `scrapers/history.ts` (modify) | v1 rows gain `itemAUD` (Task A0) |
 | `scrapers/sources/types.ts` (new) | `Source` interface, `CategoryRef` |
 | `scrapers/sources/{pccasegear,umart,computeralliance,mwave}.ts` (new) | one adapter each; `umart.ts` also serves MSY |
 | `scrapers/sources/staticice-family.ts` (new) | model-family queries for shops without a bulk read |
+| `scrapers/sources/archive.ts` (new) | Internet Archive backfill through the same shop parsers |
 | `scrapers/v2/merge.ts` (new) | listings → products + price entries; source-failure guard |
 | `scrapers/v2/publish.ts` (new) | write `v2/catalog/<cat>.json`, `v2/prices/<cat>.json`, `v2/history/<cat>.json`, `v2/index.json` |
 | `scrapers/v2/run.ts` (new) | sweep entry point (`npm run sweep`) |
 | `scrapers/health.ts` (modify) | v2 metrics |
-| `.github/workflows/sweep.yml` (new) | 6-hourly sweep + 12-hourly StaticICE family pass |
+| `.github/workflows/sweep.yml` (new) | 2-hourly sweep, 6-hourly StaticICE family pass, nightly backfill |
+| `.github/workflows/heartbeat.yml` (new) | weekly: keep schedules alive, alarm on stale data |
 | `tests/fixtures/shops/*` (new) | trimmed real pages from the phase 1 test |
 | `docs/research/phase1/*.json` (new) | the phase 1 per-shop reports (evidence for adapters) |
 
@@ -87,15 +91,18 @@ regexes over saved fixtures, as `scrapers/staticice.ts` already does.
 - Produces (`src/model.ts`):
   ```ts
   export type Category = 'cpu' | 'ram' | 'motherboard' | 'gpu' | 'psu' | 'case' | 'cooler' | 'ssd';
-  export interface Listing { shop: string; category: Category; url: string; title: string; priceCents: number;
+  export interface Listing { shop: string; category: Category; url: string; title: string; priceCents: number; currency: 'AUD';
     inStock: boolean | null; via: 'shop' | 'staticice'; seenAt: string; shopUpdated?: string; // ISO date (StaticICE)
     sku?: string; mpn?: string; gtin?: string; brand?: string; imageUrl?: string; rating?: { stars: number; count: number } }
-  export interface SpecValue { value: string | number | boolean; source: 'maker' | 'shop' | 'derived'; ref?: string; agree?: number }
+  export interface SpecField { value: string | number | boolean; sources: { shop: string; value: string | number | boolean }[];
+    status: 'confirmed' | 'single' | 'disputed' }   // filled in Phase B
   export interface Product { id: string; category: Category; brand: string; mpn: string; gtins: string[];
-    skus: Record<string, string>; title: string; imageUrl?: string; firstSeen: string; specs: Record<string, SpecValue>; family?: string }
+    skus: Record<string, string>; urls: Record<string, string>; title: string; imageUrl?: string; firstSeen: string;
+    specs: Record<string, SpecField>; modelKey?: string }
   export interface PriceEntry { offers: (Listing & { counts: boolean })[]; bestCents: number | null; checkedAt: string }
   export type Point = [day: number, cents: number | null];
   export type Series = Point[];
+  export interface History { own: Series; archive: [day: number, cents: number][] }   // archive sorted by day, one per day
   ```
 - Produces (`src/series.ts`):
   - `dayIndex(at: Date): number`: whole days since 2026-01-01 in Australia/Brisbane (UTC+10, no DST).
@@ -104,6 +111,8 @@ regexes over saved fixtures, as `scrapers/staticice.ts` already does.
   - `segments(s: Series, from: number, to: number): { value: number; weight: number }[]`: each non-null value with the
     number of days it held inside `[from, to)`; a point holds until the next point (or `to`).
   - `observedDays(s: Series, from: number, to: number): number`: sum of segment weights.
+  - `observations(h: History, from: number, to: number): { value: number; weight: number }[]`: `segments(h.own, …)`
+    plus each archive point in the window with weight 1, **except** on days covered by a non-null own segment.
   - `fromV1(rows: { date: string; itemAUD?: number }[]): Series`: rows without `itemAUD` are skipped; cents = round(itemAUD × 100).
 
 - [ ] **Step 1: Write the failing tests** in `tests/series.test.ts`:
@@ -114,6 +123,8 @@ regexes over saved fixtures, as `scrapers/staticice.ts` already does.
   - `segments([[0, 100], [3, null], [5, 80]], 0, 10)` → `[{ value: 100, weight: 3 }, { value: 80, weight: 5 }]`;
     `observedDays(same, 0, 10) === 8`; window clipping: `segments([[0, 100]], 4, 6)` → `[{ value: 100, weight: 2 }]`.
   - `fromV1([{ date: '2026-12-13' }, { date: '2026-12-14', itemAUD: 499.5 }])` → `[[347, 49950]]`.
+  - `observations({ own: [[0, 100], [3, null]], archive: [[1, 90], [5, 80]] }, 0, 10)` → `[{ value: 100, weight: 3 },
+    { value: 80, weight: 1 }]` (day 1 is covered by our own data, so its archive point is ignored).
 - [ ] **Step 2: Run** `npx vitest run tests/series.test.ts`. Expected: FAIL (module not found).
 - [ ] **Step 3: Implement** `src/model.ts` (types only) and `src/series.ts` with the signatures above. `dayIndex`:
   `Math.floor((at.getTime() + 10 * 3600e3) / 86400e3) - Math.floor(Date.UTC(2026, 0, 1) / 86400e3)`.
@@ -297,7 +308,7 @@ Shop-specific decisions:
     or `via === 'staticice'` and `shopUpdated` is today or yesterday in Brisbane); confirmed match (has `mpn` or
     `gtin` that resolved to this product); not `excluded(title)`.
   - `merge(prev: State, fresh: Listing[], sourcesOk: Record<string, Record<Category, number>>, now: Date): State`, where
-    `State = { products: Record<string, Product>; prices: Record<string, PriceEntry>; history: Record<string, Series>; lastCounts: Record<string, Record<Category, number>> }`.
+    `State = { products: Record<string, Product>; prices: Record<string, PriceEntry>; history: Record<string, History>; lastCounts: Record<string, Record<Category, number>>; lastRunAt: string | null }`.
     Rules:
     1. Build the identity graph from `prev.products` keys plus fresh listing keys. A group becomes a product when it has
        an `mpn:` key or a valid GTIN; id from `productId(brand, mpn)` (GTIN-only groups: `gtin-<14 digits>` until an
@@ -305,11 +316,13 @@ Shop-specific decisions:
     2. **Source-failure guard:** if a shop's fresh count for a category < 50% of `prev.lastCounts[shop][category]`,
        treat that shop+category as failed: keep its previous offers unchanged (they age into stale via `counts`).
     3. Per product per shop keep the cheapest listing (a shop listing the same product twice).
-    4. `bestCents` = min `priceCents` over counting offers, or `null`. Append to history with
-       `appendPoint(series, dayIndex(now), bestCents)`.
-    5. Conflicting groups (`conflicts`) are not merged: each MPN stays its own product; the conflict is logged in `index.json`.
-  - `publish(state: State, dir: string, now: Date): Promise<void>`: writes `v2/catalog/<cat>.json` (Product[] sorted
-    by id), `v2/prices/<cat>.json`, `v2/history/<cat>.json`, `v2/index.json`
+    4. **Outage cap:** if `dayIndex(now) − dayIndex(lastRunAt) > 2`, first append `[dayIndex(lastRunAt) + 2, null]` to
+       every series, so a price is never assumed to hold more than 2 days without being seen.
+    5. `bestCents` = min `priceCents` over counting offers, or `null`. Append to `history[id].own` with
+       `appendPoint(series, dayIndex(now), bestCents)`. Record `product.urls[shop]` (used by the archive backfill).
+    6. Conflicting groups (`conflicts`) are not merged: each MPN stays its own product; the conflict is logged in `index.json`.
+  - `publish(state: State, dir: string, now: Date): Promise<void>`: writes `v2/au/catalog/<cat>.json` (Product[] sorted
+    by id), `v2/au/prices/<cat>.json`, `v2/au/history/<cat>.json`, `v2/au/index.json`
     (`{ updatedAt, categories: { [c]: { products, withPrice } }, sources: { [shop]: { ok, at, perCategory, error? } }, conflicts }`).
     Writes are atomic per file (write `.tmp`, rename).
   - `run.ts`: flags `--only <shop>`, `--dry` (no writes; prints counts), `--pass sweep|family`. Seeds history once
@@ -323,6 +336,8 @@ Shop-specific decisions:
   - `'a shop that returns under half its usual count keeps its old offers'`: prev count 100, fresh 30 → previous offers
     retained, `index.sources[shop].ok === false`.
   - `'history appends only on change'`: two merges with the same best price on consecutive days → series length 1.
+  - `'an outage longer than 2 days is not counted as observed'`: last run day 10 at 500, next run day 16 at 500 →
+    own series `[[10, 500], [12, null], [16, 500]]`; `observedDays(…, 10, 17) === 3`.
   - `'a shop listing one product twice keeps the cheaper'`.
   - `'publish writes one file per category and an index'` (temp dir; read back; JSON parses).
 - [ ] **Step 2: Run** `npx vitest run tests/merge.test.ts`. Expected: FAIL.
@@ -335,7 +350,7 @@ Shop-specific decisions:
 ### Task A11: Schedule, health and the first live week
 
 **Files:**
-- Create: `.github/workflows/sweep.yml`
+- Create: `.github/workflows/sweep.yml`, `.github/workflows/heartbeat.yml`
 - Modify: `scrapers/health.ts`, `HANDOFF.md`
 - Test: `tests/scrapers.test.ts` (health on a fixture state)
 
@@ -348,16 +363,60 @@ Shop-specific decisions:
   `freshPct ≈ 0.667`, `conflicts === 1`.
 - [ ] **Step 2: Run** it. Expected: FAIL.
 - [ ] **Step 3: Implement** `healthV2`; `npm run health` prints v1 and (when `v2/index.json` exists) v2 numbers.
-- [ ] **Step 4: Write** `sweep.yml`: `cron: '17 */6 * * *'` (sweep) and `'47 5,17 * * *'` (family pass);
-  `workflow_dispatch` with `pass` input; checks out `data` into `data-branch/`, runs `npm run sweep -- --pass <p>`
+- [ ] **Step 4: Write** `sweep.yml`: `cron: '17 */2 * * *'` (sweep), `'47 */6 * * *'` (family pass) and
+  `'7 16 * * *'` (backfill, 02:07 Brisbane); `workflow_dispatch` with `pass` input; checks out `data` into `data-branch/`, runs `npm run sweep -- --pass <p>`
   with `DATA_DIR=data-branch`, commits `v2/` to the `data` branch with the same force-push pattern as `scrape.yml`;
   `timeout-minutes: 30`; `concurrency: { group: data-branch, cancel-in-progress: false }`, and change `scrape.yml`'s
   group to `data-branch` too so the two never push at once. **The owner must make the last commit to both workflow files**
   (GitHub runs schedules as whoever last changed them; under the cloud bot they never fired). Commit with the
   repo-local owner identity and push from the owner's signed-in machine, then confirm a scheduled run appears.
+  `heartbeat.yml` (weekly, `'23 20 * * 0'`): re-enables every workflow (`gh workflow enable` for each, which resets
+  GitHub's 60-day inactivity timer for scheduled jobs) and opens an issue titled "Data stale" when `v2/au/index.json`
+  `updatedAt` is more than 6 h old. (The site also shows each price's age, so a total stop is visible to anyone.)
 - [ ] **Step 5: Run** `npm test && npm run typecheck`; trigger `workflow_dispatch` (pass=sweep) via `gh workflow run sweep.yml`.
   Expected: run succeeds; `data` branch has `v2/index.json`.
-- [ ] **Step 6: Commit** `git commit -m "ops: 6-hourly v2 sweep + health"`; update `HANDOFF.md` with the v2 data layout.
+- [ ] **Step 6: Commit** `git commit -m "ops: 2-hourly v2 sweep, heartbeat, health"`; update `HANDOFF.md` with the v2 data layout.
 - [ ] **Step 7: Milestone check after 7 days:** `npm run health` and `gh run list --workflow sweep.yml --limit 40`.
   Exit measures (roadmap Phase A): ≥ 4 bulk shops ok; products per category ≥ 150 (gpu, psu, case, motherboard) and
-  ≥ 60 (others); match rate ≥ 80%; fresh ≥ 95%; ≥ 90% of scheduled runs fired.
+  ≥ 60 (others); match rate ≥ 80%; fresh ≥ 95%; ≥ 90% of scheduled runs fired; usual-price coverage (A12) reported.
+
+### Task A12: Internet Archive backfill
+
+**Files:**
+- Create: `scrapers/sources/archive.ts`
+- Modify: `scrapers/http.ts` (per-host minimum gap), `scrapers/v2/run.ts` (`--pass backfill`)
+- Test: `tests/archive.test.ts`, fixture `tests/fixtures/shops/archive-cdx.json` (a saved CDX answer)
+
+**Interfaces:**
+- Consumes: every `Source` (A5–A8) and its `parseListing`; `parseProductJsonLd` (existing, `scrapers/shops/jsonld.ts`);
+  `State` and `History` (A10, A1).
+- Produces:
+  - `ClientOptions.minGapMsByHost?: Record<string, number>` in `PoliteClient`; backfill uses `{ 'web.archive.org': 3000 }`.
+  - `cdxUrl(pattern: string, fromYear: number): string` →
+    `https://web.archive.org/cdx/search/cdx?url=<pattern>&from=<year>&output=json&fl=timestamp,original&filter=statuscode:200&collapse=timestamp:8`.
+  - `parseCdx(json: string): { day: number; original: string; timestamp: string }[]` (first row is the header; `day`
+    from the 14-digit timestamp's date via `dayIndex`, which may be negative for 2025).
+  - `snapshotUrl(timestamp: string, original: string): string` → `https://web.archive.org/web/<timestamp>id_/<original>`
+    (the raw archived page, without the archive's toolbar).
+  - `backfill(state: State, sources: Source[], http: PoliteClient, budget: number, cursor: BackfillCursor): Promise<{ state: State; cursor: BackfillCursor; requests: number; parsedPct: number }>`:
+    1. **Category snapshots:** for each source's category URLs, list snapshot days since 2025; parse each snapshot with
+       the source's own `parseListing`; a listing joins a product through identity keys or by `product.urls[shop]`.
+    2. **Product-page snapshots:** for products with < 14 observed days, list snapshot days of `product.urls[shop]`
+       and read the price with `parseProductJsonLd` (or the adapter's microdata price for PC Case Gear). Products with
+       the most shops first, then newest.
+    3. Per product per day keep the lowest price as `[day, cents]` in `history[id].archive` (sorted, deduplicated).
+    4. Snapshots that fail to parse (old layouts) are skipped and counted; `parsedPct` reports the share parsed.
+    5. Stops at `budget` requests; `cursor` records what's done so the next night continues. Stored in `v2/au/backfill.json`.
+
+- [ ] **Step 1: Write the failing tests:** `parseCdx` on the fixture (row count and first day by hand);
+  `snapshotUrl('20250615123000', 'https://www.umart.com.au/x')` equals
+  `'https://web.archive.org/web/20250615123000id_/https://www.umart.com.au/x'`; `backfill` with a fake client serving
+  the CDX fixture and a category fixture adds archive points to the matching products; with `budget = 2` it stops after
+  2 requests and the cursor resumes at the third; a snapshot that doesn't parse lowers `parsedPct` but doesn't throw;
+  two snapshots on one day keep the lower price.
+- [ ] **Step 2: Run** `npx vitest run tests/archive.test.ts`. Expected: FAIL.
+- [ ] **Step 3: Implement** with the signatures above.
+- [ ] **Step 4: Run** `npm test && npm run typecheck`. Expected: PASS.
+- [ ] **Step 5: Live run:** `npm run sweep -- --pass backfill --budget 200`. Expected: requests ≤ 200; archive points
+  added; `parsedPct` printed. Then let the nightly job continue.
+- [ ] **Step 6: Commit** `git commit -m "pipeline: Internet Archive price backfill"`.

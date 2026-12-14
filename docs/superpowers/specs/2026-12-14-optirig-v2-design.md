@@ -1,337 +1,324 @@
 # OptiRig v2: design
 
-Status: draft for the owner's approval (written 2026-12-14, overnight). Nothing here is built yet.
+Status: revision 2 (2026-12-15) for the owner's approval. Nothing here is built yet.
+Revision 2 changes: no AI in day-to-day running; Pick follows the shopper's view; history backfilled from public
+archives; trend-aware deal maths; fully automatic scoring, matching and fit confirmation; pre-rendered pages for search.
 
 ## 1. Intent
 
-OptiRig helps two people (the owner and his partner), for any PC build, **buy the best possible parts at the best
-possible prices in Australia**. It does what PCPartPicker does well (a build skeleton you fill slot by slot, only
-compatible parts offered, many filters) with more features, a better look and easier use. Its signature feature is
-the **OptiRig Pick**: in each slot, one highlighted "special find", the part that is unusually good value *right now*,
-judged against that part's own normal price and against what similar parts cost, not against a whole-build budget.
+OptiRig helps anyone **buy the best possible PC parts at the best possible prices**, starting in Australia. It does
+what PCPartPicker does well (a build skeleton you fill slot by slot, only compatible parts offered, many filters) with
+more features, a better look and easier use, built to the standard of the most-used parts site in the world.
 
-Many buyers don't know what a part normally costs. OptiRig answers that for every part ("usually $X–$Y") and says
-plainly when today's price is a real deal.
+Its signature feature is the **OptiRig Pick**: one highlighted "special find" among the parts the shopper is looking
+at, the part that is unusually cheap *right now* judged against its own price history and price trend, not against
+a whole-build budget. Many buyers don't know what a part normally costs; OptiRig shows it for every part
+("usually $X–$Y") and says plainly when today's price is a real deal.
+
+The owner is the key stakeholder and approves changes.
 
 ### Goals
-- A general builder: any CPU platform, any part, not one hand-picked build.
-- Every part shows its trusted best AU price (shipping and Brisbane pickup included) and its normal price range.
-- One OptiRig Pick per slot, explained in one line, backed by explicit, tested conditions.
-- Normal lists with popular sorts and PCPartPicker-grade filters; an optional price range per slot.
-- Runs itself on free infrastructure; numbers measurable with `npm run health`.
+- A general builder: any platform, any part; every trusted shop's catalogue, not a hand-picked list.
+- Every part shows its best trusted price (with shipping or local pickup) and its usual price range from day one.
+- One OptiRig Pick per view, explained in one line, backed by explicit, tested, automatic conditions.
+- PCPartPicker-grade filters and popular sorts; one-tap price bands; an optional price range.
+- Prices at most ~2 hours old (Pick prices ~1 hour), with the age shown.
+- Found by search engines: every part and category has its own real page.
+- Runs itself: **no AI and no manual work in day-to-day operation**. AI is a development tool only.
 
 ### Non-goals (for now)
-- AI search or any AI at view time (costs money per use; out of scope by the owner's call).
+- AI anywhere in the running site or pipeline (owner's rule, 2026-12-15).
 - Accounts, logins, a server or database. Builds live in the browser and travel as links.
-- Shops outside Australia; marketplace sellers; ads; affiliate links.
+- Countries other than Australia at launch (the data model is ready for them).
+- Making money: ads never; commission links possibly later (owner, 2026-12-15), out of scope until the site is built.
+- A paid domain: a free address until the site is finished (owner, 2026-12-15).
 
 ### Anti-goals (failure even if it "works")
-- A Pick that is not really a deal (an inflated "was" price, a pricing glitch, a wrong product match).
-- Saying "fits" when a spec was never confirmed.
+- A Pick that isn't a real deal: an inflated "was" price, a glitch, a wrong match, or a part that's simply ageing
+  down in price.
+- A Pick far outside what the shopper is looking at (a $3,000 card for someone browsing $500 cards).
+- Saying "fits" when the facts weren't confirmed.
 - Any judgement about looks. Colour, RGB, glass and size are facts and filters only.
 - PCPartPicker's data or branding. We emulate the function, not the content.
-- Running costs above $0.
+- Rankings influenced by which shop sells it (stays true if commission links ever arrive).
 
 ## 2. Constraints
-- 100% free: static site on GitHub Pages; scheduled GitHub Actions for data; data on the `data` branch.
-- Trusted AU shops only (data/retailers.json); Amazon only when sold by Amazon AU.
-- Polite collection: honest User-Agent, one request at a time per host, 1.5–3 s gap. The owner lifted the
-  no-bypass rule (2026-12-14), but CAPTCHA solving and bot-detection evasion stay out.
-- Strict compatibility wording (see 6.3); every number on screen traceable to a source.
+- $0 running cost: static site; scheduled GitHub Actions on the public repo; data on the `data` branch.
+- Trusted shops only (data/retailers.json); Amazon only when sold by Amazon AU.
+- Polite collection: honest User-Agent, one request at a time per host, ≥ 1.5 s gap, robots.txt obeyed including
+  `Crawl-delay`. CAPTCHA solving and bot-detection evasion stay out.
+- Data used only from sources whose terms allow it (PriceHipster excluded; Internet Archive used through its public API).
+- Every number on screen traceable to a source and a time.
 
 ## 3. Approaches considered
 
 | | A. Extend today's per-part search | B. Bulk catalogue pipeline (chosen) | C. Hand-curated catalogue + bulk prices |
 |---|---|---|---|
-| How | Keep StaticICE one search per hand-added part | Read whole shop categories (listings/sitemaps/product data); identity by maker part number and barcode; specs from shop spec tables | Curate parts by hand, fetch prices in bulk |
-| Scale | ~12 requests/part/day; 83 parts already ≈1,000 req/day | Requests per *page of 20–100 products*, not per product | Prices scale; parts don't |
-| Owner effort | High (every part by hand) | Low after adapters exist | High |
-| Risk | StaticICE load; misses new parts | Shop HTML changes (fixtures + health alarms) | Stale, biased catalogue (today's problem) |
+| How | StaticICE, one search per hand-added part | Read whole shop categories; identity by maker part number and barcode; specs from shop spec tables | Curate parts by hand, fetch prices in bulk |
+| Scale | ~12 requests/part/day | Requests per *page of 20–500 products* | Prices scale; parts don't |
+| Owner effort | High | None after adapters exist | High |
+| Risk | Misses new parts | Shop HTML changes (fixtures + drift alarms) | Stale, biased catalogue |
 
-B is the only one that makes a general builder possible. Today's per-part StaticICE search stays as a **fallback**
-source and as cross-shop corroboration.
+B is the only one that makes a general builder possible. Shop load also stays flat however many people use the
+site: visitors read our static files, never the shops.
+
+Site delivery, considered: (1) single-page app (today) — invisible to search engines; (2) **pre-rendered static pages
+plus light interactivity (chosen)** — every part/category is a real page, still free to host; (3) server-rendered —
+needs a server. Hosting: GitHub Pages while building; before public launch move to a free host without GitHub
+Pages' 100 GB/month soft limit and commercial-use clause (Cloudflare Pages free: unlimited bandwidth, 500
+deploys/month, 20,000 files). The build is host-agnostic either way.
 
 ## 4. Architecture (macro)
 
 Three layers, one direction of dependency (`core` ← `pipeline`, `core` ← `web`). `core` has no I/O and no DOM, so
-every rule and formula runs identically in the scheduled job, in the browser and in tests.
+every rule and formula runs identically in the pipeline, the page generator, the browser and tests.
 
 ```
-core/      pure TypeScript: model, compat rules, pricing, score, stats, history codec, pick
-pipeline/  scheduled job: sources (one adapter per shop) → identity → specs → merge → derive → publish shards
-web/       static site: store (build in URL + localStorage), router, pages, components, brand, lazy 3D preview
+src/       core: model, series, stats, identity, compat, pricing, score, normal, pick (pure TypeScript)
+scrapers/  pipeline: sources (one adapter per shop + archive) → identity → specs → merge → derive → publish
+site/      web: page generator (static HTML per part/category) + small browser modules (builder, filters, Pick)
 ```
-
-Decision (mine): keep today's folder names to avoid churn (`src/` = core, `scrapers/` = pipeline, `site/` = web) and
-add sub-folders; the rename buys nothing.
+Folder names stay as today to avoid churn.
 
 ### 4.1 Module boundaries (each replaceable on its own)
-- `src/model.ts`: types only (Product, Offer, SpecValue, Build, Category).
-- `src/stats.ts`: time-weighted quantiles, median/MAD, Theil–Sen regression. Pure maths, exhaustively unit-tested.
-- `src/history.ts`: change-point codec for price series (encode/decode/append), window views.
-- `src/pricing.ts`: landed price, best offer, freshness (exists; generalised).
-- `src/compat/`: one file per rule group, data-driven (exists as compat.ts; split).
-- `src/score.ts`: quality score (exists; per-category merit adapters added).
-- `src/normal.ts`: usual price (6.1) and similar-performance band (6.2).
-- `src/pick.ts`: deal signals, guards, ranking, hysteresis (6.3).
-- `scrapers/sources/<shop>.ts`: each implements one interface (4.2). Tested against saved fixtures.
-- `scrapers/identity.ts`, `scrapers/specs/<category>.ts`, `scrapers/publish.ts`, `scrapers/run.ts`.
-- `site/store.ts`, `site/router.ts`, `site/pages/{build,category,part}.ts`, `site/components/*`; `main.ts` becomes ≈50 lines of wiring.
+- `src/model.ts`: types only. `src/series.ts`: day index, change points, archive points, window views.
+- `src/stats.ts`: time-weighted quantiles, median/MAD, Theil–Sen. `src/identity.ts`: MPN/GTIN, union-find.
+- `src/normal.ts`: usual price, trend baseline, similar-performance band. `src/pick.ts`: signals, guards, ranking, scope.
+- `src/score.ts`: automatic OptiRig score (6.5). `src/compat/`: rule groups with provenance (6.4).
+- `scrapers/sources/<shop>.ts`: one `Source` each (4.2). `scrapers/sources/archive.ts`: Wayback backfill.
+- `scrapers/v2/{merge,publish,run}.ts`. `site/`: generator, `store.ts` (build in URL + localStorage), pages, components.
 
 ### 4.2 Source adapter contract
 ```ts
 interface Source {
-  id: string;                                   // retailers.json id
-  categories(): CategoryRef[];                  // shop URLs per OptiRig category
-  list(cat: CategoryRef, http: PoliteClient): AsyncIterable<RawListing>;   // whole category, page by page
-  product?(url: string, http: PoliteClient): Promise<RawProduct>;          // optional deep read (specs, rating, GTIN)
+  id: string; host: string;
+  categories: { category: Category; url: string }[];
+  pageUrls(first: string, firstPageHtml: string): string[];
+  parseListing(body: string, category: Category, seenAt: string): Listing[];
 }
-interface RawListing { shop: string; url: string; title: string; priceAUD: number; inStock: boolean | null;
-  sku?: string; mpn?: string; gtin?: string; brand?: string; imageUrl?: string; rating?: ShopRating; seenAt: string }
 ```
-An adapter is ~50–150 lines, owns nothing global and can be developed and tested in isolation (parallelisable).
+An adapter is ~50–150 lines, owns nothing global and is tested against saved real pages. The same parser reads
+archived copies of the page (section 8), so backfill costs no extra parsing code.
 
 ## 5. Data model
 
-### 5.1 Product identity
-Canonical id = `brand-slug + normalised MPN` (MPN upper-cased, non-alphanumerics removed). Aliases: GTINs, shop SKUs.
-Matching cascade for a listing, first hit wins:
-1. GTIN exact → 2. normalised MPN exact → 3. MPN minus known regional suffixes (`-AU`, `/AU`, `-WW`) →
-4. title tokens: same brand + same model tokens (Jaccard ≥ 0.8 on alphanumeric tokens containing a digit) →
-   recorded as an **unconfirmed match**: shown, but never used to corroborate a Pick or a lowest price.
-Unmatched listings become new products if they carry brand + MPN or a GTIN. Others are left out and counted in
-health ("unmatched %"). No human review queue (my call): an agent batch resolves the unmatched listings and MPN conflicts
-that matter most (most shops, highest price) into `data/identity-overrides.json`, committed like any other data fix.
+### 5.1 Product identity (automatic)
+Product id = `brand-slug + normalised MPN`. Keys: normalised MPN, GTIN (check digit verified), shop SKU, joined by
+union-find, so shops that show only a barcode (Mwave, JB Hi-Fi) join shops that show only a part number (PCCG, Umart)
+through shops that show both (Centre Com, JW). Bundles, combos, open-box and refurbished listings never join.
+A group with two different MPNs of one brand is a **conflict**: kept as separate products automatically, counted in
+health. Listings without a part number or barcode are left out (counted as "unmatched %"); StaticICE rows matched only
+by title words are shown as "listed as …" and never count toward prices. No manual or AI review queue.
 
-### 5.2 Specs with provenance (per field, not per part)
-`specs[field] = { value, source: 'maker' | 'shop' | 'derived', ref?: url, agree?: n }`.
+**Model grouping** (automatic): a `modelKey` = brand + model words with capacity, colour and edition words removed;
+GPUs group by chip ("RTX 5070") with partner versions inside. Lists show one row per model ("RTX 5070 · 14 versions
+from $899") that expands to versions.
+
+### 5.2 Specs with provenance (per field)
+`specs[field] = { value, sources: { shop, value }[], status: 'confirmed' | 'single' | 'disputed' }`.
 Shop spec tables are parsed per category with a synonym dictionary and unit parsers; values outside physical ranges
-are rejected (e.g. GPU length 100–450 mm). Two shops disagreeing → majority, conflict flagged. Maker checks upgrade
-fields to `maker`. This replaces today's whole-part `verified` flag, which hid which field was unconfirmed.
+are rejected (e.g. GPU length 100–450 mm). Status is automatic:
+- **confirmed**: ≥ 2 independent shops agree (numbers within 2 mm / 2%; enums exact), or a maker data file says so;
+- **single**: one source;
+- **disputed**: sources disagree → the **conservative** value is used for fit checks (longest GPU, tallest cooler,
+  smallest clearance) and the part page says "sources disagree".
 
-### 5.3 Published data (the `data` branch, under `v2/` until v1 is retired), sharded
-- `catalog/<category>.json`: products with specs and score inputs (changes slowly).
-- `prices/<category>.json`: current offers per product, best landed price, normal range, deal fields (changes every run).
-- `history/<category>.json`: change-point series per product (6.0).
-- `index.json`: categories, counts, versions, source health.
-The site fetches only the categories a page shows. Expected size ≈ 100–400 KB per category (gzip far smaller).
+### 5.3 Published data
+On the `data` branch under `v2/` (until v1 retires), and copied into the site at each build:
+- `catalog/<category>.json`: products, specs, score inputs. `prices/<category>.json`: offers, best price, usual range,
+  deal fields. `history/<category>.json`: own change points + archive points. `index.json`: counts, freshness, health.
+- Money as integer cents with a currency; shops carry a country; days are local calendar days of the shop's region.
 
 ## 6. The maths
 
-Notation for product *p* on day *t*: B = best price (6.0); n = observed days (days with a trusted price) in the
-90-day window; M = usual price; Pₖ = time-weighted k-th percentile. Every threshold below is a named constant in
-`src/pick.ts` (one place to tune), and is a starting value: changed only from the backtest (6.6).
+Notation for product *p* on day *t*: B = best price today (6.0); n_W = observed days in window W; Pₖ = time-weighted
+k-th percentile. Every threshold is a named constant in `src/pick.ts`; values are starting points, changed only
+from the backtest (6.7).
 
 ### 6.0 Price series
-Two prices, two jobs:
-- **Item price** (what the shop charges) drives every statistic: history, usual range, deal signals. Shipping
-  depends on the shop and the user's pickup setting, so it must not leak into "what this part normally costs".
-- **Landed price** = item price + shipping (0 with Brisbane pickup when the user has pickup on; otherwise the shop's
-  rule in retailers.json, labelled "est.") decides which offer a buyer is sent to and the build total.
+- **Item price** drives every statistic. **Landed price** (item + shipping, or 0 with local pickup) decides which offer a
+  buyer is sent to and the build total. Shipping comes from each shop's published policy, labelled "est.".
+- An offer **counts** when: confirmed match; fresh (shop read ≤ 30 h ago, or a StaticICE row updated today/yesterday);
+  not known out of stock; not used/bundle.
+- B = min item price over counting offers. Own observations are stored as change points `[day, cents | null]`. A price
+  holds until the next point, **at most 2 days**: if the pipeline misses runs, a `null` is inserted after 2 days so an
+  outage can't be counted as days of observed price.
+- **Archive points** `[day, cents]` (section 8) are separate single-day observations (weight 1 day each, ignored on days
+  we observed ourselves). They extend history back up to 2 years for parts the Internet Archive captured.
 
-An offer **counts** when all hold:
-- **confirmed match** (5.1): for StaticICE rows, the title must contain the product's normalised MPN or GTIN;
-  rows matched only by title words are listed as "listed as …" and never count;
-- **fresh**: read from the shop ≤ 30 h ago, or a StaticICE row whose shop-update date is today or yesterday (AEST);
-- **stock not known to be out** (`inStock !== false`): StaticICE only lists what a shop's feed currently lists, so
-  "unknown" is allowed here; the Pick adds a stricter stock guard (6.3).
+### 6.1 Usual price (shown on every part)
+- **n₉₀ ≥ 21:** "Usually $P25–$P75 (last 90 days)", plus where today sits.
+- else **n₃₆₅ ≥ 5:** "Seen $min–$max over the past year (k price checks)".
+- else "Watching since <date>". Never a made-up range.
 
-B(p,t) = min item price over counting offers. Each run appends change points of B: `[day, cents]` only when B changes,
-`[day, null]` when no offer counts. A part that changes weekly costs ~50 points a year, not 365. Window statistics are
-**time-weighted** (a price counts for as many days as it held) and **skip null days**, so a burst of runs or a
-stock-out can't distort them.
+### 6.2 Trend-aware baseline (the core of "is this a deal?")
+Problem it solves: most parts slowly get cheaper over their life, so against a plain past median an ageing part looks
+like a "deal" every week.
+- Window W = days [t−90, t−3] (today and the 2 days before are excluded so a fresh drop can't lower its own baseline). If n_W < N_MIN,
+  W extends to [t−365, t−3] (archive points make this useful from day one).
+- **M_med** = time-weighted median over W.
+- **Trend T**: Theil–Sen fit of log(price) against day over weekly medians in W (≤ 52 points, so it's fast for 10,000+
+  products); needs ≥ 4 weekly points spanning ≥ 21 days, else no trend. T = the fitted price for today.
+- **Baseline M = min(M_med, T)**: a deal must beat both the usual price *and* where the price was heading anyway. A rising
+  trend never raises the bar (a rising part can't be a deal unless it also beats P10).
+- δ = max(0, 1 − B/M).
 
-### 6.1 Usual price (what the user sees on every part)
-- **n ≥ 21:** "Usually $P25–$P75" over the last 90 days, plus where today's price sits in that range.
-- **7 ≤ n < 21:** "Seen $min–$max over the last n days" (honest raw range, no percentiles).
-- **n < 7:** "Watching since <date>": no range.
-The usual price M used by the Pick = time-weighted median over days t−90 … t−3. The last 3 days are excluded so a
-fresh drop can't drag its own baseline down.
+### 6.3 "Parts with similar performance usually cost $X–$Y" (GPUs, CPUs, SSDs)
+- Merit = one performance index per category (6.5). Fit log(price) = a + b·log(merit) by Theil–Sen over the category
+  (prices = each product's M_med where known, else B); s = 1.4826·MAD of residuals; band = E·e^(±0.674 s).
+- Labelled as a fact about *similar parts*, never "usual" for this part. Powers the Value sort and the tier-drop booster.
 
-### 6.2 "Parts with similar performance cost $X–$Y" (GPUs and CPUs only)
-Shown next to the usual price, labelled separately; it answers "is this good value for what it is?".
-- Merit = one fixed definition per category: the performance index (Blender Open Data score per chip, already
-  collected weekly). No category mixes two merit scales; categories without a performance index don't get this line.
-- Fit log(price) = a + b·log(merit) by **Theil–Sen** (median of pairwise slopes; robust to outliers; n ≤ ~500 per
-  category, so O(n²) pairs is fine). Price = each product's M where n ≥ 21, else its current B.
-- Expected E = exp(a + b·log merit); band [E·e^(−0.674 s), E·e^(0.674 s)] with s = 1.4826·MAD of the residuals:
-  where the middle half of *similar-performing parts* sit. Never called "usual" for this part.
-- Also powers the **Value** sort (merit per $) and the "tier drop" label (6.3).
+### 6.4 Compatibility (automatic)
+Data-driven rules (socket, memory type, form factor, clearances, power, connectors, BIOS), each reporting the status of
+the fields it read:
+- **Fits**: every field read is *confirmed* (5.2). **Likely fits**: rule passes, some field is *single* — shown,
+  labelled (owner's decision, 2026-12-14). **Unknown**: a needed field is missing — shown last, greyed, with what's
+  missing. **Won't fit**: hidden by default (a toggle shows them with the reason). Disputed fields use conservative
+  values, so a disputed fit errs toward "won't fit", never toward a false "fits".
 
-### 6.3 OptiRig Pick
-**What makes a special find** (explicit, all computed in `src/pick.ts`):
+### 6.5 OptiRig score (automatic, price-free)
+A 0–10 "how good is the part" figure for display and sorting. It is **not** a Pick input (6.6), so budget parts aren't
+penalised in the Pick. Factors, each 0–10, weighted mean over the factors available (weights renormalised), with the
+available factors shown:
+- **Performance in class (0.5):** percentile of merit within the category. Merit sources, all fetched automatically
+  except one small reference table:
+  CPU → Blender Open Data (weekly); SSD → NewMaxx sheet (weekly); RAM → derived from speed and CAS latency
+  (first-word latency 2000·CL/MT ns, and bandwidth); GPU → `data/perf-gpu.json`, a reference table of relative gaming
+  performance per chip compiled during development from cited reviews (~40 chips). It changes only when a new chip
+  launches (a few times a year: development work, not daily operation). Until a new chip is added, its cards show
+  "not rated yet" for performance. Blender GPU data is not used for gaming merit (it measures 3D rendering and
+  skews by vendor).
+- **Buyer rating (0.35):** Bayesian average over all shops' ratings: R = (C·m + Σ starsᵢ·countᵢ)/(C + Σ countᵢ), with
+  C = 20 reviews and m = the category's mean, so 3 glowing reviews don't beat 300 good ones.
+- **Generation (0.15):** CPUs/GPUs: current generation 10, minus 2.5 per generation older (floor 0), from the reference
+  tables.
+SCORING.md's hand-researched factors (expert reviews, reliability) and its price factor are retired.
 
-**Signal: below its own usual price.** δ = 1 − B/M. Qualifies when **all** hold:
-- δ ≥ 0.08 (meaningful in dollars), **and** B ≤ P10 of the 90-day window (unusual for *this* product).
-  Both are needed: 8% alone fires on parts whose price routinely swings ±10%; P10 alone fires on a 1-cent dip of a
-  flat-priced part.
-- n ≥ N_MIN observed days (owner's choice pending: 14 or 30; see section 12).
-- Labels: "lowest in N days" when B < every price in the observed span, where N = that observed span (never "90"
-  unless 90 days were observed).
+### 6.6 OptiRig Pick
+**Signal: a real price drop.** Qualifies when all hold:
+- δ ≥ 0.08 (meaningful) **and** B ≤ P10 of W (unusual for this product). Both: 8% alone fires on parts that routinely
+  swing ±10%; P10 alone fires on a 1-cent dip of a flat-priced part.
+- Evidence: n_W ≥ N_MIN = 14 observed days (archive points count) **and** ≥ 3 own observations in the last 7 days.
+  With backfill, popular parts can qualify a few days after launch; others show "Watching since …" until they have
+  the evidence. There is no fixed waiting period.
+- Labels: "lowest we've seen in N days" when B < every observed price in W (N = observed span, never overstated).
 
-**Booster: tier drop** (GPUs and CPUs). The product's B ≤ 1.05 × the median M of the next tier down (products with
-10–30% lower merit). It lowers the δ threshold to 0.04, because crossing into a cheaper tier's price is a special
-find even at a smaller drop. It is never enough on its own (δ must still be ≥ 0.04 and B ≤ P10), so a part that is
-*always* cheap for its tier is a Value story, not a Pick. Label: "costs what a <lower tier> usually costs".
+**Booster: tier drop** (categories with merit). B ≤ 1.05 × the median M_med of the next tier down (merit 10–30% lower,
+≥ 3 such products) lowers the δ threshold to 0.04. Never enough on its own (δ ≥ 0.04 and B ≤ P10 still apply).
 
-**Guards** (every one must pass):
-1. **Stock:** the offer giving B is in stock (`inStock === true`), or a second counting offer within 5% is.
-2. **Not a glitch:** B held across ≥ 2 sweeps at least 5 h apart, **or** ≥ 2 shops have counting offers within 5% of B.
-   (A shop's own listing doesn't corroborate itself: a $99 RTX 5090 on its own page is still a glitch.)
-3. **Floor:** B ≥ 0.5·M **and**, when ≥ 2 other counting offers exist, B ≥ 0.5 × their median. A drop bigger than
-   that is held back and logged for review; it's almost always an error or a wrong match.
-4. **New and sold by the shop:** not open-box, refurbished, ex-demo or marketplace (title and shop-flag filters).
-5. **Good part:** has a score (6.5), score ≥ 6.0 and ≥ the category's 40th percentile.
-6. **In the browser:** fits the current build (anything but "won't fit"; "likely fits" is allowed and shown) and is
-   inside the user's optional price range for the slot.
+**Guards** (all must pass):
+1. **Stock:** the cheapest counting offer is in stock, or another counting offer within 5% is.
+2. **Not a glitch:** the price held ≥ 5 h across sweeps, or ≥ 2 shops have counting offers within 5% of it.
+3. **Floor:** B ≥ 0.5·M **and**, with ≥ 2 other counting offers, B ≥ 0.5 × their median (bigger drops are almost
+   always errors; logged, not shown).
+4. **Reputation:** Bayesian buyer rating ≥ 3.5/5 when the part has ≥ 10 reviews (parts with fewer aren't blocked).
+5. **In view** (computed in the browser, 6.6 "Scope"): fits the build (anything but "won't fit") and is inside the view.
 
-**Ranking, one Pick per slot:** U = (score/10) · δ · c.
-- δ is the single discount above (not combined with another baseline: one price drop is one drop).
-- c = confidence from observed days: n 14–29 → 0.7 (only if N_MIN = 14), 30–59 → 0.85, ≥ 60 → 1.0.
-- Score enters once and is price-free (6.5), so price isn't counted twice.
-- Highest U wins; ties → higher score, then lower landed price, then product id (deterministic).
-- No candidate → "No special find right now", never a forced Pick.
+**Scope: one Pick per view, always relevant** (owner's choice, 2026-12-15, "follows filters"):
+- The Pick is chosen from the parts the shopper is looking at: their filters, price range or price band, and fit.
+- Category pages offer one-tap **price bands** from the category's price quartiles: Budget · Mainstream ·
+  Performance · Enthusiast (edges recomputed each sweep).
+- With no price limit and no model-defining filter (chipset/series), the Pick skips the Enthusiast band and says so:
+  "Best deal up to $1,150 · see Enthusiast deals". A shopper browsing $500 cards is never shown a $3,000 Pick by
+  default, and someone filtering to RTX 5090s gets the best 5090 deal.
 
-**Stability (hysteresis), in the pipeline per product:** a product *enters* deal state when it qualifies and *stays*
-while δ ≥ 0.06, B ≤ P15 and guards 1–5 pass (lower exit than entry, like a thermostat). This stops a product
-flickering on and off around a threshold. The browser only chooses among products in deal state, and U changes only
-when a price changes, so the Pick is stable between sweeps with no stored "yesterday's Pick" (works for shared links
-and new devices).
+**Ranking:** U = δ · c · r. c = confidence from evidence: n_W 14–29 → 0.7, 30–59 → 0.85, ≥ 60 → 1.0.
+r = reputation factor 0.8–1.0 (linear in Bayesian rating from 3.5 to 5; 0.9 when unrated). Ties → larger δ, then lower
+landed price, then id (deterministic on every device). No candidate → "No special find in this view right now".
 
-**Category banner (breadth, not an index):** when ≥ 5 products and ≥ 30% of a category's products with n ≥ N_MIN are
-in deal state: "Memory: 4 in 10 kits are below their usual price right now." Uses the same per-product statistics,
-so it has no baseline drift and works from the day the Pick does.
+**Stability:** a product enters deal state when it qualifies and stays while δ ≥ entry threshold − 0.02, B ≤ P15 and
+guards 1–4 pass (like a thermostat, so it doesn't flicker). State lives in the published data, so shared links and new
+devices see the same Pick.
 
-**Where it's computed:** the pipeline writes per product: M, P10, P15, n, δ, deal state, tier-drop flag, corroboration,
-confidence. The browser applies guard 6 and takes the max U over a slot: O(n), instant.
+**Category banner:** when ≥ 5 products and ≥ 30% of a category's eligible products are in deal state: "Memory: 4 in 10
+kits are below their usual price right now."
 
-**Why line:** from the facts that fired, e.g. "18% below its usual $640 · lowest in 74 days · 3 shops in stock".
+**Why line**, from the facts that fired: "18% below its usual $640 · lowest we've seen in 74 days · 3 shops in stock".
 
-### 6.4 Compatibility at scale
-Rules stay data-driven (socket, memory type, form factor, clearances, power, connectors, BIOS). Each rule result
-reports the provenance of the fields it read:
-- **Fits:** every field read is maker-confirmed.
-- **Likely fits:** rule passes, at least one field is shop-sourced. Shown, labelled (owner's decision, 2026-12-14).
-  This is the normal state for most parts; that's expected, not a gap.
-- **Unknown:** a needed field is missing: shown last, greyed, with what's missing.
-- **Won't fit:** hidden by default (a toggle shows them with the reason), as PCPartPicker does.
-Maker confirmation is spent only where it changes the answer (my call): **borderline** clearances (margin < 10 mm or
-< 5%) and fields where shops **disagree**. These go on a queue in `npm run health`; agents clear it in batches
-(maker pages, manuals, the in-app browser for sites that block plain fetches).
-
-### 6.5 Quality score at scale: "how good is the part", never "how good is the price"
-- **Price leaves the score** (my call, flagged): SCORING.md's 15% "price vs class" factor is removed and the other
-  weights renormalised. Deal = 6.3; value = 6.2 and the Value sort.
-- **Scores attach to a model family, not a SKU** (my call): a family = brand + model line, minus colour and
-  board-partner trim where they don't change the part (e.g. "Ryzen 5 7600X", "Corsair RM850e (2023)",
-  "Lancool 207"). GPUs score per chip + partner card line (cooler quality differs between partner lines).
-  Every SKU inherits its family score; shop buyer ratings (≥ 20 reviews, pooled as today) adjust per SKU.
-- Family research (reviews, reliability, generation standing) is done by agents in batches into
-  `data/families.json` with sources, prioritised by how many listed products a family covers. Core categories hold
-  a few hundred families, a one-off job then upkeep for new releases.
-- Performance index for GPUs/CPUs comes automatically from Blender Open Data per chip.
-- A product without a family score is listed and sortable but never a Pick, marked "not scored yet". Health tracks
-  scored %.
-
-### 6.6 Validation
-- **Unit tests** per signal, guard, label, tie rule and statistic (time-weighted quantiles against hand-computed series;
-  Theil–Sen against known lines with injected outliers).
-- **Property tests**, stated only where every guard passes: lowering B never lowers U; adding an identical day of
-  history never changes M; percentiles are monotonic in k.
-- **Backtest** (`npm run backtest`, once ≥ 60 days of history exist): replay each past day, take each category's
-  top-U product (build-independent guards), and measure:
-  - **regret rate**: share of Picks undercut by ≥ 5% within the next 30 days, compared with the same rate for a random
-    in-stock product bought on a random day (the baseline). Target: Pick regret ≤ 20% and ≤ half the baseline.
-  - **realised saving**: median (M − B)/M of Picks (reported; ≥ 8% by construction, so a sanity check).
-  This can't be passed by a flat price, and it compares against doing nothing clever.
+### 6.7 Validation and public track record
+- Unit tests per statistic, signal, guard, label, scope rule and tie rule; property tests where guards pass (lowering
+  B never lowers U; percentiles monotonic; an outage never adds observed days).
+- **Backtest** (`npm run backtest`, on own + archive history): replay each past day, take each category's top Pick
+  (build-independent guards), and measure **regret** (share of Picks undercut by ≥ 5% within 30 days) against the
+  baseline (the same rate over all product-days). Target: Pick regret ≤ 20% and ≤ half the baseline. Also reported:
+  median saving, and regret for parts on a downward trend (checks the trend fix).
+- **Track record page** on the site, updated each week from the same numbers: "Our Picks were beaten within 30 days
+  X% of the time (Y% for a random part)". Trust is earned in public.
 
 ## 7. Site
-- **Build page:** the skeleton (CPU, cooler, board, memory, storage ×n, GPU, case, PSU, OS, fans ×n), each empty
-  slot "Choose a …"; totals; fit summary; share link (build encoded in the URL).
-- **Category page:** the OptiRig Pick card on top (highlighted), then the list: filters (PCPartPicker-grade per
-  category: maker, chipset, memory, length, wattage, colour, RGB, …), optional price range, sorts: **OptiRig score,
-  Price, Deal (% below usual), Value (score per $100), Rating, Name**. Each row: best price, "usually $X–$Y" bar.
-- **Part page:** offers per shop, price history chart with the normal band, specs with provenance, score breakdown.
-- Look: reworked within BRAND.md (calm, dark, one primary action per view); mockups for the owner to choose before build.
+- **Build page:** the skeleton (CPU, cooler, board, memory, storage ×n, GPU, case, PSU, fans ×n, OS), each empty slot
+  "Choose a …"; totals with shipping or pickup; fit summary; share link (build encoded in the URL).
+- **Category page** (pre-rendered, then interactive): the Pick card on top, highlighted; price-band chips; filters
+  (PCPartPicker-grade per category: maker, chipset, memory, length, wattage, colour, RGB, …); sorts:
+  **Best match (default), Price, Deal (% below usual), Value (merit per $), OptiRig score, Rating, Name**; rows grouped
+  by model; each row: best price, "usually $X–$Y" bar, fit badge.
+- **Part page** (pre-rendered): offers per shop with stock and price age, price history with the usual band and
+  archive points marked, specs with status, score breakdown, similar-performance band. Structured data (Product +
+  AggregateOffer) so search results show price and stock.
+- **Location:** the shopper picks their state/city once; pickup and shipping follow (replaces hard-coded Brisbane).
+- Look: reworked within BRAND.md (calm, dark, mobile-first, one primary action per view); mockups for the owner to
+  choose before the site plan is written. Accessibility: WCAG AA, 44 px targets. Performance: first category view
+  < 300 KB, interactive < 2 s on a mid-range phone.
 
-## 8. Data sources, schedule and budget (from the phase 1 data test, 2026-12-14)
+## 8. Data sources, schedule and budget
 
-Evidence: per-shop reports and raw fixtures saved during the test (to be committed under `tests/fixtures/shops/`).
+Evidence: phase 1 reports (`docs/research/phase1/`) and fixtures, 2026-12-14.
 
 | Source | Verdict | Whole-category read | Identity on listing | Identity on product page | Notes |
 |---|---|---|---|---|---|
-| PC Case Gear | bulk | 1 page per sub-category (`per_page=500`); ~60 req whole catalogue | shop id | MPN, SKU (microdata), spec table | robots crawl-delay 10 s; sitemap 6.3k URLs with lastmod |
-| Umart | bulk | 20/page (`?page=N`; `pagesize` disallowed); GPUs 10 pages | SKU, MPN inside name | MPN, SKU, rating (JSON-LD) | sitemap ~27.8k with lastmod |
-| MSY | bulk | same platform as Umart | same | same | separate shop, own prices |
-| Computer Alliance | bulk | `per_page=100`; GPUs 2 pages | **MPN** | MPN + spec attributes (JSON-LD) | old 403 gone |
-| Mwave | bulk | Shopify `products.json?limit=250`; GPUs 2 req | SKU, vendor | **GTIN** (JSON-LD); MPN as text | 429s ~1 in 3: needs backoff |
-| Centre Com | product pages | only page 1 allowed (robots) | – | **MPN + GTIN**, rating | sitemap 10.9k with lastmod; free delivery > $150 |
-| JW | product pages | listings via Algolia (not used) | – | **MPN + GTIN13**, spec table | sitemaps ~30k, split by stock |
-| JB Hi-Fi | product pages | listings client-side; `products.json` rate-limited | – | GTIN (no MPN) | sitemap lastmod useless |
-| Scorptec | **blocked** | Cloudflare CAPTCHA on every path | – | – | prices via StaticICE only |
-| StaticICE | aggregator | `&links=500` = whole result set per query; broad queries truncate | part codes in titles | – | model-family queries: ~40–60 req per GPU sweep |
-| PriceHipster | **excluded** | – | – | – | terms forbid public display/mirroring: no borrowed history |
+| PC Case Gear | bulk | sub-category with `per_page=500`; ~60 req whole catalogue | shop id | MPN, SKU (microdata), spec table | crawl-delay 10 s; sitemap 6.3k with lastmod |
+| Umart | bulk | `?page=N`, 20/page | SKU, MPN in name | MPN, SKU, rating (JSON-LD) | `pagesize` disallowed |
+| MSY | bulk | same platform as Umart | same | same | own prices |
+| Computer Alliance | bulk | `per_page=100` | **MPN** | MPN + spec attributes | old 403 gone |
+| Mwave | bulk | Shopify `products.json?limit=250` | SKU, vendor | **GTIN**; MPN as text | 429 ~1 in 3: backoff |
+| Centre Com | product pages | page 1 only (robots) | – | **MPN + GTIN**, rating | free delivery > $150 |
+| JW | product pages | listings via Algolia (not used) | – | **MPN + GTIN13**, spec table | sitemaps split by stock |
+| JB Hi-Fi | product pages | client-side listings | – | GTIN | |
+| Scorptec | **blocked** | Cloudflare CAPTCHA | – | – | prices via StaticICE only |
+| StaticICE | aggregator | `&links=500` per query | part codes in titles | – | model-family queries |
+| Internet Archive | **history backfill** | public CDX API + raw snapshots of the same shop pages | as the shop | as the shop | Umart GPU category: 53 snapshot days since 2025; PCCG product pages: thousands of snapshot days; others to check (archive timed out during the test) |
+| PriceHipster | **excluded** | – | – | – | terms forbid display/mirroring |
 
-**Consequences for the design**
-1. **Prices:** bulk shops are read directly. Product-page-only and blocked shops get their prices from StaticICE,
-   queried by *model family* generated from our own catalogue (e.g. "RTX 5070 Ti"), never one query per product.
-2. **Identity is a graph, not a lookup:** keys (normalised MPN, GTIN, shop SKU) are joined with union-find. Centre Com
-   and JW carry both MPN and GTIN, so they bridge shops that show only one (Mwave/JB Hi-Fi: GTIN; PCCG/Umart: MPN).
-   A component holding two different MPNs from one brand is a conflict, reported, never merged silently.
-3. **Product pages are an enrichment queue, not a refresh path:** read once for new products (MPN/GTIN/specs/rating),
-   then re-read when a sitemap `lastmod` changes or after 30 days; hard budget per host per run.
-4. **Shipping:** checkout-only everywhere → one-off research of each shop's published shipping policy into
-   retailers.json (`shipping: { flatAUD, freeOverAUD }`, Brisbane pickup) (my call); totals that use it say "est.".
-5. **History starts at zero** for every new product (no licensed outside history); v1's own observations seed the
-   83 products it tracked (section 11). The pipeline therefore ships **first**, before the new site, so the history
-   clock starts; Picks appear as products reach N_MIN observed days.
-6. **GitHub Actions minutes:** the repo is public, so scheduled runs are free; ~4,000 requests a day stay within
-   polite limits per host.
-
-**Schedule (GitHub Actions, free for public repos):**
-| Tier | Every | What | Requests/run (approx.) |
+**Schedule** (GitHub Actions, free on public repos; all automatic):
+| Job | Every | What | Requests/run (approx.) |
 |---|---|---|---|
-| deals | 10 min | OzBargain RSS (conditional GET) | 1 |
-| sweep | 6 h | all bulk shops, all categories (hosts in parallel, polite per host) | ~450 (PCCG 60, Umart 150, MSY 150, CA 30, Mwave 30 + retries) |
-| aggregator | 12 h | StaticICE model-family queries for the remaining shops | ~500 |
-| enrich | 6 h, after sweep | product-page queue, ≤ 60 pages per host per run | ≤ 300 |
-| research | weekly | Blender Open Data, NewMaxx SSD sheet | 3 |
-Wall time per sweep is bounded by the slowest host (PCCG at 10 s crawl-delay ≈ 10 min); job timeout raised to 30 min.
-Daily total ≈ 4,000 requests across 9 hosts (≈ today's StaticICE load spread out); every host stays ≤ 1 request / 2 s.
+| sweep | 2 h | all bulk shops, all categories, hosts in parallel | ~450 (each host ≤ 1 req / 20 s on average over the day) |
+| hot | 1 h | re-check products in deal state (shop pages; StaticICE per model for non-bulk shops) | ≤ 60 |
+| family | 6 h | StaticICE model-family queries for non-bulk shops | ≤ 80 |
+| enrich | 6 h | product-page queue for new products (MPN/GTIN/specs/rating), ≤ 60 per host | ≤ 300 |
+| backfill | nightly until done, then weekly | Internet Archive snapshots, newest products first | ≤ 1,500 at ≤ 1 req / 3 s |
+| reference | weekly | Blender Open Data, NewMaxx sheet | 3 |
+| deals | 10 min | OzBargain RSS (badge + early re-check trigger) | 1 |
+| heartbeat | weekly | keeps scheduled jobs alive (GitHub disables them after 60 days without repo activity) and raises an issue if any data is > 6 h stale | 0 |
 
 ## 9. Measures of success
 | Metric | Target | Measured by |
 |---|---|---|
-| Products per core category | ≥ all current-gen models sold by ≥ 2 trusted shops | health |
+| Products per core category | every current model sold by ≥ 2 trusted shops | health |
 | Confirmed cross-shop match rate | ≥ 90% | health |
-| Compat-critical fields filled | ≥ 95% (any source) | health |
-| Borderline / disputed fields maker-confirmed | ≥ 80% | health queue |
-| Families scored (weighted by products covered) | ≥ 90% in core categories | health |
-| Fresh counting price (6.0) | ≥ 95% of listed products | health |
-| Scheduled runs that fire | ≥ 90% over 7 days | Actions API |
-| Pick regret (backtest, 6.6) | ≤ 20% and ≤ half the random baseline | backtest script |
-| Page weight | first category view < 300 KB transferred | build check |
-| Tests | every core formula and rule; every adapter against a fixture | vitest |
+| Compat-critical fields filled | ≥ 95%; confirmed ≥ 60% | health |
+| Usual-price coverage on day one | ≥ 50% of products show a range (archive) | health |
+| Price age | 95% of products ≤ 2 h; Picks ≤ 1 h | health |
+| Scheduled runs that fire | ≥ 95% over 7 days | Actions API |
+| Pick regret (6.7) | ≤ 20% and ≤ half the baseline | backtest |
+| Search readiness | every part/category page pre-rendered with structured data | build check |
+| Page weight / speed | first category view < 300 KB; interactive < 2 s mid-range phone | build check |
+| Manual or AI work in daily operation | zero | ops log |
 
 ## 10. Left to the builder
-Exact filter sets per category; component structure inside pages; chart rendering details; fixture refresh cadence;
-family boundaries in edge cases.
+Exact filter sets per category; component structure; chart details; fixture refresh cadence; edge cases of model grouping.
 
-## 11. What happens to v1 (my calls, flagged for the owner)
-- **Price history:** v1's own observations (`history.json`) seed the matching v2 products. v1 recorded shipping-inclusive
-  totals and only started on 2026-12-13, so it first starts recording the bare item price (Phase A, Task A0); only
-  those rows are imported.
-- **Your build:** `build.json` (chosen parts, bought parts, prices paid) becomes the first saved build, with bought parts
-  marked; you can still track it.
-- **Price-target alerts** (GitHub Issues): kept, driven by a watchlist (`data/watch.json`), with the same re-arm rule.
-- **OzBargain:** kept as an "on OzBargain" badge and a trigger to re-read that product early; not a Pick signal.
-- **Removed:** Korea/Danawa/FX, Overwatch FPS estimates, build-specific recommend.ts logic, "first gaming PC" copy.
-- **3D preview:** kept, lazy-loaded behind a toggle; no new work on it in v2.
-- v1 stays live until v2's build page reaches parity; then v2 replaces it at the same address.
+## 11. What happens to v1 (my calls)
+- **Price history:** v1 records the bare item price from now on (Phase A, Task A0); those rows seed v2.
+- **Owner's build:** `build.json` becomes the first saved build, with bought parts marked.
+- **Price-target alerts** (GitHub Issues): kept for the owner's watchlist (`data/watch.json`).
+- **OzBargain:** an "on OzBargain" badge and an early re-check trigger; not a Pick signal.
+- **Removed:** Korea/Danawa/FX, Overwatch FPS estimates, build-specific recommend.ts logic, "first gaming PC" copy,
+  hand-researched score factors.
+- **3D preview:** kept, lazy-loaded behind a toggle; no new work in v2.
+- v1 stays live until v2's build page reaches parity.
 
-## 12. Open question for the owner
-**When can a part first be an OptiRig Pick?**
-- **14 observed days** (my pick): Picks start about two weeks after launch for new products, at lower confidence and
-  labelled "early read". A 2-week baseline already catches real drops from a part's recent price.
-- **30 observed days:** stricter. No Picks for new products in the first month, only "Watching since …".
-Either way the 83 v1 products with seeded history can qualify sooner.
+## 12. Decisions log
+- 2026-12-14: unconfirmed fit shows as "likely fits".
+- 2026-12-15: no AI in operation; Pick follows the shopper's view; free address for now; money out of scope (commission
+  links maybe later, never affecting rankings); history as soon as possible (archive backfill, no fixed wait).
