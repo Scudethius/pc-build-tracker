@@ -1,0 +1,70 @@
+{
+  "shop": "jbhifi",
+  "robots": {
+    "allowsCategory": true,
+    "allowsProduct": true,
+    "allowsSearch": false,
+    "crawlDelay": null,
+    "notes": "Shopify. Disallows /search, /*?q*, /collections/*+*, sort_by, filter params (hPP, idx, facets). Allows /collections/*, /products/*, ?page=*. /products.json and /collections/x/products.json not disallowed by robots but return 429 body local_rate_limited (3 tries, ~10s apart): effectively blocked. Sitemap listed."
+  },
+  "sitemap": {
+    "exists": true,
+    "productUrls": 108000,
+    "lastmod": true,
+    "url": "https://www.jbhifi.com.au/sitemap.xml"
+  },
+  "listing": {
+    "urlPattern": "/collections/computer-parts-accessories/graphics-cards (/collections/computers-tablets/graphics-cards 200s too)",
+    "perPage": null,
+    "maxPerPage": null,
+    "gpuPages": null,
+    "fields": [],
+    "blocked": false
+  },
+  "product": {
+    "jsonLd": true,
+    "fields": [
+      "name",
+      "sku",
+      "gtin",
+      "brand",
+      "image",
+      "description",
+      "category",
+      "price",
+      "priceCurrency",
+      "availability",
+      "itemCondition",
+      "additionalProperty(specs)"
+    ],
+    "specTable": true,
+    "specSelector": "h2.sub-heading + ul.list > li.list-item (\"Key: value\" text); also JSON-LD Product.additionalProperty[{name,value}]",
+    "blocked": false
+  },
+  "jsonEndpoint": {
+    "exists": true,
+    "url": "https://www.jbhifi.com.au/products.json",
+    "allowed": false,
+    "notes": "Not in robots Disallow, but 429 local_rate_limited every time (also collection variant). Collection page lists via client-side Algolia (string present in page; no key used). Collection HTML contains NO product cards/prices (only breadcrumb JSON-LD + 30 unrelated promo links)."
+  },
+  "shipping": "checkout-only",
+  "budget": {
+    "gpuRefresh": "~70-120 (one product page each, URLs discovered once via sitemap/collection); no cheap list endpoint",
+    "fullCatalogue": "~108k product pages; sitemap lastmod is store-wide and bumps daily (all 999 sampled entries 2026-12-14), not a usable change signal"
+  },
+  "verdict": "product-pages-only",
+  "evidence": [
+    "200 /robots.txt",
+    "200 /sitemap.xml (109 product shards, ~999 urls each, last shard 46; image:image included)",
+    "200 /sitemap_products_9.xml?from=..(999 urls, lastmod)",
+    "200 /sitemap_products_109.xml, _100.xml",
+    "200 /sitemap_agentic_discovery.xml",
+    "200 /agents.md (UCP/MCP agent endpoint /api/ucp/mcp, /.well-known/ucp - noted, not used)",
+    "429 local_rate_limited /products.json?limit=3 (x3)",
+    "429 /collections/graphics-cards/products.json?limit=250",
+    "404 /collections/computer-parts-accessories/graphics-cards/products.json",
+    "200 /collections/computers-tablets/graphics-cards (874KB, no products in HTML)",
+    "200 /products/gigabyte-geforce-rtx-5060-gaming-oc-8g-graphics-card (935KB)"
+  ],
+  "notes": "JSON-LD offer: price 842.00 AUD incl GST, availability schema.org/InStock. No mpn, no aggregateRating. MPN only appears inside some product titles/slugs. Sitemap has no categories so GPUs must be found via slug keywords or the (JS) collection. Marketplace sellers (e.g. Centre Com) exist. Fixtures stripped of non-LD scripts."
+}

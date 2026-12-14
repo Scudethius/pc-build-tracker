@@ -2,3 +2,6 @@ node_modules
 dist
 site/dist
 .env
+
+# Phase-1 saved shop pages: local only, trimmed into tests/fixtures/shops by Task A4
+docs/research/phase1/raw/

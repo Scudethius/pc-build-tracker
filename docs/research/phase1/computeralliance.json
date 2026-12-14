@@ -1,0 +1,79 @@
+{
+ "shop": "computeralliance",
+ "robots": {
+  "allowsCategory": true,
+  "allowsProduct": true,
+  "allowsSearch": true,
+  "crawlDelay": null,
+  "notes": "WordPress/WooCommerce. Only disallows wc upload dirs, add-to-cart params, /wp-admin/. No crawl-delay. Sitemap: /sitemap_index.xml. Plain curl now returns 200 (no 403) for robots, home, sitemap, category, product, with the custom UA."
+ },
+ "sitemap": {
+  "exists": true,
+  "productUrls": "~31,600 (158 product-sitemap files x ~200 urls each; product-sitemap1 has 201)",
+  "lastmod": true,
+  "url": "https://www.computeralliance.com.au/sitemap_index.xml"
+ },
+ "listing": {
+  "urlPattern": "/graphics-cards/page/N/  (PSU /power-supplies/page/N/); ?per_page=100 also works (returned 100 items, 1.5 MB)",
+  "perPage": 20,
+  "maxPerPage": 100,
+  "gpuPages": 9,
+  "fields": [
+   "name",
+   "price (whole dollars text)",
+   "stock (IN STOCK / OUT OF STOCK; li class instock/onbackorder)",
+   "url",
+   "shop SKU (post id in li class post-N and add-to-cart data-product-id)",
+   "MPN (p.ca_loopPN 'PN: ...')",
+   "image",
+   "badges (Max QTY)"
+  ],
+  "blocked": false,
+  "notes": "GPU: 8 full pages + 4 items on page 9 = 164 items at 20/page (page/10 = 404); with per_page=100: 2 requests. PSU: 2 pages (<=40 items). Not shown: brand, GTIN, rating. Selector: li.product > a.ca_loopProductTitle, p.ca_loopPN, p.ca_loopPriceData, span.stock_tags. The 'Showing 1-2 of 3' count text in the HTML is a hidden template, not real."
+ },
+ "product": {
+  "jsonLd": true,
+  "fields": [
+   "name",
+   "sku",
+   "mpn",
+   "brand",
+   "price",
+   "priceCurrency",
+   "availability",
+   "image",
+   "description",
+   "additionalProperty (pa_* structured spec attributes: gpu, vram-size, vram-type...)",
+   "weight"
+  ],
+  "specTable": true,
+  "specSelector": "div.custom-specifications#spec-area > p alternating key/value (<p>Key</p><p>Value</p>); easier: JSON-LD Product.additionalProperty. MPN also in 'Manufacturer PN:' text. No GTIN/aggregateRating found.",
+  "blocked": false
+ },
+ "jsonEndpoint": {
+  "exists": true,
+  "url": "WooCommerce Store API /wp-json/wc/store/v1/products (not tried)",
+  "allowed": true,
+  "notes": "robots does not disallow /wp-json/. Not fetched or verified, so unconfirmed that it is enabled. Page also exposes wc-ajax endpoints (not used)."
+ },
+ "shipping": "checkout-only",
+ "budget": {
+  "gpuRefresh": 2,
+  "fullCatalogue": "~320 listing requests at per_page=100 (if ~31.6k products; each ~1.5 MB) or ~1,580 at 20/page; or 158 sitemap files for lastmod-driven diffing"
+ },
+ "verdict": "bulk-ready",
+ "evidence": [
+  "https://www.computeralliance.com.au/robots.txt 200 411",
+  "https://www.computeralliance.com.au/ home 200 1300933",
+  "https://www.computeralliance.com.au/sitemap_index.xml 200 23900",
+  "https://www.computeralliance.com.au/product-sitemap1.xml 200 119353",
+  "https://www.computeralliance.com.au/graphics-cards/ 200 1226036",
+  "https://www.computeralliance.com.au/graphics-cards/page/9/ 200 1164093",
+  "https://www.computeralliance.com.au/graphics-cards/page/10/ 404 1092591",
+  "https://www.computeralliance.com.au/graphics-cards/?per_page=100 200 1553997",
+  "https://www.computeralliance.com.au/power-supplies/ 200 1206620",
+  "https://www.computeralliance.com.au/power-supplies/page/2/ 200",
+  "https://www.computeralliance.com.au/asus-geforce-gt-710-2gb-gddr5-evo-low-profile-graphics-card/ 200 937945"
+ ],
+ "notes": "The previous 403 is gone: no block seen with the declared UA, all 200s. Pages are very heavy (1.2 MB). Shipping 'enter postcode' calculator exists on product page (checkout/cart-driven, cost not in HTML). Sitemap lastmod is ISO timestamp and recent (2026-12-11 etc), useful for change detection. Fixtures trimmed (scripts/styles/svg/srcset removed)."
+}

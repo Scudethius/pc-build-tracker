@@ -1,0 +1,75 @@
+{
+  "shop": "mwave",
+  "robots": {
+    "allowsCategory": true,
+    "allowsProduct": true,
+    "allowsSearch": true,
+    "crawlDelay": null,
+    "notes": "Shopify. Allow /. Disallows sort_by, multi-filter collection URLs, /cart.js, /recommendations/products. /collections/x/products.json and /products/h.js NOT disallowed. robots.txt asks agents to use UCP/MCP (/api/ucp/mcp, /.well-known/ucp, agents.md) instead of scripted workarounds - not tested."
+  },
+  "sitemap": {
+    "exists": true,
+    "productUrls": "~30000 (32 product sitemap files, ~945 URLs each)",
+    "lastmod": true,
+    "url": "https://www.mwave.com.au/sitemap.xml"
+  },
+  "listing": {
+    "urlPattern": "/collections/graphics-cards (HTML shell; items rendered client-side by Bloomreach, no prices in HTML) ; data: /collections/graphics-cards/products.json?limit=250&page=N",
+    "perPage": 250,
+    "maxPerPage": 250,
+    "gpuPages": 2,
+    "fields": [
+      "name",
+      "price",
+      "stock(available bool)",
+      "url(handle)",
+      "shopSKU",
+      "brand(vendor)",
+      "image",
+      "tags (contain 'Stock <warehouse>' markers)",
+      "updated_at"
+    ],
+    "blocked": false
+  },
+  "product": {
+    "jsonLd": true,
+    "fields": [
+      "price",
+      "availability",
+      "sku",
+      "gtin",
+      "brand",
+      "image",
+      "name"
+    ],
+    "specTable": false,
+    "specSelector": "none server-rendered (Specifications tab panel is empty); MPN shown as text in '.sku-bar__model' ('Model# RX-97TSWF3B9'); product .js has variants[0].barcode. No mpn/aggregateRating in JSON-LD.",
+    "blocked": false
+  },
+  "jsonEndpoint": {
+    "exists": true,
+    "url": "https://www.mwave.com.au/collections/graphics-cards/products.json?limit=250",
+    "allowed": true,
+    "notes": "200, 250 products/page, 1.4MB. graphics-cards=268 products (page2=18), power-supplies=382 (130 on p2). Has variants[].price/available/sku, vendor, product_type, tags, updated_at; NO barcode/mpn (barcode only in /products/h.js or JSON-LD gtin). /collections.json has products_count per collection (3 pages of 250 handles). Intermittent HTTP 429 body 'local_rate_limited' (18 bytes) hit ~1 in 3 JSON requests even at 2-8s spacing; a retry after ~8s worked."
+  },
+  "shipping": "checkout-only",
+  "budget": {
+    "gpuRefresh": 2,
+    "fullCatalogue": "~130 via products.json per collection (or /products.json?limit=250, ~120 pages for ~30k) ; with 429 retries maybe 1.5x"
+  },
+  "verdict": "bulk-ready",
+  "evidence": [
+    "https://www.mwave.com.au/robots.txt 200",
+    "https://www.mwave.com.au/sitemap.xml 200",
+    "https://www.mwave.com.au/sitemap_products_1.xml?from=9245757440131&to=9245794566275 200 (945 urls w/ lastmod)",
+    "https://www.mwave.com.au/collections.json?limit=250 200 (also page=2,3)",
+    "https://www.mwave.com.au/collections/graphics-cards 200 1.17MB",
+    "https://www.mwave.com.au/collections/graphics-cards/products.json?limit=250 429 x2 then 200 1.47MB",
+    "...&page=2 200 93KB (18 products)",
+    "...&page=3 429",
+    "https://www.mwave.com.au/collections/power-supplies/products.json?limit=250 429 then page=2 200 (132 products)",
+    "https://www.mwave.com.au/products/xfx-amd-radeon-rx-9070xt-swift-triple-fan-gaming-edition-16gb-gddr6-video-card-ac87627 200 1.16MB",
+    ".../products/<same>.js 200 6.5KB"
+  ],
+  "notes": "Fixtures: mwave-category.json (60-product slice of products.json), mwave-product.html (trimmed 590KB), mwave-product.js. Shopify collection HTML does include window.ShopifyAnalytics.meta.products (50/page id,handle,vendor,price in cents,sku) as fallback. 'Stock LEAD00' style tags may show supplier stock. Cheapest path: products.json, tolerate 429 with backoff."
+}

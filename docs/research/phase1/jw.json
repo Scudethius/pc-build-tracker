@@ -1,0 +1,66 @@
+{
+  "shop": "jw",
+  "robots": {
+    "allowsCategory": true,
+    "allowsProduct": true,
+    "allowsSearch": false,
+    "crawlDelay": null,
+    "notes": "Allow /product/*; Disallows /catalogsearch/, /ajax/*, /catalog/, any URL with query string (/*?) except at__price/at__screen/at__nas/at__storage and ?p=; Disallows /*rtx*-*rtx* style combos and /*/*-*-* (ambiguous vs Allow /product/*; longer Allow should win). Lists 12 sitemaps incl. in/out-of-stock and preorder splits."
+  },
+  "sitemap": {
+    "exists": true,
+    "productUrls": "~30000+ (general_instock 27580, gaming_instock 936, sitemap_product 1012, plus outofstock/preorder/new files)",
+    "lastmod": true,
+    "url": "https://www.jw.com.au/media/sitemaps/sitemap_products_general_instock.xml"
+  },
+  "listing": {
+    "urlPattern": "/graphics-cards, /power-supply-units (Magento + Algolia instant search; products rendered client-side, HTML has none)",
+    "perPage": 0,
+    "maxPerPage": null,
+    "gpuPages": 0,
+    "fields": [
+      "none server-rendered"
+    ],
+    "blocked": false
+  },
+  "product": {
+    "jsonLd": true,
+    "fields": [
+      "price",
+      "availability",
+      "sku",
+      "mpn",
+      "gtin13",
+      "brand",
+      "image",
+      "weight",
+      "productID"
+    ],
+    "specTable": true,
+    "specSelector": "div.additional-attributes-wrapper table.attribute-group-wrapper tr.attribute-row > td.attribute-col (key, value); group title td.attribute-group-title",
+    "blocked": false
+  },
+  "jsonEndpoint": {
+    "exists": false,
+    "url": "",
+    "allowed": false,
+    "notes": "Listing is driven by Algolia (private/embedded key exists in page - NOT used). Sitemaps split by stock state (instock/outofstock/preorder) give a free stock signal and lastmod dates."
+  },
+  "shipping": "checkout-only (postcode calculator button on product page; JSON-LD shippingDetails empty)",
+  "budget": {
+    "gpuRefresh": "~100-150 product pages (GPU URLs picked from sitemaps by slug) + 3 sitemap fetches",
+    "fullCatalogue": "~30000+ product pages"
+  },
+  "verdict": "product-pages-only",
+  "evidence": [
+    "https://www.jw.com.au/robots.txt 200",
+    "https://www.jw.com.au/media/sitemaps/sitemap_product.xml 200 1.6MB 1012 urls no lastmod",
+    "https://www.jw.com.au/media/sitemaps/sitemap_products_gaming_instock.xml 200 936 urls with lastmod",
+    "https://www.jw.com.au/media/sitemaps/sitemap_products_general_instock.xml 200 3.5MB 27580 urls",
+    "https://www.jw.com.au/media/sitemaps/sitemap_category.xml 200",
+    "https://www.jw.com.au/computer-components/graphics-cards 404",
+    "https://www.jw.com.au/graphics-cards 200 793KB (no products in HTML)",
+    "https://www.jw.com.au/product/gigabyte-geforce-rtx-5070-ti-16gb-windforce-oc-sff-graphic-card 200 728KB"
+  ],
+  "notes": "sitemap_product.xml has no lastmod; the stock-split sitemaps do (mostly dates). Product JSON-LD price is a number, gtin13 and mpn present. Fixture jw-category.html contains no product data (shell only)."
+}

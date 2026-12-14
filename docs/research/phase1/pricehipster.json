@@ -1,0 +1,64 @@
+{
+  "shop": "pricehipster",
+  "robots": {
+    "allowsCategory": true,
+    "allowsProduct": true,
+    "allowsSearch": true,
+    "crawlDelay": null,
+    "notes": "User-Agent * disallows /api /auth /unsubscribe /dashboard /edit only. /product/<id> allowed. No Sitemap line. Search ?q= is server-rendered (24 results)."
+  },
+  "sitemap": {
+    "exists": false,
+    "productUrls": null,
+    "lastmod": false,
+    "url": ""
+  },
+  "listing": {
+    "urlPattern": "/?q=<words> (SSR, 24 per page)",
+    "perPage": 24,
+    "maxPerPage": null,
+    "gpuPages": null,
+    "fields": [
+      "name",
+      "price",
+      "store",
+      "image",
+      "priceDiff"
+    ],
+    "blocked": false
+  },
+  "product": {
+    "jsonLd": false,
+    "fields": [
+      "price",
+      "normalPrice",
+      "store",
+      "priceHistory[{date(ms epoch),price}]"
+    ],
+    "specTable": false,
+    "specSelector": "h3 \"Price History\" + table: tr > td date, td.text-right price",
+    "blocked": false
+  },
+  "jsonEndpoint": {
+    "exists": true,
+    "url": "/api/*",
+    "allowed": false,
+    "notes": "robots disallows /api"
+  },
+  "shipping": "unknown",
+  "budget": {
+    "gpuRefresh": "n/a",
+    "fullCatalogue": "n/a"
+  },
+  "verdict": "blocked",
+  "evidence": [
+    "200 /robots.txt",
+    "200 /",
+    "200 /product/AY772w9IcACjlIpC5id4qw (10.7KB)",
+    "200 /about",
+    "200 /terms-of-use",
+    "404 /terms",
+    "200 /?q=rtx+5070 (143KB)"
+  ],
+  "notes": "HISTORY: yes. Each product page has an HTML table \"Price History\" (Date price changed / New price) and embedded SvelteKit data priceHistory:[{date:<ms>,price}] - price CHANGE points only (example product: 2 points back to Apr 2024). Technically readable and robots-allowed. TERMS (/terms-of-use, s.2): \"Permission is granted to temporarily download one copy of the materials ... for personal, non-commercial transitory viewing only.\" and you may not \"modify or copy the materials\" nor \"use the materials for any commercial purpose, or for any public display (commercial or non-commercial)\" nor \"mirror\" them on another server. No explicit bot/scraping sentence, but republishing their history on a public tracker conflicts with that licence; seed only with written permission (contact page). COVERAGE: store list is general retail (Bunnings, Amazon, Bing Lee, Good Guys, ...); the only PC-parts shop seen is PLE Computers; no Scorptec/PCCG/Umart/MSY/Mwave. So little PC-part history anyway. Verdict set to blocked on terms, not on technical grounds."
+}

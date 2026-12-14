@@ -43,7 +43,7 @@ The owner is the key stakeholder and approves changes.
 - Rankings influenced by which shop sells it (stays true if commission links ever arrive).
 
 ## 2. Constraints
-- $0 running cost: static site; scheduled GitHub Actions on the public repo; data on the `data` branch.
+- $0 running cost: static site; scheduled GitHub Actions on the public repo; v2 data on the `data-v2` branch.
 - Trusted shops only (data/retailers.json); Amazon only when sold by Amazon AU.
 - Polite collection: honest User-Agent, one request at a time per host, ≥ 1.5 s gap, robots.txt obeyed including
   `Crawl-delay`. CAPTCHA solving and bot-detection evasion stay out.
@@ -84,9 +84,10 @@ Folder names stay as today to avoid churn.
 - `src/model.ts`: types only. `src/series.ts`: day index, change points, archive points, window views.
 - `src/stats.ts`: time-weighted quantiles, median/MAD, Theil–Sen. `src/identity.ts`: MPN/GTIN, union-find.
 - `src/normal.ts`: usual price, trend baseline, similar-performance band. `src/pick.ts`: signals, guards, ranking, scope.
-- `src/score.ts`: automatic OptiRig score (6.5). `src/compat/`: rule groups with provenance (6.4).
+- `src/optiscore.ts`: automatic OptiRig score (6.5). `src/specs.ts`: spec dictionary and status (5.2). `src/fit.ts`: fit
+  verdict (6.4) over v1's existing rules in `src/compat.ts`. `src/filters.ts`, `src/view.ts`, `src/buildcodec.ts`: the site's view logic.
 - `scrapers/sources/<shop>.ts`: one `Source` each (4.2). `scrapers/sources/archive.ts`: Wayback backfill.
-- `scrapers/v2/{merge,publish,run}.ts`. `site/`: generator, `store.ts` (build in URL + localStorage), pages, components.
+- `scrapers/v2/{merge,publish,run}.ts`. `site/gen/`: page generator; `site/v2/`: browser modules.
 
 ### 4.2 Source adapter contract
 ```ts
@@ -201,7 +202,8 @@ SCORING.md's hand-researched factors (expert reviews, reliability) and its price
 **Signal: a real price drop.** Qualifies when all hold:
 - δ ≥ 0.08 (meaningful) **and** B ≤ P10 of W (unusual for this product). Both: 8% alone fires on parts that routinely
   swing ±10%; P10 alone fires on a 1-cent dip of a flat-priced part.
-- Evidence: n_W ≥ N_MIN = 14 observed days (archive points count) **and** ≥ 3 own observations in the last 7 days.
+- Evidence: n_W ≥ N_MIN = 14 observed days (archive points count) **and** our own checks held a price on ≥ 3 of the last 7 days (a price we saw
+  counts for at most 2 more days, 6.0).
   With backfill, popular parts can qualify a few days after launch; others show "Watching since …" until they have
   the evidence. There is no fixed waiting period.
 - Labels: "lowest we've seen in N days" when B < every observed price in W (N = observed span, never overstated).
@@ -219,7 +221,7 @@ Phase B's performance data and adds a second threshold path; revisit after the f
 
 **Scope: one Pick per view, always relevant** (owner's choice, 2026-12-15, "follows filters"):
 - The Pick is chosen from the parts the shopper is looking at: their filters, price range or price band, and fit.
-- Category pages offer one-tap **price bands** from the category's price quartiles: Budget · Mainstream ·
+- Category pages offer one-tap **price bands** from the category's item-price quartiles (bands, price range and the cap all use item price; landed price only breaks ties and totals builds): Budget · Mainstream ·
   Performance · Enthusiast (edges recomputed each sweep).
 - With no price limit and no model-defining filter (chipset/series), the Pick skips the Enthusiast band and says so:
   "Best deal up to $1,150 · see Enthusiast deals". A shopper browsing $500 cards is never shown a $3,000 Pick by
@@ -258,6 +260,9 @@ kits are below their usual price right now."
 - **Part page** (pre-rendered): offers per shop with stock and price age, price history with the usual band and
   archive points marked, specs with status, score breakdown, similar-performance band. Structured data (Product +
   AggregateOffer) so search results show price and stock.
+- **Search:** a search box on every page over every part (a small index file searched in the browser).
+- **Builds:** several items in storage and fan slots; several saved builds in the browser; a part that is no longer
+  listed stays in the build marked "No longer listed".
 - **Location:** the shopper picks their state/city once; pickup and shipping follow (replaces hard-coded Brisbane).
 - Look: reworked within BRAND.md (calm, dark, mobile-first, one primary action per view); mockups for the owner to
   choose before the site plan is written. Accessibility: WCAG AA, 44 px targets. Performance: first category view
@@ -289,7 +294,7 @@ Evidence: phase 1 reports (`docs/research/phase1/`) and fixtures, 2026-12-14.
 | hot | every run | re-check products in deal state | ≤ 60 |
 | sweep | even hours | all bulk shops, all categories | ~450 (each host ≤ 1 req / 20 s averaged over the day) |
 | family | every 6 h | StaticICE model-family queries for non-bulk shops | ≤ 80 |
-| enrich | every 6 h | product pages of new products (MPN/GTIN/specs/rating), ≤ 60 per host | ≤ 300 |
+| enrich | every run | product pages of listings without a part number, then of products missing fit facts; each host stops after 20 min (first fill ~1 day) | ≤ 400 |
 | backfill | every run until done, then weekly | Internet Archive snapshots, 1 req / 3 s | ≤ 250 |
 | reference | weekly | Blender Open Data, NewMaxx sheet | 3 |
 v1's 10-minute OzBargain/StaticICE job keeps running on the `data` branch until cut-over. GitHub disables schedules
@@ -303,7 +308,7 @@ site shows each price's age, so a stop is visible to anyone.
 | Confirmed cross-shop match rate | ≥ 90% | health |
 | Compat-critical fields filled | ≥ 95%; confirmed ≥ 60% | health |
 | Usual-price coverage on day one | ≥ 50% of products show a range (archive) | health |
-| Price age | 95% of products ≤ 2 h; Picks ≤ 1 h | health |
+| Price age | best offer ≤ 2 h for 95% of products (≤ 6 h where only StaticICE lists it); Picks ≤ 1 h | health |
 | Scheduled runs that fire | ≥ 95% over 7 days | Actions API |
 | Pick regret (6.7) | ≤ 20% and ≤ half the baseline | backtest |
 | Search readiness | every part/category page pre-rendered with structured data | build check |

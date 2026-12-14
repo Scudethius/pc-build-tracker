@@ -1,0 +1,64 @@
+{
+  "shop": "staticice",
+  "robots": {
+    "allowsCategory": true,
+    "allowsProduct": true,
+    "allowsSearch": true,
+    "crawlDelay": null,
+    "notes": "Only redirect.cgi, response.cgi, members.cgi, stats.cgi disallowed for *. Crawl-delay 1 only listed for bingbot/PerplexityBot. No sitemap."
+  },
+  "sitemap": {
+    "exists": false,
+    "productUrls": null,
+    "lastmod": false,
+    "url": ""
+  },
+  "listing": {
+    "urlPattern": "/cgi-bin/search.cgi?q=<words>&spos=3&start=<1-based offset>&links=<n>",
+    "perPage": 20,
+    "maxPerPage": 500,
+    "gpuPages": null,
+    "fields": [
+      "title(with maker part code often in leading [..] or prefix)",
+      "price",
+      "store",
+      "state(s)",
+      "store domain",
+      "updated date dd-mm-yyyy",
+      "stock text sometimes in title: (In Stock)"
+    ],
+    "blocked": false
+  },
+  "product": {
+    "jsonLd": false,
+    "fields": [],
+    "specTable": false,
+    "specSelector": "row: tr[valign=top] > td a[alt] (price text; alt=\"Store: Click to see the latest price for TITLE\") ; store: td b font[color=#0080CC]; text after: (STATES) | domain | updated: dd-mm-yyyy",
+    "blocked": false
+  },
+  "jsonEndpoint": {
+    "exists": false,
+    "url": "",
+    "allowed": false,
+    "notes": "none; HTML only, iso-8859-1"
+  },
+  "shipping": "unknown",
+  "budget": {
+    "gpuRefresh": "~40-60 (one links=500 request per GPU family/model query: RTX 50/40/30, RX 9000/7000, Arc)",
+    "fullCatalogue": "not a catalogue source"
+  },
+  "verdict": "aggregator-only",
+  "evidence": [
+    "200 /robots.txt",
+    "200 q=RTX 5070 (43KB: 328 results, 20/page, 17 pages)",
+    "200 q=graphics card (309 results)",
+    "200 q=power supply 850W (221)",
+    "200 q=graphics card&start=301",
+    "200 &links=100 (100 rows, 143KB)",
+    "200 &links=500 (all 309 in 408KB, one request)",
+    "200 start=1001 (clamped to last 20)",
+    "200 q=RTX 5090&links=100 (184 total)",
+    "200 q=rtx&links=500 (341 results)"
+  ],
+  "notes": "links=NNN is the key: 20 default, 100 and 500 accepted, giving whole result set in one request. BUT broad queries are capped/relevance-truncated, not exhaustive: q=\"graphics card\" 309 rows max price $1699 and zero RTX 5090 rows (title lacks the phrase); q=rtx 341 rows max $779 despite many dearer cards; q=RTX 5070 loosely matches (first rows are RTX 5060, GPU water blocks, brackets). Need model-specific queries, then filter by title. Sorted by price asc with spos=3. Titles carry maker part codes (e.g. [N50602-08D7X-1950701N], PRIME-RTX5070-12G). Stock only as \"(In Stock)\" in some titles (96/309); no OOS listing. updated: date per row (some a month stale, e.g. 13-11-2026) ; row for a shop with multiple store states. Price shown is the product price, no shipping. Links via redirect.cgi are never fetched. Fixtures: category=q graphics card links=500, product=q RTX 5090 links=100. Regex-parsed 94/100 and 266/309 rows: some rows have extra markup (zip logo etc); parser needs care."
+}

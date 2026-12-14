@@ -1,0 +1,10 @@
+{"shop":"scorptec","robots":{"allowsCategory":true,"allowsProduct":true,"allowsSearch":false,"crawlDelay":30,"notes":"Crawl-delay 30 for *. Disallows /search, /ajax/, /cart/, /account/, /computer, and query params ?af= ?isort= ?cnt= ?view= ?*format=. YandexBot fully disallowed. No Sitemap line listed."},
+"sitemap":{"exists":false,"productUrls":null,"lastmod":false,"url":"https://www.scorptec.com.au/sitemap.xml returned 403 challenge"},
+"listing":{"urlPattern":"unknown (only tried /product/graphics-cards)","perPage":0,"maxPerPage":null,"gpuPages":0,"fields":[],"blocked":true},
+"product":{"jsonLd":false,"fields":[],"specTable":false,"specSelector":"","blocked":true},
+"jsonEndpoint":{"exists":false,"url":"","allowed":false,"notes":"not reachable"},
+"shipping":"unknown",
+"budget":{"gpuRefresh":0,"fullCatalogue":0},
+"verdict":"blocked",
+"evidence":["200 https://www.scorptec.com.au/robots.txt","403 https://www.scorptec.com.au/sitemap.xml (240294 bytes)","403 https://www.scorptec.com.au/ (240243 bytes)","403 https://www.scorptec.com.au/product/graphics-cards (240327 bytes)"],
+"notes":"Cloudflare managed challenge on every non-robots path: body title 'Scorptec Computers', text 'It looks like there was a problem. Please complete the below CAPTCHA and try again: Enable JavaScript and cookies to continue', window._cf_chl_opt present. Not circumvented per rules. Fixtures scorptec-category/product.html are the challenge page, not real data. Real category URL pattern not verified. Crawl-delay 30 would also make 10-30 min polling slow."}

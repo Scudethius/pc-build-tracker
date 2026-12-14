@@ -3,13 +3,14 @@
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** A scheduled job that reads whole categories from the bulk-readable trusted shops (plus StaticICE for the
-rest), joins listings into products by maker part number and barcode, and publishes sharded catalogue, price and
-change-point history files every 2 hours, and backfills past prices from the Internet Archive, so the site has price
+rest), joins listings into products by maker part number and barcode (reading a shop's product page once when its list
+page shows neither), and publishes catalogue, price and change-point history files every hour, and backfills past
+prices from the Internet Archive, so the site has price
 history from day one. Everything runs automatically: no AI and no manual steps in operation.
 
 **Architecture:** Pure core in `src/` (model types, series codec, identity), I/O in `scrapers/` (one adapter per shop
-behind a common interface, merge, publish). v1's files and workflow keep running untouched; v2 writes to a `v2/`
-folder on the `data` branch.
+behind a common interface, merge, publish). v1's files and workflow keep running untouched; v2 writes to `au/` on
+its own orphan branch `data-v2`.
 
 **Tech Stack:** TypeScript (ESM), tsx, Vitest, GitHub Actions. No new dependencies: HTML is parsed with targeted
 regexes over saved fixtures, as `scrapers/staticice.ts` already does.
@@ -47,17 +48,20 @@ regexes over saved fixtures, as `scrapers/staticice.ts` already does.
 | `src/series.ts` (new) | Brisbane day index, change-point append, window segments, archive points |
 | `src/identity.ts` (new) | MPN normalisation, GTIN validation, title-MPN match, exclusion rules, union-find graph |
 | `scrapers/http.ts` (modify) | robots `Crawl-delay`, 429 backoff with `Retry-After` |
-| `scrapers/sources/types.ts` (new) | `Source` interface, `CategoryRef` |
+| `scrapers/sources/types.ts` (new) | `Source` interface (with `parseProduct`), `CategoryRef`, `ProductPage` |
+| `scrapers/sources/spectable.ts` (new) | label/value pairs from spec tables and JSON-LD `additionalProperty` |
+| `scrapers/sources/{centrecom,jw}.ts` (new) | product-page-only sources (barcode + part number + specs) |
+| `scrapers/v2/enrich.ts` (new) | reads product pages of listings that lack a part number; caches what they say |
 | `scrapers/sources/{pccasegear,umart,computeralliance,mwave}.ts` (new) | one adapter each; `umart.ts` also serves MSY |
 | `scrapers/sources/staticice-family.ts` (new) | model-family queries for shops without a bulk read |
 | `scrapers/sources/archive.ts` (new) | Internet Archive backfill through the same shop parsers |
 | `scrapers/v2/merge.ts` (new) | listings → products + price entries; source-failure guard |
-| `scrapers/v2/publish.ts` (new) | write `v2/catalog/<cat>.json`, `v2/prices/<cat>.json`, `v2/history/<cat>.json`, `v2/index.json` |
+| `scrapers/v2/publish.ts` (new) | write `au/catalog/<cat>.json`, `au/prices/<cat>.json`, `au/history/<cat>.json`, `au/index.json` on `data-v2` |
 | `scrapers/v2/run.ts` (new) | hourly entry point (`npm run sweep`); `passesFor(now)` picks the passes |
 | `scrapers/health.ts` (modify) | v2 metrics |
 | `.github/workflows/sweep.yml` (new) | one hourly job; pushes to the `data-v2` branch |
 | `tests/fixtures/shops/*` (new) | trimmed real pages from the phase 1 test |
-| `docs/research/phase1/*.json` (new) | the phase 1 per-shop reports (evidence for adapters) |
+| `docs/research/phase1/*.json` (committed) | the phase 1 per-shop reports; saved pages in `docs/research/phase1/raw/` (local, git-ignored) |
 
 ---
 
@@ -70,7 +74,7 @@ regexes over saved fixtures, as `scrapers/staticice.ts` already does.
 **Interfaces:**
 - Produces (`src/model.ts`):
   ```ts
-  export type Category = 'cpu' | 'ram' | 'motherboard' | 'gpu' | 'psu' | 'case' | 'cooler' | 'ssd';
+  export type Category = 'cpu' | 'ram' | 'motherboard' | 'gpu' | 'psu' | 'case' | 'cooler' | 'ssd' | 'fan' | 'os';
   export interface Listing { shop: string; category: Category; url: string; title: string; priceCents: number;
     inStock: boolean | null; via: 'shop' | 'staticice'; seenAt: string; shopUpdated?: string; // ISO date (StaticICE)
     sku?: string; mpn?: string; gtin?: string; brand?: string; imageUrl?: string; rating?: { stars: number; count: number } }
@@ -165,7 +169,7 @@ regexes over saved fixtures, as `scrapers/staticice.ts` already does.
   - `validGtin('4711081880592')` → `'04711081880592'` (check digit verified); `validGtin('4711081880590') === null` (wrong check digit);
     `validGtin('12345') === null`.
   - `titleHasMpn('ASUS ROG Astral GeForce RTX 5090 32GB (ROG-ASTRAL-RTX5090-O32G-GAMING)', 'ROGASTRALRTX5090O32GGAMING') === true`;
-    `titleHasMpn('Gigabyte RTX 5070 Ti Gaming OC 16G', 'RTX5070')` is false (shorter than 6 → false) and
+    `titleHasMpn('Gigabyte B650M Gaming X AX', 'B650M')` is false (shorter than 6 → false) and
     `titleHasMpn('Corsair RM850e 850W', 'RM850EX') === false` (no exact token run).
   - `excluded('MSI RTX 5070 + Doom bundle') === 'bundle'`; `excluded('Ryzen 7 9800X3D (Open Box)') === 'used'`;
     `excluded('Noctua NH-D15 G2') === null`; `excluded('Corsair Vengeance 32GB (2x16GB) Kit') === null`.
@@ -199,8 +203,8 @@ regexes over saved fixtures, as `scrapers/staticice.ts` already does.
   `sweepSource` fetches each category's first page, then `pageUrls`, parses all; a `BlockedError` stops that source;
   other errors are recorded per URL and the sweep continues.
 
-- [ ] **Step 1:** Copy the phase 1 reports from the scratchpad (`.../scratchpad/phase1/*.json`) to `docs/research/phase1/`.
-  Copy category/product fixtures for pccasegear, umart, msy, computeralliance, mwave and staticice to
+- [ ] **Step 1:** The phase 1 reports are already in `docs/research/phase1/`. From `docs/research/phase1/raw/`, copy
+  category/product fixtures for pccasegear, umart, msy, computeralliance, mwave and staticice to
   `tests/fixtures/shops/`, trimmed to ≤ 200 KB each by cutting `<script>`/`<style>` blocks and markup outside the
   product list (keep JSON-LD scripts in product pages). Check: `du -k tests/fixtures/shops/*` all ≤ 200.
 - [ ] **Step 2: Write the failing test** `'sweepSource follows pages and survives one bad page'`: a fake `Source` with
@@ -234,17 +238,17 @@ Each adapter task has the same shape. Per-shop facts come from `docs/research/ph
 - [ ] **Step 6: Commit** `git commit -m "sources: <shop> adapter"`.
 
 Shop-specific decisions:
+Every adapter also lists its `fan` and `os` category URLs (same parser).
 - **A5 PC Case Gear:** sub-category URLs with `?per_page=500` (whole sub-category in one page; `pageUrls` returns `[]`
   unless the item count exceeds 500). GPUs span several sub-categories: list them all under `gpu`. Fields: name,
-  price, stock, URL, shop id as `sku`. robots `Crawl-delay: 10` is handled by Task A2.
+  price, stock, URL, shop id as `sku`. No part number on list pages: products come from Task A9b. robots `Crawl-delay: 10` is handled by Task A2.
 - **A6 Umart + MSY:** `?page=N` only (`pagesize` is disallowed); 20 per page; pages from the result count. MPN is
   inside the name's brackets: set `mpn` from the last bracketed token when it passes `normMpn(...).length >= 6`.
   `sku` = `data-id`; `brand` = `data-brand`. Skip "hot deal" promo boxes (they are duplicates).
-- **A7 Computer Alliance:** `?per_page=100`; `mpn` from `p.ca_loopPN` ("PN: …"); stock from `instock`/`onbackorder`
+- **A7 Computer Alliance:** `?per_page=100`; `mpn` from `p.ca_loopPN` ("PN: …"); `brand` = first title word; stock from `instock`/`onbackorder`
   classes (backorder → `false`); prices are whole-dollar text.
 - **A8 Mwave:** `/collections/<handle>/products.json?limit=250&page=N` (robots allows). Fields: title, first variant
-  price, `available` → stock, handle → URL, variant SKU, vendor → brand. No MPN/GTIN here: barcodes arrive in Phase B
-  enrichment, so Mwave listings join products only via title MPN match until then. Stop paging on an empty `products` array.
+  price, `available` → stock, handle → URL, variant SKU, vendor → brand. No MPN/GTIN here: Task A9b reads them from the product page (`/products/<handle>.js` gives the barcode). Stop paging on an empty `products` array.
 
 ### Task A9: StaticICE model-family pass
 
@@ -256,7 +260,7 @@ Shop-specific decisions:
 - Consumes: `Product` (A1), `titleHasMpn`, `normMpn` (A3), existing StaticICE row parser in `scrapers/staticice.ts`
   (reuse its row parsing; extend it to return the shop-update date).
 - Produces:
-  - `familyQueries(products: Product[]): string[]`: distinct queries from each product's `family` if set, else its
+  - `familyQueries(products: Product[]): string[]`: distinct queries from each product's
     brand + model words from the title with capacity/colour words removed; capped at 80 queries per run, ordered by
     how many products a query covers.
   - `staticIceUrl(q: string): string`: `https://www.staticice.com.au/cgi-bin/search.cgi?q=<q>&spos=3&links=500`.
@@ -272,6 +276,40 @@ Shop-specific decisions:
 - [ ] **Step 3: Implement** with the signatures above.
 - [ ] **Step 4: Run** the test. Expected: PASS.
 - [ ] **Step 5: Commit** `git commit -m "sources: StaticICE model-family pass"`.
+
+### Task A9b: Product-page identity (enrich)
+
+**Files:** Create `scrapers/sources/spectable.ts`, `scrapers/sources/centrecom.ts`, `scrapers/sources/jw.ts`,
+`scrapers/v2/enrich.ts`; modify `scrapers/sources/types.ts` and the A5–A8 adapters. Test: `tests/enrich.test.ts`.
+
+**Interfaces:**
+- Consumes: `Source` (A4), `parseProductJsonLd`, `pickRating`, `pickImage` (existing `scrapers/shops/jsonld.ts`), `validGtin`, `normMpn` (A3).
+- Produces:
+  ```ts
+  export interface ProductPage { mpn?: string; gtin?: string; brand?: string; rating?: { stars: number; count: number };
+    imageUrl?: string; raw: Record<string, string> }   // raw: spec label (lower-case, trimmed) → value text
+  // on Source:  parseProduct?(html: string): ProductPage;  productUrl?(listing: Listing): string;
+  export function specPairs(html: string): Record<string, string>;   // spectable.ts
+  // State gains: pages: Record<string, ProductPage & { at: string }>  // key "shop:sku", the enrich cache
+  export function enrichQueue(state: State, listings: Listing[], now: Date): { key: string; shop: string; url: string }[];
+  export function enrich(state: State, listings: Listing[], sources: Source[], http: PoliteClient, now: Date, deadlineMs: number): Promise<State>;
+  ```
+  Centre Com and JW are product-page-only sources (`categories: []`). Merge (A10) copies `mpn`/`gtin`/`brand` from
+  `state.pages["shop:sku"]` onto each listing before identity, and `rating` onto the product; `raw` is kept for Phase B.
+- Queue: listings without `mpn` and `gtin` whose page isn't cached, newest first; then cached pages older than 30 days.
+  Runs every hour; each host stops at `deadlineMs` (20 min), so PC Case Gear (10 s crawl-delay) reads ~120 pages an hour
+  and the first fill finishes in about a day; after that only new listings are read.
+
+- [ ] **Step 1: Copy product-page fixtures** (trimmed as in A4) for pccasegear (ZOTAC RTX 5070 Ti), centrecom (SilverStone
+  TR850R-GF), jw (Gigabyte RTX 5070 Ti WINDFORCE), umart (ASUS GT 710 EVO) and `mwave-product.js`.
+- [ ] **Step 2: Write the failing tests:** pccasegear → `mpn === 'ZT-B50710J2-10P'`, `raw['cuda cores'] === '8960'`;
+  centrecom → `mpn === 'SST-TR850R-GF'` and a `gtin` passing `validGtin`; umart → rating present; mwave → `gtin` from the
+  variant barcode; `specPairs('<tr><td>Length</td><td>304 mm</td></tr>')` → `{ length: '304 mm' }`; the queue puts
+  uncached listings first and skips pages read < 30 days ago; a 404 leaves the cache entry unchanged; the deadline stops a host.
+- [ ] **Step 3: Run** `npx vitest run tests/enrich.test.ts`. Expected: FAIL.
+- [ ] **Step 4: Implement.** MPN comes only from labelled fields ("model number", "manufacturer part", microdata/JSON-LD
+  `mpn`, Mwave's "Model#"), never guessed from the title.
+- [ ] **Step 5: Run**: PASS. **Commit** `git commit -m "pipeline: product-page identity (enrich)"`.
 
 ### Task A10: Merge, source-failure guard, publish, run
 
@@ -305,12 +343,12 @@ Shop-specific decisions:
     (`{ updatedAt, categories: { [c]: { products, withPrice } }, sources: { [shop]: { ok, at, perCategory, error? } }, conflicts }`).
     Uses the existing `writeJson` (a failed run never pushes, so no temp files are needed).
   - `run.ts`: flags `--only <shop>`, `--dry` (no writes; prints counts), `--pass <name>` (default: `passesFor(now)`).
-  - `passesFor(now: Date): ('hot' | 'sweep' | 'family' | 'enrich' | 'backfill' | 'reference')[]` (Brisbane hour h):
-    always `hot` and `backfill`; `sweep` when h is even; `family` and `enrich` when h % 6 === 0; `reference` on Mondays
-    at h = 3. Same idea as v1's `tier.ts`. (`hot` does nothing until Phase C publishes deal state.)
+  - `passesFor(now: Date, backfillDone: boolean): ('sweep' | 'family' | 'enrich' | 'backfill')[]` (Brisbane hour h):
+    always `enrich`; `backfill` every run until `backfillDone`, then only Mondays at h = 3; `sweep` when h is even;
+    `family` when h % 6 === 0. Same idea as v1's `tier.ts`. Phase B adds `reference`, Phase C adds `hot`.
 
 - [ ] **Step 1: Write the failing tests** in `tests/merge.test.ts`:
-  - `'listings from two shops join by GTIN bridge'`: listing A (pccg, mpn X), listing B (centrecom, mpn X, gtin G),
+  - `'listings from two shops join by GTIN bridge'`: listing A (umart, mpn X), listing B (centrecom, mpn X, gtin G),
     listing C (mwave, gtin G) → 1 product with 3 offers.
   - `'bestCents ignores stale, out-of-stock, unconfirmed and open-box offers'`: 5 offers, one of each kind plus one
     valid → `bestCents` equals the valid one.
@@ -321,8 +359,10 @@ Shop-specific decisions:
     own series `[[10, 500], [12, null], [16, 500]]`; `observedDays(…, 10, 17) === 3`.
   - `'a shop listing one product twice keeps the cheaper'`.
   - `'a barcode-only listing never creates a product, and attaches once a listing links its barcode to a part number'`.
-  - `'passesFor picks passes by the Brisbane hour'`: 14:20 → hot, backfill, sweep; 15:20 → hot, backfill;
-    18:20 → hot, backfill, sweep, family, enrich; Monday 03:20 → hot, backfill, reference.
+  - `'passesFor picks passes by the Brisbane hour'`: 14:20 → enrich, backfill, sweep; 15:20 → enrich, backfill;
+    18:20 → enrich, backfill, sweep, family; with `backfillDone`, 15:20 → enrich only and Monday 03:20 → enrich, backfill.
+  - `'a PC Case Gear listing joins its product through the enrich cache'`: listing (pccg, sku 7, no mpn) +
+    `pages['pccasegear:7'] = { mpn: 'X' }` → it is an offer of product X.
   - `'publish writes one file per category and an index'` (temp dir; read back; JSON parses).
 - [ ] **Step 2: Run** `npx vitest run tests/merge.test.ts`. Expected: FAIL.
 - [ ] **Step 3: Implement** the three files.
@@ -341,9 +381,9 @@ Shop-specific decisions:
 **Interfaces:**
 - Produces: `healthV2(dir: string): { products: Record<Category, number>; matchRate: number; freshPct: number; unmatchedPct: number; conflicts: number; sources: Record<string, boolean> }`.
   `matchRate` = share of listings from bulk shops that joined a product with ≥ 2 shops; `freshPct` = share of
-  products with `bestCents !== null`.
+  priced products whose best offer was read ≤ 2 h ago (≤ 6 h when every offer comes via StaticICE).
 
-- [ ] **Step 1: Write the failing test** `'v2 health on a tiny state'`: 3 products, 1 without a price, 1 conflict →
+- [ ] **Step 1: Write the failing test** `'v2 health on a tiny state'`: 3 priced products, one best offer 3 h old, 1 conflict →
   `freshPct ≈ 0.667`, `conflicts === 1`.
 - [ ] **Step 2: Run** it. Expected: FAIL.
 - [ ] **Step 3: Implement** `healthV2`; `npm run health` prints v1 and (when `au/index.json` exists on `data-v2`) v2 numbers.
@@ -351,7 +391,7 @@ Shop-specific decisions:
   checks out `data-v2` into `databranch/` (created as an orphan branch on first run), runs `npm run sweep` with
   `DATA_DIR=databranch`, then commits and force-pushes `data-v2` with the same single-commit pattern as `scrape.yml`;
   last step `gh workflow enable sweep.yml` (keeps the schedule from being switched off after 60 quiet days);
-  `timeout-minutes: 30`; `concurrency: { group: data-v2, cancel-in-progress: false }`. v1's `scrape.yml` is untouched.
+  `permissions: { contents: write, actions: write }`; `timeout-minutes: 30`; `concurrency: { group: data-v2, cancel-in-progress: false }`. v1's `scrape.yml` is untouched.
   **The owner must make the last commit to this file** (GitHub runs schedules as whoever last changed them; under the
   cloud bot they never fired): commit with the repo-local owner identity, push from the owner's signed-in machine, and
   confirm a scheduled run appears.
@@ -388,7 +428,8 @@ Shop-specific decisions:
        the most shops first, then newest.
     3. Per product per day keep the lowest price as `[day, cents]` in `history[id].archive` (sorted, deduplicated).
     4. Snapshots that fail to parse (old layouts) are skipped and counted; `parsedPct` reports the share parsed.
-    5. Stops at `budget` requests; `cursor` records what's done so the next run continues. Stored in `au/backfill.json`; budget 250 requests per run.
+    5. Stops at `budget` requests; `cursor` records what's done so the next run continues. Stored in `au/backfill.json`; budget 250 requests per run. When nothing is left, `backfill.json` gets `done: true`
+       (`passesFor` then runs it weekly to catch new snapshots).
 
 - [ ] **Step 1: Write the failing tests:** `parseCdx` on the fixture (row count and first day by hand);
   `snapshotUrl('20250615123000', 'https://www.umart.com.au/x')` equals

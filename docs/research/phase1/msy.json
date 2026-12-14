@@ -1,0 +1,75 @@
+{
+ "shop": "msy",
+ "robots": {
+  "allowsCategory": true,
+  "allowsProduct": true,
+  "allowsSearch": false,
+  "crawlDelay": null,
+  "notes": "Byte-for-byte same rule set as Umart (same platform), sitemap URL https://www.msy.com.au/sitemap_msy.xml."
+ },
+ "sitemap": {
+  "exists": true,
+  "productUrls": "~27.8k+ (products_1 = 20000 urls confirmed; products_2 not fetched, assumed similar to Umart)",
+  "lastmod": true,
+  "url": "https://www.msy.com.au/sitemap_msy.xml"
+ },
+ "listing": {
+  "urlPattern": "/pc-parts/computer-parts/graphics-cards-gpu-610?page=N (PSU: /pc-parts/computer-parts/power-supply-psu-140?page=N)",
+  "perPage": 20,
+  "maxPerPage": 120,
+  "gpuPages": 10,
+  "fields": [
+   "name (incl. MPN in brackets)",
+   "price (itemprop=price content)",
+   "stock (text In Stock etc.)",
+   "url",
+   "shopSku (data-id, also trailing number in URL)",
+   "brand (data-brand)",
+   "image",
+   "rating (placeholder, filled by JS)",
+   "promo tag"
+  ],
+  "blocked": false,
+  "notes": "Identical template and URL scheme to Umart (same /pc-parts/computer-parts/graphics-cards-gpu-610?page=N, same data-id SKUs, same HTML selectors). 195 GPUs vs Umart 193 (small range differences). First three listed prices identical to Umart (699/369/599). PSU category not fetched but same template. Same pagesize robots restriction."
+ },
+ "product": {
+  "jsonLd": true,
+  "fields": [
+   "name",
+   "image",
+   "sku",
+   "mpn",
+   "brand",
+   "aggregateRating",
+   "offers.price",
+   "offers.priceCurrency",
+   "offers.availability",
+   "offers.itemCondition",
+   "offers.url",
+   "shippingDetails (country only, no cost)"
+  ],
+  "specTable": true,
+  "specSelector": "div.spec ul.list-group > li.list-group-item > div.spec-left span (key) + div.spec-right (value); mpn also at div.spec-right[itemprop=mpn]. Detailed specs are also free text in JSON-LD description / description tab. No GTIN/EAN found.",
+  "blocked": false
+ },
+ "jsonEndpoint": {
+  "exists": false,
+  "url": "",
+  "allowed": false,
+  "notes": "None found. Pages are server-rendered. Product sitemaps carry per-URL lastmod (all dated up to 2026-12-13; spread over months, so lastmod looks like last-modified of product record, may not track price changes - unverified)."
+ },
+ "shipping": "checkout-only",
+ "budget": {
+  "gpuRefresh": 10,
+  "fullCatalogue": "~1400 listing pages if ~27.8k products at 20/page (category pages incl. all subcategories), or 28k product pages; use category pages. Sitemap itself = 2 files (6 MB)."
+ },
+ "verdict": "bulk-ready",
+ "evidence": [
+  "https://www.msy.com.au/robots.txt 200 1547",
+  "https://www.msy.com.au/sitemap_msy.xml 200 847",
+  "https://www.msy.com.au/sitemaps/sitemap_msy_products_1.xml 200 4348963 (20000 urls, lastmod all)",
+  "https://www.msy.com.au/pc-parts/computer-parts/graphics-cards-gpu-610 200 615391",
+  "https://www.msy.com.au/product/asus-geforce-gt-710-2gb-gddr5-evo-low-profile-graphics-card-gt710-sl-2gd5-brk-evo-79899 200 469297"
+ ],
+ "notes": "Confirmed same platform and apparently same product database/IDs and mostly same prices as Umart (sister shop). Differences: domain/image host (assets.msy.com.au), slightly different range (195 vs 193 GPUs), listing price in first items matched. One parser covers both; treat as two shops but expect near-duplicate prices. Not individually verified: whether MSY price ever differs from Umart for the same id."
+}

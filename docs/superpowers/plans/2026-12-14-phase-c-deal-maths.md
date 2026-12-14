@@ -7,7 +7,7 @@
 pure, exhaustively tested functions wired into the Phase A pipeline. Fully automatic: no AI, no manual steps.
 
 **Architecture:** `src/stats.ts` (generic statistics) ← `src/normal.ts` (usual price, baseline, similar band) ← `src/pick.ts` (constants, reputation, guards, deal state, ranking, scope, banner). No I/O in `src/`. The
-pipeline computes everything that doesn't depend on the shopper; the browser (Phase D) calls `pickOne` with the
+pipeline computes everything that doesn't depend on the shopper; the browser (Phase D1) calls `pickOne` with the
 shopper's view.
 
 **Tech Stack:** TypeScript, Vitest. No dependencies.
@@ -15,7 +15,8 @@ shopper's view.
 **Spec:** `docs/superpowers/specs/2026-12-14-optirig-v2-design.md` (section 6)
 
 **Depends on:** Phase A Task A1 (`src/model.ts`, `src/series.ts`: `History`, `observations`, `dayIndex`) for C1–C5;
-Phase A Tasks A10/A12 (merge, archive) for C6–C7.
+Phase A Tasks A10/A12 (merge, archive) for C6–C7. C7's `similarBand` needs merit (Phase B Task B5): until
+then it is left out, and B5 publishes it.
 
 ## Global Constraints
 - Money in integer cents; ratios as plain numbers (0.08 = 8%).
@@ -165,8 +166,7 @@ Phase A Tasks A10/A12 (merge, archive) for C6–C7.
     6 h → true, a second shop within 5% → true at 0 h; cheapest offer out of stock and none within 5% → `stock === false`;
     rating 3.4 from 12 reviews → `reputation === false`, from 8 reviews → true; no rating → true.
 - [ ] **Step 2: Run** `npx vitest run tests/pick.test.ts`. Expected: FAIL.
-- [ ] **Step 3: Implement**; add `bestSince: string` to `PriceEntry` and set it in `merge.ts` (time `bestCents` took its
-  current value; unchanged while it holds).
+- [ ] **Step 3: Implement** (pure: `guards` reads `entry.bestSince`; C7 adds that field to merge).
 - [ ] **Step 4: Run** `npm test && npm run typecheck`. Expected: PASS.
 - [ ] **Step 5: Commit** `git commit -m "pick: reputation, guards, qualification, stability"`.
 
@@ -177,14 +177,15 @@ Phase A Tasks A10/A12 (merge, archive) for C6–C7.
 **Interfaces:**
 - Produces:
   - `confidence(nW: number): number`: < 30 → 0.7; 30–59 → 0.85; ≥ 60 → 1.0.
-  - `interface Candidate { id: string; delta: number; nW: number; rating: { stars: number } | null; inDeal: boolean; landedCents: number }`
+  - `interface Candidate { id: string; delta: number; nW: number; rating: { stars: number } | null; inDeal: boolean; itemCents: number; landedCents: number }`
   - `utility(c: Candidate): number` = `delta × confidence(nW)` (reputation is a guard and a tie-break, not a multiplier).
   - `priceBands(prices: number[]): { q1: number; q2: number; q3: number }`: lower quantiles 0.25/0.5/0.75 (weight 1 each).
     Bands: Budget ≤ q1 < Mainstream ≤ q2 < Performance ≤ q3 < Enthusiast.
   - `interface View { fits(id: string): boolean; min?: number; max?: number; band?: 'budget' | 'mainstream' | 'performance' | 'enthusiast'; modelFilter: boolean }`
   - `pickOne(cands: Candidate[], view: View, bands: { q1: number; q2: number; q3: number }): { pick: Candidate | null; cappedAt: number | null }`:
-    keep `inDeal`, `fits`, inside `min`/`max`/`band` by landed price; when the view has **no** price limit (no min, max or
-    band) and `!modelFilter`, also drop landed > q3 and return `cappedAt = q3`. Order: utility desc, delta desc,
+    keep `inDeal`, `fits`, inside `min`/`max`/`band` by **item** price (the same price the bands
+    and the list's price filter use); when the view has **no** price limit (no min, max or
+    band) and `!modelFilter`, also drop item price > q3 and return `cappedAt = q3`. Order: utility desc, delta desc,
     rating stars desc (unrated last), landedCents asc, id asc.
   - `banner(cands: { inDeal: boolean; nW: number }[]): { inDeal: number; eligible: number } | null` (eligible = nW ≥ N_MIN;
     needs ≥ BANNER_MIN eligible and share ≥ BANNER_SHARE).
@@ -216,7 +217,7 @@ Test `tests/backtest.test.ts`
   { picks: number; regret: number; baselineRegret: number; medianSaving: number; trendingDownRegret: number | null }`.
   For each day d in [from, to − 30]: per category, compute `baseline(h truncated to ≤ d, d)` for every product; candidates =
   `qualifies(…)` plus floor and reputation guards (stock/corroboration aren't in history, so they're skipped);
-  Pick = top `utility` with no view limits except the default cap. A Pick **regrets** when some observed price in
+  Pick = top `utility` with no view limits except the default cap (q3 of `priceBands` over that day's best prices). A Pick **regrets** when some observed price in
   (d, d + 30] ≤ 0.95 × its price. Baseline = the same rate over every product-day with an own price.
   `trendingDownRegret` = regret over Picks whose `trend < mMed` (null when none).
 
@@ -236,13 +237,14 @@ Test `tests/backtest.test.ts`
 Test `tests/merge.test.ts`
 
 **Interfaces:**
-- Produces in `PriceEntry`: `deal?: { M: number; mMed: number; trend: number | null; p10: number; p15: number; nW: number;
+- Produces in `PriceEntry` (export the deal object type as `DealFields`): `bestSince: string` (when `bestCents` took its current value; unchanged while it holds) and `deal?: { M: number; mMed: number; trend: number | null; p10: number; p15: number; nW: number;
   recent: number; delta: number; inDeal: boolean; conf: number; rating: { stars: number; count: number } | null;
   lowestSpan: number | null; why: string; band?: { lo: number; hi: number }; usual: Usual }`.
   Per category in `au/index.json`: `bands` (`priceBands` of current best prices), `banner` (or absent), `ratingMean`.
   `inDeal` = `nextDealState(prev.deal?.inDeal ?? false, …)`, so state carries between runs.
-- `--pass hot`: re-reads only products with `inDeal === true` (their shop product pages through the shop's JSON-LD/microdata
-  price, and one StaticICE query per model for non-bulk shops), then re-runs merge for them. Runs every hour (Phase A's `passesFor`).
+- `--pass hot`: re-reads only products with `inDeal === true` (their shop product pages through each shop's
+  `parseProduct` from Task A9b, and one StaticICE query per model for non-bulk shops), then re-runs merge for them.
+  C7 adds `hot` to Phase A's `passesFor` (every run).
 
 - [ ] **Step 1: Write the failing tests:** after merge, a product with the clear-drop history has `deal.inDeal === true` and a
   `why` line; the next merge at δ 0.07 keeps it; an ageing product has `inDeal === false` with `trend < mMed`

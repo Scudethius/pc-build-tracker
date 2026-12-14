@@ -1,0 +1,73 @@
+{
+  "shop": "centrecom",
+  "robots": {
+    "allowsCategory": true,
+    "allowsProduct": true,
+    "allowsSearch": false,
+    "crawlDelay": null,
+    "notes": "Allow / generally. DISALLOWS ?pagenumber=, ?pagesize=, ?orderby=, ?q=, ?search=, filterby, ?price/brand etc, and /catalog/category. So only page 1 of each category is allowed; paging is not. AI-training bots (ClaudeBot etc.) fully disallowed by name; a custom UA falls under '*'. Sitemap: /sitemap.xml."
+  },
+  "sitemap": {
+    "exists": true,
+    "productUrls": "~10800 URLs in one flat sitemap (mixed categories+products, root-level slugs)",
+    "lastmod": true,
+    "url": "https://www.centrecom.com.au/sitemap.xml"
+  },
+  "listing": {
+    "urlPattern": "/power-supplies, /nvidia-amd-graphics-cards (/graphic-card and /graphics-cards are 404); page 2+ via ?pagenumber=N (disallowed)",
+    "perPage": 30,
+    "maxPerPage": null,
+    "gpuPages": 7,
+    "fields": [
+      "name",
+      "price",
+      "wasprice",
+      "stock icons (online/store green/red)",
+      "url",
+      "image",
+      "sales-point bullets",
+      "ON SALE badge"
+    ],
+    "blocked": false
+  },
+  "product": {
+    "jsonLd": true,
+    "fields": [
+      "price",
+      "availability",
+      "sku",
+      "mpn",
+      "gtin",
+      "brand",
+      "aggregateRating",
+      "image",
+      "category",
+      "priceValidUntil"
+    ],
+    "specTable": true,
+    "specSelector": "table.specs-table tr: td.point label (key) + td.point-info .optionname label (value); group headers td.type",
+    "blocked": false
+  },
+  "jsonEndpoint": {
+    "exists": false,
+    "url": "",
+    "allowed": false,
+    "notes": "Not found (nopCommerce). No public JSON feed tried."
+  },
+  "shipping": "free-over-X (free delivery over $150 stated on product page; 'Estimate Postage' calculator for rest)",
+  "budget": {
+    "gpuRefresh": "7 listing pages (but pagenumber disallowed) or ~210 product pages; 1 page only compliant",
+    "fullCatalogue": "~10800 sitemap fetches (~9-10k product pages), lastmod lets you refetch only changed"
+  },
+  "verdict": "product-pages-only",
+  "evidence": [
+    "https://www.centrecom.com.au/robots.txt 200",
+    "https://www.centrecom.com.au/sitemap.xml 200 2.9MB 10883 urls, 10865 lastmod",
+    "https://www.centrecom.com.au/graphics-cards 404",
+    "https://www.centrecom.com.au/graphic-card 404",
+    "https://www.centrecom.com.au/power-supplies 200 268KB 30 items, paginator to 11",
+    "https://www.centrecom.com.au/nvidia-amd-graphics-cards 200 198KB 30 items, paginator to ~7",
+    "https://www.centrecom.com.au/silverstone-tr850r-gf-850w-80-gold-atx-31-pcie-51-power-supply-black 200 163KB"
+  ],
+  "notes": "Best product JSON-LD of the three (mpn+gtin+sku+aggregateRating). Listing cards: '.prbox_box' with '.prbox_name', '.saleprice', '.wasprice', link a.prbox_link; no sku/mpn in listing. Page counts read from paginator links (psu up to 11, gpu up to 7; paginator may elide). Whole-catalogue bulk listing not permitted by robots; use sitemap lastmod to pick changed product pages."
+}
