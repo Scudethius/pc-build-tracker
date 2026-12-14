@@ -130,7 +130,8 @@ are rejected (e.g. GPU length 100–450 mm). Status is automatic:
 On its own orphan branch `data-v2` (v1 keeps `data`, so the two jobs never overwrite each other), under `au/`, and
 copied into the site at each build:
 - `catalog/<category>.json`: products, specs, score inputs. `prices/<category>.json`: offers, best price, usual range,
-  deal fields. `history/<category>.json`: own change points + archive points. `index.json`: counts, freshness, health.
+  deal fields. `history/<category>.json`: own change points + archive points. `index.json`: counts, freshness, health. `live/<category>.json`: compact current prices the browser fetches. `state.json` and
+  `pages/<shop>.json`: pipeline state and the product-page cache (never loaded by the site).
 - Money as integer cents; one currency per region (in `index.json`); days are local calendar days of the region.
 
 ## 6. The maths
@@ -192,7 +193,8 @@ available factors shown:
   launches (a few times a year: development work, not daily operation). Until a new chip is added, its cards show
   "not rated yet" for performance. Blender GPU data is not used for gaming merit (it measures 3D rendering and
   skews by vendor).
-- **Buyer rating (0.35):** Bayesian average over all shops' ratings: R = (C·m + Σ starsᵢ·countᵢ)/(C + Σ countᵢ), with
+- **Buyer rating (0.35):** only where shops publish product ratings (Centre Com's pages do; Umart's and MSY's don't,
+  phase-1 check), so many parts will have none and the score uses the other factors. Bayesian average over all shops' ratings: R = (C·m + Σ starsᵢ·countᵢ)/(C + Σ countᵢ), with
   C = 20 reviews and m = the category's mean, so 3 glowing reviews don't beat 300 good ones.
 - **Generation (0.15):** CPUs/GPUs: current generation 10, minus 2.5 per generation older (floor 0), from the reference
   tables.
@@ -212,7 +214,7 @@ SCORING.md's hand-researched factors (expert reviews, reliability) and its price
 Phase B's performance data and adds a second threshold path; revisit after the first backtest.
 
 **Guards** (all must pass):
-1. **Stock:** the cheapest counting offer is in stock, or another counting offer within 5% is.
+1. **Stock:** some counting offer within 5% of B is confirmed in stock (`unknown` stock doesn't count).
 2. **Not a glitch:** the price held ≥ 5 h across sweeps, or ≥ 2 shops have counting offers within 5% of it.
 3. **Floor:** B ≥ 0.5·M **and**, with ≥ 2 other counting offers, B ≥ 0.5 × their median (bigger drops are almost
    always errors; logged, not shown).
@@ -294,7 +296,7 @@ Evidence: phase 1 reports (`docs/research/phase1/`) and fixtures, 2026-12-14.
 | hot | every run | re-check products in deal state | ≤ 60 |
 | sweep | even hours | all bulk shops, all categories | ~450 (each host ≤ 1 req / 20 s averaged over the day) |
 | family | every 6 h | StaticICE model-family queries for non-bulk shops | ≤ 80 |
-| enrich | every run | product pages of listings without a part number, then of products missing fit facts; each host stops after 20 min (first fill ~1 day) | ≤ 400 |
+| enrich | every run | product pages of listings without a part number, then of products missing fit facts; ≤ 150 pages per host; all passes share a 25-min run deadline (first fill ~1 day) | ≤ 400 |
 | backfill | every run until done, then weekly | Internet Archive snapshots, 1 req / 3 s | ≤ 250 |
 | reference | weekly | Blender Open Data, NewMaxx sheet | 3 |
 v1's 10-minute OzBargain/StaticICE job keeps running on the `data` branch until cut-over. GitHub disables schedules

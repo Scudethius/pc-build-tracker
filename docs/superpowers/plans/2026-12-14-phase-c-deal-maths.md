@@ -163,7 +163,7 @@ then it is left out, and B5 publishes it.
   - `bayesRating([{stars:5,count:3}], 4.2).stars` ≈ 4.304; `bayesRating([{stars:4.5,count:300}], 4.2).stars` ≈ 4.481
     (300 good reviews beat 3 glowing ones); `bayesRating([], 4.2) === null`.
   - Guards: B = 9,900 cents with M = 300,000 → `floor === false`; one shop, `bestSince` 2 h ago → `corroborated === false`,
-    6 h → true, a second shop within 5% → true at 0 h; cheapest offer out of stock and none within 5% → `stock === false`;
+    6 h → true, a second shop within 5% → true at 0 h; no counting offer within 5% of B has `inStock === true` (all `null`, i.e. unknown) → `stock === false`; one does → true;
     rating 3.4 from 12 reviews → `reputation === false`, from 8 reviews → true; no rating → true.
 - [ ] **Step 2: Run** `npx vitest run tests/pick.test.ts`. Expected: FAIL.
 - [ ] **Step 3: Implement** (pure: `guards` reads `entry.bestSince`; C7 adds that field to merge).
@@ -193,7 +193,7 @@ then it is left out, and B5 publishes it.
     `"18% below its usual $640 · lowest we've seen in 74 days · 3 shops in stock"`; empty parts left out.
 
 - [ ] **Step 1: Write the failing tests:**
-  - `utility({delta:0.2, nW:60, …}) === 0.2`; `utility({delta:0.2, nW:20, …}) === 0.14`.
+  - `utility({delta:0.2, nW:60, …}) === 0.2`; `utility({delta:0.2, nW:20, …})` is `toBeCloseTo(0.14, 10)` (floating point).
   - `priceBands([100,200,300,400,500,600,700,800])` → `{ q1: 200, q2: 400, q3: 600 }`.
   - Scope, with bands q3 = 115,000 cents, A = $3,000 at δ 0.20, B = $500 at δ 0.10 (both inDeal, both fit):
     no limits → pick B, `cappedAt === 115000`; `modelFilter: true` → A, `cappedAt === null`; `band: 'enthusiast'` → A;
@@ -213,7 +213,7 @@ then it is left out, and B5 publishes it.
 Test `tests/backtest.test.ts`
 
 **Interfaces:**
-- Produces: `backtest(h: Record<string, History>, meta: Record<string, { category: string; rating: { stars: number } | null }>, from: number, to: number):
+- Produces: `backtest(h: Record<string, History>, meta: Record<string, { category: string; rating: { stars: number; count: number } | null }>, from: number, to: number):
   { picks: number; regret: number; baselineRegret: number; medianSaving: number; trendingDownRegret: number | null }`.
   For each day d in [from, to − 30]: per category, compute `baseline(h truncated to ≤ d, d)` for every product; candidates =
   `qualifies(…)` plus floor and reputation guards (stock/corroboration aren't in history, so they're skipped);
@@ -243,8 +243,9 @@ Test `tests/merge.test.ts`
   Per category in `au/index.json`: `bands` (`priceBands` of current best prices), `banner` (or absent), `ratingMean`.
   `inDeal` = `nextDealState(prev.deal?.inDeal ?? false, …)`, so state carries between runs.
 - `--pass hot`: re-reads only products with `inDeal === true` (their shop product pages through each shop's
-  `parseProduct` from Task A9b, and one StaticICE query per model for non-bulk shops), then re-runs merge for them.
-  C7 adds `hot` to Phase A's `passesFor` (every run).
+  `parseProduct` from Task A9b, which returns `priceCents` and `inStock`, and one StaticICE query per model for non-bulk shops), then re-runs merge for them.
+  C7 adds `hot` to Phase A's `passesFor` (every run, first in order, within the run deadline) and updates A10's
+  `passesFor` test to expect it.
 
 - [ ] **Step 1: Write the failing tests:** after merge, a product with the clear-drop history has `deal.inDeal === true` and a
   `why` line; the next merge at δ 0.07 keeps it; an ageing product has `inDeal === false` with `trend < mMed`

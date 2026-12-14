@@ -38,7 +38,7 @@ modules in `site/v2/` re-run the same view functions on the shopper's filters, b
 ## File Structure
 | File | Responsibility |
 |---|---|
-| `src/group.ts` (new) | `modelKey(product)` (design 5.1) |
+| `src/group.ts` (from B5) | `modelKey(product)` (design 5.1) |
 | `src/filters.ts` (new) | filter definitions per category, apply, facet counts, URL codec for filter state |
 | `src/view.ts` (new) | sorts, the category view (rows, fit, Pick, bands), the build summary |
 | `src/buildcodec.ts` (new) | build state ↔ URL string; multi-item slots; saved builds list |
@@ -72,7 +72,7 @@ modules in `site/v2/` re-run the same view functions on the shopper's filters, b
 
 ### Task D1-2: Model grouping and filters
 
-**Files:** Create `src/group.ts`, `src/filters.ts`. Test: `tests/filters.test.ts`.
+**Files:** Create `src/filters.ts`; extend `src/group.ts` (B5 created it for GPU chips) to every category. Test: `tests/filters.test.ts`.
 
 **Interfaces:**
 - Consumes: `Product`, `SpecField` (A1, B2); the filter-field table in Phase B Task B1.
@@ -99,7 +99,7 @@ modules in `site/v2/` re-run the same view functions on the shopper's filters, b
 **Files:** Create `src/view.ts`. Test: `tests/view.test.ts`.
 
 **Interfaces:**
-- Consumes: `fitOf` (B4), `landed`, `Location` (B6), `pickOne`, `Candidate`, `View` (C5), `applyFilters`, `modelKey` (D1-2).
+- Consumes: `fitOf` (B4; pass the build as a flat list, an item with qty 2 twice), `landed`, `Location` (B6), `pickOne`, `Candidate`, `View` (C5), `applyFilters`, `modelKey` (D1-2).
 - Produces:
   ```ts
   export type Sort = 'best' | 'price' | 'deal' | 'value' | 'score' | 'rating' | 'name';
@@ -127,8 +127,11 @@ modules in `site/v2/` re-run the same view functions on the shopper's filters, b
 
 ### Task D1-4: Page generator, search index and sitemap
 
-**Files:** Create `site/gen/generate.ts`; modify `package.json` (`"gen": "tsx site/gen/generate.ts"`, `build` runs
-`gen` first), `.github/workflows/deploy.yml` (check out `data-v2` into `site/public-v2/` before building).
+**Files:** Create `site/gen/generate.ts`; modify `package.json` (`"gen": "tsx site/gen/generate.ts"`; `build` becomes
+`vite build site && npm run gen`: gen runs **after** Vite, because Vite empties `site/dist`), `site/vite.config.ts`
+(`build.manifest: true`, so gen reads the hashed script names from `site/dist/.vite/manifest.json`),
+`.github/workflows/deploy.yml` (check out `data-v2` into `site/public-v2/`; add `schedule: '41 */6 * * *'` so
+pre-rendered pages refresh every 6 h: ≤ 124 deploys a month, inside the free hosts' limits).
 Test: `tests/generate.test.ts`.
 
 **Interfaces:**
@@ -136,7 +139,9 @@ Test: `tests/generate.test.ts`.
 - Produces in `site/dist/`: `/<category>/index.html`, `/part/<id>/index.html`, `/build/index.html`, `/search.json`
   (`[id, title, category, itemCents | null][]`), `sitemap.xml`. Part pages carry JSON-LD `Product` + `AggregateOffer`
   (lowPrice, highPrice, offerCount, priceCurrency AUD, availability). Category pages pre-render the default view's
-  first 50 groups and the Pick. Pages use plain semantic markup and `site/styles.css` tokens only.
+  first 50 groups and the Pick. Pages use plain semantic markup and `site/style.css` tokens only.
+  Pre-rendered prices say "prices as of <time>"; on load the browser fetches `au/live/<cat>.json` from `data-v2` (same
+  raw-URL approach as v1's `dataUrl`) and replaces them, so shown prices are never older than the hourly job.
   File count = products + categories + a few; warn in the build log above 15,000 (free hosts cap at 20,000 files).
 - [ ] **Step 1: Write the failing tests** on a 3-product fixture State: one part page per product with valid JSON-LD
   (`JSON.parse` of the script block; `offerCount` equals counting offers); a part with no counting offer has no

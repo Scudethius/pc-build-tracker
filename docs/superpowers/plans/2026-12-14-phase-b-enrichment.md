@@ -20,7 +20,7 @@ score (`src/optiscore.ts`) and landed price (`src/landed.ts`) are pure; referenc
 - Fit wording is exact: **Fits** only when every field read is `confirmed`; **Likely fits** when a rule passes with any `single` or `disputed` field; **Unknown** when a needed field is missing; **Won't fit** when a rule fails. Never "fits" on unconfirmed facts.
 - The score never uses price and is never a Pick input. Looks (colour, RGB, glass) are facts and filters only, never scored.
 - v1 keeps working until Phase E: `src/compat.ts` rules are reused, not changed; v1's `src/score.ts` stays until E removes it.
-- Product pages are read only by Phase A's enrich pass (each host stops after 20 min a run; a page is re-read at most every 30 days).
+- Product pages are read only by Phase A's enrich pass (shared 25-min run deadline; a page is re-read at most every 30 days).
 
 ## Review Focus
 1. **A value in the wrong unit or a typo** ("3200 mm" GPU length, "85W" for an 850 W PSU) must be rejected by the
@@ -70,17 +70,25 @@ score (`src/optiscore.ts`) and landed price (`src/landed.ts`) are pure; referenc
 
 | Category | Filter fields (besides maker, price, rating, score, in stock) |
 |---|---|
-| cpu | socket, cores, threads, boostGHz, maxPowerW, hasIgpu, boxCooler, generation |
+| cpu | socket, memTypes, cores, threads, boostGHz, maxPowerW, hasIgpu, boxCooler, generation |
 | motherboard | socket, chipset, formFactor, memType, memSlots, m2Slots, wifi, biosFlashback, colour |
 | ram | type, capacityGB, modules, speedMT, cl, heightMm, colour, rgb |
-| gpu | chip, vramGB, lengthMm, slotWidth, boardPowerW, connectors, colour, rgb |
+| gpu | chip, vramGB, lengthMm, slotWidth, boardPowerW, recommendedPsuW, connectorType, connectorCount, colour, rgb |
 | ssd | capacityGB, pcieGen, formFactor, nand, dram |
-| psu | watts, formFactor, efficiency, modular, atx3, has12v2x6, colour |
+| psu | watts, formFactor, efficiency, modular, atx3, has12v2x6, pcie8pinCount, colour |
 | case | boards, maxGpuMm, maxCoolerMm, psuFormFactors, includedFans, glass, colour, rgb |
-| cooler | type (air/liquid), heightMm, radiatorMm, sockets, ratedW, colour, rgb |
+| cooler | type (air/liquid), heightMm, radiatorMm, sockets, ratedW, ramClearanceMm, colour, rgb |
 | fan | sizeMm, count, rpmMax, noiseDb, colour, rgb |
 | os | edition |
 
+Every field any compat rule reads is `critical` (the full list is `RULE_FIELDS` in B4; a B4 test checks every critical
+field there appears in this table). GPU power connectors are two fields (`connectorType` '8pin' | '12v-2x6',
+`connectorCount`); B4's `toPart` rebuilds v1's `connectors: { type, count }`.
+
+- [ ] **Step 0: Gather the real labels.** Add `npm run labels` (`scrapers/v2/labels.ts`): from a `data-v2` checkout, print
+  each shop's distinct spec labels per category with counts and one example value, from `au/pages/*.json`. Build the
+  dictionary from that output (by Phase B, Phase A has cached thousands of real pages), and save the 2 most common
+  product pages per category and shop-with-a-spec-table as fixtures, trimmed as in A4.
 - [ ] **Step 1: Write the failing tests:**
   - `normalise('gpu', { 'card length': '304 mm' }).lengthMm === 304`; `{ 'length': '30.4 cm' }` → 304; `'12.0 in'` → 305.
   - `normalise('gpu', { 'length': '3040 mm' }).lengthMm === undefined` (out of range).
@@ -140,26 +148,36 @@ score (`src/optiscore.ts`) and landed price (`src/landed.ts`) are pure; referenc
   export function toPart(p: Product): AnyPart;  // spec values only, verified: true (status handled here, not by v1)
   export function fitOf(build: Product[], candidate: Product): { fit: Fit; notes: string[]; missing: string[] };
   ```
-- Algorithm: for each rule whose two categories are present (candidate + a build part), if any field it reads is missing →
-  `unknown` (fields named in `missing`); else run `checkBuild` on the pair and take that rule's check. Any `fail` →
+- Algorithm: build one v1 `Selection` from the whole build plus the candidate (the candidate replaces the build's item
+  in its slot; for multi-item slots the first item stands in) and run `checkBuild` once; keep the checks whose
+  `partIds` include the candidate. A rule whose categories are all present but some field it reads is missing →
+  `unknown` (fields named in `missing`), and its v1 check is ignored. Any `fail` →
   `wont` (message in `notes`). Otherwise `fits` if every field read is `confirmed`, else `likely`. `warn`/`info`
   messages go to `notes`. Overall verdict = worst over rules in order wont > unknown > likely > fits. An empty build → `fits`.
-  `RULE_FIELDS` lists exactly what each rule in `src/compat.ts` reads (e.g. `gpufit: { case: ['maxGpuMm'], gpu: ['lengthMm'] }`).
+  `RULE_FIELDS` lists exactly what each rule in `src/compat.ts` reads (e.g. `gpufit: { case: ['maxGpuMm'], gpu: ['lengthMm'] }`,
+  `psuwatts: { cpu: ['maxPowerW'], gpu: ['boardPowerW', 'recommendedPsuW'], psu: ['watts'] }`).
+  Two rules v1 lacks, for multi-item slots, live in `src/fit.ts`: `m2count` (number of M.2 SSDs ≤ board `m2Slots`) and
+  `ramslots` (Σ kit `modules` × qty ≤ board `memSlots`). `fitOf` takes the build as a flat list (an item with qty 2
+  appears twice).
 
 - [ ] **Step 1: Write the failing tests:** AM5 CPU vs LGA1700 board → `wont`; both sockets confirmed and equal → `fits`;
   board socket single → `likely`; case missing `maxGpuMm` with a GPU → `unknown`, `missing` = `['case.maxGpuMm']`;
   disputed GPU length 310 (conservative) vs case 305 → `wont`; a test that every rule id returned by `checkBuild`
-  appears in `RULE_FIELDS` (so a new v1 rule can't silently skip status).
+  appears in `RULE_FIELDS` (so a new v1 rule can't silently skip status); CPU + GPU + 550 W PSU where the GPU wants
+  650 W → `psuwatts` note (warn), and with 300 W → `wont`; three M.2 SSDs on a 2-slot board → `wont`; two 2-stick kits
+  on a 2-slot board → `wont`.
 - [ ] **Step 2: Run**: FAIL. **Step 3: Implement.** **Step 4: Run**: PASS.
 - [ ] **Step 5: Commit** `git commit -m "core: fit verdict with field status"`.
 
 ### Task B5: Automatic score, merit and value band
 
-**Files:** Create `src/optiscore.ts`, `scrapers/v2/reference.ts`, `data/perf-gpu.json`; modify `scrapers/v2/run.ts`
+**Files:** Create `src/optiscore.ts`, `scrapers/v2/reference.ts`, `data/perf-gpu.json`, `data/cpu-gen.json`; export
+`SSD_CAT` from `scrapers/research.ts`; modify `scrapers/v2/run.ts`
 (adds `reference` to `passesFor`: Mondays at h = 3; merit, score and Phase C's `similarBand` derived on each publish). Test: `tests/optiscore.test.ts`.
 
 **Interfaces:**
-- Consumes: `parseBlender`, `parseSsdSheet` (existing `scrapers/research.ts`); `bayesRating` (C4, or define it here and C4 imports it: whichever lands first owns it in `src/optiscore.ts`).
+- Consumes: `parseBlender`, `parseSsdSheet`, `SSD_CAT` (existing `scrapers/research.ts`); `bayesRating` (C4, `src/pick.ts`;
+  so B5 runs after C4).
 - Produces:
   ```ts
   export function ramMerit(speedMT: number, cl: number | undefined): number | null;  // bandwidth / first-word latency
@@ -169,20 +187,29 @@ score (`src/optiscore.ts`) and landed price (`src/landed.ts`) are pure; referenc
   ```
   `Product` gains `merit?: number`, `score?: number`. Weights 0.5 / 0.35 / 0.15, renormalised over available factors; none → `null`.
   Performance = percentile of merit in category × 10. Rating = Bayesian (C = 20, m = category mean) mapped 1–5 → 0–10.
-  Generation = 10 − 2.5 × generations behind current (floor 0), from `perf-gpu.json` and the CPU table.
+  Generation = 10 − 2.5 × generations behind current (floor 0), from `perf-gpu.json` (GPUs) and `data/cpu-gen.json`
+  (`[{ pattern: string (regex on title), family: string, gen: number }]`, e.g. Ryzen `\b9\d{3}X?3?D?\b` = current).
+- **Matching products to reference rows** (automatic): CPU → model token = the title token matching
+  `/\b(\d{3,5}[a-z]{0,3})\b/i` after the family words (Ryzen 5/7/9, Core i5/i7/i9, Core Ultra 5/7/9); a Blender device
+  matches when its name, lower-cased with "processor", "(r)", "(tm)" and "n-core" removed, contains the same family
+  and model token. SSD → NewMaxx row whose "brand|model" words all appear in the title; merit = v1's formula (`SSD_CAT`
+  base, −1 QLC, +0.5 DRAM). GPU → `modelKey` chip (D1-2's rule, implemented here first in `src/group.ts`) looked up
+  in `perf-gpu.json`. No match → no performance factor.
 - `data/perf-gpu.json`: `{ chip: { perf: number, gen: number, source: string } }`, ~40 current and previous-generation
   chips, perf relative to RTX 5060 Ti 16GB = 100, each with a cited review URL. Built once during development.
 
 - [ ] **Step 1: Write the failing tests:** `ramMerit(6000, 30)` > `ramMerit(6000, 36)` > `ramMerit(4800, 40)`; `scoreOf` with only
   rating renormalises to it alone; with no data → `null`; a 3-review 5.0★ part scores below a 300-review 4.6★ part on
-  rating; a GPU chip missing from `perf-gpu.json` gets no performance factor (shown as "not rated yet").
+  rating; a GPU chip missing from `perf-gpu.json` gets no performance factor (shown as "not rated yet"); "AMD Ryzen 7
+  9800X3D 8-Core Processor" matches the title "AMD Ryzen 7 9800X3D Processor" and not "AMD Ryzen 7 9700X"; update
+  A10's `passesFor` test for Monday 03:20 to include `reference`.
 - [ ] **Step 2: Run**: FAIL. **Step 3: Implement**, including the reference pass (weekly; reuses `PoliteClient`) and publishing
   `similarBand` (C3) per product where merit exists.
 - [ ] **Step 4: Run**: PASS. **Commit** `git commit -m "core: automatic score and merit"`.
 
 ### Task B6: Shipping, pickup and location
 
-**Files:** Create `src/landed.ts`; modify `data/retailers.json`, `src/types.ts` (`Retailer` gains `shipping`, `stores`).
+**Files:** Create `src/landed.ts` (`Location` lives here; D1 imports it); modify `data/retailers.json`, `src/types.ts` (`Retailer` gains `shipping`, `stores`).
 Test: `tests/landed.test.ts`.
 
 **Interfaces:**
