@@ -1,0 +1,6141 @@
+{
+  "intel-i5-14400f": [
+    {
+      "date": "2026-12-13",
+      "bestAUD": 245,
+      "retailer": "msy"
+    },
+    {
+      "date": "2026-12-14",
+      "bestAUD": 245,
+      "retailer": "umart"
+    },
+    {
+      "date": "2026-12-15",
+      "bestAUD": 245,
+      "retailer": "umart"
+    },
+    {
+      "date": "2026-12-16",
+      "bestAUD": 245,
+      "retailer": "umart"
+    },
+    {
+      "date": "2026-12-17",
+      "bestAUD": 245,
+      "retailer": "msy"
+    },
+    {
+      "date": "2026-12-18",
+      "bestAUD": 245,
+      "retailer": "msy"
+    },
+    {
+      "date": "2026-12-19",
+      "bestAUD": 245,
+      "retailer": "umart"
+    },
+    {
+      "date": "2026-12-20",
+      "bestAUD": 245,
+      "retailer": "umart"
+    },
+    {
+      "date": "2026-12-21",
+      "bestAUD": 245,
+      "retailer": "msy"
+    },
+    {
+      "date": "2026-12-22",
+      "bestAUD": 245,
+      "retailer": "msy"
+    },
+    {
+      "date": "2026-12-23",
+      "bestAUD": 245,
+      "retailer": "msy"
+    },
+    {
+      "date": "2026-12-24",
+      "bestAUD": 245,
+      "retailer": "umart"
+    },
+    {
+      "date": "2026-12-25",
+      "bestAUD": 245,
+      "retailer": "umart"
+    },
+    {
+      "date": "2026-12-26",
+      "bestAUD": 245,
+      "retailer": "umart"
+    },
+    {
+      "date": "2026-12-27",
+      "bestAUD": 245,
+      "retailer": "msy"
+    }
+  ],
+  "kingston-fury-beast-rgb-ddr5-6000-2x8": [
+    {
+      "date": "2026-12-13",
+      "bestAUD": 444,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-14",
+      "bestAUD": 444,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-15",
+      "bestAUD": 444,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-16",
+      "bestAUD": 444,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-17",
+      "bestAUD": 444,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-18",
+      "bestAUD": 444,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-19",
+      "bestAUD": 444,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-20",
+      "bestAUD": 444,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-21",
+      "bestAUD": 444,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-22",
+      "bestAUD": 444,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-23",
+      "bestAUD": 444,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-24",
+      "bestAUD": 444,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-25",
+      "bestAUD": 444,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-26",
+      "bestAUD": 444,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-27",
+      "bestAUD": 444,
+      "retailer": "scorptec"
+    }
+  ],
+  "msi-b760m-gaming-plus-wifi": [
+    {
+      "date": "2026-12-13",
+      "bestAUD": 189,
+      "retailer": "msy"
+    },
+    {
+      "date": "2026-12-14",
+      "bestAUD": 189,
+      "retailer": "msy"
+    },
+    {
+      "date": "2026-12-15",
+      "bestAUD": 189,
+      "retailer": "msy"
+    },
+    {
+      "date": "2026-12-16",
+      "bestAUD": 189,
+      "retailer": "msy"
+    },
+    {
+      "date": "2026-12-17",
+      "bestAUD": 189,
+      "retailer": "msy"
+    },
+    {
+      "date": "2026-12-18",
+      "bestAUD": 189,
+      "retailer": "msy"
+    },
+    {
+      "date": "2026-12-19",
+      "bestAUD": 189,
+      "retailer": "umart"
+    },
+    {
+      "date": "2026-12-20",
+      "bestAUD": 189,
+      "retailer": "umart"
+    },
+    {
+      "date": "2026-12-21",
+      "bestAUD": 189,
+      "retailer": "msy"
+    },
+    {
+      "date": "2026-12-22",
+      "bestAUD": 189,
+      "retailer": "umart"
+    },
+    {
+      "date": "2026-12-23",
+      "bestAUD": 189,
+      "retailer": "msy"
+    },
+    {
+      "date": "2026-12-24",
+      "bestAUD": 189,
+      "retailer": "msy"
+    },
+    {
+      "date": "2026-12-25",
+      "bestAUD": 189,
+      "retailer": "umart"
+    },
+    {
+      "date": "2026-12-26",
+      "bestAUD": 189,
+      "retailer": "umart"
+    },
+    {
+      "date": "2026-12-27",
+      "bestAUD": 189,
+      "retailer": "msy"
+    }
+  ],
+  "msi-pro-b760m-a-wifi": [
+    {
+      "date": "2026-12-13",
+      "bestAUD": 179,
+      "retailer": "umart"
+    },
+    {
+      "date": "2026-12-14",
+      "bestAUD": 179,
+      "retailer": "umart"
+    },
+    {
+      "date": "2026-12-15",
+      "bestAUD": 179,
+      "retailer": "umart"
+    },
+    {
+      "date": "2026-12-16",
+      "bestAUD": 179,
+      "retailer": "umart"
+    },
+    {
+      "date": "2026-12-17",
+      "bestAUD": 179,
+      "retailer": "umart"
+    },
+    {
+      "date": "2026-12-18",
+      "bestAUD": 179,
+      "retailer": "umart"
+    },
+    {
+      "date": "2026-12-19",
+      "bestAUD": 179,
+      "retailer": "msy"
+    },
+    {
+      "date": "2026-12-20",
+      "bestAUD": 179,
+      "retailer": "msy"
+    },
+    {
+      "date": "2026-12-21",
+      "bestAUD": 179,
+      "retailer": "umart"
+    },
+    {
+      "date": "2026-12-22",
+      "bestAUD": 179,
+      "retailer": "umart"
+    },
+    {
+      "date": "2026-12-23",
+      "bestAUD": 179,
+      "retailer": "msy"
+    },
+    {
+      "date": "2026-12-24",
+      "bestAUD": 179,
+      "retailer": "msy"
+    },
+    {
+      "date": "2026-12-25",
+      "bestAUD": 179,
+      "retailer": "umart"
+    },
+    {
+      "date": "2026-12-26",
+      "bestAUD": 179,
+      "retailer": "umart"
+    },
+    {
+      "date": "2026-12-27",
+      "bestAUD": 179,
+      "retailer": "msy"
+    }
+  ],
+  "gigabyte-b760m-aorus-elite-ax": [
+    {
+      "date": "2026-12-13",
+      "bestAUD": 239,
+      "retailer": "umart"
+    },
+    {
+      "date": "2026-12-14",
+      "bestAUD": 239,
+      "retailer": "msy"
+    },
+    {
+      "date": "2026-12-15",
+      "bestAUD": 239,
+      "retailer": "umart"
+    },
+    {
+      "date": "2026-12-16",
+      "bestAUD": 239,
+      "retailer": "msy"
+    },
+    {
+      "date": "2026-12-17",
+      "bestAUD": 239,
+      "retailer": "umart"
+    },
+    {
+      "date": "2026-12-18",
+      "bestAUD": 239,
+      "retailer": "msy"
+    },
+    {
+      "date": "2026-12-19",
+      "bestAUD": 239,
+      "retailer": "umart"
+    },
+    {
+      "date": "2026-12-20",
+      "bestAUD": 239,
+      "retailer": "msy"
+    },
+    {
+      "date": "2026-12-21",
+      "bestAUD": 239,
+      "retailer": "umart"
+    },
+    {
+      "date": "2026-12-22",
+      "bestAUD": 239,
+      "retailer": "msy"
+    },
+    {
+      "date": "2026-12-23",
+      "bestAUD": 239,
+      "retailer": "msy"
+    },
+    {
+      "date": "2026-12-24",
+      "bestAUD": 239,
+      "retailer": "umart"
+    },
+    {
+      "date": "2026-12-25",
+      "bestAUD": 239,
+      "retailer": "umart"
+    },
+    {
+      "date": "2026-12-26",
+      "bestAUD": 239,
+      "retailer": "msy"
+    },
+    {
+      "date": "2026-12-27",
+      "bestAUD": 239,
+      "retailer": "msy"
+    }
+  ],
+  "asrock-b760m-steel-legend-wifi": [
+    {
+      "date": "2026-12-13",
+      "bestAUD": 264,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-14",
+      "bestAUD": 264,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-15",
+      "bestAUD": 264,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-16",
+      "bestAUD": 264,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-17",
+      "bestAUD": 264,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-18",
+      "bestAUD": 264,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-19",
+      "bestAUD": 264,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-20",
+      "bestAUD": 264,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-21",
+      "bestAUD": 264,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-22",
+      "bestAUD": 264,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-23",
+      "bestAUD": 264,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-24",
+      "bestAUD": 264,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-25",
+      "bestAUD": 264,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-26",
+      "bestAUD": 264,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-27",
+      "bestAUD": 264,
+      "retailer": "scorptec"
+    }
+  ],
+  "sapphire-pulse-rx9060xt-16g": [
+    {
+      "date": "2026-12-13",
+      "bestAUD": 894,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-14",
+      "bestAUD": 894,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-15",
+      "bestAUD": 894,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-16",
+      "bestAUD": 894,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-17",
+      "bestAUD": 894,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-18",
+      "bestAUD": 894,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-19",
+      "bestAUD": 894,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-20",
+      "bestAUD": 899,
+      "retailer": "umart"
+    },
+    {
+      "date": "2026-12-21",
+      "bestAUD": 899,
+      "retailer": "computeralliance"
+    },
+    {
+      "date": "2026-12-22",
+      "bestAUD": 899,
+      "retailer": "umart"
+    },
+    {
+      "date": "2026-12-23",
+      "bestAUD": 899,
+      "retailer": "msy"
+    },
+    {
+      "date": "2026-12-24",
+      "bestAUD": 899,
+      "retailer": "umart"
+    },
+    {
+      "date": "2026-12-25",
+      "bestAUD": 899,
+      "retailer": "umart"
+    },
+    {
+      "date": "2026-12-26",
+      "bestAUD": 899,
+      "retailer": "umart"
+    },
+    {
+      "date": "2026-12-27",
+      "bestAUD": 899,
+      "retailer": "msy"
+    }
+  ],
+  "sapphire-pure-rx9060xt-16g": [
+    {
+      "date": "2026-12-13",
+      "bestAUD": 789,
+      "retailer": "umart"
+    },
+    {
+      "date": "2026-12-14",
+      "bestAUD": 849,
+      "retailer": "computeralliance"
+    },
+    {
+      "date": "2026-12-15",
+      "bestAUD": 849,
+      "retailer": "computeralliance"
+    },
+    {
+      "date": "2026-12-16",
+      "bestAUD": 849,
+      "retailer": "computeralliance"
+    },
+    {
+      "date": "2026-12-17",
+      "bestAUD": 849,
+      "retailer": "computeralliance"
+    },
+    {
+      "date": "2026-12-18",
+      "bestAUD": 849,
+      "retailer": "computeralliance"
+    },
+    {
+      "date": "2026-12-19",
+      "bestAUD": 849,
+      "retailer": "computeralliance"
+    },
+    {
+      "date": "2026-12-20",
+      "bestAUD": 849,
+      "retailer": "computeralliance"
+    },
+    {
+      "date": "2026-12-21",
+      "bestAUD": 849,
+      "retailer": "computeralliance"
+    },
+    {
+      "date": "2026-12-22",
+      "bestAUD": 849,
+      "retailer": "computeralliance"
+    },
+    {
+      "date": "2026-12-23",
+      "bestAUD": 849,
+      "retailer": "computeralliance"
+    },
+    {
+      "date": "2026-12-24",
+      "bestAUD": 849,
+      "retailer": "computeralliance"
+    },
+    {
+      "date": "2026-12-25",
+      "bestAUD": 849,
+      "retailer": "computeralliance"
+    },
+    {
+      "date": "2026-12-26",
+      "bestAUD": 849,
+      "retailer": "computeralliance"
+    },
+    {
+      "date": "2026-12-27",
+      "bestAUD": 849,
+      "retailer": "computeralliance"
+    }
+  ],
+  "gigabyte-rtx5060ti-16g-windforce": [
+    {
+      "date": "2026-12-13",
+      "bestAUD": 1299,
+      "retailer": "umart"
+    },
+    {
+      "date": "2026-12-14",
+      "bestAUD": 1299,
+      "retailer": "umart"
+    },
+    {
+      "date": "2026-12-15",
+      "bestAUD": 1299,
+      "retailer": "umart"
+    },
+    {
+      "date": "2026-12-16",
+      "bestAUD": 1299,
+      "retailer": "umart"
+    },
+    {
+      "date": "2026-12-17",
+      "bestAUD": 1299,
+      "retailer": "umart"
+    },
+    {
+      "date": "2026-12-18",
+      "bestAUD": 1299,
+      "retailer": "umart"
+    },
+    {
+      "date": "2026-12-19",
+      "bestAUD": 1299,
+      "retailer": "msy"
+    },
+    {
+      "date": "2026-12-20",
+      "bestAUD": 1299,
+      "retailer": "umart"
+    },
+    {
+      "date": "2026-12-21",
+      "bestAUD": 1299,
+      "retailer": "msy"
+    },
+    {
+      "date": "2026-12-22",
+      "bestAUD": 1299,
+      "retailer": "umart"
+    },
+    {
+      "date": "2026-12-23",
+      "bestAUD": 1299,
+      "retailer": "msy"
+    },
+    {
+      "date": "2026-12-24",
+      "bestAUD": 1299,
+      "retailer": "umart"
+    },
+    {
+      "date": "2026-12-25",
+      "bestAUD": 1299,
+      "retailer": "umart"
+    },
+    {
+      "date": "2026-12-26",
+      "bestAUD": 1299,
+      "retailer": "msy"
+    },
+    {
+      "date": "2026-12-27",
+      "bestAUD": 1299,
+      "retailer": "msy"
+    }
+  ],
+  "gigabyte-rtx5060ti-16g-aero": [
+    {
+      "date": "2026-12-13",
+      "bestAUD": 1339,
+      "retailer": "msy"
+    },
+    {
+      "date": "2026-12-14",
+      "bestAUD": 1339,
+      "retailer": "umart"
+    },
+    {
+      "date": "2026-12-15",
+      "bestAUD": 1339,
+      "retailer": "msy"
+    },
+    {
+      "date": "2026-12-16",
+      "bestAUD": 1339,
+      "retailer": "msy"
+    },
+    {
+      "date": "2026-12-17",
+      "bestAUD": 1339,
+      "retailer": "msy"
+    },
+    {
+      "date": "2026-12-18",
+      "bestAUD": 1339,
+      "retailer": "umart"
+    },
+    {
+      "date": "2026-12-19",
+      "bestAUD": 1339,
+      "retailer": "msy"
+    },
+    {
+      "date": "2026-12-20",
+      "bestAUD": 1339,
+      "retailer": "umart"
+    },
+    {
+      "date": "2026-12-21",
+      "bestAUD": 1339,
+      "retailer": "msy"
+    },
+    {
+      "date": "2026-12-22",
+      "bestAUD": 1339,
+      "retailer": "umart"
+    },
+    {
+      "date": "2026-12-23",
+      "bestAUD": 1339,
+      "retailer": "msy"
+    },
+    {
+      "date": "2026-12-24",
+      "bestAUD": 1339,
+      "retailer": "umart"
+    },
+    {
+      "date": "2026-12-25",
+      "bestAUD": 1339,
+      "retailer": "umart"
+    },
+    {
+      "date": "2026-12-26",
+      "bestAUD": 1339,
+      "retailer": "msy"
+    },
+    {
+      "date": "2026-12-27",
+      "bestAUD": 1339,
+      "retailer": "msy"
+    }
+  ],
+  "corsair-rm750e": [
+    {
+      "date": "2026-12-13",
+      "bestAUD": 139,
+      "retailer": "umart"
+    },
+    {
+      "date": "2026-12-14",
+      "bestAUD": 139,
+      "retailer": "msy"
+    },
+    {
+      "date": "2026-12-15",
+      "bestAUD": 139,
+      "retailer": "umart"
+    },
+    {
+      "date": "2026-12-16",
+      "bestAUD": 139,
+      "retailer": "umart"
+    },
+    {
+      "date": "2026-12-17",
+      "bestAUD": 125,
+      "retailer": "computeralliance"
+    },
+    {
+      "date": "2026-12-18",
+      "bestAUD": 125,
+      "retailer": "umart"
+    },
+    {
+      "date": "2026-12-19",
+      "bestAUD": 125,
+      "retailer": "msy"
+    },
+    {
+      "date": "2026-12-20",
+      "bestAUD": 125,
+      "retailer": "msy"
+    },
+    {
+      "date": "2026-12-21",
+      "bestAUD": 125,
+      "retailer": "umart"
+    },
+    {
+      "date": "2026-12-22",
+      "bestAUD": 125,
+      "retailer": "msy"
+    },
+    {
+      "date": "2026-12-23",
+      "bestAUD": 125,
+      "retailer": "umart"
+    },
+    {
+      "date": "2026-12-24",
+      "bestAUD": 125,
+      "retailer": "computeralliance"
+    },
+    {
+      "date": "2026-12-25",
+      "bestAUD": 125,
+      "retailer": "umart"
+    },
+    {
+      "date": "2026-12-26",
+      "bestAUD": 125,
+      "retailer": "computeralliance"
+    },
+    {
+      "date": "2026-12-27",
+      "bestAUD": 125,
+      "retailer": "msy"
+    }
+  ],
+  "msi-mag-a750gl-pcie5": [
+    {
+      "date": "2026-12-13",
+      "bestAUD": 119,
+      "retailer": "umart"
+    },
+    {
+      "date": "2026-12-14",
+      "bestAUD": 139,
+      "retailer": "umart"
+    },
+    {
+      "date": "2026-12-15",
+      "bestAUD": 139,
+      "retailer": "umart"
+    },
+    {
+      "date": "2026-12-16",
+      "bestAUD": 139,
+      "retailer": "msy"
+    },
+    {
+      "date": "2026-12-17",
+      "bestAUD": 119,
+      "retailer": "umart"
+    },
+    {
+      "date": "2026-12-18",
+      "bestAUD": 139,
+      "retailer": "umart"
+    },
+    {
+      "date": "2026-12-19",
+      "bestAUD": 119,
+      "retailer": "umart"
+    },
+    {
+      "date": "2026-12-20",
+      "bestAUD": 119,
+      "retailer": "msy"
+    },
+    {
+      "date": "2026-12-21",
+      "bestAUD": 139,
+      "retailer": "msy"
+    },
+    {
+      "date": "2026-12-22",
+      "bestAUD": 119,
+      "retailer": "msy"
+    },
+    {
+      "date": "2026-12-23",
+      "bestAUD": 139,
+      "retailer": "umart"
+    },
+    {
+      "date": "2026-12-24",
+      "bestAUD": 139,
+      "retailer": "msy"
+    },
+    {
+      "date": "2026-12-25",
+      "bestAUD": 119,
+      "retailer": "umart"
+    },
+    {
+      "date": "2026-12-26",
+      "bestAUD": 119,
+      "retailer": "msy"
+    },
+    {
+      "date": "2026-12-27",
+      "bestAUD": 119,
+      "retailer": "msy"
+    }
+  ],
+  "lian-li-lancool-207-white": [
+    {
+      "date": "2026-12-13",
+      "bestAUD": 135,
+      "retailer": "computeralliance"
+    },
+    {
+      "date": "2026-12-14",
+      "bestAUD": 135,
+      "retailer": "computeralliance"
+    },
+    {
+      "date": "2026-12-15",
+      "bestAUD": 135,
+      "retailer": "computeralliance"
+    },
+    {
+      "date": "2026-12-16",
+      "bestAUD": 135,
+      "retailer": "computeralliance"
+    },
+    {
+      "date": "2026-12-17",
+      "bestAUD": 135,
+      "retailer": "computeralliance"
+    },
+    {
+      "date": "2026-12-18",
+      "bestAUD": 135,
+      "retailer": "computeralliance"
+    },
+    {
+      "date": "2026-12-19",
+      "bestAUD": 135,
+      "retailer": "computeralliance"
+    },
+    {
+      "date": "2026-12-20",
+      "bestAUD": 135,
+      "retailer": "computeralliance"
+    },
+    {
+      "date": "2026-12-21",
+      "bestAUD": 135,
+      "retailer": "computeralliance"
+    },
+    {
+      "date": "2026-12-22",
+      "bestAUD": 135,
+      "retailer": "computeralliance"
+    },
+    {
+      "date": "2026-12-23",
+      "bestAUD": 135,
+      "retailer": "computeralliance"
+    },
+    {
+      "date": "2026-12-24",
+      "bestAUD": 135,
+      "retailer": "computeralliance"
+    },
+    {
+      "date": "2026-12-25",
+      "bestAUD": 135,
+      "retailer": "computeralliance"
+    },
+    {
+      "date": "2026-12-26",
+      "bestAUD": 135,
+      "retailer": "computeralliance"
+    },
+    {
+      "date": "2026-12-27",
+      "bestAUD": 135,
+      "retailer": "computeralliance"
+    }
+  ],
+  "montech-xr-white": [
+    {
+      "date": "2026-12-13",
+      "bestAUD": 94,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-14",
+      "bestAUD": 94,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-15",
+      "bestAUD": 94,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-16",
+      "bestAUD": 94,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-17",
+      "bestAUD": 94,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-18",
+      "bestAUD": 94,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-19",
+      "bestAUD": 94,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-20",
+      "bestAUD": 94,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-21",
+      "bestAUD": 94,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-22",
+      "bestAUD": 94,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-23",
+      "bestAUD": 94,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-24",
+      "bestAUD": 94,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-25",
+      "bestAUD": 94,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-26",
+      "bestAUD": 94,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-27",
+      "bestAUD": 94,
+      "retailer": "scorptec"
+    }
+  ],
+  "nzxt-h5-flow-rgb-2024-white": [
+    {
+      "date": "2026-12-13",
+      "bestAUD": 79,
+      "retailer": "computeralliance"
+    },
+    {
+      "date": "2026-12-14",
+      "bestAUD": 79,
+      "retailer": "computeralliance"
+    },
+    {
+      "date": "2026-12-15",
+      "bestAUD": 79,
+      "retailer": "computeralliance"
+    },
+    {
+      "date": "2026-12-16",
+      "bestAUD": 79,
+      "retailer": "computeralliance"
+    },
+    {
+      "date": "2026-12-17",
+      "bestAUD": 79,
+      "retailer": "computeralliance"
+    },
+    {
+      "date": "2026-12-18",
+      "bestAUD": 79,
+      "retailer": "computeralliance"
+    },
+    {
+      "date": "2026-12-19",
+      "bestAUD": 79,
+      "retailer": "computeralliance"
+    },
+    {
+      "date": "2026-12-20",
+      "bestAUD": 79,
+      "retailer": "computeralliance"
+    },
+    {
+      "date": "2026-12-21",
+      "bestAUD": 79,
+      "retailer": "computeralliance"
+    },
+    {
+      "date": "2026-12-22",
+      "bestAUD": 79,
+      "retailer": "computeralliance"
+    },
+    {
+      "date": "2026-12-23",
+      "bestAUD": 79,
+      "retailer": "computeralliance"
+    },
+    {
+      "date": "2026-12-24",
+      "bestAUD": 79,
+      "retailer": "computeralliance"
+    },
+    {
+      "date": "2026-12-25",
+      "bestAUD": 79,
+      "retailer": "computeralliance"
+    },
+    {
+      "date": "2026-12-26",
+      "bestAUD": 79,
+      "retailer": "computeralliance"
+    },
+    {
+      "date": "2026-12-27",
+      "bestAUD": 79,
+      "retailer": "computeralliance"
+    }
+  ],
+  "hyte-y40-white": [
+    {
+      "date": "2026-12-13",
+      "bestAUD": 164,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-14",
+      "bestAUD": 164,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-15",
+      "bestAUD": 164,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-16",
+      "bestAUD": 164,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-17",
+      "bestAUD": 164,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-18",
+      "bestAUD": 164,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-19",
+      "bestAUD": 164,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-20",
+      "bestAUD": 164,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-21",
+      "bestAUD": 164,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-22",
+      "bestAUD": 164,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-23",
+      "bestAUD": 164,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-24",
+      "bestAUD": 164,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-25",
+      "bestAUD": 164,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-26",
+      "bestAUD": 164,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-27",
+      "bestAUD": 164,
+      "retailer": "scorptec"
+    }
+  ],
+  "thermalright-pa120-se-argb-white": [
+    {
+      "date": "2026-12-13",
+      "bestAUD": 74,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-14",
+      "bestAUD": 74,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-15",
+      "bestAUD": 74,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-16",
+      "bestAUD": 74,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-17",
+      "bestAUD": 74,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-18",
+      "bestAUD": 74,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-19",
+      "bestAUD": 74,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-20",
+      "bestAUD": 74,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-21",
+      "bestAUD": 74,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-22",
+      "bestAUD": 74,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-23",
+      "bestAUD": 74,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-24",
+      "bestAUD": 74,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-25",
+      "bestAUD": 74,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-26",
+      "bestAUD": 74,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-27",
+      "bestAUD": 74,
+      "retailer": "pccasegear"
+    }
+  ],
+  "deepcool-ak400-g2-white": [
+    {
+      "date": "2026-12-13",
+      "bestAUD": 64,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-14",
+      "bestAUD": 64,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-15",
+      "bestAUD": 64,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-16",
+      "bestAUD": 64,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-17",
+      "bestAUD": 64,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-18",
+      "bestAUD": 64,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-19",
+      "bestAUD": 64,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-20",
+      "bestAUD": 64,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-21",
+      "bestAUD": 64,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-22",
+      "bestAUD": 64,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-23",
+      "bestAUD": 64,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-24",
+      "bestAUD": 64,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-25",
+      "bestAUD": 64,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-26",
+      "bestAUD": 64,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-27",
+      "bestAUD": 64,
+      "retailer": "scorptec"
+    }
+  ],
+  "samsung-990-evo-plus-1tb": [
+    {
+      "date": "2026-12-13",
+      "bestAUD": 349,
+      "retailer": "umart"
+    },
+    {
+      "date": "2026-12-14",
+      "bestAUD": 349,
+      "retailer": "computeralliance"
+    },
+    {
+      "date": "2026-12-15",
+      "bestAUD": 349,
+      "retailer": "msy"
+    },
+    {
+      "date": "2026-12-16",
+      "bestAUD": 349,
+      "retailer": "msy"
+    },
+    {
+      "date": "2026-12-17",
+      "bestAUD": 349,
+      "retailer": "umart"
+    },
+    {
+      "date": "2026-12-18",
+      "bestAUD": 349,
+      "retailer": "computeralliance"
+    },
+    {
+      "date": "2026-12-19",
+      "bestAUD": 349,
+      "retailer": "computeralliance"
+    },
+    {
+      "date": "2026-12-20",
+      "bestAUD": 349,
+      "retailer": "computeralliance"
+    },
+    {
+      "date": "2026-12-21",
+      "bestAUD": 349,
+      "retailer": "umart"
+    },
+    {
+      "date": "2026-12-22",
+      "bestAUD": 349,
+      "retailer": "msy"
+    },
+    {
+      "date": "2026-12-23",
+      "bestAUD": 349,
+      "retailer": "umart"
+    },
+    {
+      "date": "2026-12-24",
+      "bestAUD": 349,
+      "retailer": "msy"
+    },
+    {
+      "date": "2026-12-25",
+      "bestAUD": 349,
+      "retailer": "umart"
+    },
+    {
+      "date": "2026-12-26",
+      "bestAUD": 349,
+      "retailer": "computeralliance"
+    },
+    {
+      "date": "2026-12-27",
+      "bestAUD": 349,
+      "retailer": "msy"
+    }
+  ],
+  "wd-black-sn7100-1tb": [
+    {
+      "date": "2026-12-13",
+      "bestAUD": 314,
+      "retailer": "jw"
+    },
+    {
+      "date": "2026-12-14",
+      "bestAUD": 314,
+      "retailer": "jw"
+    },
+    {
+      "date": "2026-12-15",
+      "bestAUD": 314,
+      "retailer": "jw"
+    },
+    {
+      "date": "2026-12-16",
+      "bestAUD": 314,
+      "retailer": "jw"
+    },
+    {
+      "date": "2026-12-17",
+      "bestAUD": 314,
+      "retailer": "jw"
+    },
+    {
+      "date": "2026-12-18",
+      "bestAUD": 332,
+      "retailer": "jbhifi"
+    },
+    {
+      "date": "2026-12-19",
+      "bestAUD": 332,
+      "retailer": "jbhifi"
+    },
+    {
+      "date": "2026-12-20",
+      "bestAUD": 332,
+      "retailer": "jbhifi"
+    },
+    {
+      "date": "2026-12-21",
+      "bestAUD": 332,
+      "retailer": "jbhifi"
+    },
+    {
+      "date": "2026-12-22",
+      "bestAUD": 332,
+      "retailer": "jbhifi"
+    },
+    {
+      "date": "2026-12-23",
+      "bestAUD": 332,
+      "retailer": "jbhifi"
+    },
+    {
+      "date": "2026-12-24",
+      "bestAUD": 332,
+      "retailer": "jbhifi"
+    },
+    {
+      "date": "2026-12-25",
+      "bestAUD": 332,
+      "retailer": "jbhifi"
+    },
+    {
+      "date": "2026-12-26",
+      "bestAUD": 332,
+      "retailer": "jbhifi"
+    },
+    {
+      "date": "2026-12-27",
+      "bestAUD": 344,
+      "retailer": "jw"
+    }
+  ],
+  "kingston-kc3000-1tb": [
+    {
+      "date": "2026-12-13",
+      "bestAUD": 414,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-14",
+      "bestAUD": 414,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-15",
+      "bestAUD": 414,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-16",
+      "bestAUD": 414,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-17",
+      "bestAUD": 414,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-18",
+      "bestAUD": 414,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-19",
+      "bestAUD": 414,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-20",
+      "bestAUD": 414,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-21",
+      "bestAUD": 414,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-22",
+      "bestAUD": 414,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-23",
+      "bestAUD": 414,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-24",
+      "bestAUD": 414,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-25",
+      "bestAUD": 414,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-26",
+      "bestAUD": 414,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-27",
+      "bestAUD": 414,
+      "retailer": "pccasegear"
+    }
+  ],
+  "crucial-p3-plus-1tb": [
+    {
+      "date": "2026-12-13",
+      "bestAUD": 299,
+      "retailer": "msy"
+    },
+    {
+      "date": "2026-12-14",
+      "bestAUD": 299,
+      "retailer": "msy"
+    },
+    {
+      "date": "2026-12-15",
+      "bestAUD": 299,
+      "retailer": "msy"
+    },
+    {
+      "date": "2026-12-16",
+      "bestAUD": 299,
+      "retailer": "msy"
+    },
+    {
+      "date": "2026-12-17",
+      "bestAUD": 299,
+      "retailer": "msy"
+    },
+    {
+      "date": "2026-12-18",
+      "bestAUD": 299,
+      "retailer": "msy"
+    },
+    {
+      "date": "2026-12-19",
+      "bestAUD": 299,
+      "retailer": "msy"
+    },
+    {
+      "date": "2026-12-20",
+      "bestAUD": 299,
+      "retailer": "msy"
+    },
+    {
+      "date": "2026-12-21",
+      "bestAUD": 299,
+      "retailer": "msy"
+    },
+    {
+      "date": "2026-12-22",
+      "bestAUD": 299,
+      "retailer": "msy"
+    },
+    {
+      "date": "2026-12-23",
+      "bestAUD": 299,
+      "retailer": "msy"
+    },
+    {
+      "date": "2026-12-24",
+      "bestAUD": 299,
+      "retailer": "msy"
+    },
+    {
+      "date": "2026-12-25",
+      "bestAUD": 299,
+      "retailer": "msy"
+    },
+    {
+      "date": "2026-12-26",
+      "bestAUD": 299,
+      "retailer": "msy"
+    },
+    {
+      "date": "2026-12-27",
+      "bestAUD": 299,
+      "retailer": "msy"
+    }
+  ],
+  "windows-11-home": [
+    {
+      "date": "2026-12-13",
+      "bestAUD": 189,
+      "retailer": "msy"
+    },
+    {
+      "date": "2026-12-14",
+      "bestAUD": 189,
+      "retailer": "msy"
+    },
+    {
+      "date": "2026-12-15",
+      "bestAUD": 189,
+      "retailer": "umart"
+    },
+    {
+      "date": "2026-12-16",
+      "bestAUD": 189,
+      "retailer": "umart"
+    },
+    {
+      "date": "2026-12-17",
+      "bestAUD": 189,
+      "retailer": "umart"
+    },
+    {
+      "date": "2026-12-18",
+      "bestAUD": 189,
+      "retailer": "umart"
+    },
+    {
+      "date": "2026-12-19",
+      "bestAUD": 189,
+      "retailer": "msy"
+    },
+    {
+      "date": "2026-12-20",
+      "bestAUD": 189,
+      "retailer": "msy"
+    },
+    {
+      "date": "2026-12-21",
+      "bestAUD": 189,
+      "retailer": "umart"
+    },
+    {
+      "date": "2026-12-22",
+      "bestAUD": 199,
+      "retailer": "umart"
+    },
+    {
+      "date": "2026-12-23",
+      "bestAUD": 199,
+      "retailer": "umart"
+    },
+    {
+      "date": "2026-12-24",
+      "bestAUD": 189,
+      "retailer": "msy"
+    },
+    {
+      "date": "2026-12-25",
+      "bestAUD": 189,
+      "retailer": "msy"
+    },
+    {
+      "date": "2026-12-26",
+      "bestAUD": 189,
+      "retailer": "umart"
+    },
+    {
+      "date": "2026-12-27",
+      "bestAUD": 189,
+      "retailer": "umart"
+    }
+  ],
+  "msi-mag-b760-tomahawk-wifi": [
+    {
+      "date": "2026-12-13",
+      "bestAUD": 249,
+      "retailer": "umart"
+    },
+    {
+      "date": "2026-12-14",
+      "bestAUD": 249,
+      "retailer": "umart"
+    },
+    {
+      "date": "2026-12-15",
+      "bestAUD": 249,
+      "retailer": "umart"
+    },
+    {
+      "date": "2026-12-16",
+      "bestAUD": 249,
+      "retailer": "umart"
+    },
+    {
+      "date": "2026-12-17",
+      "bestAUD": 249,
+      "retailer": "umart"
+    },
+    {
+      "date": "2026-12-18",
+      "bestAUD": 249,
+      "retailer": "msy"
+    },
+    {
+      "date": "2026-12-19",
+      "bestAUD": 249,
+      "retailer": "msy"
+    },
+    {
+      "date": "2026-12-20",
+      "bestAUD": 249,
+      "retailer": "umart"
+    },
+    {
+      "date": "2026-12-21",
+      "bestAUD": 249,
+      "retailer": "msy"
+    },
+    {
+      "date": "2026-12-22",
+      "bestAUD": 269,
+      "retailer": "computeralliance"
+    },
+    {
+      "date": "2026-12-23",
+      "bestAUD": 269,
+      "retailer": "computeralliance"
+    },
+    {
+      "date": "2026-12-24",
+      "bestAUD": 249,
+      "retailer": "umart"
+    },
+    {
+      "date": "2026-12-25",
+      "bestAUD": 249,
+      "retailer": "umart"
+    },
+    {
+      "date": "2026-12-26",
+      "bestAUD": 249,
+      "retailer": "umart"
+    },
+    {
+      "date": "2026-12-27",
+      "bestAUD": 249,
+      "retailer": "umart"
+    }
+  ],
+  "gigabyte-b760m-gaming-x-ax-ddr5": [
+    {
+      "date": "2026-12-13",
+      "bestAUD": 179,
+      "retailer": "computeralliance"
+    },
+    {
+      "date": "2026-12-14",
+      "bestAUD": 179,
+      "retailer": "computeralliance"
+    },
+    {
+      "date": "2026-12-15",
+      "bestAUD": 179,
+      "retailer": "computeralliance"
+    },
+    {
+      "date": "2026-12-16",
+      "bestAUD": 179,
+      "retailer": "computeralliance"
+    },
+    {
+      "date": "2026-12-17",
+      "bestAUD": 179,
+      "retailer": "computeralliance"
+    },
+    {
+      "date": "2026-12-18",
+      "bestAUD": 179,
+      "retailer": "computeralliance"
+    },
+    {
+      "date": "2026-12-19",
+      "bestAUD": 179,
+      "retailer": "computeralliance"
+    },
+    {
+      "date": "2026-12-20",
+      "bestAUD": 179,
+      "retailer": "computeralliance"
+    },
+    {
+      "date": "2026-12-21",
+      "bestAUD": 179,
+      "retailer": "computeralliance"
+    },
+    {
+      "date": "2026-12-22",
+      "bestAUD": 179,
+      "retailer": "computeralliance"
+    },
+    {
+      "date": "2026-12-23",
+      "bestAUD": 179,
+      "retailer": "computeralliance"
+    },
+    {
+      "date": "2026-12-24",
+      "bestAUD": 179,
+      "retailer": "computeralliance"
+    },
+    {
+      "date": "2026-12-25",
+      "bestAUD": 179,
+      "retailer": "computeralliance"
+    },
+    {
+      "date": "2026-12-26",
+      "bestAUD": 179,
+      "retailer": "computeralliance"
+    },
+    {
+      "date": "2026-12-27",
+      "bestAUD": 179,
+      "retailer": "computeralliance"
+    }
+  ],
+  "asus-prime-b760m-a-wifi-csm": [
+    {
+      "date": "2026-12-13",
+      "bestAUD": 199,
+      "retailer": "umart"
+    },
+    {
+      "date": "2026-12-14",
+      "bestAUD": 199,
+      "retailer": "umart"
+    },
+    {
+      "date": "2026-12-15",
+      "bestAUD": 199,
+      "retailer": "msy"
+    },
+    {
+      "date": "2026-12-16",
+      "bestAUD": 199,
+      "retailer": "umart"
+    },
+    {
+      "date": "2026-12-17",
+      "bestAUD": 199,
+      "retailer": "umart"
+    },
+    {
+      "date": "2026-12-18",
+      "bestAUD": 199,
+      "retailer": "umart"
+    },
+    {
+      "date": "2026-12-19",
+      "bestAUD": 199,
+      "retailer": "msy"
+    },
+    {
+      "date": "2026-12-20",
+      "bestAUD": 199,
+      "retailer": "msy"
+    },
+    {
+      "date": "2026-12-21",
+      "bestAUD": 199,
+      "retailer": "umart"
+    },
+    {
+      "date": "2026-12-22",
+      "bestAUD": 199,
+      "retailer": "umart"
+    },
+    {
+      "date": "2026-12-23",
+      "bestAUD": 199,
+      "retailer": "msy"
+    },
+    {
+      "date": "2026-12-24",
+      "bestAUD": 199,
+      "retailer": "msy"
+    },
+    {
+      "date": "2026-12-25",
+      "bestAUD": 199,
+      "retailer": "msy"
+    },
+    {
+      "date": "2026-12-26",
+      "bestAUD": 199,
+      "retailer": "umart"
+    },
+    {
+      "date": "2026-12-27",
+      "bestAUD": 199,
+      "retailer": "umart"
+    }
+  ],
+  "asus-tuf-gaming-b760m-plus-wifi-ii": [
+    {
+      "date": "2026-12-13",
+      "bestAUD": 308.36,
+      "retailer": "jbhifi"
+    },
+    {
+      "date": "2026-12-14",
+      "bestAUD": 308.36,
+      "retailer": "jbhifi"
+    },
+    {
+      "date": "2026-12-15",
+      "bestAUD": 308.36,
+      "retailer": "jbhifi"
+    },
+    {
+      "date": "2026-12-16",
+      "bestAUD": 308.36,
+      "retailer": "jbhifi"
+    },
+    {
+      "date": "2026-12-17",
+      "bestAUD": 308.36,
+      "retailer": "jbhifi"
+    },
+    {
+      "date": "2026-12-18",
+      "bestAUD": 308.36,
+      "retailer": "jbhifi"
+    },
+    {
+      "date": "2026-12-19",
+      "bestAUD": 308.36,
+      "retailer": "jbhifi"
+    },
+    {
+      "date": "2026-12-20",
+      "bestAUD": 308.36,
+      "retailer": "jbhifi"
+    },
+    {
+      "date": "2026-12-21",
+      "bestAUD": 308.36,
+      "retailer": "jbhifi"
+    },
+    {
+      "date": "2026-12-22",
+      "bestAUD": 308.36,
+      "retailer": "jbhifi"
+    },
+    {
+      "date": "2026-12-23",
+      "bestAUD": 308.36,
+      "retailer": "jbhifi"
+    },
+    {
+      "date": "2026-12-24",
+      "bestAUD": 308.36,
+      "retailer": "jbhifi"
+    },
+    {
+      "date": "2026-12-25",
+      "bestAUD": 308.36,
+      "retailer": "jbhifi"
+    },
+    {
+      "date": "2026-12-26",
+      "bestAUD": 308.36,
+      "retailer": "jbhifi"
+    },
+    {
+      "date": "2026-12-27",
+      "bestAUD": 324,
+      "retailer": "jw"
+    }
+  ],
+  "asus-tuf-gaming-z790-plus-wifi": [
+    {
+      "date": "2026-12-13",
+      "bestAUD": 414,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-14",
+      "bestAUD": 414,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-15",
+      "bestAUD": 414,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-16",
+      "bestAUD": 414,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-17",
+      "bestAUD": 414,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-18",
+      "bestAUD": 414,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-19",
+      "bestAUD": 414,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-20",
+      "bestAUD": 414,
+      "retailer": "scorptec"
+    }
+  ],
+  "asrock-arc-b580-challenger-12g-oc": [
+    {
+      "date": "2026-12-13",
+      "bestAUD": 494,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-14",
+      "bestAUD": 494,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-15",
+      "bestAUD": 494,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-16",
+      "bestAUD": 494,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-17",
+      "bestAUD": 494,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-18",
+      "bestAUD": 494,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-19",
+      "bestAUD": 494,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-20",
+      "bestAUD": 494,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-21",
+      "bestAUD": 494,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-22",
+      "bestAUD": 494,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-23",
+      "bestAUD": 494,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-24",
+      "bestAUD": 494,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-25",
+      "bestAUD": 494,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-26",
+      "bestAUD": 494,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-27",
+      "bestAUD": 494,
+      "retailer": "scorptec"
+    }
+  ],
+  "asus-dual-rtx5060ti-16g-white-oc": [
+    {
+      "date": "2026-12-13",
+      "bestAUD": 1314,
+      "retailer": "jw"
+    },
+    {
+      "date": "2026-12-14",
+      "bestAUD": 1314,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-15",
+      "bestAUD": 1314,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-16",
+      "bestAUD": 1314,
+      "retailer": "jw"
+    },
+    {
+      "date": "2026-12-17",
+      "bestAUD": 1314,
+      "retailer": "jw"
+    },
+    {
+      "date": "2026-12-18",
+      "bestAUD": 1314,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-19",
+      "bestAUD": 1314,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-20",
+      "bestAUD": 1314,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-21",
+      "bestAUD": 1314,
+      "retailer": "jw"
+    },
+    {
+      "date": "2026-12-22",
+      "bestAUD": 1314,
+      "retailer": "jw"
+    },
+    {
+      "date": "2026-12-23",
+      "bestAUD": 1314,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-24",
+      "bestAUD": 1314,
+      "retailer": "jw"
+    },
+    {
+      "date": "2026-12-25",
+      "bestAUD": 1314,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-26",
+      "bestAUD": 1314,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-27",
+      "bestAUD": 1314,
+      "retailer": "scorptec"
+    }
+  ],
+  "sapphire-pulse-rx9070xt-16g": [
+    {
+      "date": "2026-12-13",
+      "bestAUD": 1464,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-14",
+      "bestAUD": 1464,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-15",
+      "bestAUD": 1464,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-16",
+      "bestAUD": 1464,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-17",
+      "bestAUD": 1464,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-18",
+      "bestAUD": 1464,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-19",
+      "bestAUD": 1464,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-20",
+      "bestAUD": 1464,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-21",
+      "bestAUD": 1464,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-22",
+      "bestAUD": 1464,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-23",
+      "bestAUD": 1464,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-24",
+      "bestAUD": 1464,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-25",
+      "bestAUD": 1464,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-26",
+      "bestAUD": 1464,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-27",
+      "bestAUD": 1464,
+      "retailer": "scorptec"
+    }
+  ],
+  "asus-prime-rx9070xt-16g-white-oc": [
+    {
+      "date": "2026-12-13",
+      "bestAUD": 1399,
+      "retailer": "umart"
+    },
+    {
+      "date": "2026-12-14",
+      "bestAUD": 1414,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-15",
+      "bestAUD": 1414,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-16",
+      "bestAUD": 1414,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-17",
+      "bestAUD": 1414,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-18",
+      "bestAUD": 1414,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-19",
+      "bestAUD": 1414,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-20",
+      "bestAUD": 1414,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-21",
+      "bestAUD": 1414,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-22",
+      "bestAUD": 1414,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-23",
+      "bestAUD": 1414,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-24",
+      "bestAUD": 1414,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-25",
+      "bestAUD": 1414,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-26",
+      "bestAUD": 1414,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-27",
+      "bestAUD": 1414,
+      "retailer": "scorptec"
+    }
+  ],
+  "palit-rtx5070-12g-white-oc": [
+    {
+      "date": "2026-12-13",
+      "bestAUD": 1394,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-14",
+      "bestAUD": 1394,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-15",
+      "bestAUD": 1394,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-16",
+      "bestAUD": 1394,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-17",
+      "bestAUD": 1394,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-18",
+      "bestAUD": 1394,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-19",
+      "bestAUD": 1394,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-20",
+      "bestAUD": 1394,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-21",
+      "bestAUD": 1394,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-22",
+      "bestAUD": 1394,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-23",
+      "bestAUD": 1394,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-24",
+      "bestAUD": 1394,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-25",
+      "bestAUD": 1394,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-26",
+      "bestAUD": 1394,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-27",
+      "bestAUD": 1394,
+      "retailer": "scorptec"
+    }
+  ],
+  "zotac-rtx5070ti-16g-solid-core-oc-white": [
+    {
+      "date": "2026-12-13",
+      "bestAUD": 2014,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-14",
+      "bestAUD": 2014,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-15",
+      "bestAUD": 2014,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-16",
+      "bestAUD": 2014,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-17",
+      "bestAUD": 2014,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-18",
+      "bestAUD": 2014,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-19",
+      "bestAUD": 2014,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-20",
+      "bestAUD": 2014,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-21",
+      "bestAUD": 2014,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-22",
+      "bestAUD": 2014,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-23",
+      "bestAUD": 2014,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-24",
+      "bestAUD": 2014,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-25",
+      "bestAUD": 2014,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-26",
+      "bestAUD": 2014,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-27",
+      "bestAUD": 2014,
+      "retailer": "scorptec"
+    }
+  ],
+  "corsair-cx750-white": [
+    {
+      "date": "2026-12-13",
+      "bestAUD": 124,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-14",
+      "bestAUD": 124,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-15",
+      "bestAUD": 124,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-16",
+      "bestAUD": 124,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-17",
+      "bestAUD": 124,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-18",
+      "bestAUD": 124,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-19",
+      "bestAUD": 124,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-20",
+      "bestAUD": 124,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-21",
+      "bestAUD": 124,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-22",
+      "bestAUD": 124,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-23",
+      "bestAUD": 124,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-24",
+      "bestAUD": 124,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-25",
+      "bestAUD": 124,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-26",
+      "bestAUD": 124,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-27",
+      "bestAUD": 124,
+      "retailer": "pccasegear"
+    }
+  ],
+  "phanteks-amp-gh-750-white": [
+    {
+      "date": "2026-12-13",
+      "bestAUD": 144,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-14",
+      "bestAUD": 144,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-15",
+      "bestAUD": 144,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-16",
+      "bestAUD": 144,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-17",
+      "bestAUD": 144,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-18",
+      "bestAUD": 144,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-19",
+      "bestAUD": 144,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-20",
+      "bestAUD": 144,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-21",
+      "bestAUD": 144,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-22",
+      "bestAUD": 144,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-23",
+      "bestAUD": 144,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-24",
+      "bestAUD": 144,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-25",
+      "bestAUD": 144,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-26",
+      "bestAUD": 144,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-27",
+      "bestAUD": 144,
+      "retailer": "pccasegear"
+    }
+  ],
+  "msi-mag-a850gl-white": [
+    {
+      "date": "2026-12-13",
+      "bestAUD": 139,
+      "retailer": "msy"
+    },
+    {
+      "date": "2026-12-14",
+      "bestAUD": 159,
+      "retailer": "msy"
+    },
+    {
+      "date": "2026-12-15",
+      "bestAUD": 159,
+      "retailer": "msy"
+    },
+    {
+      "date": "2026-12-16",
+      "bestAUD": 159,
+      "retailer": "msy"
+    },
+    {
+      "date": "2026-12-17",
+      "bestAUD": 139,
+      "retailer": "msy"
+    },
+    {
+      "date": "2026-12-18",
+      "bestAUD": 159,
+      "retailer": "msy"
+    },
+    {
+      "date": "2026-12-19",
+      "bestAUD": 139,
+      "retailer": "msy"
+    },
+    {
+      "date": "2026-12-20",
+      "bestAUD": 139,
+      "retailer": "msy"
+    },
+    {
+      "date": "2026-12-21",
+      "bestAUD": 159,
+      "retailer": "msy"
+    },
+    {
+      "date": "2026-12-22",
+      "bestAUD": 139,
+      "retailer": "msy"
+    },
+    {
+      "date": "2026-12-23",
+      "bestAUD": 159,
+      "retailer": "msy"
+    },
+    {
+      "date": "2026-12-24",
+      "bestAUD": 159,
+      "retailer": "msy"
+    },
+    {
+      "date": "2026-12-25",
+      "bestAUD": 139,
+      "retailer": "msy"
+    },
+    {
+      "date": "2026-12-26",
+      "bestAUD": 139,
+      "retailer": "msy"
+    },
+    {
+      "date": "2026-12-27",
+      "bestAUD": 139,
+      "retailer": "msy"
+    }
+  ],
+  "deepcool-pq850g-wh": [
+    {
+      "date": "2026-12-13",
+      "bestAUD": 165,
+      "retailer": "jbhifi"
+    },
+    {
+      "date": "2026-12-14",
+      "bestAUD": 165,
+      "retailer": "jbhifi"
+    },
+    {
+      "date": "2026-12-15",
+      "bestAUD": 165,
+      "retailer": "jbhifi"
+    },
+    {
+      "date": "2026-12-16",
+      "bestAUD": 165,
+      "retailer": "jbhifi"
+    },
+    {
+      "date": "2026-12-17",
+      "bestAUD": 165,
+      "retailer": "jbhifi"
+    },
+    {
+      "date": "2026-12-18",
+      "bestAUD": 165,
+      "retailer": "jbhifi"
+    },
+    {
+      "date": "2026-12-19",
+      "bestAUD": 165,
+      "retailer": "jbhifi"
+    },
+    {
+      "date": "2026-12-20",
+      "bestAUD": 165,
+      "retailer": "jbhifi"
+    },
+    {
+      "date": "2026-12-21",
+      "bestAUD": 165,
+      "retailer": "jbhifi"
+    },
+    {
+      "date": "2026-12-22",
+      "bestAUD": 165,
+      "retailer": "jbhifi"
+    },
+    {
+      "date": "2026-12-23",
+      "bestAUD": 165,
+      "retailer": "jbhifi"
+    },
+    {
+      "date": "2026-12-24",
+      "bestAUD": 165,
+      "retailer": "jbhifi"
+    },
+    {
+      "date": "2026-12-25",
+      "bestAUD": 165,
+      "retailer": "jbhifi"
+    },
+    {
+      "date": "2026-12-26",
+      "bestAUD": 165,
+      "retailer": "jbhifi"
+    },
+    {
+      "date": "2026-12-27",
+      "bestAUD": 188.87,
+      "retailer": "jw"
+    }
+  ],
+  "corsair-rm750e-white": [
+    {
+      "date": "2026-12-13",
+      "bestAUD": 194,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-14",
+      "bestAUD": 194,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-15",
+      "bestAUD": 194,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-16",
+      "bestAUD": 194,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-17",
+      "bestAUD": 194,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-18",
+      "bestAUD": 156,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-19",
+      "bestAUD": 156,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-20",
+      "bestAUD": 144,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-21",
+      "bestAUD": 144,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-22",
+      "bestAUD": 144,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-23",
+      "bestAUD": 144,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-24",
+      "bestAUD": 144,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-25",
+      "bestAUD": 144,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-26",
+      "bestAUD": 144,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-27",
+      "bestAUD": 144,
+      "retailer": "scorptec"
+    }
+  ],
+  "lian-li-lancool-216rw": [
+    {
+      "date": "2026-12-13",
+      "bestAUD": 169,
+      "retailer": "computeralliance"
+    },
+    {
+      "date": "2026-12-14",
+      "bestAUD": 169,
+      "retailer": "computeralliance"
+    },
+    {
+      "date": "2026-12-15",
+      "bestAUD": 169,
+      "retailer": "computeralliance"
+    },
+    {
+      "date": "2026-12-16",
+      "bestAUD": 169,
+      "retailer": "computeralliance"
+    },
+    {
+      "date": "2026-12-17",
+      "bestAUD": 169,
+      "retailer": "computeralliance"
+    },
+    {
+      "date": "2026-12-18",
+      "bestAUD": 169,
+      "retailer": "computeralliance"
+    },
+    {
+      "date": "2026-12-19",
+      "bestAUD": 169,
+      "retailer": "computeralliance"
+    },
+    {
+      "date": "2026-12-20",
+      "bestAUD": 169,
+      "retailer": "computeralliance"
+    },
+    {
+      "date": "2026-12-21",
+      "bestAUD": 169,
+      "retailer": "computeralliance"
+    },
+    {
+      "date": "2026-12-22",
+      "bestAUD": 169,
+      "retailer": "computeralliance"
+    },
+    {
+      "date": "2026-12-23",
+      "bestAUD": 169,
+      "retailer": "computeralliance"
+    },
+    {
+      "date": "2026-12-24",
+      "bestAUD": 169,
+      "retailer": "computeralliance"
+    },
+    {
+      "date": "2026-12-25",
+      "bestAUD": 169,
+      "retailer": "computeralliance"
+    },
+    {
+      "date": "2026-12-26",
+      "bestAUD": 169,
+      "retailer": "computeralliance"
+    },
+    {
+      "date": "2026-12-27",
+      "bestAUD": 169,
+      "retailer": "computeralliance"
+    }
+  ],
+  "corsair-3500x-white": [
+    {
+      "date": "2026-12-13",
+      "bestAUD": 112,
+      "retailer": "jbhifi"
+    },
+    {
+      "date": "2026-12-14",
+      "bestAUD": 112,
+      "retailer": "jbhifi"
+    },
+    {
+      "date": "2026-12-15",
+      "bestAUD": 112,
+      "retailer": "jbhifi"
+    },
+    {
+      "date": "2026-12-16",
+      "bestAUD": 112,
+      "retailer": "jbhifi"
+    },
+    {
+      "date": "2026-12-17",
+      "bestAUD": 112,
+      "retailer": "jbhifi"
+    },
+    {
+      "date": "2026-12-18",
+      "bestAUD": 112,
+      "retailer": "jbhifi"
+    },
+    {
+      "date": "2026-12-19",
+      "bestAUD": 112,
+      "retailer": "jbhifi"
+    },
+    {
+      "date": "2026-12-20",
+      "bestAUD": 112,
+      "retailer": "jbhifi"
+    },
+    {
+      "date": "2026-12-21",
+      "bestAUD": 112,
+      "retailer": "jbhifi"
+    },
+    {
+      "date": "2026-12-22",
+      "bestAUD": 112,
+      "retailer": "jbhifi"
+    },
+    {
+      "date": "2026-12-23",
+      "bestAUD": 112,
+      "retailer": "jbhifi"
+    },
+    {
+      "date": "2026-12-24",
+      "bestAUD": 112,
+      "retailer": "jbhifi"
+    },
+    {
+      "date": "2026-12-25",
+      "bestAUD": 112,
+      "retailer": "jbhifi"
+    },
+    {
+      "date": "2026-12-26",
+      "bestAUD": 112,
+      "retailer": "jbhifi"
+    },
+    {
+      "date": "2026-12-27",
+      "bestAUD": 129,
+      "retailer": "umart"
+    }
+  ],
+  "fractal-pop-2-air-tg-rgb-white": [
+    {
+      "date": "2026-12-13",
+      "bestAUD": 154,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-14",
+      "bestAUD": 154,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-15",
+      "bestAUD": 154,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-16",
+      "bestAUD": 154,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-17",
+      "bestAUD": 154,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-18",
+      "bestAUD": 154,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-19",
+      "bestAUD": 154,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-20",
+      "bestAUD": 154,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-21",
+      "bestAUD": 154,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-22",
+      "bestAUD": 154,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-23",
+      "bestAUD": 144,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-24",
+      "bestAUD": 144,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-25",
+      "bestAUD": 144,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-26",
+      "bestAUD": 144,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-27",
+      "bestAUD": 144,
+      "retailer": "pccasegear"
+    }
+  ],
+  "lian-li-o11-vision-m-white": [
+    {
+      "date": "2026-12-13",
+      "bestAUD": 134,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-14",
+      "bestAUD": 134,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-15",
+      "bestAUD": 134,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-16",
+      "bestAUD": 134,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-17",
+      "bestAUD": 134,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-18",
+      "bestAUD": 134,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-19",
+      "bestAUD": 134,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-20",
+      "bestAUD": 134,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-21",
+      "bestAUD": 134,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-22",
+      "bestAUD": 134,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-23",
+      "bestAUD": 134,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-24",
+      "bestAUD": 134,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-25",
+      "bestAUD": 134,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-26",
+      "bestAUD": 134,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-27",
+      "bestAUD": 134,
+      "retailer": "scorptec"
+    }
+  ],
+  "montech-air-100-argb-white": [
+    {
+      "date": "2026-12-13",
+      "bestAUD": 114,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-14",
+      "bestAUD": 94,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-15",
+      "bestAUD": 94,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-16",
+      "bestAUD": 94,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-17",
+      "bestAUD": 94,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-18",
+      "bestAUD": 94,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-19",
+      "bestAUD": 94,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-20",
+      "bestAUD": 94,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-21",
+      "bestAUD": 94,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-22",
+      "bestAUD": 94,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-23",
+      "bestAUD": 94,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-24",
+      "bestAUD": 94,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-25",
+      "bestAUD": 94,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-26",
+      "bestAUD": 94,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-27",
+      "bestAUD": 94,
+      "retailer": "scorptec"
+    }
+  ],
+  "arctic-freezer-36-argb-white": [
+    {
+      "date": "2026-12-13",
+      "bestAUD": 44,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-14",
+      "bestAUD": 44,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-15",
+      "bestAUD": 44,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-16",
+      "bestAUD": 44,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-17",
+      "bestAUD": 44,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-18",
+      "bestAUD": 44,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-19",
+      "bestAUD": 44,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-20",
+      "bestAUD": 44,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-21",
+      "bestAUD": 44,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-22",
+      "bestAUD": 44,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-23",
+      "bestAUD": 44,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-24",
+      "bestAUD": 44,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-25",
+      "bestAUD": 44,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-26",
+      "bestAUD": 44,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-27",
+      "bestAUD": 44,
+      "retailer": "pccasegear"
+    }
+  ],
+  "deepcool-ak620-g2-white": [
+    {
+      "date": "2026-12-13",
+      "bestAUD": 104,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-14",
+      "bestAUD": 104,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-15",
+      "bestAUD": 104,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-16",
+      "bestAUD": 104,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-17",
+      "bestAUD": 104,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-18",
+      "bestAUD": 104,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-19",
+      "bestAUD": 104,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-20",
+      "bestAUD": 104,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-21",
+      "bestAUD": 104,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-22",
+      "bestAUD": 104,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-23",
+      "bestAUD": 104,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-24",
+      "bestAUD": 104,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-25",
+      "bestAUD": 104,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-26",
+      "bestAUD": 104,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-27",
+      "bestAUD": 104,
+      "retailer": "scorptec"
+    }
+  ],
+  "thermalright-aqua-elite-360-v3-white": [
+    {
+      "date": "2026-12-13",
+      "bestAUD": 94,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-14",
+      "bestAUD": 94,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-15",
+      "bestAUD": 94,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-16",
+      "bestAUD": 94,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-17",
+      "bestAUD": 94,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-18",
+      "bestAUD": 94,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-19",
+      "bestAUD": 94,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-20",
+      "bestAUD": 94,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-21",
+      "bestAUD": 94,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-22",
+      "bestAUD": 94,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-23",
+      "bestAUD": 94,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-24",
+      "bestAUD": 94,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-25",
+      "bestAUD": 94,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-26",
+      "bestAUD": 94,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-27",
+      "bestAUD": 94,
+      "retailer": "scorptec"
+    }
+  ],
+  "arctic-liquid-freezer-iii-pro-240-white": [
+    {
+      "date": "2026-12-13",
+      "bestAUD": 144,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-14",
+      "bestAUD": 144,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-15",
+      "bestAUD": 144,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-16",
+      "bestAUD": 144,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-17",
+      "bestAUD": 144,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-18",
+      "bestAUD": 144,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-19",
+      "bestAUD": 144,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-20",
+      "bestAUD": 144,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-21",
+      "bestAUD": 144,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-22",
+      "bestAUD": 144,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-23",
+      "bestAUD": 144,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-24",
+      "bestAUD": 144,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-25",
+      "bestAUD": 144,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-26",
+      "bestAUD": 144,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-27",
+      "bestAUD": 144,
+      "retailer": "scorptec"
+    }
+  ],
+  "samsung-990-evo-plus-2tb": [
+    {
+      "date": "2026-12-13",
+      "bestAUD": 589,
+      "retailer": "computeralliance"
+    },
+    {
+      "date": "2026-12-14",
+      "bestAUD": 589,
+      "retailer": "computeralliance"
+    },
+    {
+      "date": "2026-12-15",
+      "bestAUD": 589,
+      "retailer": "computeralliance"
+    },
+    {
+      "date": "2026-12-16",
+      "bestAUD": 589,
+      "retailer": "computeralliance"
+    },
+    {
+      "date": "2026-12-17",
+      "bestAUD": 589,
+      "retailer": "computeralliance"
+    },
+    {
+      "date": "2026-12-18",
+      "bestAUD": 589,
+      "retailer": "computeralliance"
+    },
+    {
+      "date": "2026-12-19",
+      "bestAUD": 589,
+      "retailer": "computeralliance"
+    },
+    {
+      "date": "2026-12-20",
+      "bestAUD": 589,
+      "retailer": "computeralliance"
+    },
+    {
+      "date": "2026-12-21",
+      "bestAUD": 589,
+      "retailer": "computeralliance"
+    },
+    {
+      "date": "2026-12-22",
+      "bestAUD": 589,
+      "retailer": "computeralliance"
+    },
+    {
+      "date": "2026-12-23",
+      "bestAUD": 589,
+      "retailer": "computeralliance"
+    },
+    {
+      "date": "2026-12-24",
+      "bestAUD": 589,
+      "retailer": "computeralliance"
+    },
+    {
+      "date": "2026-12-25",
+      "bestAUD": 589,
+      "retailer": "computeralliance"
+    },
+    {
+      "date": "2026-12-26",
+      "bestAUD": 589,
+      "retailer": "computeralliance"
+    },
+    {
+      "date": "2026-12-27",
+      "bestAUD": 589,
+      "retailer": "computeralliance"
+    }
+  ],
+  "samsung-990-pro-1tb": [
+    {
+      "date": "2026-12-13",
+      "bestAUD": 389,
+      "retailer": "msy"
+    },
+    {
+      "date": "2026-12-14",
+      "bestAUD": 389,
+      "retailer": "msy"
+    },
+    {
+      "date": "2026-12-15",
+      "bestAUD": 389,
+      "retailer": "umart"
+    },
+    {
+      "date": "2026-12-16",
+      "bestAUD": 389,
+      "retailer": "msy"
+    },
+    {
+      "date": "2026-12-17",
+      "bestAUD": 389,
+      "retailer": "msy"
+    },
+    {
+      "date": "2026-12-18",
+      "bestAUD": 389,
+      "retailer": "umart"
+    },
+    {
+      "date": "2026-12-19",
+      "bestAUD": 389,
+      "retailer": "msy"
+    },
+    {
+      "date": "2026-12-20",
+      "bestAUD": 389,
+      "retailer": "umart"
+    },
+    {
+      "date": "2026-12-21",
+      "bestAUD": 389,
+      "retailer": "umart"
+    },
+    {
+      "date": "2026-12-22",
+      "bestAUD": 389,
+      "retailer": "msy"
+    },
+    {
+      "date": "2026-12-23",
+      "bestAUD": 389,
+      "retailer": "msy"
+    },
+    {
+      "date": "2026-12-24",
+      "bestAUD": 389,
+      "retailer": "msy"
+    },
+    {
+      "date": "2026-12-25",
+      "bestAUD": 389,
+      "retailer": "umart"
+    },
+    {
+      "date": "2026-12-26",
+      "bestAUD": 389,
+      "retailer": "umart"
+    },
+    {
+      "date": "2026-12-27",
+      "bestAUD": 389,
+      "retailer": "msy"
+    }
+  ],
+  "kingston-kc3000-2tb": [
+    {
+      "date": "2026-12-13",
+      "bestAUD": 535,
+      "retailer": "msy"
+    },
+    {
+      "date": "2026-12-14",
+      "bestAUD": 574,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-15",
+      "bestAUD": 574,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-16",
+      "bestAUD": 574,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-17",
+      "bestAUD": 574,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-18",
+      "bestAUD": 574,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-19",
+      "bestAUD": 574,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-20",
+      "bestAUD": 574,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-21",
+      "bestAUD": 574,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-22",
+      "bestAUD": 574,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-23",
+      "bestAUD": 574,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-24",
+      "bestAUD": 574,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-25",
+      "bestAUD": 596,
+      "retailer": "jbhifi"
+    },
+    {
+      "date": "2026-12-26",
+      "bestAUD": 596,
+      "retailer": "jbhifi"
+    },
+    {
+      "date": "2026-12-27",
+      "bestAUD": 604,
+      "retailer": "scorptec"
+    }
+  ],
+  "lexar-nm790-1tb": [
+    {
+      "date": "2026-12-13",
+      "bestAUD": 300,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-14",
+      "bestAUD": 300,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-15",
+      "bestAUD": 300,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-16",
+      "bestAUD": 300,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-17",
+      "bestAUD": 300,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-18",
+      "bestAUD": 274,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-19",
+      "bestAUD": 300,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-20",
+      "bestAUD": 300,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-21",
+      "bestAUD": 300,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-22",
+      "bestAUD": 300,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-23",
+      "bestAUD": 300,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-24",
+      "bestAUD": 300,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-25",
+      "bestAUD": 300,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-26",
+      "bestAUD": 300,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-27",
+      "bestAUD": 300,
+      "retailer": "scorptec"
+    }
+  ],
+  "crucial-t500-1tb": [
+    {
+      "date": "2026-12-13",
+      "bestAUD": 399,
+      "retailer": "computeralliance"
+    },
+    {
+      "date": "2026-12-14",
+      "bestAUD": 399,
+      "retailer": "computeralliance"
+    },
+    {
+      "date": "2026-12-15",
+      "bestAUD": 399,
+      "retailer": "computeralliance"
+    },
+    {
+      "date": "2026-12-16",
+      "bestAUD": 399,
+      "retailer": "computeralliance"
+    },
+    {
+      "date": "2026-12-17",
+      "bestAUD": 399,
+      "retailer": "computeralliance"
+    },
+    {
+      "date": "2026-12-18",
+      "bestAUD": 399,
+      "retailer": "computeralliance"
+    },
+    {
+      "date": "2026-12-19",
+      "bestAUD": 399,
+      "retailer": "computeralliance"
+    },
+    {
+      "date": "2026-12-20",
+      "bestAUD": 399,
+      "retailer": "computeralliance"
+    },
+    {
+      "date": "2026-12-21",
+      "bestAUD": 399,
+      "retailer": "computeralliance"
+    },
+    {
+      "date": "2026-12-22",
+      "bestAUD": 399,
+      "retailer": "computeralliance"
+    },
+    {
+      "date": "2026-12-23",
+      "bestAUD": 399,
+      "retailer": "computeralliance"
+    },
+    {
+      "date": "2026-12-24",
+      "bestAUD": 399,
+      "retailer": "computeralliance"
+    },
+    {
+      "date": "2026-12-25",
+      "bestAUD": 399,
+      "retailer": "computeralliance"
+    },
+    {
+      "date": "2026-12-26",
+      "bestAUD": 399,
+      "retailer": "computeralliance"
+    },
+    {
+      "date": "2026-12-27",
+      "bestAUD": 399,
+      "retailer": "computeralliance"
+    }
+  ],
+  "corsair-vengeance-rgb-ddr5-6000-2x16-white": [
+    {
+      "date": "2026-12-13",
+      "bestAUD": 784,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-14",
+      "bestAUD": 774,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-15",
+      "bestAUD": 774,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-16",
+      "bestAUD": 774,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-17",
+      "bestAUD": 774,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-18",
+      "bestAUD": 774,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-19",
+      "bestAUD": 774,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-20",
+      "bestAUD": 774,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-21",
+      "bestAUD": 774,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-22",
+      "bestAUD": 774,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-23",
+      "bestAUD": 774,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-24",
+      "bestAUD": 774,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-25",
+      "bestAUD": 774,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-26",
+      "bestAUD": 774,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-27",
+      "bestAUD": 774,
+      "retailer": "scorptec"
+    }
+  ],
+  "silicon-power-xpower-zenith-rgb-ddr5-6000-2x16-white": [
+    {
+      "date": "2026-12-13",
+      "bestAUD": 814,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-14",
+      "bestAUD": 814,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-15",
+      "bestAUD": 814,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-16",
+      "bestAUD": 814,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-17",
+      "bestAUD": 814,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-18",
+      "bestAUD": 814,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-19",
+      "bestAUD": 814,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-20",
+      "bestAUD": 814,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-21",
+      "bestAUD": 814,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-22",
+      "bestAUD": 814,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-23",
+      "bestAUD": 814,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-24",
+      "bestAUD": 814,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-25",
+      "bestAUD": 814,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-26",
+      "bestAUD": 814,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-27",
+      "bestAUD": 814,
+      "retailer": "scorptec"
+    }
+  ],
+  "kingston-fury-beast-rgb-ddr5-6000-2x16-white": [
+    {
+      "date": "2026-12-13",
+      "bestAUD": 994,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-14",
+      "bestAUD": 994,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-15",
+      "bestAUD": 994,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-16",
+      "bestAUD": 994,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-17",
+      "bestAUD": 994,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-18",
+      "bestAUD": 994,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-19",
+      "bestAUD": 994,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-20",
+      "bestAUD": 994,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-21",
+      "bestAUD": 994,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-22",
+      "bestAUD": 994,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-23",
+      "bestAUD": 994,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-24",
+      "bestAUD": 994,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-25",
+      "bestAUD": 994,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-26",
+      "bestAUD": 994,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-27",
+      "bestAUD": 994,
+      "retailer": "pccasegear"
+    }
+  ],
+  "lian-li-lancool-207-black": [
+    {
+      "date": "2026-12-14",
+      "bestAUD": 129,
+      "retailer": "computeralliance"
+    },
+    {
+      "date": "2026-12-15",
+      "bestAUD": 129,
+      "retailer": "computeralliance"
+    },
+    {
+      "date": "2026-12-16",
+      "bestAUD": 129,
+      "retailer": "computeralliance"
+    },
+    {
+      "date": "2026-12-17",
+      "bestAUD": 129,
+      "retailer": "computeralliance"
+    },
+    {
+      "date": "2026-12-18",
+      "bestAUD": 129,
+      "retailer": "computeralliance"
+    },
+    {
+      "date": "2026-12-19",
+      "bestAUD": 129,
+      "retailer": "computeralliance"
+    },
+    {
+      "date": "2026-12-20",
+      "bestAUD": 129,
+      "retailer": "computeralliance"
+    },
+    {
+      "date": "2026-12-21",
+      "bestAUD": 129,
+      "retailer": "computeralliance"
+    },
+    {
+      "date": "2026-12-22",
+      "bestAUD": 129,
+      "retailer": "computeralliance"
+    },
+    {
+      "date": "2026-12-23",
+      "bestAUD": 129,
+      "retailer": "computeralliance"
+    },
+    {
+      "date": "2026-12-24",
+      "bestAUD": 129,
+      "retailer": "computeralliance"
+    },
+    {
+      "date": "2026-12-25",
+      "bestAUD": 129,
+      "retailer": "computeralliance"
+    },
+    {
+      "date": "2026-12-26",
+      "bestAUD": 129,
+      "retailer": "computeralliance"
+    },
+    {
+      "date": "2026-12-27",
+      "bestAUD": 129,
+      "retailer": "computeralliance"
+    }
+  ],
+  "lian-li-lancool-216rx": [
+    {
+      "date": "2026-12-14",
+      "bestAUD": 155,
+      "retailer": "umart"
+    },
+    {
+      "date": "2026-12-15",
+      "bestAUD": 158,
+      "retailer": "umart"
+    },
+    {
+      "date": "2026-12-16",
+      "bestAUD": 155,
+      "retailer": "umart"
+    },
+    {
+      "date": "2026-12-17",
+      "bestAUD": 155,
+      "retailer": "umart"
+    },
+    {
+      "date": "2026-12-18",
+      "bestAUD": 155,
+      "retailer": "msy"
+    },
+    {
+      "date": "2026-12-19",
+      "bestAUD": 155,
+      "retailer": "msy"
+    },
+    {
+      "date": "2026-12-20",
+      "bestAUD": 155,
+      "retailer": "umart"
+    },
+    {
+      "date": "2026-12-21",
+      "bestAUD": 155,
+      "retailer": "msy"
+    },
+    {
+      "date": "2026-12-22",
+      "bestAUD": 158,
+      "retailer": "umart"
+    },
+    {
+      "date": "2026-12-23",
+      "bestAUD": 158,
+      "retailer": "umart"
+    },
+    {
+      "date": "2026-12-24",
+      "bestAUD": 155,
+      "retailer": "umart"
+    },
+    {
+      "date": "2026-12-25",
+      "bestAUD": 155,
+      "retailer": "umart"
+    },
+    {
+      "date": "2026-12-26",
+      "bestAUD": 155,
+      "retailer": "umart"
+    },
+    {
+      "date": "2026-12-27",
+      "bestAUD": 155,
+      "retailer": "umart"
+    }
+  ],
+  "lian-li-o11-vision-m-black": [
+    {
+      "date": "2026-12-14",
+      "bestAUD": 114,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-15",
+      "bestAUD": 114,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-16",
+      "bestAUD": 114,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-17",
+      "bestAUD": 114,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-18",
+      "bestAUD": 114,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-19",
+      "bestAUD": 114,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-20",
+      "bestAUD": 114,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-21",
+      "bestAUD": 114,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-22",
+      "bestAUD": 114,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-23",
+      "bestAUD": 114,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-24",
+      "bestAUD": 114,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-25",
+      "bestAUD": 114,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-26",
+      "bestAUD": 114,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-27",
+      "bestAUD": 114,
+      "retailer": "pccasegear"
+    }
+  ],
+  "hyte-y40-black": [
+    {
+      "date": "2026-12-14",
+      "bestAUD": 150,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-15",
+      "bestAUD": 150,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-16",
+      "bestAUD": 150,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-17",
+      "bestAUD": 150,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-18",
+      "bestAUD": 150,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-19",
+      "bestAUD": 150,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-20",
+      "bestAUD": 150,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-21",
+      "bestAUD": 150,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-22",
+      "bestAUD": 150,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-23",
+      "bestAUD": 150,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-24",
+      "bestAUD": 150,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-25",
+      "bestAUD": 150,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-26",
+      "bestAUD": 150,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-27",
+      "bestAUD": 150,
+      "retailer": "scorptec"
+    }
+  ],
+  "montech-xr-black": [
+    {
+      "date": "2026-12-14",
+      "bestAUD": 94,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-15",
+      "bestAUD": 94,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-16",
+      "bestAUD": 94,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-17",
+      "bestAUD": 94,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-18",
+      "bestAUD": 94,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-19",
+      "bestAUD": 94,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-20",
+      "bestAUD": 94,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-21",
+      "bestAUD": 94,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-22",
+      "bestAUD": 94,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-23",
+      "bestAUD": 94,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-24",
+      "bestAUD": 94,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-25",
+      "bestAUD": 94,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-26",
+      "bestAUD": 94,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-27",
+      "bestAUD": 94,
+      "retailer": "scorptec"
+    }
+  ],
+  "corsair-3500x-black": [
+    {
+      "date": "2026-12-14",
+      "bestAUD": 124,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-15",
+      "bestAUD": 124,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-16",
+      "bestAUD": 124,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-17",
+      "bestAUD": 124,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-18",
+      "bestAUD": 129,
+      "retailer": "msy"
+    },
+    {
+      "date": "2026-12-19",
+      "bestAUD": 129,
+      "retailer": "msy"
+    },
+    {
+      "date": "2026-12-20",
+      "bestAUD": 129,
+      "retailer": "msy"
+    },
+    {
+      "date": "2026-12-21",
+      "bestAUD": 129,
+      "retailer": "msy"
+    },
+    {
+      "date": "2026-12-22",
+      "bestAUD": 129,
+      "retailer": "msy"
+    },
+    {
+      "date": "2026-12-23",
+      "bestAUD": 129,
+      "retailer": "msy"
+    },
+    {
+      "date": "2026-12-24",
+      "bestAUD": 129,
+      "retailer": "msy"
+    },
+    {
+      "date": "2026-12-25",
+      "bestAUD": 129,
+      "retailer": "msy"
+    },
+    {
+      "date": "2026-12-26",
+      "bestAUD": 129,
+      "retailer": "umart"
+    },
+    {
+      "date": "2026-12-27",
+      "bestAUD": 129,
+      "retailer": "umart"
+    }
+  ],
+  "fractal-pop-2-air-tg-rgb-black": [
+    {
+      "date": "2026-12-14",
+      "bestAUD": 180,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-15",
+      "bestAUD": 180,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-16",
+      "bestAUD": 180,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-17",
+      "bestAUD": 180,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-18",
+      "bestAUD": 180,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-19",
+      "bestAUD": 180,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-20",
+      "bestAUD": 180,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-21",
+      "bestAUD": 180,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-22",
+      "bestAUD": 180,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-23",
+      "bestAUD": 180,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-24",
+      "bestAUD": 180,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-25",
+      "bestAUD": 180,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-26",
+      "bestAUD": 180,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-27",
+      "bestAUD": 180,
+      "retailer": "pccasegear"
+    }
+  ],
+  "montech-air-100-argb-black": [
+    {
+      "date": "2026-12-14",
+      "bestAUD": 94,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-15",
+      "bestAUD": 94,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-16",
+      "bestAUD": 94,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-17",
+      "bestAUD": 94,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-18",
+      "bestAUD": 94,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-19",
+      "bestAUD": 94,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-20",
+      "bestAUD": 94,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-21",
+      "bestAUD": 94,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-22",
+      "bestAUD": 94,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-23",
+      "bestAUD": 94,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-24",
+      "bestAUD": 94,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-25",
+      "bestAUD": 94,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-26",
+      "bestAUD": 94,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-27",
+      "bestAUD": 94,
+      "retailer": "scorptec"
+    }
+  ],
+  "thermalright-pa120-se-argb-black": [
+    {
+      "date": "2026-12-14",
+      "bestAUD": 59,
+      "retailer": "umart"
+    },
+    {
+      "date": "2026-12-15",
+      "bestAUD": 74,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-16",
+      "bestAUD": 74,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-17",
+      "bestAUD": 74,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-18",
+      "bestAUD": 74,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-19",
+      "bestAUD": 74,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-20",
+      "bestAUD": 74,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-21",
+      "bestAUD": 59,
+      "retailer": "msy"
+    },
+    {
+      "date": "2026-12-22",
+      "bestAUD": 59,
+      "retailer": "msy"
+    },
+    {
+      "date": "2026-12-23",
+      "bestAUD": 74,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-24",
+      "bestAUD": 74,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-25",
+      "bestAUD": 74,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-26",
+      "bestAUD": 74,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-27",
+      "bestAUD": 74,
+      "retailer": "pccasegear"
+    }
+  ],
+  "deepcool-ak400-g2-black": [
+    {
+      "date": "2026-12-14",
+      "bestAUD": 64,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-15",
+      "bestAUD": 64,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-16",
+      "bestAUD": 64,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-17",
+      "bestAUD": 64,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-18",
+      "bestAUD": 64,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-19",
+      "bestAUD": 64,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-20",
+      "bestAUD": 64,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-21",
+      "bestAUD": 64,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-22",
+      "bestAUD": 64,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-23",
+      "bestAUD": 64,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-24",
+      "bestAUD": 64,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-25",
+      "bestAUD": 64,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-26",
+      "bestAUD": 64,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-27",
+      "bestAUD": 64,
+      "retailer": "scorptec"
+    }
+  ],
+  "arctic-freezer-36-argb-black": [
+    {
+      "date": "2026-12-14",
+      "bestAUD": 64,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-15",
+      "bestAUD": 64,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-16",
+      "bestAUD": 64,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-17",
+      "bestAUD": 64,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-18",
+      "bestAUD": 64,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-19",
+      "bestAUD": 64,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-20",
+      "bestAUD": 64,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-21",
+      "bestAUD": 64,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-22",
+      "bestAUD": 64,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-23",
+      "bestAUD": 64,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-24",
+      "bestAUD": 64,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-25",
+      "bestAUD": 64,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-26",
+      "bestAUD": 64,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-27",
+      "bestAUD": 64,
+      "retailer": "pccasegear"
+    }
+  ],
+  "arctic-liquid-freezer-iii-pro-240-black": [
+    {
+      "date": "2026-12-14",
+      "bestAUD": 134,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-15",
+      "bestAUD": 134,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-16",
+      "bestAUD": 134,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-17",
+      "bestAUD": 134,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-18",
+      "bestAUD": 134,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-19",
+      "bestAUD": 134,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-20",
+      "bestAUD": 134,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-21",
+      "bestAUD": 134,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-22",
+      "bestAUD": 134,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-23",
+      "bestAUD": 134,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-24",
+      "bestAUD": 134,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-25",
+      "bestAUD": 134,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-26",
+      "bestAUD": 134,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-27",
+      "bestAUD": 134,
+      "retailer": "pccasegear"
+    }
+  ],
+  "thermalright-aqua-elite-360-v3-black": [
+    {
+      "date": "2026-12-14",
+      "bestAUD": 114,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-15",
+      "bestAUD": 114,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-16",
+      "bestAUD": 114,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-17",
+      "bestAUD": 114,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-18",
+      "bestAUD": 104,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-19",
+      "bestAUD": 104,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-20",
+      "bestAUD": 104,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-21",
+      "bestAUD": 104,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-22",
+      "bestAUD": 104,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-23",
+      "bestAUD": 104,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-24",
+      "bestAUD": 104,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-25",
+      "bestAUD": 104,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-26",
+      "bestAUD": 104,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-27",
+      "bestAUD": 104,
+      "retailer": "scorptec"
+    }
+  ],
+  "corsair-cx750-black": [
+    {
+      "date": "2026-12-14",
+      "bestAUD": 124,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-15",
+      "bestAUD": 124,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-16",
+      "bestAUD": 124,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-17",
+      "bestAUD": 124,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-18",
+      "bestAUD": 124,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-19",
+      "bestAUD": 124,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-20",
+      "bestAUD": 124,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-21",
+      "bestAUD": 124,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-22",
+      "bestAUD": 124,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-23",
+      "bestAUD": 124,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-24",
+      "bestAUD": 124,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-25",
+      "bestAUD": 124,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-26",
+      "bestAUD": 124,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-27",
+      "bestAUD": 124,
+      "retailer": "scorptec"
+    }
+  ],
+  "phanteks-amp-gh-750-black": [
+    {
+      "date": "2026-12-14",
+      "bestAUD": 174,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-15",
+      "bestAUD": 174,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-16",
+      "bestAUD": 174,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-17",
+      "bestAUD": 174,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-18",
+      "bestAUD": 174,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-19",
+      "bestAUD": 174,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-20",
+      "bestAUD": 174,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-21",
+      "bestAUD": 174,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-22",
+      "bestAUD": 174,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-23",
+      "bestAUD": 174,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-24",
+      "bestAUD": 174,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-25",
+      "bestAUD": 174,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-26",
+      "bestAUD": 174,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-27",
+      "bestAUD": 174,
+      "retailer": "pccasegear"
+    }
+  ],
+  "msi-mag-a850gl-black": [
+    {
+      "date": "2026-12-14",
+      "bestAUD": 159,
+      "retailer": "umart"
+    },
+    {
+      "date": "2026-12-15",
+      "bestAUD": 159,
+      "retailer": "msy"
+    },
+    {
+      "date": "2026-12-16",
+      "bestAUD": 159,
+      "retailer": "msy"
+    },
+    {
+      "date": "2026-12-17",
+      "bestAUD": 149,
+      "retailer": "msy"
+    },
+    {
+      "date": "2026-12-18",
+      "bestAUD": 159,
+      "retailer": "umart"
+    },
+    {
+      "date": "2026-12-19",
+      "bestAUD": 149,
+      "retailer": "umart"
+    },
+    {
+      "date": "2026-12-20",
+      "bestAUD": 149,
+      "retailer": "msy"
+    },
+    {
+      "date": "2026-12-21",
+      "bestAUD": 159,
+      "retailer": "umart"
+    },
+    {
+      "date": "2026-12-22",
+      "bestAUD": 149,
+      "retailer": "msy"
+    },
+    {
+      "date": "2026-12-23",
+      "bestAUD": 139,
+      "retailer": "umart"
+    },
+    {
+      "date": "2026-12-24",
+      "bestAUD": 139,
+      "retailer": "msy"
+    },
+    {
+      "date": "2026-12-25",
+      "bestAUD": 139,
+      "retailer": "umart"
+    },
+    {
+      "date": "2026-12-26",
+      "bestAUD": 139,
+      "retailer": "msy"
+    },
+    {
+      "date": "2026-12-27",
+      "bestAUD": 139,
+      "retailer": "umart"
+    }
+  ],
+  "deepcool-pq850g-bk": [
+    {
+      "date": "2026-12-14",
+      "bestAUD": 133,
+      "retailer": "jw"
+    },
+    {
+      "date": "2026-12-15",
+      "bestAUD": 133,
+      "retailer": "jw"
+    },
+    {
+      "date": "2026-12-16",
+      "bestAUD": 133,
+      "retailer": "jw"
+    },
+    {
+      "date": "2026-12-17",
+      "bestAUD": 133,
+      "retailer": "jw"
+    },
+    {
+      "date": "2026-12-18",
+      "bestAUD": 133,
+      "retailer": "jw"
+    },
+    {
+      "date": "2026-12-19",
+      "bestAUD": 133,
+      "retailer": "jw"
+    },
+    {
+      "date": "2026-12-20",
+      "bestAUD": 133,
+      "retailer": "jw"
+    },
+    {
+      "date": "2026-12-21",
+      "bestAUD": 133,
+      "retailer": "jw"
+    },
+    {
+      "date": "2026-12-22",
+      "bestAUD": 133,
+      "retailer": "jw"
+    },
+    {
+      "date": "2026-12-23",
+      "bestAUD": 133,
+      "retailer": "jw"
+    },
+    {
+      "date": "2026-12-24",
+      "bestAUD": 133,
+      "retailer": "jw"
+    },
+    {
+      "date": "2026-12-25",
+      "bestAUD": 133,
+      "retailer": "jw"
+    },
+    {
+      "date": "2026-12-26",
+      "bestAUD": 114,
+      "retailer": "jw"
+    },
+    {
+      "date": "2026-12-27",
+      "bestAUD": 114,
+      "retailer": "jw"
+    }
+  ],
+  "kingston-fury-beast-rgb-ddr5-6000-2x16-black": [
+    {
+      "date": "2026-12-14",
+      "bestAUD": 864,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-15",
+      "bestAUD": 864,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-16",
+      "bestAUD": 864,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-17",
+      "bestAUD": 864,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-18",
+      "bestAUD": 864,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-19",
+      "bestAUD": 864,
+      "retailer": "jw"
+    },
+    {
+      "date": "2026-12-20",
+      "bestAUD": 864,
+      "retailer": "jw"
+    },
+    {
+      "date": "2026-12-21",
+      "bestAUD": 864,
+      "retailer": "jw"
+    },
+    {
+      "date": "2026-12-22",
+      "bestAUD": 864,
+      "retailer": "jw"
+    },
+    {
+      "date": "2026-12-23",
+      "bestAUD": 864,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-24",
+      "bestAUD": 864,
+      "retailer": "jw"
+    },
+    {
+      "date": "2026-12-25",
+      "bestAUD": 864,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-26",
+      "bestAUD": 864,
+      "retailer": "jw"
+    },
+    {
+      "date": "2026-12-27",
+      "bestAUD": 864,
+      "retailer": "pccasegear"
+    }
+  ],
+  "silicon-power-xpower-zenith-rgb-ddr5-6000-2x16-black": [
+    {
+      "date": "2026-12-14",
+      "bestAUD": 834,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-15",
+      "bestAUD": 834,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-16",
+      "bestAUD": 834,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-17",
+      "bestAUD": 834,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-18",
+      "bestAUD": 834,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-19",
+      "bestAUD": 834,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-20",
+      "bestAUD": 834,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-21",
+      "bestAUD": 834,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-22",
+      "bestAUD": 834,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-23",
+      "bestAUD": 834,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-24",
+      "bestAUD": 834,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-25",
+      "bestAUD": 834,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-26",
+      "bestAUD": 834,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-27",
+      "bestAUD": 834,
+      "retailer": "scorptec"
+    }
+  ],
+  "intel-i5-13400f": [
+    {
+      "date": "2026-12-14",
+      "bestAUD": 249,
+      "retailer": "umart"
+    },
+    {
+      "date": "2026-12-15",
+      "bestAUD": 249,
+      "retailer": "umart"
+    },
+    {
+      "date": "2026-12-16",
+      "bestAUD": 249,
+      "retailer": "umart"
+    },
+    {
+      "date": "2026-12-17",
+      "bestAUD": 249,
+      "retailer": "umart"
+    },
+    {
+      "date": "2026-12-18",
+      "bestAUD": 249,
+      "retailer": "msy"
+    },
+    {
+      "date": "2026-12-19",
+      "bestAUD": 249,
+      "retailer": "msy"
+    },
+    {
+      "date": "2026-12-20",
+      "bestAUD": 249,
+      "retailer": "msy"
+    },
+    {
+      "date": "2026-12-21",
+      "bestAUD": 249,
+      "retailer": "umart"
+    },
+    {
+      "date": "2026-12-22",
+      "bestAUD": 249,
+      "retailer": "msy"
+    },
+    {
+      "date": "2026-12-23",
+      "bestAUD": 249,
+      "retailer": "msy"
+    },
+    {
+      "date": "2026-12-24",
+      "bestAUD": 249,
+      "retailer": "msy"
+    },
+    {
+      "date": "2026-12-25",
+      "bestAUD": 249,
+      "retailer": "msy"
+    },
+    {
+      "date": "2026-12-26",
+      "bestAUD": 249,
+      "retailer": "umart"
+    },
+    {
+      "date": "2026-12-27",
+      "bestAUD": 249,
+      "retailer": "umart"
+    }
+  ],
+  "intel-i5-14400": [
+    {
+      "date": "2026-12-14",
+      "bestAUD": 289,
+      "retailer": "umart"
+    },
+    {
+      "date": "2026-12-15",
+      "bestAUD": 289,
+      "retailer": "msy"
+    },
+    {
+      "date": "2026-12-16",
+      "bestAUD": 289,
+      "retailer": "msy"
+    },
+    {
+      "date": "2026-12-17",
+      "bestAUD": 289,
+      "retailer": "msy"
+    },
+    {
+      "date": "2026-12-18",
+      "bestAUD": 289,
+      "retailer": "msy"
+    },
+    {
+      "date": "2026-12-19",
+      "bestAUD": 289,
+      "retailer": "msy"
+    },
+    {
+      "date": "2026-12-20",
+      "bestAUD": 289,
+      "retailer": "umart"
+    },
+    {
+      "date": "2026-12-21",
+      "bestAUD": 289,
+      "retailer": "msy"
+    },
+    {
+      "date": "2026-12-22",
+      "bestAUD": 289,
+      "retailer": "msy"
+    },
+    {
+      "date": "2026-12-23",
+      "bestAUD": 289,
+      "retailer": "umart"
+    },
+    {
+      "date": "2026-12-24",
+      "bestAUD": 289,
+      "retailer": "umart"
+    },
+    {
+      "date": "2026-12-25",
+      "bestAUD": 289,
+      "retailer": "umart"
+    },
+    {
+      "date": "2026-12-26",
+      "bestAUD": 289,
+      "retailer": "umart"
+    },
+    {
+      "date": "2026-12-27",
+      "bestAUD": 289,
+      "retailer": "msy"
+    }
+  ],
+  "intel-i5-14600kf": [
+    {
+      "date": "2026-12-14",
+      "bestAUD": 577.36,
+      "retailer": "jbhifi"
+    },
+    {
+      "date": "2026-12-15",
+      "bestAUD": 577.36,
+      "retailer": "jbhifi"
+    },
+    {
+      "date": "2026-12-16",
+      "bestAUD": 577.36,
+      "retailer": "jbhifi"
+    },
+    {
+      "date": "2026-12-17",
+      "bestAUD": 577.36,
+      "retailer": "jbhifi"
+    },
+    {
+      "date": "2026-12-18",
+      "bestAUD": 577.36,
+      "retailer": "jbhifi"
+    },
+    {
+      "date": "2026-12-19",
+      "bestAUD": 577.36,
+      "retailer": "jbhifi"
+    },
+    {
+      "date": "2026-12-20",
+      "bestAUD": 577.36,
+      "retailer": "jbhifi"
+    },
+    {
+      "date": "2026-12-21",
+      "bestAUD": 577.36,
+      "retailer": "jbhifi"
+    },
+    {
+      "date": "2026-12-22",
+      "bestAUD": 577.36,
+      "retailer": "jbhifi"
+    },
+    {
+      "date": "2026-12-23",
+      "bestAUD": 577.36,
+      "retailer": "jbhifi"
+    },
+    {
+      "date": "2026-12-24",
+      "bestAUD": 577.36,
+      "retailer": "jbhifi"
+    },
+    {
+      "date": "2026-12-25",
+      "bestAUD": 577.36,
+      "retailer": "jbhifi"
+    },
+    {
+      "date": "2026-12-26",
+      "bestAUD": 577.36,
+      "retailer": "jbhifi"
+    }
+  ],
+  "intel-i7-14700f": [
+    {
+      "date": "2026-12-14",
+      "bestAUD": 509,
+      "retailer": "umart"
+    },
+    {
+      "date": "2026-12-15",
+      "bestAUD": 509,
+      "retailer": "msy"
+    },
+    {
+      "date": "2026-12-16",
+      "bestAUD": 509,
+      "retailer": "msy"
+    },
+    {
+      "date": "2026-12-17",
+      "bestAUD": 509,
+      "retailer": "msy"
+    },
+    {
+      "date": "2026-12-18",
+      "bestAUD": 489,
+      "retailer": "msy"
+    },
+    {
+      "date": "2026-12-19",
+      "bestAUD": 489,
+      "retailer": "msy"
+    },
+    {
+      "date": "2026-12-20",
+      "bestAUD": 489,
+      "retailer": "umart"
+    },
+    {
+      "date": "2026-12-21",
+      "bestAUD": 489,
+      "retailer": "umart"
+    },
+    {
+      "date": "2026-12-22",
+      "bestAUD": 489,
+      "retailer": "msy"
+    },
+    {
+      "date": "2026-12-23",
+      "bestAUD": 489,
+      "retailer": "umart"
+    },
+    {
+      "date": "2026-12-24",
+      "bestAUD": 489,
+      "retailer": "umart"
+    },
+    {
+      "date": "2026-12-25",
+      "bestAUD": 505,
+      "retailer": "msy"
+    },
+    {
+      "date": "2026-12-26",
+      "bestAUD": 505,
+      "retailer": "umart"
+    },
+    {
+      "date": "2026-12-27",
+      "bestAUD": 505,
+      "retailer": "msy"
+    }
+  ],
+  "kingston-fury-beast-ddr5-6000-2x16": [
+    {
+      "date": "2026-12-14",
+      "bestAUD": 849,
+      "retailer": "computeralliance"
+    },
+    {
+      "date": "2026-12-15",
+      "bestAUD": 849,
+      "retailer": "computeralliance"
+    },
+    {
+      "date": "2026-12-16",
+      "bestAUD": 849,
+      "retailer": "computeralliance"
+    },
+    {
+      "date": "2026-12-17",
+      "bestAUD": 849,
+      "retailer": "computeralliance"
+    },
+    {
+      "date": "2026-12-18",
+      "bestAUD": 849,
+      "retailer": "computeralliance"
+    },
+    {
+      "date": "2026-12-19",
+      "bestAUD": 849,
+      "retailer": "computeralliance"
+    },
+    {
+      "date": "2026-12-20",
+      "bestAUD": 849,
+      "retailer": "computeralliance"
+    },
+    {
+      "date": "2026-12-21",
+      "bestAUD": 849,
+      "retailer": "computeralliance"
+    },
+    {
+      "date": "2026-12-22",
+      "bestAUD": 849,
+      "retailer": "computeralliance"
+    },
+    {
+      "date": "2026-12-23",
+      "bestAUD": 849,
+      "retailer": "computeralliance"
+    },
+    {
+      "date": "2026-12-24",
+      "bestAUD": 849,
+      "retailer": "computeralliance"
+    },
+    {
+      "date": "2026-12-25",
+      "bestAUD": 849,
+      "retailer": "computeralliance"
+    },
+    {
+      "date": "2026-12-26",
+      "bestAUD": 849,
+      "retailer": "computeralliance"
+    },
+    {
+      "date": "2026-12-27",
+      "bestAUD": 849,
+      "retailer": "computeralliance"
+    }
+  ],
+  "teamgroup-tforce-delta-rgb-ddr5-6000-2x16": [
+    {
+      "date": "2026-12-14",
+      "bestAUD": 814,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-15",
+      "bestAUD": 814,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-16",
+      "bestAUD": 814,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-17",
+      "bestAUD": 814,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-18",
+      "bestAUD": 814,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-19",
+      "bestAUD": 814,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-20",
+      "bestAUD": 814,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-21",
+      "bestAUD": 814,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-22",
+      "bestAUD": 814,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-23",
+      "bestAUD": 814,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-24",
+      "bestAUD": 814,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-25",
+      "bestAUD": 814,
+      "retailer": "pccasegear"
+    },
+    {
+      "date": "2026-12-26",
+      "bestAUD": 814,
+      "retailer": "scorptec"
+    },
+    {
+      "date": "2026-12-27",
+      "bestAUD": 814,
+      "retailer": "scorptec"
+    }
+  ],
+  "intel-i5-12400f": [
+    {
+      "date": "2026-12-15",
+      "bestAUD": 232,
+      "retailer": "jbhifi"
+    },
+    {
+      "date": "2026-12-16",
+      "bestAUD": 232,
+      "retailer": "jbhifi"
+    },
+    {
+      "date": "2026-12-17",
+      "bestAUD": 232,
+      "retailer": "jbhifi"
+    },
+    {
+      "date": "2026-12-18",
+      "bestAUD": 232,
+      "retailer": "jbhifi"
+    },
+    {
+      "date": "2026-12-19",
+      "bestAUD": 232,
+      "retailer": "jbhifi"
+    },
+    {
+      "date": "2026-12-20",
+      "bestAUD": 232,
+      "retailer": "jbhifi"
+    },
+    {
+      "date": "2026-12-21",
+      "bestAUD": 232,
+      "retailer": "jbhifi"
+    },
+    {
+      "date": "2026-12-22",
+      "bestAUD": 232,
+      "retailer": "jbhifi"
+    },
+    {
+      "date": "2026-12-23",
+      "bestAUD": 232,
+      "retailer": "jbhifi"
+    },
+    {
+      "date": "2026-12-24",
+      "bestAUD": 232,
+      "retailer": "jbhifi"
+    },
+    {
+      "date": "2026-12-25",
+      "bestAUD": 232,
+      "retailer": "jbhifi"
+    },
+    {
+      "date": "2026-12-26",
+      "bestAUD": 232,
+      "retailer": "jbhifi"
+    },
+    {
+      "date": "2026-12-27",
+      "bestAUD": 234,
+      "retailer": "jw"
+    }
+  ]
+}

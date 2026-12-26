@@ -1,0 +1,3551 @@
+{
+  "updatedAt": "2026-12-26T18:57:31.427Z",
+  "sources": {
+    "staticice": {
+      "ok": true,
+      "at": "2026-12-26T18:57:31.427Z",
+      "count": 148
+    },
+    "shops": {
+      "ok": true,
+      "at": "2026-12-26T18:57:31.427Z",
+      "count": 68
+    },
+    "ozbargain": {
+      "ok": true,
+      "at": "2026-12-26T18:57:31.427Z",
+      "count": 0
+    },
+    "fx": {
+      "ok": true,
+      "at": "2026-12-26T18:57:31.427Z"
+    }
+  },
+  "fx": {
+    "KRW_AUD": 0.0011497,
+    "at": "2026-12-24T00:00:00.000Z"
+  },
+  "parts": {
+    "intel-i5-14400f": {
+      "offers": [
+        {
+          "retailer": "msy",
+          "url": "https://www.msy.com.au/product/intel-core-i5-14400f-10-core-4-70-ghz-lga-1700-boxed-cpu-processor-bx8071514400f-75272",
+          "priceAUD": 245,
+          "shippingAUD": null,
+          "inStock": true,
+          "source": "shop",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "BX8071514400F Intel Core i5-14400F 10 Core 4.70 GHz LGA 1700 Boxe",
+          "imageUrl": "https://assets.msy.com.au/newsite/images/202401/goods_img/Intel-CPU-Intel-Core-i5-14400F-10-Core-4-70-GHz-LGA-1700-CPU-Processor-1.jpg",
+          "rating": {
+            "stars": 5,
+            "count": 4
+          }
+        },
+        {
+          "retailer": "umart",
+          "url": "https://www.umart.com.au/product/intel-core-i5-14400f-10-core-4-70-ghz-lga-1700-boxed-cpu-processor-bx8071514400f-75272",
+          "priceAUD": 245,
+          "shippingAUD": null,
+          "inStock": true,
+          "source": "shop",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "BX8071514400F Intel Core i5-14400F 10 Core 4.70 GHz LGA 1700 Boxe",
+          "imageUrl": "https://assets.umart.com.au/newsite/images/202401/goods_img/Intel-CPU-Intel-Core-i5-14400F-10-Core-4-70-GHz-LGA-1700-CPU-Processor-1.jpg",
+          "rating": {
+            "stars": 5,
+            "count": 4
+          }
+        },
+        {
+          "retailer": "jw",
+          "url": "https://www.jw.com.au/product/intel-core-i5-14400f-processor",
+          "priceAUD": 279,
+          "shippingAUD": null,
+          "inStock": null,
+          "source": "staticice",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "Intel Core i5-14400F LGA 1700 CPU Processor"
+        }
+      ],
+      "korea": null,
+      "checkedAt": "2026-12-26T18:57:31.427Z",
+      "image": {
+        "url": "https://assets.msy.com.au/newsite/images/202401/goods_img/Intel-CPU-Intel-Core-i5-14400F-10-Core-4-70-GHz-LGA-1700-CPU-Processor-1.jpg",
+        "retailer": "msy"
+      },
+      "ratings": {
+        "msy": {
+          "stars": 5,
+          "count": 4,
+          "at": "2026-12-26T18:57:31.427Z"
+        },
+        "umart": {
+          "stars": 5,
+          "count": 4,
+          "at": "2026-12-26T18:57:31.427Z"
+        }
+      }
+    },
+    "kingston-fury-beast-rgb-ddr5-6000-2x8": {
+      "offers": [
+        {
+          "retailer": "scorptec",
+          "url": "https://www.scorptec.com.au/product/memory/ddr5-desktop-memory/111072-kf560c36bbeak2-16",
+          "priceAUD": 429,
+          "shippingAUD": null,
+          "inStock": null,
+          "source": "staticice",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "[KF560C36BBEAK2-16] Kingston Fury Beast RGB Black 16GB (2x8GB) 6000MHz DDR5"
+        },
+        {
+          "retailer": "pccasegear",
+          "url": "https://www.pccasegear.com/products/66656/kingston-fury-beast-rgb-16gb-2x8gb-6000mhz-cl36-ddr5-black",
+          "priceAUD": 429,
+          "shippingAUD": null,
+          "inStock": null,
+          "source": "staticice",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "Kingston Fury Beast RGB 16GB (2x8GB) 6000Mhz CL36 DDR5 Black [KF560C36BBEAK2-16] [Avail: In Stock]"
+        }
+      ],
+      "korea": null,
+      "checkedAt": "2026-12-26T18:57:31.427Z"
+    },
+    "msi-b760m-gaming-plus-wifi": {
+      "offers": [
+        {
+          "retailer": "msy",
+          "url": "https://www.msy.com.au/product/msi-b760m-gaming-plus-wifi-lga-1700-matx-motherboard-b760m-gaming-plus-wifi-76045",
+          "priceAUD": 189,
+          "shippingAUD": null,
+          "inStock": true,
+          "source": "shop",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "B760M GAMING PLUS WIFI MSI B760M Gaming Plus WiFi LGA 1700 mATX M",
+          "imageUrl": "https://assets.msy.com.au/newsite/images/202402/goods_img/Intel-LGA-1700-MSI-B760M-Gaming-Plus-WiFi-LGA-1700-mATX-Motherboard-5.jpg",
+          "rating": {
+            "stars": 5,
+            "count": 2
+          }
+        },
+        {
+          "retailer": "umart",
+          "url": "https://www.umart.com.au/product/msi-b760m-gaming-plus-wifi-lga-1700-matx-motherboard-b760m-gaming-plus-wifi-76045",
+          "priceAUD": 189,
+          "shippingAUD": null,
+          "inStock": true,
+          "source": "shop",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "B760M GAMING PLUS WIFI MSI B760M Gaming Plus WiFi LGA 1700 mATX M",
+          "imageUrl": "https://assets.umart.com.au/newsite/images/202402/goods_img/Intel-LGA-1700-MSI-B760M-Gaming-Plus-WiFi-LGA-1700-mATX-Motherboard-5.jpg",
+          "rating": {
+            "stars": 5,
+            "count": 2
+          }
+        },
+        {
+          "retailer": "jw",
+          "url": "https://www.jw.com.au/product/mis-b760m-gaming-plus-wifi-lga1700-motherboard",
+          "priceAUD": 229,
+          "shippingAUD": null,
+          "inStock": null,
+          "source": "staticice",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "MSI B760M Gaming Plus WIFI LGA 1700 Micro-ATX Motherboard"
+        }
+      ],
+      "korea": null,
+      "checkedAt": "2026-12-26T18:57:31.427Z",
+      "image": {
+        "url": "https://assets.msy.com.au/newsite/images/202402/goods_img/Intel-LGA-1700-MSI-B760M-Gaming-Plus-WiFi-LGA-1700-mATX-Motherboard-5.jpg",
+        "retailer": "msy"
+      },
+      "ratings": {
+        "msy": {
+          "stars": 5,
+          "count": 2,
+          "at": "2026-12-26T18:57:31.427Z"
+        },
+        "umart": {
+          "stars": 5,
+          "count": 2,
+          "at": "2026-12-26T18:57:31.427Z"
+        }
+      }
+    },
+    "msi-pro-b760m-a-wifi": {
+      "offers": [
+        {
+          "retailer": "scorptec",
+          "url": "https://www.scorptec.com.au/product/motherboards/intel-socket-1700/102785-pro-b760m-a-wifi",
+          "priceAUD": 179,
+          "shippingAUD": null,
+          "inStock": null,
+          "source": "staticice",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "MSI PRO B760M-A WIFI DDR5 Motherboard"
+        },
+        {
+          "retailer": "msy",
+          "url": "https://www.msy.com.au/product/msi-pro-b760m-a-wifi-ddr5-lga-1700-matx-motherboard-pro-b760m-a-wifi-84138",
+          "priceAUD": 179,
+          "shippingAUD": null,
+          "inStock": true,
+          "source": "shop",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "PRO B760M-A WIFI MSI Pro B760M-A WiFi DDR5 LGA 1700 mATX Motherbo",
+          "imageUrl": "https://assets.msy.com.au/newsite/images/202506/goods_img/Intel-LGA-1700-MSI-Pro-B760M-A-WiFi-LGA-1700-mATX-Motherboard-PRO-B760M-A-WIFI-6.jpg"
+        },
+        {
+          "retailer": "umart",
+          "url": "https://www.umart.com.au/product/msi-pro-b760m-a-wifi-ddr5-lga-1700-matx-motherboard-pro-b760m-a-wifi-84138",
+          "priceAUD": 179,
+          "shippingAUD": null,
+          "inStock": true,
+          "source": "shop",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "PRO B760M-A WIFI MSI Pro B760M-A WiFi DDR5 LGA 1700 mATX Motherbo",
+          "imageUrl": "https://assets.umart.com.au/newsite/images/202506/goods_img/Intel-LGA-1700-MSI-Pro-B760M-A-WiFi-LGA-1700-mATX-Motherboard-PRO-B760M-A-WIFI-6.jpg"
+        },
+        {
+          "retailer": "computeralliance",
+          "url": "https://www.computeralliance.com.au/product/msi-s1700-microatx-pro-b760m-a-wifi-ddr5-motherboard/",
+          "priceAUD": 199,
+          "shippingAUD": null,
+          "inStock": null,
+          "source": "staticice",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "MSI S1700 MicroATX PRO B760M-A WIFI DDR5 Motherboard"
+        },
+        {
+          "retailer": "jw",
+          "url": "https://www.jw.com.au/product/msi-pro-b760m-a-wifi-ddr5-micro-atx-motherboard",
+          "priceAUD": 229,
+          "shippingAUD": null,
+          "inStock": null,
+          "source": "staticice",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "MSI PRO B760M-A WIFI DDR5 Micro-ATX Motherboard"
+        }
+      ],
+      "korea": null,
+      "checkedAt": "2026-12-26T18:57:31.427Z",
+      "image": {
+        "url": "https://assets.msy.com.au/newsite/images/202506/goods_img/Intel-LGA-1700-MSI-Pro-B760M-A-WiFi-LGA-1700-mATX-Motherboard-PRO-B760M-A-WIFI-6.jpg",
+        "retailer": "msy"
+      }
+    },
+    "gigabyte-b760m-aorus-elite-ax": {
+      "offers": [
+        {
+          "retailer": "msy",
+          "url": "https://www.msy.com.au/product/gigabyte-b760m-aorus-elite-ax-lga-1700-matx-motherboard-b760m-aorus-elite-ax-68256",
+          "priceAUD": 239,
+          "shippingAUD": null,
+          "inStock": true,
+          "source": "shop",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "B760M-AORUS-ELITE-AX Gigabyte B760M Aorus Elite AX LGA 1700 mATX",
+          "imageUrl": "https://assets.msy.com.au/newsite/images/202301/goods_img/Intel-LGA-1700-Gigabyte-B760M-Aorus-Elite-AX-LGA-1700-mATX-Motherboard-5.jpg"
+        },
+        {
+          "retailer": "umart",
+          "url": "https://www.umart.com.au/product/gigabyte-b760m-aorus-elite-ax-lga-1700-matx-motherboard-b760m-aorus-elite-ax-68256",
+          "priceAUD": 239,
+          "shippingAUD": null,
+          "inStock": true,
+          "source": "shop",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "B760M-AORUS-ELITE-AX Gigabyte B760M Aorus Elite AX LGA 1700 mATX",
+          "imageUrl": "https://assets.umart.com.au/newsite/images/202301/goods_img/Intel-LGA-1700-Gigabyte-B760M-Aorus-Elite-AX-LGA-1700-mATX-Motherboard-5.jpg"
+        }
+      ],
+      "korea": null,
+      "checkedAt": "2026-12-26T18:57:31.427Z",
+      "image": {
+        "url": "https://assets.msy.com.au/newsite/images/202301/goods_img/Intel-LGA-1700-Gigabyte-B760M-Aorus-Elite-AX-LGA-1700-mATX-Motherboard-5.jpg",
+        "retailer": "msy"
+      }
+    },
+    "asrock-b760m-steel-legend-wifi": {
+      "offers": [
+        {
+          "retailer": "scorptec",
+          "url": "https://www.scorptec.com.au/product/motherboards/intel-socket-1700/105372-b760m-steel-legend-wifi",
+          "priceAUD": 249,
+          "shippingAUD": null,
+          "inStock": null,
+          "source": "staticice",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "ASRock B760M Steel Legend WiFi Motherboard"
+        }
+      ],
+      "korea": null,
+      "checkedAt": "2026-12-26T18:57:31.427Z"
+    },
+    "sapphire-pulse-rx9060xt-16g": {
+      "offers": [
+        {
+          "retailer": "scorptec",
+          "url": "https://www.scorptec.com.au/product/graphics-cards/amd/118771-11350-03-20g",
+          "priceAUD": 899,
+          "shippingAUD": null,
+          "inStock": null,
+          "source": "staticice",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "[11350-03-20G] Sapphire PULSE Radeon RX 9060 XT GAMING OC 16GB"
+        },
+        {
+          "retailer": "msy",
+          "url": "https://www.msy.com.au/product/sapphire-pulse-amd-radeon-rx-9060-xt-gaming-oc-16gb-dual-graphics-card-11350-03-20g-83503",
+          "priceAUD": 899,
+          "shippingAUD": null,
+          "inStock": true,
+          "source": "shop",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "11350-03-20G Sapphire Pulse AMD Radeon RX 9060 XT Gaming OC 16GB",
+          "imageUrl": "https://assets.msy.com.au/newsite/images/202506/goods_img/Sapphire-Pulse-AMD-Radeon-RX-9060-XT-Gaming-OC-16GB-Dual-Graphics-Card-11350-03-20G-6.jpg",
+          "rating": {
+            "stars": 4.8,
+            "count": 8
+          }
+        },
+        {
+          "retailer": "computeralliance",
+          "url": "https://www.computeralliance.com.au/product/sapphire-pulse-amd-radeon-rx-9060-xt-16gb-oc-graphics-card/",
+          "priceAUD": 899,
+          "shippingAUD": null,
+          "inStock": null,
+          "source": "staticice",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "11350-03-20G Sapphire PULSE AMD Radeon RX 9060 XT 16GB OC Graphics Card"
+        },
+        {
+          "retailer": "umart",
+          "url": "https://www.umart.com.au/product/sapphire-pulse-amd-radeon-rx-9060-xt-gaming-oc-16gb-dual-graphics-card-11350-03-20g-83503",
+          "priceAUD": 899,
+          "shippingAUD": null,
+          "inStock": true,
+          "source": "shop",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "11350-03-20G Sapphire Pulse AMD Radeon RX 9060 XT Gaming OC 16GB",
+          "imageUrl": "https://assets.umart.com.au/newsite/images/202506/goods_img/Sapphire-Pulse-AMD-Radeon-RX-9060-XT-Gaming-OC-16GB-Dual-Graphics-Card-11350-03-20G-6.jpg",
+          "rating": {
+            "stars": 4.8,
+            "count": 8
+          }
+        },
+        {
+          "retailer": "jw",
+          "url": "https://www.jw.com.au/product/sapphire-pulse-radeon-rx-9060-xt-oc-16gb-graphics-card",
+          "priceAUD": 999,
+          "shippingAUD": null,
+          "inStock": null,
+          "source": "staticice",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "Sapphire PULSE Radeon RX 9060 XT OC 16GB Graphics Card"
+        }
+      ],
+      "korea": null,
+      "checkedAt": "2026-12-26T18:57:31.427Z",
+      "image": {
+        "url": "https://assets.msy.com.au/newsite/images/202506/goods_img/Sapphire-Pulse-AMD-Radeon-RX-9060-XT-Gaming-OC-16GB-Dual-Graphics-Card-11350-03-20G-6.jpg",
+        "retailer": "msy"
+      },
+      "ratings": {
+        "msy": {
+          "stars": 4.8,
+          "count": 8,
+          "at": "2026-12-26T18:57:31.427Z"
+        },
+        "umart": {
+          "stars": 4.8,
+          "count": 8,
+          "at": "2026-12-26T18:57:31.427Z"
+        }
+      }
+    },
+    "sapphire-pure-rx9060xt-16g": {
+      "offers": [
+        {
+          "retailer": "computeralliance",
+          "url": "https://www.computeralliance.com.au/product/sapphire-pure-amd-radeon-rx-9060-xt-16gb-oc-graphics-card/",
+          "priceAUD": 849,
+          "shippingAUD": null,
+          "inStock": null,
+          "source": "staticice",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "11350-02-20G Sapphire PURE AMD Radeon RX 9060 XT 16GB OC Graphics Card"
+        },
+        {
+          "retailer": "msy",
+          "url": "https://www.msy.com.au/product/sapphire-pure-amd-radeon-rx-9060-xt-gaming-oc-16gb-dual-graphics-card-11350-02-20g-83502",
+          "priceAUD": 899,
+          "shippingAUD": null,
+          "inStock": true,
+          "source": "shop",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "11350-02-20G Sapphire Pure AMD Radeon RX 9060 XT Gaming OC 16GB D",
+          "imageUrl": "https://assets.msy.com.au/newsite/images/202506/goods_img/Sapphire-Pure-AMD-Radeon-RX-9060-XT-Gaming-OC-16GB-Dual-Graphics-Card-11350-02-20G-7.jpg",
+          "rating": {
+            "stars": 4.3,
+            "count": 3
+          }
+        },
+        {
+          "retailer": "scorptec",
+          "url": "https://www.scorptec.com.au/product/graphics-cards/amd/118770-11350-02-20g",
+          "priceAUD": 899,
+          "shippingAUD": null,
+          "inStock": null,
+          "source": "staticice",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "[11350-02-20G] Sapphire PURE Radeon RX 9060 XT Gaming OC 16GB"
+        },
+        {
+          "retailer": "umart",
+          "url": "https://www.umart.com.au/product/sapphire-pure-amd-radeon-rx-9060-xt-gaming-oc-16gb-dual-graphics-card-11350-02-20g-83502",
+          "priceAUD": 899,
+          "shippingAUD": null,
+          "inStock": true,
+          "source": "shop",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "11350-02-20G Sapphire Pure AMD Radeon RX 9060 XT Gaming OC 16GB D",
+          "imageUrl": "https://assets.umart.com.au/newsite/images/202506/goods_img/Sapphire-Pure-AMD-Radeon-RX-9060-XT-Gaming-OC-16GB-Dual-Graphics-Card-11350-02-20G-7.jpg",
+          "rating": {
+            "stars": 4.3,
+            "count": 3
+          }
+        }
+      ],
+      "korea": null,
+      "checkedAt": "2026-12-26T18:57:31.427Z",
+      "image": {
+        "url": "https://assets.msy.com.au/newsite/images/202506/goods_img/Sapphire-Pure-AMD-Radeon-RX-9060-XT-Gaming-OC-16GB-Dual-Graphics-Card-11350-02-20G-7.jpg",
+        "retailer": "msy"
+      },
+      "ratings": {
+        "umart": {
+          "stars": 4.3,
+          "count": 3,
+          "at": "2026-12-26T18:57:31.427Z"
+        },
+        "msy": {
+          "stars": 4.3,
+          "count": 3,
+          "at": "2026-12-26T18:57:31.427Z"
+        }
+      }
+    },
+    "gigabyte-rtx5060ti-16g-windforce": {
+      "offers": [
+        {
+          "retailer": "scorptec",
+          "url": "https://www.scorptec.com.au/product/graphics-cards/nvidia/117770-gv-n506twf2-16gd",
+          "priceAUD": 1299,
+          "shippingAUD": null,
+          "inStock": null,
+          "source": "staticice",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "[GV-N506TWF2-16GD] Gigabyte GeForce RTX 5060 Ti WINDFORCE 16G"
+        },
+        {
+          "retailer": "msy",
+          "url": "https://www.msy.com.au/product/gigabyte-geforce-rtx-5060-ti-windforce-2x-oc-16g-graphics-card-gv-n506twf2oc-16gd-82670",
+          "priceAUD": 1299,
+          "shippingAUD": null,
+          "inStock": true,
+          "source": "shop",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "GV-N506TWF2OC-16GD Gigabyte GeForce RTX 5060 Ti Windforce 2X OC 1",
+          "imageUrl": "https://assets.msy.com.au/newsite/images/202504/goods_img/Gigabyte-GeForce-RTX-5060-Ti-Windforce-2X-OC-16G-Graphics-Card-GV-N506TWF2OC-16GD-8.jpg",
+          "rating": {
+            "stars": 5,
+            "count": 3
+          }
+        },
+        {
+          "retailer": "umart",
+          "url": "https://www.umart.com.au/product/gigabyte-geforce-rtx-5060-ti-windforce-2x-oc-16g-graphics-card-gv-n506twf2oc-16gd-82670",
+          "priceAUD": 1299,
+          "shippingAUD": null,
+          "inStock": true,
+          "source": "shop",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "GV-N506TWF2OC-16GD Gigabyte GeForce RTX 5060 Ti Windforce 2X OC 1",
+          "imageUrl": "https://assets.umart.com.au/newsite/images/202504/goods_img/Gigabyte-GeForce-RTX-5060-Ti-Windforce-2X-OC-16G-Graphics-Card-GV-N506TWF2OC-16GD-8.jpg",
+          "rating": {
+            "stars": 5,
+            "count": 3
+          }
+        },
+        {
+          "retailer": "jw",
+          "url": "https://www.jw.com.au/product/gigabyte-windforce-geforce-rtx-5060-ti-oc-edition-16gb-graphics-card",
+          "priceAUD": 1399,
+          "shippingAUD": null,
+          "inStock": null,
+          "source": "staticice",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "Gigabyte WindForce GeForce RTX 5060 Ti OC Edition 16GB Graphics Card"
+        },
+        {
+          "retailer": "computeralliance",
+          "url": "https://www.computeralliance.com.au/product/gigabyte-geforce-rtx-5060-ti-windforce-oc-16g-graphics-card/",
+          "priceAUD": 1599,
+          "shippingAUD": null,
+          "inStock": null,
+          "source": "staticice",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "N506TWF2OC-16GD Gigabyte GeForce RTX 5060 Ti WINDFORCE OC 16G Graphics Card"
+        }
+      ],
+      "korea": null,
+      "checkedAt": "2026-12-26T18:57:31.427Z",
+      "image": {
+        "url": "https://assets.msy.com.au/newsite/images/202504/goods_img/Gigabyte-GeForce-RTX-5060-Ti-Windforce-2X-OC-16G-Graphics-Card-GV-N506TWF2OC-16GD-8.jpg",
+        "retailer": "msy"
+      },
+      "ratings": {
+        "umart": {
+          "stars": 5,
+          "count": 3,
+          "at": "2026-12-26T18:57:31.427Z"
+        },
+        "msy": {
+          "stars": 5,
+          "count": 3,
+          "at": "2026-12-26T18:57:31.427Z"
+        }
+      }
+    },
+    "gigabyte-rtx5060ti-16g-aero": {
+      "offers": [
+        {
+          "retailer": "msy",
+          "url": "https://www.msy.com.au/product/gigabyte-geforce-rtx-5060-ti-aero-oc-16g-graphics-card-gv-n506taero-oc-16gd-82687",
+          "priceAUD": 1339,
+          "shippingAUD": null,
+          "inStock": true,
+          "source": "shop",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "GV-N506TAERO OC-16GD Gigabyte GeForce RTX 5060 Ti Aero OC 16G Gra",
+          "imageUrl": "https://assets.msy.com.au/newsite/images/202504/goods_img/Gigabyte-GeForce-RTX-5060-Ti-Aero-OC-16G-Graphics-Card-GV-N506TAERO-OC-16GD-8.jpg"
+        },
+        {
+          "retailer": "umart",
+          "url": "https://www.umart.com.au/product/gigabyte-geforce-rtx-5060-ti-aero-oc-16g-graphics-card-gv-n506taero-oc-16gd-82687",
+          "priceAUD": 1339,
+          "shippingAUD": null,
+          "inStock": true,
+          "source": "shop",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "GV-N506TAERO OC-16GD Gigabyte GeForce RTX 5060 Ti Aero OC 16G Gra",
+          "imageUrl": "https://assets.umart.com.au/newsite/images/202504/goods_img/Gigabyte-GeForce-RTX-5060-Ti-Aero-OC-16G-Graphics-Card-GV-N506TAERO-OC-16GD-8.jpg"
+        },
+        {
+          "retailer": "scorptec",
+          "url": "https://www.scorptec.com.au/product/graphics-cards/nvidia/117765-gv-n506taero-oc-16gd",
+          "priceAUD": 1399,
+          "shippingAUD": null,
+          "inStock": null,
+          "source": "staticice",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "[GV-N506TAERO OC-16GD] Gigabyte GeForce RTX 5060 Ti AERO OC 16G"
+        },
+        {
+          "retailer": "computeralliance",
+          "url": "https://www.computeralliance.com.au/product/gigabyte-geforce-rtx-5060-ti-aero-oc-16g-graphics-card/",
+          "priceAUD": 1599,
+          "shippingAUD": null,
+          "inStock": null,
+          "source": "staticice",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "N506TAERO OC-16GD Gigabyte GeForce RTX 5060 Ti AERO OC 16G Graphics Card"
+        }
+      ],
+      "korea": null,
+      "checkedAt": "2026-12-26T18:57:31.427Z",
+      "image": {
+        "url": "https://assets.msy.com.au/newsite/images/202504/goods_img/Gigabyte-GeForce-RTX-5060-Ti-Aero-OC-16G-Graphics-Card-GV-N506TAERO-OC-16GD-8.jpg",
+        "retailer": "msy"
+      }
+    },
+    "corsair-rm750e": {
+      "offers": [
+        {
+          "retailer": "msy",
+          "url": "https://www.msy.com.au/product/corsair-750w-rme-series-rm750e-fully-modular-cybenetics-gold-atx-3-1-power-supply-cp-9020295-au-82754",
+          "priceAUD": 125,
+          "shippingAUD": null,
+          "inStock": true,
+          "source": "shop",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "CP-9020295-AU Corsair 750W RMe Series RM750e Fully Modular Cybene",
+          "imageUrl": "https://assets.msy.com.au/newsite/images/202504/goods_img/Power-Supply-PSU-Corsair-750W-RMe-Series-RM750e-Fully-Modular-Cybenetics-Gold-ATX-3-1-Power-Supply-CP-9020295-AU-4.jpg",
+          "rating": {
+            "stars": 4,
+            "count": 1
+          }
+        },
+        {
+          "retailer": "umart",
+          "url": "https://www.umart.com.au/product/corsair-750w-rme-series-rm750e-fully-modular-cybenetics-gold-atx-3-1-power-supply-cp-9020295-au-82754",
+          "priceAUD": 125,
+          "shippingAUD": null,
+          "inStock": true,
+          "source": "shop",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "CP-9020295-AU Corsair 750W RMe Series RM750e Fully Modular Cybene",
+          "imageUrl": "https://assets.umart.com.au/newsite/images/202504/goods_img/Power-Supply-PSU-Corsair-750W-RMe-Series-RM750e-Fully-Modular-Cybenetics-Gold-ATX-3-1-Power-Supply-CP-9020295-AU-4.jpg",
+          "rating": {
+            "stars": 4,
+            "count": 1
+          }
+        },
+        {
+          "retailer": "jw",
+          "url": "https://www.jw.com.au/product/corsair-rm750e-fully-mod-cybnetcs-gold-atx-3-1-psu",
+          "priceAUD": 125,
+          "shippingAUD": null,
+          "inStock": null,
+          "source": "staticice",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "Corsair RM750e Fully Modular Cybernetics Gold ATX 3.1 Power Supply Unit"
+        },
+        {
+          "retailer": "pccasegear",
+          "url": "https://www.pccasegear.com/products/68352/corsair-rm750e-gold-modular-atx-3-1-750w-power-supply",
+          "priceAUD": 125,
+          "shippingAUD": null,
+          "inStock": null,
+          "source": "staticice",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "Corsair RM750e Gold Modular ATX 3.1 750W Power Supply [CP-9020295-AU] [Avail: In Stock]"
+        },
+        {
+          "retailer": "scorptec",
+          "url": "https://www.scorptec.com.au/product/power-supplies/atx/115968-cp-9020295-au",
+          "priceAUD": 125,
+          "shippingAUD": null,
+          "inStock": null,
+          "source": "staticice",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "[CP-9020295-AU] Corsair RMe Series RM750e (2025) 750W Power Supply ATX 3.1, PCIe 5.1"
+        },
+        {
+          "retailer": "computeralliance",
+          "url": "https://www.computeralliance.com.au/product/750-watt-corsair-rm750e-gold-atx-3-1-modular-power-supply-black/",
+          "priceAUD": 125,
+          "shippingAUD": null,
+          "inStock": null,
+          "source": "staticice",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "CP-9020295-AU 750 Watt Corsair RM750e Gold ATX 3.1 Modular Power Supply Bla..."
+        }
+      ],
+      "korea": null,
+      "checkedAt": "2026-12-26T18:57:31.427Z",
+      "image": {
+        "url": "https://assets.msy.com.au/newsite/images/202504/goods_img/Power-Supply-PSU-Corsair-750W-RMe-Series-RM750e-Fully-Modular-Cybenetics-Gold-ATX-3-1-Power-Supply-CP-9020295-AU-4.jpg",
+        "retailer": "msy"
+      },
+      "ratings": {
+        "umart": {
+          "stars": 4,
+          "count": 1,
+          "at": "2026-12-26T18:57:31.427Z"
+        },
+        "msy": {
+          "stars": 4,
+          "count": 1,
+          "at": "2026-12-26T18:57:31.427Z"
+        }
+      }
+    },
+    "msi-mag-a750gl-pcie5": {
+      "offers": [
+        {
+          "retailer": "msy",
+          "url": "https://www.msy.com.au/product/msi-750w-mag-a750gl-80-gold-modular-pcie-5-1-atx-3-1-power-supply-mag-a750gl-pcie5-72913",
+          "priceAUD": 119,
+          "shippingAUD": null,
+          "inStock": true,
+          "source": "shop",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "MAG A750GL PCIE5 MSI 750W MAG A750GL 80+ Gold Modular PCIe 5.1 AT",
+          "imageUrl": "https://assets.msy.com.au/newsite/images/202309/goods_img/Power-Supply-PSU-MSI-750W-MAG-A750GL-80-Gold-PCIe-5-ATX-3-0-Modular-Power-Supply-5.jpg",
+          "rating": {
+            "stars": 4.9,
+            "count": 11
+          }
+        },
+        {
+          "retailer": "umart",
+          "url": "https://www.umart.com.au/product/msi-750w-mag-a750gl-80-gold-modular-pcie-5-1-atx-3-1-power-supply-mag-a750gl-pcie5-72913",
+          "priceAUD": 119,
+          "shippingAUD": null,
+          "inStock": true,
+          "source": "shop",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "MAG A750GL PCIE5 MSI 750W MAG A750GL 80+ Gold Modular PCIe 5.1 AT",
+          "imageUrl": "https://assets.umart.com.au/newsite/images/202309/goods_img/Power-Supply-PSU-MSI-750W-MAG-A750GL-80-Gold-PCIe-5-ATX-3-0-Modular-Power-Supply-5.jpg",
+          "rating": {
+            "stars": 4.9,
+            "count": 11
+          }
+        },
+        {
+          "retailer": "jw",
+          "url": "https://www.jw.com.au/product/msi-mag-a750gl-pcie5-750w-80-gold-atx-psu",
+          "priceAUD": 139,
+          "shippingAUD": null,
+          "inStock": null,
+          "source": "staticice",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "MSI MAG A750GL PCIE5 750W 80 Gold ATX Power Supply Unit"
+        },
+        {
+          "retailer": "pccasegear",
+          "url": "https://www.pccasegear.com/products/70084/msi-mag-a750gl-atx-3-1-80-plus-gold-750w-power-supply",
+          "priceAUD": 139,
+          "shippingAUD": null,
+          "inStock": null,
+          "source": "staticice",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "MSI MAG A750GL ATX 3.1 80 Plus Gold 750W Power Supply [MAG-A750GL-PCIE5] [Avail: In Stock]"
+        },
+        {
+          "retailer": "scorptec",
+          "url": "https://www.scorptec.com.au/product/power-supplies/atx/105405-mag-a750gl-pcie5",
+          "priceAUD": 149,
+          "shippingAUD": null,
+          "inStock": null,
+          "source": "staticice",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "MSI MAG A750GL PCIE5 750W Power Supply"
+        }
+      ],
+      "korea": null,
+      "checkedAt": "2026-12-26T18:57:31.427Z",
+      "image": {
+        "url": "https://assets.msy.com.au/newsite/images/202309/goods_img/Power-Supply-PSU-MSI-750W-MAG-A750GL-80-Gold-PCIe-5-ATX-3-0-Modular-Power-Supply-5.jpg",
+        "retailer": "msy"
+      },
+      "ratings": {
+        "umart": {
+          "stars": 4.9,
+          "count": 11,
+          "at": "2026-12-26T18:57:31.427Z"
+        },
+        "msy": {
+          "stars": 4.9,
+          "count": 11,
+          "at": "2026-12-26T18:57:31.427Z"
+        }
+      }
+    },
+    "lian-li-lancool-207-white": {
+      "offers": [
+        {
+          "retailer": "pccasegear",
+          "url": "https://www.pccasegear.com/products/66684/lian-li-lancool-207-a-rgb-case-white",
+          "priceAUD": 125,
+          "shippingAUD": null,
+          "inStock": null,
+          "source": "staticice",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "Lian Li Lancool 207 A-RGB Case White [LAN207RW] [Avail: In Stock]"
+        },
+        {
+          "retailer": "computeralliance",
+          "url": "https://www.computeralliance.com.au/product/lian-li-lancool-207rw-mid-tower-chassis-rgb-white/",
+          "priceAUD": 135,
+          "shippingAUD": null,
+          "inStock": null,
+          "source": "staticice",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "PC-LAN207RW Lian Li Lancool 207RW MID-Tower Chassis RGB White"
+        },
+        {
+          "retailer": "jw",
+          "url": "https://www.jw.com.au/product/lian-li-lancool-207rx-mid-tower-chassis-rgb-white",
+          "priceAUD": 145,
+          "shippingAUD": null,
+          "inStock": null,
+          "source": "staticice",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "Lian Li lancool 207RX MID-Tower Chassis RGB White"
+        }
+      ],
+      "korea": null,
+      "checkedAt": "2026-12-26T18:57:31.427Z"
+    },
+    "montech-xr-white": {
+      "offers": [
+        {
+          "retailer": "scorptec",
+          "url": "https://www.scorptec.com.au/product/cases/atx/112008-xr--w",
+          "priceAUD": 79,
+          "shippingAUD": null,
+          "inStock": null,
+          "source": "staticice",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "[XR (W)] Montech XR White Mid Tower ATX Case, Tempered Glass Panels, NO PSU"
+        }
+      ],
+      "korea": null,
+      "checkedAt": "2026-12-26T18:57:31.427Z"
+    },
+    "nzxt-h5-flow-rgb-2024-white": {
+      "offers": [
+        {
+          "retailer": "computeralliance",
+          "url": "https://www.computeralliance.com.au/product/nzxt-atx-h5-flow-rgb-2024-white-case-cc-h52fw-r1/",
+          "priceAUD": 79,
+          "shippingAUD": null,
+          "inStock": null,
+          "source": "staticice",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "NZXT ATX H5 Flow RGB 2024 White Case CC-H52FW-R1"
+        }
+      ],
+      "korea": null,
+      "checkedAt": "2026-12-26T18:57:31.427Z"
+    },
+    "hyte-y40-white": {
+      "offers": [
+        {
+          "retailer": "scorptec",
+          "url": "https://www.scorptec.com.au/product/cases/atx/114289-cs-hyte-y40-bw",
+          "priceAUD": 149,
+          "shippingAUD": null,
+          "inStock": null,
+          "source": "staticice",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "[CS-HYTE-Y40-BW] HYTE Y40 White Mid Tower ATX Case, T/G Side Panels, NO PSU"
+        }
+      ],
+      "korea": null,
+      "checkedAt": "2026-12-26T18:57:31.427Z"
+    },
+    "thermalright-pa120-se-argb-white": {
+      "offers": [
+        {
+          "retailer": "pccasegear",
+          "url": "https://www.pccasegear.com/products/66415/thermalright-peerless-assassin-120-se-argb-cpu-air-cooler-white",
+          "priceAUD": 59,
+          "shippingAUD": null,
+          "inStock": null,
+          "source": "staticice",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "Thermalright Peerless Assassin 120 SE ARGB CPU Air Cooler White [PEERLESS-ASSASSIN-120-SE-ARGB-..."
+        }
+      ],
+      "korea": null,
+      "checkedAt": "2026-12-26T18:57:31.427Z"
+    },
+    "deepcool-ak400-g2-white": {
+      "offers": [
+        {
+          "retailer": "scorptec",
+          "url": "https://www.scorptec.com.au/product/cooling/cpu-coolers/123045-ak400-g2-wh",
+          "priceAUD": 49,
+          "shippingAUD": null,
+          "inStock": null,
+          "source": "staticice",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "DeepCool AK400 G2 WH White Single Tower CPU Cooler"
+        }
+      ],
+      "korea": null,
+      "checkedAt": "2026-12-26T18:57:31.427Z"
+    },
+    "samsung-990-evo-plus-1tb": {
+      "offers": [
+        {
+          "retailer": "pccasegear",
+          "url": "https://www.pccasegear.com/products/67471/samsung-990-evo-plus-nvme-pcie-gen5-ssd-1tb",
+          "priceAUD": 349,
+          "shippingAUD": null,
+          "inStock": null,
+          "source": "staticice",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "Samsung 990 EVO Plus NVMe PCIe Gen5 SSD 1TB [MZ-V9S1T0BW]"
+        },
+        {
+          "retailer": "msy",
+          "url": "https://www.msy.com.au/product/samsung-1tb-mz-v9s1t0bw-990-evo-plus-m-2-2280-nvme-pcie-ssd-80993",
+          "priceAUD": 349,
+          "shippingAUD": null,
+          "inStock": true,
+          "source": "shop",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "MZ-V9S1T0BW Samsung 1TB 990 EVO Plus M.2 2280 NVMe PCIe SSD",
+          "imageUrl": "https://assets.msy.com.au/newsite/images/202412/goods_img/SSD-Hard-Drives-Samsung-1TB-MZ-V9S1T0BW-990-EVO-Plus-M-2-2280-NVMe-PCIe-SSD-1.jpg",
+          "rating": {
+            "stars": 5,
+            "count": 6
+          }
+        },
+        {
+          "retailer": "umart",
+          "url": "https://www.umart.com.au/product/samsung-1tb-mz-v9s1t0bw-990-evo-plus-m-2-2280-nvme-pcie-ssd-80993",
+          "priceAUD": 349,
+          "shippingAUD": null,
+          "inStock": true,
+          "source": "shop",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "MZ-V9S1T0BW Samsung 1TB 990 EVO Plus M.2 2280 NVMe PCIe SSD",
+          "imageUrl": "https://assets.umart.com.au/newsite/images/202412/goods_img/SSD-Hard-Drives-Samsung-1TB-MZ-V9S1T0BW-990-EVO-Plus-M-2-2280-NVMe-PCIe-SSD-1.jpg",
+          "rating": {
+            "stars": 5,
+            "count": 6
+          }
+        },
+        {
+          "retailer": "computeralliance",
+          "url": "https://www.computeralliance.com.au/product/1tb-samsung-990-evo-plus-m-2-nvme-gen4-ssd/",
+          "priceAUD": 349,
+          "shippingAUD": null,
+          "inStock": null,
+          "source": "staticice",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "MZ-V9S1T0BW 1TB Samsung 990 EVO PLUS M.2 NVMe Gen4 SSD"
+        },
+        {
+          "retailer": "jw",
+          "url": "https://www.jw.com.au/product/samsung-990-evo-plus-1tb-m-2-nvme-pcie-ssd",
+          "priceAUD": 379,
+          "shippingAUD": null,
+          "inStock": null,
+          "source": "staticice",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "Samsung 990 EVO PLUS 1TB M.2 NVMe PCIe SSD"
+        },
+        {
+          "retailer": "scorptec",
+          "url": "https://www.scorptec.com.au/product/hard-drives-and-ssds/solid-state-drives--ssd/114379-mz-v9s1t0bw",
+          "priceAUD": 419,
+          "shippingAUD": null,
+          "inStock": null,
+          "source": "staticice",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "[MZ-V9S1T0BW] Samsung 990 EVO PLUS 1TB M.2 2280 NVMe 2.0 PCIe 4.0/5.0 SSD"
+        }
+      ],
+      "korea": null,
+      "checkedAt": "2026-12-26T18:57:31.427Z",
+      "image": {
+        "url": "https://assets.msy.com.au/newsite/images/202412/goods_img/SSD-Hard-Drives-Samsung-1TB-MZ-V9S1T0BW-990-EVO-Plus-M-2-2280-NVMe-PCIe-SSD-1.jpg",
+        "retailer": "msy"
+      },
+      "ratings": {
+        "umart": {
+          "stars": 5,
+          "count": 6,
+          "at": "2026-12-26T18:57:31.427Z"
+        },
+        "msy": {
+          "stars": 5,
+          "count": 6,
+          "at": "2026-12-26T18:57:31.427Z"
+        }
+      }
+    },
+    "wd-black-sn7100-1tb": {
+      "offers": [
+        {
+          "retailer": "jw",
+          "url": "https://www.jw.com.au/product/wd-black-sn7100-1tb-gen4-nvme-ssd",
+          "priceAUD": 329,
+          "shippingAUD": null,
+          "inStock": null,
+          "source": "staticice",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "WD Black SN7100 1TB M.2 2280 NVMe PCIe 4.0 SSD"
+        }
+      ],
+      "korea": null,
+      "checkedAt": "2026-12-26T18:57:31.427Z"
+    },
+    "kingston-kc3000-1tb": {
+      "offers": [
+        {
+          "retailer": "pccasegear",
+          "url": "https://www.pccasegear.com/products/56424/kingston-kc3000-nvme-pcie-gen4-ssd-1tb",
+          "priceAUD": 399,
+          "shippingAUD": null,
+          "inStock": null,
+          "source": "staticice",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "Kingston KC3000 NVMe PCIe Gen4 SSD 1TB [SKC3000S/1024G]"
+        },
+        {
+          "retailer": "scorptec",
+          "url": "https://www.scorptec.com.au/product/hard-drives-and-ssds/solid-state-drives--ssd/93498-skc3000s-1024g",
+          "priceAUD": 399,
+          "shippingAUD": null,
+          "inStock": null,
+          "source": "staticice",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "[SKC3000S/1024G] Kingston KC3000 1TB PCIe 4.0 NVMe M.2 SSD"
+        }
+      ],
+      "korea": null,
+      "checkedAt": "2026-12-26T18:57:31.427Z"
+    },
+    "crucial-p3-plus-1tb": {
+      "offers": [
+        {
+          "retailer": "umart",
+          "url": "https://www.umart.com.au/product/crucial-p3-plus-1tb-ct1000p3pssd8-pcie-gen4-m-2-2280-nvme-ssd-64930",
+          "priceAUD": 299,
+          "shippingAUD": null,
+          "inStock": false,
+          "source": "shop",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "CT1000P3PSSD8 Crucial P3 Plus 1TB PCIe Gen4 M.2 2280 NVMe SSD",
+          "imageUrl": "https://assets.umart.com.au/newsite/images/202208/goods_img/SSD-Hard-Drives-Crucial-P3-Plus-1TB-M-2-PCIe-SSD-2.jpg",
+          "rating": {
+            "stars": 4.8,
+            "count": 20
+          }
+        },
+        {
+          "retailer": "msy",
+          "url": "https://www.msy.com.au/product/crucial-p3-plus-1tb-ct1000p3pssd8-pcie-gen4-m-2-2280-nvme-ssd-64930",
+          "priceAUD": 299,
+          "shippingAUD": null,
+          "inStock": true,
+          "source": "shop",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "CT1000P3PSSD8 Crucial P3 Plus 1TB PCIe Gen4 M.2 2280 NVMe SSD",
+          "imageUrl": "https://assets.msy.com.au/newsite/images/202208/goods_img/SSD-Hard-Drives-Crucial-P3-Plus-1TB-M-2-PCIe-SSD-2.jpg",
+          "rating": {
+            "stars": 4.8,
+            "count": 20
+          }
+        }
+      ],
+      "korea": null,
+      "checkedAt": "2026-12-26T18:57:31.427Z",
+      "image": {
+        "url": "https://assets.umart.com.au/newsite/images/202208/goods_img/SSD-Hard-Drives-Crucial-P3-Plus-1TB-M-2-PCIe-SSD-2.jpg",
+        "retailer": "umart"
+      },
+      "ratings": {
+        "umart": {
+          "stars": 4.8,
+          "count": 20,
+          "at": "2026-12-26T18:57:31.427Z"
+        },
+        "msy": {
+          "stars": 4.8,
+          "count": 20,
+          "at": "2026-12-26T18:57:31.427Z"
+        }
+      }
+    },
+    "windows-11-home": {
+      "offers": [
+        {
+          "retailer": "umart",
+          "url": "https://www.umart.com.au/product/microsoft-windows-11-home-64bit-retail-usb-haj-00090-62433",
+          "priceAUD": 189,
+          "shippingAUD": null,
+          "inStock": true,
+          "source": "shop",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "HAJ-00090 Microsoft Windows 11 Home 64bit Retail USB",
+          "imageUrl": "https://assets.umart.com.au/newsite/images/202204/goods_img/62433_G_1649032758405.jpg",
+          "rating": {
+            "stars": 4.8,
+            "count": 8
+          }
+        },
+        {
+          "retailer": "msy",
+          "url": "https://www.msy.com.au/product/microsoft-windows-11-home-64bit-retail-usb-haj-00090-62433",
+          "priceAUD": 189,
+          "shippingAUD": null,
+          "inStock": true,
+          "source": "shop",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "HAJ-00090 Microsoft Windows 11 Home 64bit Retail USB",
+          "imageUrl": "https://assets.msy.com.au/newsite/images/202204/goods_img/62433_G_1649032758405.jpg",
+          "rating": {
+            "stars": 4.8,
+            "count": 8
+          }
+        },
+        {
+          "retailer": "pccasegear",
+          "url": "https://www.pccasegear.com/products/57763/microsoft-windows-11-home-usb-drive",
+          "priceAUD": 205,
+          "shippingAUD": null,
+          "inStock": null,
+          "source": "staticice",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "Microsoft Windows 11 Home USB Drive [HAJ-00090] [Avail: In Stock]"
+        },
+        {
+          "retailer": "jw",
+          "url": "https://www.jw.com.au/product/microsoft-windows-11-home-usb-retail",
+          "priceAUD": 205,
+          "shippingAUD": null,
+          "inStock": null,
+          "source": "staticice",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "Microsoft Windows 11 Home USB - Retail"
+        },
+        {
+          "retailer": "computeralliance",
+          "url": "https://www.computeralliance.com.au/product/microsoft-windows-11-home-retail-usb-flash-drive-haj-00090/",
+          "priceAUD": 219,
+          "shippingAUD": null,
+          "inStock": null,
+          "source": "staticice",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "Microsoft Windows 11 Home Retail USB Flash Drive HAJ-00090"
+        }
+      ],
+      "korea": null,
+      "checkedAt": "2026-12-26T18:57:31.427Z",
+      "image": {
+        "url": "https://assets.umart.com.au/newsite/images/202204/goods_img/62433_G_1649032758405.jpg",
+        "retailer": "umart"
+      },
+      "ratings": {
+        "msy": {
+          "stars": 4.8,
+          "count": 8,
+          "at": "2026-12-26T18:57:31.427Z"
+        },
+        "umart": {
+          "stars": 4.8,
+          "count": 8,
+          "at": "2026-12-26T18:57:31.427Z"
+        }
+      }
+    },
+    "nzxt-n7-z790-white": {
+      "offers": [
+        {
+          "retailer": "umart",
+          "url": "https://www.umart.com.au/product/nzxt-n7-z790-lga-1700-atx-motherboard-white-n7-z79xt-w1-90465",
+          "priceAUD": 229,
+          "shippingAUD": null,
+          "inStock": false,
+          "source": "shop",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "N7-Z79XT-W1 NZXT N7 Z790 LGA 1700 ATX Motherboard - White",
+          "imageUrl": "https://assets.umart.com.au/newsite/images/202510/goods_img/Intel-LGA-1700-NZXT-N7-Z790-LGA-1700-ATX-Motherboard-White-N7-Z79XT-W1-4.jpg"
+        },
+        {
+          "retailer": "msy",
+          "url": "https://www.msy.com.au/product/nzxt-n7-z790-lga-1700-atx-motherboard-white-n7-z79xt-w1-90465",
+          "priceAUD": 229,
+          "shippingAUD": null,
+          "inStock": false,
+          "source": "shop",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "N7-Z79XT-W1 NZXT N7 Z790 LGA 1700 ATX Motherboard - White",
+          "imageUrl": "https://assets.msy.com.au/newsite/images/202510/goods_img/Intel-LGA-1700-NZXT-N7-Z790-LGA-1700-ATX-Motherboard-White-N7-Z79XT-W1-4.jpg"
+        }
+      ],
+      "korea": null,
+      "checkedAt": "2026-12-26T18:57:31.427Z",
+      "image": {
+        "url": "https://assets.umart.com.au/newsite/images/202510/goods_img/Intel-LGA-1700-NZXT-N7-Z790-LGA-1700-ATX-Motherboard-White-N7-Z79XT-W1-4.jpg",
+        "retailer": "umart"
+      }
+    },
+    "msi-mag-b760-tomahawk-wifi": {
+      "offers": [
+        {
+          "retailer": "umart",
+          "url": "https://www.umart.com.au/product/msi-mag-b760-tomahawk-wifi-ddr5-lga-1700-atx-motherboard-mag-b760-tomahawk-wifi-68262",
+          "priceAUD": 249,
+          "shippingAUD": null,
+          "inStock": true,
+          "source": "shop",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "MAG B760 TOMAHAWK WIFI MSI MAG B760 Tomahawk WiFi DDR5 LGA 1700 A",
+          "imageUrl": "https://assets.umart.com.au/newsite/images/202302/goods_img/Intel-LGA-1700-MSI-MAG-B760-Tomahawk-WiFi-LGA-1700-ATX-Motherboard-6.jpg"
+        },
+        {
+          "retailer": "msy",
+          "url": "https://www.msy.com.au/product/msi-mag-b760-tomahawk-wifi-ddr5-lga-1700-atx-motherboard-mag-b760-tomahawk-wifi-68262",
+          "priceAUD": 249,
+          "shippingAUD": null,
+          "inStock": true,
+          "source": "shop",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "MAG B760 TOMAHAWK WIFI MSI MAG B760 Tomahawk WiFi DDR5 LGA 1700 A",
+          "imageUrl": "https://assets.msy.com.au/newsite/images/202302/goods_img/Intel-LGA-1700-MSI-MAG-B760-Tomahawk-WiFi-LGA-1700-ATX-Motherboard-6.jpg"
+        },
+        {
+          "retailer": "computeralliance",
+          "url": "https://www.computeralliance.com.au/product/msi-s1700-atx-mag-b760-tomahawk-wifi-ddr5-motherboard/",
+          "priceAUD": 269,
+          "shippingAUD": null,
+          "inStock": null,
+          "source": "staticice",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "MAG B760 TOMAHAWK DDR5 MSI S1700 ATX MAG B760 TOMAHAWK WIFI DDR5 Motherboar..."
+        },
+        {
+          "retailer": "jw",
+          "url": "https://www.jw.com.au/product/msi-mag-b760-tomahawk-wifi-lga-1700-micro-atx-motherboard",
+          "priceAUD": 289,
+          "shippingAUD": null,
+          "inStock": null,
+          "source": "staticice",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "MSI MAG B760 TOMAHAWK WIFI LGA 1700 ATX Motherboard"
+        }
+      ],
+      "korea": null,
+      "checkedAt": "2026-12-26T18:57:31.427Z",
+      "image": {
+        "url": "https://assets.umart.com.au/newsite/images/202302/goods_img/Intel-LGA-1700-MSI-MAG-B760-Tomahawk-WiFi-LGA-1700-ATX-Motherboard-6.jpg",
+        "retailer": "umart"
+      }
+    },
+    "gigabyte-b760m-gaming-x-ax-ddr5": {
+      "offers": [
+        {
+          "retailer": "computeralliance",
+          "url": "https://www.computeralliance.com.au/product/gigabyte-s1700-microatx-b760m-gaming-x-ax-ddr5-motherboard/",
+          "priceAUD": 179,
+          "shippingAUD": null,
+          "inStock": null,
+          "source": "staticice",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "Gigabyte S1700 MicroATX B760M GAMING X AX DDR5 Motherboard"
+        },
+        {
+          "retailer": "pccasegear",
+          "url": "https://www.pccasegear.com/products/69801/gigabyte-b760m-gaming-x-ax-gen5-ddr5-motherboard",
+          "priceAUD": 199,
+          "shippingAUD": null,
+          "inStock": null,
+          "source": "staticice",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "Gigabyte B760M Gaming X AX Gen5 DDR5 Motherboard [B760M-G-X-WF6E-GEN5] [Avail: In Stock]"
+        },
+        {
+          "retailer": "umart",
+          "url": "https://www.umart.com.au/product/gigabyte-b760m-gaming-x-ax-ddr5-lga1700-matx-motherboard-b760m-gaming-x-ax-69258",
+          "priceAUD": 225,
+          "shippingAUD": null,
+          "inStock": false,
+          "source": "shop",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "B760M-GAMING-X-AX Gigabyte B760M Gaming X AX DDR5 LGA1700 mATX Mo",
+          "imageUrl": "https://assets.umart.com.au/newsite/images/202303/goods_img/Intel-LGA-1700-Gigabyte-B760M-Gaming-X-AX-DDR5-LGA1700-mATX-Motherboard-5.jpg"
+        },
+        {
+          "retailer": "msy",
+          "url": "https://www.msy.com.au/product/gigabyte-b760m-gaming-x-ax-ddr5-lga1700-matx-motherboard-b760m-gaming-x-ax-69258",
+          "priceAUD": 225,
+          "shippingAUD": null,
+          "inStock": false,
+          "source": "shop",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "B760M-GAMING-X-AX Gigabyte B760M Gaming X AX DDR5 LGA1700 mATX Mo",
+          "imageUrl": "https://assets.msy.com.au/newsite/images/202303/goods_img/Intel-LGA-1700-Gigabyte-B760M-Gaming-X-AX-DDR5-LGA1700-mATX-Motherboard-5.jpg"
+        }
+      ],
+      "korea": null,
+      "checkedAt": "2026-12-26T18:57:31.427Z",
+      "image": {
+        "url": "https://assets.umart.com.au/newsite/images/202303/goods_img/Intel-LGA-1700-Gigabyte-B760M-Gaming-X-AX-DDR5-LGA1700-mATX-Motherboard-5.jpg",
+        "retailer": "umart"
+      }
+    },
+    "asus-prime-b760m-a-wifi-csm": {
+      "offers": [
+        {
+          "retailer": "umart",
+          "url": "https://www.umart.com.au/product/asus-prime-b760m-a-wifi-csm-lga-1700-matx-motherboard-prime-b760m-a-wifi-csm-81939",
+          "priceAUD": 199,
+          "shippingAUD": null,
+          "inStock": true,
+          "source": "shop",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "PRIME-B760M-A-WIFI-CSM Asus Prime B760M-A WIFI CSM LGA 1700 mATX",
+          "imageUrl": "https://assets.umart.com.au/newsite/images/202502/goods_img/Intel-LGA-1700-Asus-Prime-B760M-A-WIFI-CSM-LGA-1700-mATX-Motherboard-PRIME-B760M-A-WIFI-CSM-6.jpg",
+          "rating": {
+            "stars": 4,
+            "count": 1
+          }
+        },
+        {
+          "retailer": "scorptec",
+          "url": "https://www.scorptec.com.au/product/motherboards/intel-socket-1700/113881-prime-b760m-a-wifi-csm",
+          "priceAUD": 199,
+          "shippingAUD": null,
+          "inStock": null,
+          "source": "staticice",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "ASUS PRIME B760M-A WIFI-CSM Motherboard"
+        },
+        {
+          "retailer": "msy",
+          "url": "https://www.msy.com.au/product/asus-prime-b760m-a-wifi-csm-lga-1700-matx-motherboard-prime-b760m-a-wifi-csm-81939",
+          "priceAUD": 199,
+          "shippingAUD": null,
+          "inStock": true,
+          "source": "shop",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "PRIME-B760M-A-WIFI-CSM Asus Prime B760M-A WIFI CSM LGA 1700 mATX",
+          "imageUrl": "https://assets.msy.com.au/newsite/images/202502/goods_img/Intel-LGA-1700-Asus-Prime-B760M-A-WIFI-CSM-LGA-1700-mATX-Motherboard-PRIME-B760M-A-WIFI-CSM-6.jpg",
+          "rating": {
+            "stars": 4,
+            "count": 1
+          }
+        },
+        {
+          "retailer": "jw",
+          "url": "https://www.jw.com.au/product/asus-prime-b760m-a-wifi-csm-matx-mainboard",
+          "priceAUD": 218.77,
+          "shippingAUD": null,
+          "inStock": null,
+          "source": "staticice",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "Asus PRIME B760M-A WIFI CSM LGA 1700 Micro-ATX Motherboard"
+        }
+      ],
+      "korea": null,
+      "checkedAt": "2026-12-26T18:57:31.427Z",
+      "image": {
+        "url": "https://assets.umart.com.au/newsite/images/202502/goods_img/Intel-LGA-1700-Asus-Prime-B760M-A-WIFI-CSM-LGA-1700-mATX-Motherboard-PRIME-B760M-A-WIFI-CSM-6.jpg",
+        "retailer": "umart"
+      },
+      "ratings": {
+        "umart": {
+          "stars": 4,
+          "count": 1,
+          "at": "2026-12-26T18:57:31.427Z"
+        },
+        "msy": {
+          "stars": 4,
+          "count": 1,
+          "at": "2026-12-26T18:57:31.427Z"
+        }
+      }
+    },
+    "asus-tuf-gaming-b760m-plus-wifi-ii": {
+      "offers": [
+        {
+          "retailer": "msy",
+          "url": "https://www.msy.com.au/product/asus-tuf-gaming-b760m-plus-wifi-ii-lga-1700-matx-motherboard-tuf-gaming-b760m-plus-wifi-ii-83108",
+          "priceAUD": 249,
+          "shippingAUD": null,
+          "inStock": false,
+          "source": "shop",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "TUF GAMING B760M-PLUS WIFI II Asus TUF Gaming B760M-Plus WiFi II",
+          "imageUrl": "https://assets.msy.com.au/newsite/images/202505/goods_img/Intel-LGA-1700-Asus-TUF-Gaming-B760M-Plus-WiFi-II-LGA-1700-mATX-Motherboard-TUF-GAMING-B760M-PLUS-WIFI-II-5.jpg"
+        },
+        {
+          "retailer": "umart",
+          "url": "https://www.umart.com.au/product/asus-tuf-gaming-b760m-plus-wifi-ii-lga-1700-matx-motherboard-tuf-gaming-b760m-plus-wifi-ii-83108",
+          "priceAUD": 249,
+          "shippingAUD": null,
+          "inStock": false,
+          "source": "shop",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "TUF GAMING B760M-PLUS WIFI II Asus TUF Gaming B760M-Plus WiFi II",
+          "imageUrl": "https://assets.umart.com.au/newsite/images/202505/goods_img/Intel-LGA-1700-Asus-TUF-Gaming-B760M-Plus-WiFi-II-LGA-1700-mATX-Motherboard-TUF-GAMING-B760M-PLUS-WIFI-II-5.jpg"
+        },
+        {
+          "retailer": "jw",
+          "url": "https://www.jw.com.au/product/asus-tuf-gaming-b760m-plus-wifi-ii-matx-mainboard",
+          "priceAUD": 309,
+          "shippingAUD": null,
+          "inStock": null,
+          "source": "staticice",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "ASUS TUF GAMING B760M-PLUS WIFI II LGA 1700 Micro-ATX Motherboard"
+        }
+      ],
+      "korea": null,
+      "checkedAt": "2026-12-26T18:57:31.427Z",
+      "image": {
+        "url": "https://assets.msy.com.au/newsite/images/202505/goods_img/Intel-LGA-1700-Asus-TUF-Gaming-B760M-Plus-WiFi-II-LGA-1700-mATX-Motherboard-TUF-GAMING-B760M-PLUS-WIFI-II-5.jpg",
+        "retailer": "msy"
+      }
+    },
+    "asus-tuf-gaming-z790-plus-wifi": {
+      "offers": [
+        {
+          "retailer": "umart",
+          "url": "https://www.umart.com.au/product/asus-tuf-gaming-z790-plus-wifi-ddr5-lga-1700-motherboard-tuf-gaming-z790-plus-wifi-73213",
+          "priceAUD": 469,
+          "shippingAUD": null,
+          "inStock": false,
+          "source": "shop",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "TUF-GAMING-Z790-PLUS-WIFI Asus TUF Gaming Z790-Plus WiFi DDR5 LGA 1700 Moth",
+          "imageUrl": "https://assets.umart.com.au/newsite/images/202310/goods_img/Intel-LGA-1700-Asus-TUF-Gaming-Z790-Plus-WiFi-DDR5-LGA-1700-Motherboard-4.jpg"
+        },
+        {
+          "retailer": "msy",
+          "url": "https://www.msy.com.au/product/asus-tuf-gaming-z790-plus-wifi-ddr5-lga-1700-motherboard-tuf-gaming-z790-plus-wifi-73213",
+          "priceAUD": 469,
+          "shippingAUD": null,
+          "inStock": false,
+          "source": "shop",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "TUF-GAMING-Z790-PLUS-WIFI Asus TUF Gaming Z790-Plus WiFi DDR5 LGA 1700 Moth",
+          "imageUrl": "https://assets.msy.com.au/newsite/images/202310/goods_img/Intel-LGA-1700-Asus-TUF-Gaming-Z790-Plus-WiFi-DDR5-LGA-1700-Motherboard-4.jpg"
+        }
+      ],
+      "korea": null,
+      "checkedAt": "2026-12-26T18:57:31.427Z",
+      "image": {
+        "url": "https://assets.umart.com.au/newsite/images/202310/goods_img/Intel-LGA-1700-Asus-TUF-Gaming-Z790-Plus-WiFi-DDR5-LGA-1700-Motherboard-4.jpg",
+        "retailer": "umart"
+      }
+    },
+    "asrock-arc-b580-challenger-12g-oc": {
+      "offers": [
+        {
+          "retailer": "scorptec",
+          "url": "https://www.scorptec.com.au/product/graphics-cards/intel/115194-b580-cl-12go",
+          "priceAUD": 479,
+          "shippingAUD": null,
+          "inStock": null,
+          "source": "staticice",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "[B580 CL 12GO] ASRock Arc B580 Challenger 12GB OC"
+        }
+      ],
+      "korea": null,
+      "checkedAt": "2026-12-26T18:57:31.427Z"
+    },
+    "asus-dual-rtx5060ti-16g-white-oc": {
+      "offers": [
+        {
+          "retailer": "scorptec",
+          "url": "https://www.scorptec.com.au/product/graphics-cards/nvidia/121732-dual-rtx5060ti-o16g-white",
+          "priceAUD": 1299,
+          "shippingAUD": null,
+          "inStock": null,
+          "source": "staticice",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "[DUAL-RTX5060TI-O16G-WHITE] ASUS Dual GeForce RTX 5060 Ti 16GB GDDR7 White OC Edition"
+        },
+        {
+          "retailer": "jw",
+          "url": "https://www.jw.com.au/product/asus-dual-rtx-5060-ti-16gb-gddr7-white-oc-ed-gpu",
+          "priceAUD": 1299,
+          "shippingAUD": null,
+          "inStock": null,
+          "source": "staticice",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "Asus Dual GeForce RTX 5060 Ti 16GB GDDR7 White OC Edition Graphics Card"
+        }
+      ],
+      "korea": null,
+      "checkedAt": "2026-12-26T18:57:31.427Z"
+    },
+    "sapphire-pulse-rx9070xt-16g": {
+      "offers": [
+        {
+          "retailer": "scorptec",
+          "url": "https://www.scorptec.com.au/product/graphics-cards/amd/116940-11348-03-20g",
+          "priceAUD": 1449,
+          "shippingAUD": null,
+          "inStock": null,
+          "source": "staticice",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "[11348-03-20G] Sapphire PULSE AMD Radeon RX 9070 XT Gaming, 16GB"
+        },
+        {
+          "retailer": "computeralliance",
+          "url": "https://www.computeralliance.com.au/product/sapphire-rx-9070-xt-pulse-16gb-graphics-card/",
+          "priceAUD": 1499,
+          "shippingAUD": null,
+          "inStock": null,
+          "source": "staticice",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "11348-03-20G Sapphire RX 9070 XT PULSE 16GB Graphics Card"
+        },
+        {
+          "retailer": "jw",
+          "url": "https://www.jw.com.au/product/sapphire-pulse-radeon-rx-9070-xt-gaming-16gb-graphics-card",
+          "priceAUD": 1549,
+          "shippingAUD": null,
+          "inStock": null,
+          "source": "staticice",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "Sapphire PULSE Radeon RX 9070 XT Gaming 16GB Graphics Card"
+        }
+      ],
+      "korea": null,
+      "checkedAt": "2026-12-26T18:57:31.427Z"
+    },
+    "asus-prime-rx9070xt-16g-white-oc": {
+      "offers": [
+        {
+          "retailer": "scorptec",
+          "url": "https://www.scorptec.com.au/product/graphics-cards/amd/122361-prime-rx9070xt-o16g-white",
+          "priceAUD": 1399,
+          "shippingAUD": null,
+          "inStock": null,
+          "source": "staticice",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "[PRIME-RX9070XT-O16G-WHITE] ASUS Prime Radeon RX 9070 XT White OC Edition, 16GB"
+        },
+        {
+          "retailer": "pccasegear",
+          "url": "https://www.pccasegear.com/products/73219/asus-radeon-rx-9070-xt-prime-oc-edition-16gb-gddr6-white",
+          "priceAUD": 1499,
+          "shippingAUD": null,
+          "inStock": null,
+          "source": "staticice",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "ASUS Radeon RX 9070 XT Prime OC Edition 16GB GDDR6 White [PRIME-RX9070XT-O16G-WHITE] [Avail: In Stock]"
+        },
+        {
+          "retailer": "msy",
+          "url": "https://www.msy.com.au/product/asus-prime-radeon-rx-9070-xt-16g-oc-graphics-card-white-prime-rx9070xt-o16g-white-93761",
+          "priceAUD": 1499,
+          "shippingAUD": null,
+          "inStock": true,
+          "source": "shop",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "PRIME-RX9070XT-O16G-WHITE Asus Prime Radeon RX 9070 XT 16G OC Gra",
+          "imageUrl": "https://assets.msy.com.au/newsite/images/202604/goods_img/Asus-Prime-Radeon-RX-9070-XT-16G-OC-Graphics-Card-White-PRIME-RX9070XT-O16G-WHITE-1.jpg"
+        },
+        {
+          "retailer": "umart",
+          "url": "https://www.umart.com.au/product/asus-prime-radeon-rx-9070-xt-16g-oc-graphics-card-white-prime-rx9070xt-o16g-white-93761",
+          "priceAUD": 1499,
+          "shippingAUD": null,
+          "inStock": true,
+          "source": "shop",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "PRIME-RX9070XT-O16G-WHITE Asus Prime Radeon RX 9070 XT 16G OC Gra",
+          "imageUrl": "https://assets.umart.com.au/newsite/images/202604/goods_img/Asus-Prime-Radeon-RX-9070-XT-16G-OC-Graphics-Card-White-PRIME-RX9070XT-O16G-WHITE-1.jpg"
+        },
+        {
+          "retailer": "computeralliance",
+          "url": "https://www.computeralliance.com.au/product/asus-radeon-rx-9070-xt-prime-oc-16gb-gddr6-graphics-card-white/",
+          "priceAUD": 1599,
+          "shippingAUD": null,
+          "inStock": null,
+          "source": "staticice",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "PRIME-RX9070XT-O16G-WHITE Asus Radeon RX 9070 XT Prime OC 16GB GDDR6 Graphi..."
+        },
+        {
+          "retailer": "jw",
+          "url": "https://www.jw.com.au/product/asus-rx-9070-xt-16gb-prime-oc-graphics-card-white",
+          "priceAUD": 1599,
+          "shippingAUD": null,
+          "inStock": null,
+          "source": "staticice",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "ASUS RX 9070 XT 16GB PRIME OC Graphics Card - White"
+        }
+      ],
+      "korea": null,
+      "checkedAt": "2026-12-26T18:57:31.427Z",
+      "image": {
+        "url": "https://assets.msy.com.au/newsite/images/202604/goods_img/Asus-Prime-Radeon-RX-9070-XT-16G-OC-Graphics-Card-White-PRIME-RX9070XT-O16G-WHITE-1.jpg",
+        "retailer": "msy"
+      }
+    },
+    "palit-rtx5070-12g-white-oc": {
+      "offers": [
+        {
+          "retailer": "scorptec",
+          "url": "https://www.scorptec.com.au/product/graphics-cards/nvidia/120778-ne75070u19k9-gb2050w",
+          "priceAUD": 1379,
+          "shippingAUD": null,
+          "inStock": null,
+          "source": "staticice",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "[NE75070U19K9-GB2050W] Palit GeForce RTX 5070 WHITE OC 12GB"
+        }
+      ],
+      "korea": null,
+      "checkedAt": "2026-12-26T18:57:31.427Z"
+    },
+    "zotac-rtx5070ti-16g-solid-core-oc-white": {
+      "offers": [
+        {
+          "retailer": "scorptec",
+          "url": "https://www.scorptec.com.au/product/graphics-cards/nvidia/119777-zt-b50710q2-10p",
+          "priceAUD": 1999,
+          "shippingAUD": null,
+          "inStock": null,
+          "source": "staticice",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "[ZT-B50710Q2-10P] ZOTAC GAMING GeForce RTX 5070 Ti SOLID CORE OC White Edition, 16GB"
+        },
+        {
+          "retailer": "pccasegear",
+          "url": "https://www.pccasegear.com/products/70464/zotac-gaming-geforce-rtx-5070-ti-solid-core-oc-gddr7-16gb-white",
+          "priceAUD": 2199,
+          "shippingAUD": null,
+          "inStock": null,
+          "source": "staticice",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "ZOTAC Gaming GeForce RTX 5070 Ti Solid Core OC GDDR7 16GB White [ZT-B50710Q2-10P] [Avail: In Stock]"
+        }
+      ],
+      "korea": null,
+      "checkedAt": "2026-12-26T18:57:31.427Z"
+    },
+    "corsair-cx750-white": {
+      "offers": [
+        {
+          "retailer": "pccasegear",
+          "url": "https://www.pccasegear.com/products/74451/corsair-cx750-atx-3-1-cybenetics-gold-750w-power-supply-white",
+          "priceAUD": 109,
+          "shippingAUD": null,
+          "inStock": null,
+          "source": "staticice",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "Corsair CX750 ATX 3.1 Cybenetics Gold 750W Power Supply White [CP-9020329-AU]"
+        },
+        {
+          "retailer": "scorptec",
+          "url": "https://www.scorptec.com.au/product/power-supplies/atx/129930-cp-9020329-au",
+          "priceAUD": 109,
+          "shippingAUD": null,
+          "inStock": null,
+          "source": "staticice",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "[CP-9020329-AU] Corsair CX750 750W White ATX 3.1 Low-Noise Power Supply"
+        }
+      ],
+      "korea": null,
+      "checkedAt": "2026-12-26T18:57:31.427Z"
+    },
+    "phanteks-amp-gh-750-white": {
+      "offers": [
+        {
+          "retailer": "pccasegear",
+          "url": "https://www.pccasegear.com/products/66128/phanteks-amp-gh-gold-atx-3-1-750w-power-supply-white",
+          "priceAUD": 129,
+          "shippingAUD": null,
+          "inStock": null,
+          "source": "staticice",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "Phanteks AMP GH Gold ATX 3.1 750W Power Supply White [PH-P750GH_WT01_AU] [Avail: In Stock]"
+        }
+      ],
+      "korea": null,
+      "checkedAt": "2026-12-26T18:57:31.427Z"
+    },
+    "msi-mag-a850gl-white": {
+      "offers": [
+        {
+          "retailer": "msy",
+          "url": "https://www.msy.com.au/product/msi-mag-a850gl-850w-80-gold-atx-power-supply-white-mag-a850gl-pcie5-white-82159",
+          "priceAUD": 139,
+          "shippingAUD": null,
+          "inStock": true,
+          "source": "shop",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "MAG A850GL PCIE5 WHITE MSI MAG A850GL 850W 80+ Gold ATX Power Sup",
+          "imageUrl": "https://assets.msy.com.au/newsite/images/202503/goods_img/Power-Supply-PSU-MSI-MAG-A850GL-850W-80-Gold-ATX-Power-Supply-White-MAG-A850GL-PCIE5-WHITE-6.jpg"
+        },
+        {
+          "retailer": "umart",
+          "url": "https://www.umart.com.au/product/msi-mag-a850gl-850w-80-gold-atx-power-supply-white-mag-a850gl-pcie5-white-82159",
+          "priceAUD": 139,
+          "shippingAUD": null,
+          "inStock": false,
+          "source": "shop",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "MAG A850GL PCIE5 WHITE MSI MAG A850GL 850W 80+ Gold ATX Power Sup",
+          "imageUrl": "https://assets.umart.com.au/newsite/images/202503/goods_img/Power-Supply-PSU-MSI-MAG-A850GL-850W-80-Gold-ATX-Power-Supply-White-MAG-A850GL-PCIE5-WHITE-6.jpg"
+        },
+        {
+          "retailer": "pccasegear",
+          "url": "https://www.pccasegear.com/products/69129/msi-mag-a850gl-atx-3-1-80-plus-gold-850w-power-supply-white",
+          "priceAUD": 159,
+          "shippingAUD": null,
+          "inStock": null,
+          "source": "staticice",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "MSI MAG A850GL ATX 3.1 80 Plus Gold 850W Power Supply White [A850GL-WHITE] [Avail: In Stock]"
+        },
+        {
+          "retailer": "computeralliance",
+          "url": "https://www.computeralliance.com.au/product/850-watt-msi-mag-a850gl-white-80-plus-gold-full-modular-gen5-power-supply/",
+          "priceAUD": 159,
+          "shippingAUD": null,
+          "inStock": null,
+          "source": "staticice",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "MAG A850GL PCIE5 WHITE 850 Watt MSI MAG A850GL White 80 Plus Gold Full Modu..."
+        },
+        {
+          "retailer": "scorptec",
+          "url": "https://www.scorptec.com.au/product/power-supplies/atx/106021-mag-a850gl-pcie5-white",
+          "priceAUD": 160,
+          "shippingAUD": null,
+          "inStock": null,
+          "source": "staticice",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "[MAG A850GL PCIE5 WHITE] MSI MAG A850GL PCIE5 850W White Power Supply"
+        }
+      ],
+      "korea": null,
+      "checkedAt": "2026-12-26T18:57:31.427Z",
+      "image": {
+        "url": "https://assets.msy.com.au/newsite/images/202503/goods_img/Power-Supply-PSU-MSI-MAG-A850GL-850W-80-Gold-ATX-Power-Supply-White-MAG-A850GL-PCIE5-WHITE-6.jpg",
+        "retailer": "msy"
+      }
+    },
+    "deepcool-pq850g-wh": {
+      "offers": [
+        {
+          "retailer": "jw",
+          "url": "https://www.jw.com.au/product/deepcool-pq850g-white-850w-atx-3-1-power-supply",
+          "priceAUD": 173.87,
+          "shippingAUD": null,
+          "inStock": null,
+          "source": "staticice",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "DeepCool PQ850G White 850W ATX 3.1 Power Supply"
+        }
+      ],
+      "korea": null,
+      "checkedAt": "2026-12-26T18:57:31.427Z"
+    },
+    "corsair-rm750e-white": {
+      "offers": [
+        {
+          "retailer": "scorptec",
+          "url": "https://www.scorptec.com.au/product/power-supplies/atx/117254-cp-9020292-au",
+          "priceAUD": 129,
+          "shippingAUD": null,
+          "inStock": null,
+          "source": "staticice",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "[CP-9020292-AU] Corsair RM750e 750W White Power Supply"
+        },
+        {
+          "retailer": "pccasegear",
+          "url": "https://www.pccasegear.com/products/69338/corsair-rm750e-gold-modular-atx-3-1-750w-power-supply-white",
+          "priceAUD": 141,
+          "shippingAUD": null,
+          "inStock": null,
+          "source": "staticice",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "Corsair RM750e Gold Modular ATX 3.1 750W Power Supply White [CP-9020292-AU] [Avail: In Stock]"
+        }
+      ],
+      "korea": null,
+      "checkedAt": "2026-12-26T18:57:31.427Z"
+    },
+    "lian-li-lancool-216rw": {
+      "offers": [
+        {
+          "retailer": "umart",
+          "url": "https://www.umart.com.au/product/lian-li-lancool-216rw-rgb-mid-tower-atx-case-white-pc-lan216rw-66310",
+          "priceAUD": 165,
+          "shippingAUD": null,
+          "inStock": false,
+          "source": "shop",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "PC-LAN216RW Lian Li LanCool 216RW RGB Mid Tower ATX Case - White",
+          "imageUrl": "https://assets.umart.com.au/newsite/images/202306/goods_img/Lian-Li-Cases-Lian-Li-Lan-Cool-216RW-RGB-Mid-Tower-ATX-Case-White-9.jpg",
+          "rating": {
+            "stars": 5,
+            "count": 3
+          }
+        },
+        {
+          "retailer": "msy",
+          "url": "https://www.msy.com.au/product/lian-li-lancool-216rw-rgb-mid-tower-atx-case-white-pc-lan216rw-66310",
+          "priceAUD": 165,
+          "shippingAUD": null,
+          "inStock": false,
+          "source": "shop",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "PC-LAN216RW Lian Li LanCool 216RW RGB Mid Tower ATX Case - White",
+          "imageUrl": "https://assets.msy.com.au/newsite/images/202306/goods_img/Lian-Li-Cases-Lian-Li-Lan-Cool-216RW-RGB-Mid-Tower-ATX-Case-White-9.jpg",
+          "rating": {
+            "stars": 5,
+            "count": 3
+          }
+        },
+        {
+          "retailer": "computeralliance",
+          "url": "https://www.computeralliance.com.au/product/lian-li-lancool-216rw-mid-tower-chassis-rgb-white/",
+          "priceAUD": 169,
+          "shippingAUD": null,
+          "inStock": null,
+          "source": "staticice",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "PC-LAN216RW Lian Li Lancool 216RW MID-Tower Chassis RGB White"
+        },
+        {
+          "retailer": "scorptec",
+          "url": "https://www.scorptec.com.au/product/cases/atx/100973-pc-lan216rw",
+          "priceAUD": 189,
+          "shippingAUD": null,
+          "inStock": null,
+          "source": "staticice",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "[PC-LAN216RW] Lian Li Lancool 216RW RGB White Mid Tower ATX Case, T/G Side Window"
+        },
+        {
+          "retailer": "jw",
+          "url": "https://www.jw.com.au/product/lian-li-lancool-216rw-mid-tower-chassis-rgb-white",
+          "priceAUD": 199,
+          "shippingAUD": null,
+          "inStock": null,
+          "source": "staticice",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "Lian Li lancool 216RW MID-Tower Chassis RGB-White"
+        }
+      ],
+      "korea": null,
+      "checkedAt": "2026-12-26T18:57:31.427Z",
+      "image": {
+        "url": "https://assets.umart.com.au/newsite/images/202306/goods_img/Lian-Li-Cases-Lian-Li-Lan-Cool-216RW-RGB-Mid-Tower-ATX-Case-White-9.jpg",
+        "retailer": "umart"
+      },
+      "ratings": {
+        "msy": {
+          "stars": 5,
+          "count": 3,
+          "at": "2026-12-26T18:57:31.427Z"
+        },
+        "umart": {
+          "stars": 5,
+          "count": 3,
+          "at": "2026-12-26T18:57:31.427Z"
+        }
+      }
+    },
+    "corsair-3500x-white": {
+      "offers": [
+        {
+          "retailer": "scorptec",
+          "url": "https://www.scorptec.com.au/product/cases/atx/110249-cc-9011277-ww",
+          "priceAUD": 129,
+          "shippingAUD": null,
+          "inStock": null,
+          "source": "staticice",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "[CC-9011277-WW] Corsair 3500X White Mid-Tower E-ATX Case, Tempered Glass Panel, No PSU"
+        },
+        {
+          "retailer": "umart",
+          "url": "https://www.umart.com.au/product/corsair-3500x-tg-mid-tower-e-atx-case-white-cc-9011277-ww-78581",
+          "priceAUD": 129,
+          "shippingAUD": null,
+          "inStock": true,
+          "source": "shop",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "CC-9011277-WW Corsair 3500X TG Mid-Tower E-ATX Case - White",
+          "imageUrl": "https://assets.umart.com.au/newsite/images/202407/goods_img/Corsair-Cases-Corsair-3500X-TG-Mid-Tower-E-ATX-Case-White-CC-9011277-WW-3.jpg"
+        },
+        {
+          "retailer": "msy",
+          "url": "https://www.msy.com.au/product/corsair-3500x-tg-mid-tower-e-atx-case-white-cc-9011277-ww-78581",
+          "priceAUD": 129,
+          "shippingAUD": null,
+          "inStock": true,
+          "source": "shop",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "CC-9011277-WW Corsair 3500X TG Mid-Tower E-ATX Case - White",
+          "imageUrl": "https://assets.msy.com.au/newsite/images/202407/goods_img/Corsair-Cases-Corsair-3500X-TG-Mid-Tower-E-ATX-Case-White-CC-9011277-WW-3.jpg"
+        }
+      ],
+      "korea": null,
+      "checkedAt": "2026-12-26T18:57:31.427Z",
+      "image": {
+        "url": "https://assets.umart.com.au/newsite/images/202407/goods_img/Corsair-Cases-Corsair-3500X-TG-Mid-Tower-E-ATX-Case-White-CC-9011277-WW-3.jpg",
+        "retailer": "umart"
+      }
+    },
+    "fractal-pop-2-air-tg-rgb-white": {
+      "offers": [
+        {
+          "retailer": "pccasegear",
+          "url": "https://www.pccasegear.com/products/71585/fractal-design-pop-2-air-tg-rgb-case-white",
+          "priceAUD": 129,
+          "shippingAUD": null,
+          "inStock": null,
+          "source": "staticice",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "Fractal Design Pop 2 Air TG RGB Case White [FD-C-POA2A-04] [Avail: In Stock]"
+        },
+        {
+          "retailer": "scorptec",
+          "url": "https://www.scorptec.com.au/product/cases/atx/122844-fd-c-poa2a-04",
+          "priceAUD": 142,
+          "shippingAUD": null,
+          "inStock": null,
+          "source": "staticice",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "[FD-C-POA2A-04] Fractal Design Pop 2 Air White TG RGB ATX Case, Tempered Glass Side Panel, NO PSU"
+        }
+      ],
+      "korea": null,
+      "checkedAt": "2026-12-26T18:57:31.427Z"
+    },
+    "lian-li-o11-vision-m-white": {
+      "offers": [
+        {
+          "retailer": "scorptec",
+          "url": "https://www.scorptec.com.au/product/cases/micro-atx/126317-pc-o11vmw",
+          "priceAUD": 119,
+          "shippingAUD": null,
+          "inStock": null,
+          "source": "staticice",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "[PC-O11VMW] Lian Li O11 Vision-M White Micro ATX Case, Tempered Glass Side Panels, NO PSU"
+        },
+        {
+          "retailer": "pccasegear",
+          "url": "https://www.pccasegear.com/products/72493/lian-li-o11-vision-m-tg-matx-case-white",
+          "priceAUD": 129,
+          "shippingAUD": null,
+          "inStock": null,
+          "source": "staticice",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "Lian Li O11 Vision-M TG mATX Case White [O11VMW] [Avail: In Stock]"
+        },
+        {
+          "retailer": "jw",
+          "url": "https://www.jw.com.au/product/lian-li-o11-vision-m-compact-mini-white-case",
+          "priceAUD": 135,
+          "shippingAUD": null,
+          "inStock": null,
+          "source": "staticice",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "Lian Li O11 Vision-M Compact Micro-ATX Mini Case - White"
+        }
+      ],
+      "korea": null,
+      "checkedAt": "2026-12-26T18:57:31.427Z"
+    },
+    "montech-air-100-argb-white": {
+      "offers": [
+        {
+          "retailer": "scorptec",
+          "url": "https://www.scorptec.com.au/product/cases/micro-atx/112006-air-100-argb--w",
+          "priceAUD": 79,
+          "shippingAUD": null,
+          "inStock": null,
+          "source": "staticice",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "[AIR 100 ARGB (W)] Montech Air 100 ARGB White Micro ATX Case, T/G Swivel Panel, NO PSU"
+        }
+      ],
+      "korea": null,
+      "checkedAt": "2026-12-26T18:57:31.427Z"
+    },
+    "arctic-freezer-36-argb-white": {
+      "offers": [
+        {
+          "retailer": "pccasegear",
+          "url": "https://www.pccasegear.com/products/73644/arctic-freezer-36-s-a-rgb-cpu-cooler-white",
+          "priceAUD": 29,
+          "shippingAUD": null,
+          "inStock": null,
+          "source": "staticice",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "Arctic Freezer 36-S A-RGB CPU Cooler White [ACFRE00199A] [Avail: In Stock]"
+        },
+        {
+          "retailer": "scorptec",
+          "url": "https://www.scorptec.com.au/product/cooling/cpu-coolers/125977-acfre00199a",
+          "priceAUD": 40,
+          "shippingAUD": null,
+          "inStock": null,
+          "source": "staticice",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "[ACFRE00199A] ARCTIC Freezer 36-S A-RGB White Series CPU Cooler"
+        }
+      ],
+      "korea": null,
+      "checkedAt": "2026-12-26T18:57:31.427Z"
+    },
+    "deepcool-ak620-g2-white": {
+      "offers": [
+        {
+          "retailer": "scorptec",
+          "url": "https://www.scorptec.com.au/product/cooling/cpu-coolers/122284-r-ak620g2-whnnmn-gjd",
+          "priceAUD": 89,
+          "shippingAUD": null,
+          "inStock": null,
+          "source": "staticice",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "[R-AK620G2-WHNNMN-GJD] DeepCool AK620 G2 WH White Dual Tower CPU Cooler"
+        },
+        {
+          "retailer": "jw",
+          "url": "https://www.jw.com.au/product/deepcool-ak620-g2-white-cpu-cooler",
+          "priceAUD": 119,
+          "shippingAUD": null,
+          "inStock": null,
+          "source": "staticice",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "DeepCool AK620 G2 White CPU Cooler"
+        }
+      ],
+      "korea": null,
+      "checkedAt": "2026-12-26T18:57:31.427Z"
+    },
+    "thermalright-aqua-elite-360-v3-white": {
+      "offers": [
+        {
+          "retailer": "scorptec",
+          "url": "https://www.scorptec.com.au/product/cooling/cpu-coolers/108883-aqua-elite-360-white-argb-v3",
+          "priceAUD": 79,
+          "shippingAUD": null,
+          "inStock": null,
+          "source": "staticice",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "Thermalright Aqua Elite 360 White ARGB V3 AIO CPU Cooler"
+        },
+        {
+          "retailer": "pccasegear",
+          "url": "https://www.pccasegear.com/products/66332/thermalright-aqua-elite-v3-argb-360mm-aio-cpu-cooler-white",
+          "priceAUD": 79,
+          "shippingAUD": null,
+          "inStock": null,
+          "source": "staticice",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "Thermalright Aqua Elite V3 ARGB 360mm AIO CPU Cooler White [AQUA-ELITE-360-WHITE- ARGB-V3] [Avail: In Stock]"
+        }
+      ],
+      "korea": null,
+      "checkedAt": "2026-12-26T18:57:31.427Z"
+    },
+    "arctic-liquid-freezer-iii-pro-240-white": {
+      "offers": [
+        {
+          "retailer": "scorptec",
+          "url": "https://www.scorptec.com.au/product/cooling/cpu-coolers/121970-acfre00186a",
+          "priceAUD": 129,
+          "shippingAUD": null,
+          "inStock": null,
+          "source": "staticice",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "[ACFRE00186A] ARCTIC Liquid Freezer III Pro 240 A-RGB White CPU Cooler"
+        },
+        {
+          "retailer": "pccasegear",
+          "url": "https://www.pccasegear.com/products/71590/arctic-liquid-freezer-iii-pro-240mm-argb-aio-liquid-cpu-cooler-white",
+          "priceAUD": 129,
+          "shippingAUD": null,
+          "inStock": null,
+          "source": "staticice",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "Arctic Liquid Freezer III Pro 240mm ARGB AIO Liquid CPU Cooler White [ACFRE00186A] [Avail: In Stock]"
+        }
+      ],
+      "korea": null,
+      "checkedAt": "2026-12-26T18:57:31.427Z"
+    },
+    "samsung-990-evo-plus-2tb": {
+      "offers": [
+        {
+          "retailer": "computeralliance",
+          "url": "https://www.computeralliance.com.au/product/2tb-samsung-990-evo-plus-m-2-nvme-gen4-ssd/",
+          "priceAUD": 589,
+          "shippingAUD": null,
+          "inStock": null,
+          "source": "staticice",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "MZ-V9S2T0BW 2TB Samsung 990 EVO PLUS M.2 NVMe Gen4 SSD"
+        },
+        {
+          "retailer": "pccasegear",
+          "url": "https://www.pccasegear.com/products/67470/samsung-990-evo-plus-nvme-pcie-gen5-ssd-2tb",
+          "priceAUD": 599,
+          "shippingAUD": null,
+          "inStock": null,
+          "source": "staticice",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "Samsung 990 EVO Plus NVMe PCIe Gen5 SSD 2TB [MZ-V9S2T0BW] [Avail: In Stock]"
+        },
+        {
+          "retailer": "jw",
+          "url": "https://www.jw.com.au/product/samsung-990-evo-plus-2tb-m-2-nvme-pcie-ssd",
+          "priceAUD": 599,
+          "shippingAUD": null,
+          "inStock": null,
+          "source": "staticice",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "Samsung 990 EVO Plus 2TB PCIe 4.0 NVMe M.2 SSD"
+        },
+        {
+          "retailer": "scorptec",
+          "url": "https://www.scorptec.com.au/product/hard-drives-and-ssds/solid-state-drives--ssd/114380-mz-v9s2t0bw",
+          "priceAUD": 599,
+          "shippingAUD": null,
+          "inStock": null,
+          "source": "staticice",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "[MZ-V9S2T0BW] Samsung 990 EVO PLUS 2TB M.2 2280 NVMe 2.0 PCIe 4.0/5.0 SSD"
+        }
+      ],
+      "korea": null,
+      "checkedAt": "2026-12-26T18:57:31.427Z",
+      "image": {
+        "url": "https://assets.umart.com.au/newsite/images/202412/goods_img/SSD-Hard-Drives-Samsung-2TB-MZ-V9S2T0BW-990-EVO-Plus-PCIe-4-0-NVMe-M-2-SSD-1.jpg",
+        "retailer": "umart"
+      },
+      "ratings": {
+        "umart": {
+          "stars": 5,
+          "count": 3,
+          "at": "2026-12-18T18:51:59.589Z"
+        },
+        "msy": {
+          "stars": 5,
+          "count": 3,
+          "at": "2026-12-18T18:51:59.589Z"
+        }
+      }
+    },
+    "samsung-990-pro-1tb": {
+      "offers": [
+        {
+          "retailer": "jw",
+          "url": "https://www.jw.com.au/product/samsung-990-pro-1tb-m-2-gen4-nvme-ssd",
+          "priceAUD": 388,
+          "shippingAUD": null,
+          "inStock": null,
+          "source": "staticice",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "Samsung 990 Pro 1TB M.2 Gen4 NVMe SSD"
+        },
+        {
+          "retailer": "msy",
+          "url": "https://www.msy.com.au/product/samsung-990-pro-1tb-pcie-4-0-m-2-2280-nvme-ssd-mz-v9p1t0bw-66089",
+          "priceAUD": 389,
+          "shippingAUD": null,
+          "inStock": true,
+          "source": "shop",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "MZ-V9P1T0BW Samsung 990 Pro 1TB PCIe 4.0 M.2 2280 NVMe SSD",
+          "imageUrl": "https://assets.msy.com.au/newsite/images/202407/goods_img/SSD-Hard-Drives-Samsung-990-Pro-1TB-PCIe-4-0-M-2-2280-NVMe-SSD-MZ-V9P1T0BW-8.jpg",
+          "rating": {
+            "stars": 5,
+            "count": 7
+          }
+        },
+        {
+          "retailer": "umart",
+          "url": "https://www.umart.com.au/product/samsung-990-pro-1tb-pcie-4-0-m-2-2280-nvme-ssd-mz-v9p1t0bw-66089",
+          "priceAUD": 389,
+          "shippingAUD": null,
+          "inStock": true,
+          "source": "shop",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "MZ-V9P1T0BW Samsung 990 Pro 1TB PCIe 4.0 M.2 2280 NVMe SSD",
+          "imageUrl": "https://assets.umart.com.au/newsite/images/202407/goods_img/SSD-Hard-Drives-Samsung-990-Pro-1TB-PCIe-4-0-M-2-2280-NVMe-SSD-MZ-V9P1T0BW-8.jpg",
+          "rating": {
+            "stars": 5,
+            "count": 7
+          }
+        },
+        {
+          "retailer": "computeralliance",
+          "url": "https://www.computeralliance.com.au/product/1tb-samsung-990-pro-m-2-pcie-4-0-nvme-ssd-mz-v9p1t0bw/",
+          "priceAUD": 399,
+          "shippingAUD": null,
+          "inStock": null,
+          "source": "staticice",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "1TB Samsung 990 PRO M.2 PCIe 4.0 NVMe SSD MZ-V9P1T0BW"
+        },
+        {
+          "retailer": "scorptec",
+          "url": "https://www.scorptec.com.au/product/hard-drives-and-ssds/solid-state-drives--ssd/100601-mz-v9p1t0bw",
+          "priceAUD": 405,
+          "shippingAUD": null,
+          "inStock": null,
+          "source": "staticice",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "[MZ-V9P1T0BW] Samsung 990 PRO 1TB M.2 2280 NVMe PCIe 4.0 SSD"
+        },
+        {
+          "retailer": "pccasegear",
+          "url": "https://www.pccasegear.com/products/60035/samsung-990-pro-nvme-pcie-gen4-ssd-1tb",
+          "priceAUD": 419,
+          "shippingAUD": null,
+          "inStock": null,
+          "source": "staticice",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "Samsung 990 PRO NVMe PCIe Gen4 SSD 1TB [MZ-V9P1T0BW] [Avail: In Stock]"
+        }
+      ],
+      "korea": null,
+      "checkedAt": "2026-12-26T18:57:31.427Z",
+      "image": {
+        "url": "https://assets.msy.com.au/newsite/images/202407/goods_img/SSD-Hard-Drives-Samsung-990-Pro-1TB-PCIe-4-0-M-2-2280-NVMe-SSD-MZ-V9P1T0BW-8.jpg",
+        "retailer": "msy"
+      },
+      "ratings": {
+        "msy": {
+          "stars": 5,
+          "count": 7,
+          "at": "2026-12-26T18:57:31.427Z"
+        },
+        "umart": {
+          "stars": 5,
+          "count": 7,
+          "at": "2026-12-26T18:57:31.427Z"
+        }
+      }
+    },
+    "kingston-kc3000-2tb": {
+      "offers": [
+        {
+          "retailer": "msy",
+          "url": "https://www.msy.com.au/product/kingston-kc3000-2tb-pcie-4-0-m-2-2280-nvme-ssd-skc3000d-2048g-61466",
+          "priceAUD": 535,
+          "shippingAUD": null,
+          "inStock": false,
+          "source": "shop",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "SKC3000D/2048G Kingston KC3000 2TB PCIe 4.0 M.2 2280 NVMe SSD",
+          "imageUrl": "https://assets.msy.com.au/newsite/images/202111/goods_img/61466_G_1638249448979.jpg",
+          "rating": {
+            "stars": 5,
+            "count": 8
+          }
+        },
+        {
+          "retailer": "umart",
+          "url": "https://www.umart.com.au/product/kingston-kc3000-2tb-pcie-4-0-m-2-2280-nvme-ssd-skc3000d-2048g-61466",
+          "priceAUD": 535,
+          "shippingAUD": null,
+          "inStock": false,
+          "source": "shop",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "SKC3000D/2048G Kingston KC3000 2TB PCIe 4.0 M.2 2280 NVMe SSD",
+          "imageUrl": "https://assets.umart.com.au/newsite/images/202111/goods_img/61466_G_1638249448979.jpg",
+          "rating": {
+            "stars": 5,
+            "count": 8
+          }
+        },
+        {
+          "retailer": "scorptec",
+          "url": "https://www.scorptec.com.au/product/hard-drives-and-ssds/solid-state-drives--ssd/93499-skc3000d-2048g",
+          "priceAUD": 589,
+          "shippingAUD": null,
+          "inStock": null,
+          "source": "staticice",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "[SKC3000D/2048G] Kingston KC3000 2TB PCIe 4.0 NVMe M.2 SSD"
+        }
+      ],
+      "korea": null,
+      "checkedAt": "2026-12-26T18:57:31.427Z",
+      "image": {
+        "url": "https://assets.msy.com.au/newsite/images/202111/goods_img/61466_G_1638249448979.jpg",
+        "retailer": "msy"
+      },
+      "ratings": {
+        "msy": {
+          "stars": 5,
+          "count": 8,
+          "at": "2026-12-26T18:57:31.427Z"
+        },
+        "umart": {
+          "stars": 5,
+          "count": 8,
+          "at": "2026-12-26T18:57:31.427Z"
+        }
+      }
+    },
+    "lexar-nm790-1tb": {
+      "offers": [
+        {
+          "retailer": "scorptec",
+          "url": "https://www.scorptec.com.au/product/hard-drives-and-ssds/solid-state-drives--ssd/123804-lnm790x001t-rnnng",
+          "priceAUD": 285,
+          "shippingAUD": null,
+          "inStock": null,
+          "source": "staticice",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "[LNM790X001T-RNNNG] Lexar NM790 1TB M.2 2280 NVMe PCIe 4.0 SSD"
+        },
+        {
+          "retailer": "jw",
+          "url": "https://www.jw.com.au/product/lexar-nm790-1tb-m-2-2280-pcie-gen-4x4-nvme-ssd",
+          "priceAUD": 309,
+          "shippingAUD": null,
+          "inStock": null,
+          "source": "staticice",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "Lexar NM790 1TB M.2 2280 PCIe Gen 4x4 NVMe SSD"
+        },
+        {
+          "retailer": "pccasegear",
+          "url": "https://www.pccasegear.com/products/67601/lexar-nm790-nvme-pcie-gen4-ssd-1tb",
+          "priceAUD": 339,
+          "shippingAUD": null,
+          "inStock": null,
+          "source": "staticice",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "Lexar NM790 NVMe PCIe Gen4 SSD 1TB [LNM790X001T-RNNNG] [Avail: In Stock]"
+        }
+      ],
+      "korea": null,
+      "checkedAt": "2026-12-26T18:57:31.427Z"
+    },
+    "crucial-t500-1tb": {
+      "offers": [
+        {
+          "retailer": "computeralliance",
+          "url": "https://www.computeralliance.com.au/product/1tb-crucial-t500-pcie-gen4-nvme-ssd-ct1000t500ssd8/",
+          "priceAUD": 399,
+          "shippingAUD": null,
+          "inStock": null,
+          "source": "staticice",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "1TB Crucial T500 PCIe Gen4 NVMe SSD CT1000T500SSD8"
+        }
+      ],
+      "korea": null,
+      "checkedAt": "2026-12-26T18:57:31.427Z",
+      "image": {
+        "url": "https://assets.umart.com.au/newsite/images/202311/goods_img/SSD-Hard-Drives-Crucial-T500-1TB-M-2-2280-NVMe-PCIe-4-0-SSD-with-Heatsink-2.jpg",
+        "retailer": "umart"
+      },
+      "ratings": {
+        "umart": {
+          "stars": 5,
+          "count": 1,
+          "at": "2026-12-14T05:45:56.942Z"
+        },
+        "msy": {
+          "stars": 5,
+          "count": 1,
+          "at": "2026-12-14T05:45:56.942Z"
+        }
+      }
+    },
+    "corsair-vengeance-rgb-ddr5-6000-2x16-white": {
+      "offers": [
+        {
+          "retailer": "scorptec",
+          "url": "https://www.scorptec.com.au/product/memory/ddr5-desktop-memory/130675-cmh32gx5m2d6000z38w",
+          "priceAUD": 759,
+          "shippingAUD": null,
+          "inStock": null,
+          "source": "staticice",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "[CMH32GX5M2D6000Z38W] Corsair VENGEANCE RGB White 32GB (2x16GB) 6000MHz CL38 DDR5"
+        },
+        {
+          "retailer": "jw",
+          "url": "https://www.jw.com.au/catalog/product/view/id/345000",
+          "priceAUD": 799,
+          "shippingAUD": null,
+          "inStock": null,
+          "source": "staticice",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "Corsair Vengeance RGB 32GB (2x16GB) DDR5-6000 Memory - White"
+        },
+        {
+          "retailer": "pccasegear",
+          "url": "https://www.pccasegear.com/products/70901/corsair-vengeance-rgb-32gb-2x16gb-6000mhz-cl30-ddr5-white",
+          "priceAUD": 999,
+          "shippingAUD": null,
+          "inStock": null,
+          "source": "staticice",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "Corsair Vengeance RGB 32GB (2x16GB) 6000MHz CL30 DDR5 White [CMH32GX5M2B6000C30W]"
+        }
+      ],
+      "korea": null,
+      "checkedAt": "2026-12-26T18:57:31.427Z"
+    },
+    "silicon-power-xpower-zenith-rgb-ddr5-6000-2x16-white": {
+      "offers": [
+        {
+          "retailer": "scorptec",
+          "url": "https://www.scorptec.com.au/product/memory/ddr5-desktop-memory/129714-sp032gxlwu60ffdh",
+          "priceAUD": 799,
+          "shippingAUD": null,
+          "inStock": null,
+          "source": "staticice",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "[SP032GXLWU60FFDH] Silicon Power XPOWER Zenith RGB White 32GB (2x16GB) 6000MHz CL36 DDR5"
+        }
+      ],
+      "korea": null,
+      "checkedAt": "2026-12-26T18:57:31.427Z"
+    },
+    "kingston-fury-beast-rgb-ddr5-6000-2x16-white": {
+      "offers": [
+        {
+          "retailer": "pccasegear",
+          "url": "https://www.pccasegear.com/products/68837/kingston-fury-beast-rgb-32gb-2x16gb-6000mhz-cl36-ddr5-white",
+          "priceAUD": 979,
+          "shippingAUD": null,
+          "inStock": null,
+          "source": "staticice",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "Kingston Fury Beast RGB 32GB (2x16GB) 6000Mhz CL36 DDR5 White [KF560C36BWE2AK2-32]"
+        },
+        {
+          "retailer": "jw",
+          "url": "https://www.jw.com.au/product/kingston-fury-beast-rgb-32gb-2x16gb-ddr5-6000-memory-white",
+          "priceAUD": 999,
+          "shippingAUD": null,
+          "inStock": null,
+          "source": "staticice",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "Kingston FURY Beast RGB 32GB (2x16GB) DDR5-6000 Memory - White"
+        }
+      ],
+      "korea": null,
+      "checkedAt": "2026-12-26T18:57:31.427Z"
+    },
+    "lian-li-lancool-207-black": {
+      "offers": [
+        {
+          "retailer": "scorptec",
+          "url": "https://www.scorptec.com.au/product/cases/atx/113925-pc-lan207rx",
+          "priceAUD": 125,
+          "shippingAUD": null,
+          "inStock": null,
+          "source": "staticice",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "[PC-LAN207RX] Lian Li Lancool 207 Black Mid Tower ATX Case, T/G Side Panel, NO PSU"
+        },
+        {
+          "retailer": "pccasegear",
+          "url": "https://www.pccasegear.com/products/66683/lian-li-lancool-207-a-rgb-case-black",
+          "priceAUD": 125,
+          "shippingAUD": null,
+          "inStock": null,
+          "source": "staticice",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "Lian Li Lancool 207 A-RGB Case Black [LAN207RX] [Avail: In Stock]"
+        },
+        {
+          "retailer": "computeralliance",
+          "url": "https://www.computeralliance.com.au/product/lian-li-lancool-207rx-mid-tower-chassis-rgb-black-pc-lan207rx/",
+          "priceAUD": 129,
+          "shippingAUD": null,
+          "inStock": null,
+          "source": "staticice",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "Lian Li Lancool 207RX MID-Tower Chassis RGB Black PC-LAN207RX"
+        },
+        {
+          "retailer": "jw",
+          "url": "https://www.jw.com.au/product/lian-li-lancool-207rx-mid-tower-chassis-rgb-black",
+          "priceAUD": 135,
+          "shippingAUD": null,
+          "inStock": null,
+          "source": "staticice",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "Lian Li lancool 207RX MID-Tower Chassis RGB Black"
+        }
+      ],
+      "korea": null,
+      "checkedAt": "2026-12-26T18:57:31.427Z"
+    },
+    "lian-li-lancool-216rx": {
+      "offers": [
+        {
+          "retailer": "scorptec",
+          "url": "https://www.scorptec.com.au/product/cases/atx/100972-pc-lan216rx",
+          "priceAUD": 155,
+          "shippingAUD": null,
+          "inStock": null,
+          "source": "staticice",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "[PC-LAN216RX] Lian Li Lancool 216RX RGB Black Mid Tower ATX Case, T/G Side Window"
+        },
+        {
+          "retailer": "umart",
+          "url": "https://www.umart.com.au/product/lian-li-lancool-216rx-rgb-mid-tower-atx-case-black-pc-lan216rx-66309",
+          "priceAUD": 155,
+          "shippingAUD": null,
+          "inStock": true,
+          "source": "shop",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "PC-LAN216RX Lian Li LanCool 216RX RGB Mid Tower ATX Case - Black",
+          "imageUrl": "https://assets.umart.com.au/newsite/images/202211/goods_img/Lian-Li-Cases-Lian-Li-LandCool-216RX-RGB-Mid-Tower-ATX-Case-Black-4.jpg",
+          "rating": {
+            "stars": 5,
+            "count": 7
+          }
+        },
+        {
+          "retailer": "msy",
+          "url": "https://www.msy.com.au/product/lian-li-lancool-216rx-rgb-mid-tower-atx-case-black-pc-lan216rx-66309",
+          "priceAUD": 155,
+          "shippingAUD": null,
+          "inStock": true,
+          "source": "shop",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "PC-LAN216RX Lian Li LanCool 216RX RGB Mid Tower ATX Case - Black",
+          "imageUrl": "https://assets.msy.com.au/newsite/images/202211/goods_img/Lian-Li-Cases-Lian-Li-LandCool-216RX-RGB-Mid-Tower-ATX-Case-Black-4.jpg",
+          "rating": {
+            "stars": 5,
+            "count": 7
+          }
+        },
+        {
+          "retailer": "computeralliance",
+          "url": "https://www.computeralliance.com.au/product/lian-li-lancool-216rx-mid-tower-chassis-rgb-black/",
+          "priceAUD": 169,
+          "shippingAUD": null,
+          "inStock": null,
+          "source": "staticice",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "PC-LAN216RX Lian Li Lancool 216RX MID-Tower Chassis RGB Black"
+        },
+        {
+          "retailer": "jw",
+          "url": "https://www.jw.com.au/product/lian-li-lancool-216rx-mid-tower-chassis-rgb-black",
+          "priceAUD": 195,
+          "shippingAUD": null,
+          "inStock": null,
+          "source": "staticice",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "Lian Li lancool 216RX MID-Tower Chassis RGB-Black"
+        }
+      ],
+      "korea": null,
+      "checkedAt": "2026-12-26T18:57:31.427Z",
+      "image": {
+        "url": "https://assets.umart.com.au/newsite/images/202211/goods_img/Lian-Li-Cases-Lian-Li-LandCool-216RX-RGB-Mid-Tower-ATX-Case-Black-4.jpg",
+        "retailer": "umart"
+      },
+      "ratings": {
+        "umart": {
+          "stars": 5,
+          "count": 7,
+          "at": "2026-12-26T18:57:31.427Z"
+        },
+        "msy": {
+          "stars": 5,
+          "count": 7,
+          "at": "2026-12-26T18:57:31.427Z"
+        }
+      }
+    },
+    "lian-li-o11-vision-m-black": {
+      "offers": [
+        {
+          "retailer": "pccasegear",
+          "url": "https://www.pccasegear.com/products/72492/lian-li-o11-vision-m-tg-matx-case-black",
+          "priceAUD": 99,
+          "shippingAUD": null,
+          "inStock": null,
+          "source": "staticice",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "Lian Li O11 Vision-M TG mATX Case Black [O11VMX] [Avail: In Stock]"
+        },
+        {
+          "retailer": "jw",
+          "url": "https://www.jw.com.au/product/lian-li-o11-vision-m-compact-mini-black-case",
+          "priceAUD": 125,
+          "shippingAUD": null,
+          "inStock": null,
+          "source": "staticice",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "Lian Li O11 Vision-M Compact Micro-ATX Mini Case - Black"
+        }
+      ],
+      "korea": null,
+      "checkedAt": "2026-12-26T18:57:31.427Z"
+    },
+    "hyte-y40-black": {
+      "offers": [
+        {
+          "retailer": "scorptec",
+          "url": "https://www.scorptec.com.au/product/cases/atx/114288-cs-hyte-y40-b",
+          "priceAUD": 135,
+          "shippingAUD": null,
+          "inStock": null,
+          "source": "staticice",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "[CS-HYTE-Y40-B] HYTE Y40 Black Mid Tower ATX Case, T/G Side Panels, NO PSU"
+        }
+      ],
+      "korea": null,
+      "checkedAt": "2026-12-26T18:57:31.427Z"
+    },
+    "montech-xr-black": {
+      "offers": [
+        {
+          "retailer": "scorptec",
+          "url": "https://www.scorptec.com.au/product/cases/atx/112007-xr--b",
+          "priceAUD": 79,
+          "shippingAUD": null,
+          "inStock": null,
+          "source": "staticice",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "[XR (B)] Montech XR Black Mid Tower ATX Case, Tempered Glass Panels, NO PSU"
+        }
+      ],
+      "korea": null,
+      "checkedAt": "2026-12-26T18:57:31.427Z"
+    },
+    "corsair-3500x-black": {
+      "offers": [
+        {
+          "retailer": "jw",
+          "url": "https://www.jw.com.au/product/corsair-3500x-mid-tower-pc-case-black",
+          "priceAUD": 119,
+          "shippingAUD": null,
+          "inStock": null,
+          "source": "staticice",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "Corsair 3500X Mid-Tower PC E-ATX Case - Black"
+        },
+        {
+          "retailer": "umart",
+          "url": "https://www.umart.com.au/product/corsair-3500x-tg-mid-tower-e-atx-case-black-cc-9011276-ww-78580",
+          "priceAUD": 129,
+          "shippingAUD": null,
+          "inStock": true,
+          "source": "shop",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "CC-9011276-WW Corsair 3500X TG Mid-Tower E-ATX Case - Black",
+          "imageUrl": "https://assets.umart.com.au/newsite/images/202407/goods_img/Corsair-Cases-Corsair-3500X-TG-Mid-Tower-E-ATX-Case-Black-CC-9011276-WW-3.jpg"
+        },
+        {
+          "retailer": "msy",
+          "url": "https://www.msy.com.au/product/corsair-3500x-tg-mid-tower-e-atx-case-black-cc-9011276-ww-78580",
+          "priceAUD": 129,
+          "shippingAUD": null,
+          "inStock": true,
+          "source": "shop",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "CC-9011276-WW Corsair 3500X TG Mid-Tower E-ATX Case - Black",
+          "imageUrl": "https://assets.msy.com.au/newsite/images/202407/goods_img/Corsair-Cases-Corsair-3500X-TG-Mid-Tower-E-ATX-Case-Black-CC-9011276-WW-3.jpg"
+        }
+      ],
+      "korea": null,
+      "checkedAt": "2026-12-26T18:57:31.427Z",
+      "image": {
+        "url": "https://assets.umart.com.au/newsite/images/202407/goods_img/Corsair-Cases-Corsair-3500X-TG-Mid-Tower-E-ATX-Case-Black-CC-9011276-WW-3.jpg",
+        "retailer": "umart"
+      }
+    },
+    "fractal-pop-2-air-tg-rgb-black": {
+      "offers": [
+        {
+          "retailer": "pccasegear",
+          "url": "https://www.pccasegear.com/products/71584/fractal-design-pop-2-air-tg-rgb-case-black",
+          "priceAUD": 165,
+          "shippingAUD": null,
+          "inStock": null,
+          "source": "staticice",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "Fractal Design Pop 2 Air TG RGB Case Black [FD-C-POA2A-03]"
+        }
+      ],
+      "korea": null,
+      "checkedAt": "2026-12-26T18:57:31.427Z"
+    },
+    "montech-air-100-argb-black": {
+      "offers": [
+        {
+          "retailer": "scorptec",
+          "url": "https://www.scorptec.com.au/product/cases/micro-atx/112005-air-100-argb--b",
+          "priceAUD": 79,
+          "shippingAUD": null,
+          "inStock": null,
+          "source": "staticice",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "[AIR 100 ARGB (B)] Montech Air 100 ARGB Black Micro ATX Case, T/G Swivel Panel, NO PSU"
+        }
+      ],
+      "korea": null,
+      "checkedAt": "2026-12-26T18:57:31.427Z"
+    },
+    "thermalright-pa120-se-argb-black": {
+      "offers": [
+        {
+          "retailer": "pccasegear",
+          "url": "https://www.pccasegear.com/products/66414/thermalright-peerless-assassin-120-se-argb-cpu-air-cooler-black",
+          "priceAUD": 59,
+          "shippingAUD": null,
+          "inStock": null,
+          "source": "staticice",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "Thermalright Peerless Assassin 120 SE ARGB CPU Air Cooler Black [PEERLESS-ASSASSIN-120-SE-ARGB-..."
+        },
+        {
+          "retailer": "umart",
+          "url": "https://www.umart.com.au/product/thermalright-peerless-assassin-120-se-argb-dual-tower-cpu-air-cooler-92081",
+          "priceAUD": 59,
+          "shippingAUD": null,
+          "inStock": false,
+          "source": "shop",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "Peerless Assassin 120 SE ARGB Thermalright Dual Tower CPU Air Cooler",
+          "imageUrl": "https://assets.umart.com.au/newsite/images/202601/goods_img/CPU-Cooling-Thermalright-Peerless-Assassin-120-SE-ARGB-Dual-Loop-CPU-Cooler-5.jpg"
+        },
+        {
+          "retailer": "msy",
+          "url": "https://www.msy.com.au/product/thermalright-peerless-assassin-120-se-argb-dual-tower-cpu-air-cooler-92081",
+          "priceAUD": 59,
+          "shippingAUD": null,
+          "inStock": false,
+          "source": "shop",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "Peerless Assassin 120 SE ARGB Thermalright Dual Tower CPU Air Cooler",
+          "imageUrl": "https://assets.msy.com.au/newsite/images/202601/goods_img/CPU-Cooling-Thermalright-Peerless-Assassin-120-SE-ARGB-Dual-Loop-CPU-Cooler-5.jpg"
+        },
+        {
+          "retailer": "scorptec",
+          "url": "https://www.scorptec.com.au/product/cooling/cpu-coolers/104894-peerless-assassin-120-se-argb",
+          "priceAUD": 59,
+          "shippingAUD": null,
+          "inStock": null,
+          "source": "staticice",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "Thermalright Peerless Assassin 120 SE ARGB Dual Loop CPU Cooler"
+        }
+      ],
+      "korea": null,
+      "checkedAt": "2026-12-26T18:57:31.427Z",
+      "image": {
+        "url": "https://assets.umart.com.au/newsite/images/202601/goods_img/CPU-Cooling-Thermalright-Peerless-Assassin-120-SE-ARGB-Dual-Loop-CPU-Cooler-5.jpg",
+        "retailer": "umart"
+      }
+    },
+    "deepcool-ak400-g2-black": {
+      "offers": [
+        {
+          "retailer": "scorptec",
+          "url": "https://www.scorptec.com.au/product/cooling/cpu-coolers/123047-ak400-g2",
+          "priceAUD": 49,
+          "shippingAUD": null,
+          "inStock": null,
+          "source": "staticice",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "DeepCool AK400 G2 Single Tower CPU Cooler"
+        }
+      ],
+      "korea": null,
+      "checkedAt": "2026-12-26T18:57:31.427Z"
+    },
+    "arctic-freezer-36-argb-black": {
+      "offers": [
+        {
+          "retailer": "pccasegear",
+          "url": "https://www.pccasegear.com/products/65031/arctic-freezer-36-a-rgb-cpu-cooler-black",
+          "priceAUD": 49,
+          "shippingAUD": null,
+          "inStock": null,
+          "source": "staticice",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "Arctic Freezer 36 A-RGB CPU Cooler Black [ACFRE00124A]"
+        }
+      ],
+      "korea": null,
+      "checkedAt": "2026-12-26T18:57:31.427Z"
+    },
+    "arctic-liquid-freezer-iii-pro-240-black": {
+      "offers": [
+        {
+          "retailer": "pccasegear",
+          "url": "https://www.pccasegear.com/products/70436/arctic-liquid-freezer-iii-pro-240mm-aio-liquid-cooler-black",
+          "priceAUD": 119,
+          "shippingAUD": null,
+          "inStock": null,
+          "source": "staticice",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "Arctic Liquid Freezer III Pro 240mm AIO Liquid Cooler Black [ACFRE00178A]"
+        }
+      ],
+      "korea": null,
+      "checkedAt": "2026-12-26T18:57:31.427Z"
+    },
+    "thermalright-aqua-elite-360-v3-black": {
+      "offers": [
+        {
+          "retailer": "scorptec",
+          "url": "https://www.scorptec.com.au/product/cooling/cpu-coolers/107489-aqua-elite-360-black-argb-v3",
+          "priceAUD": 89,
+          "shippingAUD": null,
+          "inStock": null,
+          "source": "staticice",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "Thermalright Aqua Elite 360 Black ARGB V3 AIO CPU Cooler"
+        },
+        {
+          "retailer": "pccasegear",
+          "url": "https://www.pccasegear.com/products/66331/thermalright-aqua-elite-v3-argb-360mm-aio-cpu-cooler-black",
+          "priceAUD": 109,
+          "shippingAUD": null,
+          "inStock": null,
+          "source": "staticice",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "Thermalright Aqua Elite V3 ARGB 360mm AIO CPU Cooler Black [AQUA-ELITE-360-BLACK- ARGB-V3]"
+        }
+      ],
+      "korea": null,
+      "checkedAt": "2026-12-26T18:57:31.427Z"
+    },
+    "corsair-cx750-black": {
+      "offers": [
+        {
+          "retailer": "scorptec",
+          "url": "https://www.scorptec.com.au/product/power-supplies/atx/129927-cp-9020326-au",
+          "priceAUD": 109,
+          "shippingAUD": null,
+          "inStock": null,
+          "source": "staticice",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "[CP-9020326-AU] Corsair CX750 750W ATX 3.1 Low-Noise Power Supply"
+        },
+        {
+          "retailer": "umart",
+          "url": "https://www.umart.com.au/product/corsair-cx750-750w-cybenetics-gold-pcie-5-1-atx-3-1-power-supply-cp-9020326-au-97733",
+          "priceAUD": 109,
+          "shippingAUD": null,
+          "inStock": false,
+          "source": "shop",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "CP-9020326-AU Corsair CX750 750W Cybenetics Gold PCIe 5.1 ATX 3.1 Power Sup",
+          "imageUrl": "https://assets.umart.com.au/newsite/images/202612/goods_img/Power-Supply-PSU-Corsair-CX750-750W-Cybenetics-Gold-PCIe-5-1-ATX-3-1-Power-Supply-CP-9020326-AU-6.jpg"
+        },
+        {
+          "retailer": "pccasegear",
+          "url": "https://www.pccasegear.com/products/74448/corsair-cx750-atx-3-1-cybenetics-gold-750w-power-supply",
+          "priceAUD": 109,
+          "shippingAUD": null,
+          "inStock": null,
+          "source": "staticice",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "Corsair CX750 ATX 3.1 Cybenetics Gold 750W Power Supply [CP-9020326-AU] [Avail: In Stock]"
+        },
+        {
+          "retailer": "msy",
+          "url": "https://www.msy.com.au/product/corsair-cx750-750w-cybenetics-gold-pcie-5-1-atx-3-1-power-supply-cp-9020326-au-97733",
+          "priceAUD": 109,
+          "shippingAUD": null,
+          "inStock": false,
+          "source": "shop",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "CP-9020326-AU Corsair CX750 750W Cybenetics Gold PCIe 5.1 ATX 3.1 Power Sup",
+          "imageUrl": "https://assets.msy.com.au/newsite/images/202612/goods_img/Power-Supply-PSU-Corsair-CX750-750W-Cybenetics-Gold-PCIe-5-1-ATX-3-1-Power-Supply-CP-9020326-AU-6.jpg"
+        }
+      ],
+      "korea": null,
+      "checkedAt": "2026-12-26T18:57:31.427Z",
+      "image": {
+        "url": "https://assets.umart.com.au/newsite/images/202612/goods_img/Power-Supply-PSU-Corsair-CX750-750W-Cybenetics-Gold-PCIe-5-1-ATX-3-1-Power-Supply-CP-9020326-AU-6.jpg",
+        "retailer": "umart"
+      }
+    },
+    "phanteks-amp-gh-750-black": {
+      "offers": [
+        {
+          "retailer": "pccasegear",
+          "url": "https://www.pccasegear.com/products/66127/phanteks-amp-gh-gold-atx-3-1-750w-power-supply-black",
+          "priceAUD": 159,
+          "shippingAUD": null,
+          "inStock": null,
+          "source": "staticice",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "Phanteks AMP GH Gold ATX 3.1 750W Power Supply Black [PH-P750GH_BK01_AU] [Avail: In Stock]"
+        }
+      ],
+      "korea": null,
+      "checkedAt": "2026-12-26T18:57:31.427Z"
+    },
+    "msi-mag-a850gl-black": {
+      "offers": [
+        {
+          "retailer": "umart",
+          "url": "https://www.umart.com.au/product/msi-mag-850w-80-gold-power-supply-mag-a850gl-pcie5-77927",
+          "priceAUD": 139,
+          "shippingAUD": null,
+          "inStock": true,
+          "source": "shop",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "MAG A850GL PCIE5 MSI MAG 850W 80+ Gold Power Supply",
+          "imageUrl": "https://assets.umart.com.au/newsite/images/202408/goods_img/Power-Supply-PSU-MSI-MAG-850W-80-Gold-Power-Supply-MAG-A850GL-PCIE5-6.jpg",
+          "rating": {
+            "stars": 5,
+            "count": 6
+          }
+        },
+        {
+          "retailer": "msy",
+          "url": "https://www.msy.com.au/product/msi-mag-850w-80-gold-power-supply-mag-a850gl-pcie5-77927",
+          "priceAUD": 139,
+          "shippingAUD": null,
+          "inStock": true,
+          "source": "shop",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "MAG A850GL PCIE5 MSI MAG 850W 80+ Gold Power Supply",
+          "imageUrl": "https://assets.msy.com.au/newsite/images/202408/goods_img/Power-Supply-PSU-MSI-MAG-850W-80-Gold-Power-Supply-MAG-A850GL-PCIE5-6.jpg",
+          "rating": {
+            "stars": 5,
+            "count": 6
+          }
+        },
+        {
+          "retailer": "scorptec",
+          "url": "https://www.scorptec.com.au/product/power-supplies/atx/104220-mag-a850gl-pcie5",
+          "priceAUD": 149,
+          "shippingAUD": null,
+          "inStock": null,
+          "source": "staticice",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "MSI MAG A850GL PCIE5 850W Power Supply"
+        },
+        {
+          "retailer": "jw",
+          "url": "https://www.jw.com.au/product/msi-mag-a850gl-pcie5-850w-80-gold-atx-psu",
+          "priceAUD": 179,
+          "shippingAUD": null,
+          "inStock": null,
+          "source": "staticice",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "MSI MAG A850GL PCIE5 850W 80 Gold ATX Power Supply Unit"
+        }
+      ],
+      "korea": null,
+      "checkedAt": "2026-12-26T18:57:31.427Z",
+      "image": {
+        "url": "https://assets.umart.com.au/newsite/images/202408/goods_img/Power-Supply-PSU-MSI-MAG-850W-80-Gold-Power-Supply-MAG-A850GL-PCIE5-6.jpg",
+        "retailer": "umart"
+      },
+      "ratings": {
+        "umart": {
+          "stars": 5,
+          "count": 6,
+          "at": "2026-12-26T18:57:31.427Z"
+        },
+        "msy": {
+          "stars": 5,
+          "count": 6,
+          "at": "2026-12-26T18:57:31.427Z"
+        }
+      }
+    },
+    "deepcool-pq850g-bk": {
+      "offers": [
+        {
+          "retailer": "jw",
+          "url": "https://www.jw.com.au/product/deepcool-gamer-storm-pq850g-850w-80-gold-pcie-5-1-atx-3-1-fully-modular-power-supply",
+          "priceAUD": 99,
+          "shippingAUD": null,
+          "inStock": null,
+          "source": "staticice",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "DeepCool Gamer Storm PQ850G 850W 80+ Gold PCIe 5.1 ATX 3.1 Fully Modular Po..."
+        },
+        {
+          "retailer": "scorptec",
+          "url": "https://www.scorptec.com.au/product/power-supplies/atx/122722-r-pq850g-fd1b-jgau-v1",
+          "priceAUD": 135,
+          "shippingAUD": null,
+          "inStock": null,
+          "source": "staticice",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "[R-PQ850G-FD1B-JGAU-V1] DeepCool PQ850G 850W Power Supply"
+        },
+        {
+          "retailer": "umart",
+          "url": "https://www.umart.com.au/product/deepcool-850w-gamer-storm-pq850g-80-gold-cybenetics-fully-modular-atx-3-1-power-supply-r-pq850g-fd1b-jgau-v1-96629",
+          "priceAUD": 125,
+          "shippingAUD": null,
+          "inStock": true,
+          "source": "shop",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "R-PQ850G-FD1B-JGAU-V1 Deepcool 850W Gamer Storm PQ850G 80+ Gold C",
+          "imageUrl": "https://assets.umart.com.au/newsite/images/202610/goods_img/Power-Supply-PSU-Deepcool-850W-Gamer-Storm-PQ850G-80-Gold-Cybenetics-Fully-Modular-ATX-3-1-Power-Supply-R-PQ850G-FD1B-JGAU-V1-10.jpg"
+        },
+        {
+          "retailer": "msy",
+          "url": "https://www.msy.com.au/product/deepcool-850w-gamer-storm-pq850g-80-gold-cybenetics-fully-modular-atx-3-1-power-supply-r-pq850g-fd1b-jgau-v1-96629",
+          "priceAUD": 125,
+          "shippingAUD": null,
+          "inStock": true,
+          "source": "shop",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "R-PQ850G-FD1B-JGAU-V1 Deepcool 850W Gamer Storm PQ850G 80+ Gold C",
+          "imageUrl": "https://assets.msy.com.au/newsite/images/202610/goods_img/Power-Supply-PSU-Deepcool-850W-Gamer-Storm-PQ850G-80-Gold-Cybenetics-Fully-Modular-ATX-3-1-Power-Supply-R-PQ850G-FD1B-JGAU-V1-10.jpg"
+        }
+      ],
+      "korea": null,
+      "checkedAt": "2026-12-26T18:57:31.427Z",
+      "image": {
+        "url": "https://assets.umart.com.au/newsite/images/202610/goods_img/Power-Supply-PSU-Deepcool-850W-Gamer-Storm-PQ850G-80-Gold-Cybenetics-Fully-Modular-ATX-3-1-Power-Supply-R-PQ850G-FD1B-JGAU-V1-10.jpg",
+        "retailer": "umart"
+      }
+    },
+    "kingston-fury-beast-rgb-ddr5-6000-2x16-black": {
+      "offers": [
+        {
+          "retailer": "pccasegear",
+          "url": "https://www.pccasegear.com/products/68695/kingston-fury-beast-rgb-32gb-2x16gb-6000mhz-cl36-ddr5-black",
+          "priceAUD": 849,
+          "shippingAUD": null,
+          "inStock": null,
+          "source": "staticice",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "Kingston Fury Beast RGB 32GB (2x16GB) 6000Mhz CL36 DDR5 Black [KF560C36BBE2AK2-32]"
+        },
+        {
+          "retailer": "jw",
+          "url": "https://www.jw.com.au/product/kingston-fury-beast-rgb-32gb-2x16gb-ddr5-6000-ram-black",
+          "priceAUD": 849,
+          "shippingAUD": null,
+          "inStock": null,
+          "source": "staticice",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "Kingston FURY Beast RGB 32GB (2x16GB) DDR5-6000 RAM Black"
+        }
+      ],
+      "korea": null,
+      "checkedAt": "2026-12-26T18:57:31.427Z"
+    },
+    "silicon-power-xpower-zenith-rgb-ddr5-6000-2x16-black": {
+      "offers": [
+        {
+          "retailer": "scorptec",
+          "url": "https://www.scorptec.com.au/product/memory/ddr5-desktop-memory/129713-sp032gxlwu60ffdf",
+          "priceAUD": 819,
+          "shippingAUD": null,
+          "inStock": null,
+          "source": "staticice",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "[SP032GXLWU60FFDF] Silicon Power XPOWER Zenith RGB 32GB (2x16GB) 6000MHz CL36 DDR5"
+        }
+      ],
+      "korea": null,
+      "checkedAt": "2026-12-26T18:57:31.427Z"
+    },
+    "intel-i5-12400f": {
+      "offers": [
+        {
+          "retailer": "jw",
+          "url": "https://www.jw.com.au/product/intel-core-i5-12400f-2-5ghz-lga1700-desktop-processor",
+          "priceAUD": 219,
+          "shippingAUD": null,
+          "inStock": null,
+          "source": "staticice",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "Intel Core i5-12400F 2.5GHz LGA1700 Desktop Processor"
+        }
+      ],
+      "korea": null,
+      "checkedAt": "2026-12-26T18:57:31.427Z"
+    },
+    "intel-i5-13400f": {
+      "offers": [
+        {
+          "retailer": "umart",
+          "url": "https://www.umart.com.au/product/intel-core-i5-13400f-10-core-lga-1700-4-6ghz-cpu-processor-bx8071513400f-68193",
+          "priceAUD": 249,
+          "shippingAUD": null,
+          "inStock": true,
+          "source": "shop",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "BX8071513400F Intel Core i5 13400F 10 Core LGA 1700 4.6GHz CPU Pr",
+          "imageUrl": "https://assets.umart.com.au/newsite/images/202301/goods_img/Intel-CPU-Intel-Core-i5-13400F-10-Core-4-6GHz-CPU-Processor-1.jpg",
+          "rating": {
+            "stars": 5,
+            "count": 1
+          }
+        },
+        {
+          "retailer": "msy",
+          "url": "https://www.msy.com.au/product/intel-core-i5-13400f-10-core-lga-1700-4-6ghz-cpu-processor-bx8071513400f-68193",
+          "priceAUD": 249,
+          "shippingAUD": null,
+          "inStock": true,
+          "source": "shop",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "BX8071513400F Intel Core i5 13400F 10 Core LGA 1700 4.6GHz CPU Pr",
+          "imageUrl": "https://assets.msy.com.au/newsite/images/202301/goods_img/Intel-CPU-Intel-Core-i5-13400F-10-Core-4-6GHz-CPU-Processor-1.jpg",
+          "rating": {
+            "stars": 5,
+            "count": 1
+          }
+        }
+      ],
+      "korea": null,
+      "checkedAt": "2026-12-26T18:57:31.427Z",
+      "image": {
+        "url": "https://assets.umart.com.au/newsite/images/202301/goods_img/Intel-CPU-Intel-Core-i5-13400F-10-Core-4-6GHz-CPU-Processor-1.jpg",
+        "retailer": "umart"
+      },
+      "ratings": {
+        "umart": {
+          "stars": 5,
+          "count": 1,
+          "at": "2026-12-26T18:57:31.427Z"
+        },
+        "msy": {
+          "stars": 5,
+          "count": 1,
+          "at": "2026-12-26T18:57:31.427Z"
+        }
+      }
+    },
+    "intel-i5-14400": {
+      "offers": [
+        {
+          "retailer": "msy",
+          "url": "https://www.msy.com.au/product/intel-core-i5-14400-10-core-4-70ghz-lga-1700-boxed-cpu-processor-bx8071514400-75274",
+          "priceAUD": 289,
+          "shippingAUD": null,
+          "inStock": true,
+          "source": "shop",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "BX8071514400 Intel Core i5-14400 10 Core 4.70GHz LGA 1700 Boxed C",
+          "imageUrl": "https://assets.msy.com.au/newsite/images/202401/goods_img/Intel-CPU-Intel-Core-i5-14400-10-Core-4-70GHz-LGA-1700-CPU-Processor-1.jpg",
+          "rating": {
+            "stars": 4.8,
+            "count": 5
+          }
+        },
+        {
+          "retailer": "umart",
+          "url": "https://www.umart.com.au/product/intel-core-i5-14400-10-core-4-70ghz-lga-1700-boxed-cpu-processor-bx8071514400-75274",
+          "priceAUD": 289,
+          "shippingAUD": null,
+          "inStock": true,
+          "source": "shop",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "BX8071514400 Intel Core i5-14400 10 Core 4.70GHz LGA 1700 Boxed C",
+          "imageUrl": "https://assets.umart.com.au/newsite/images/202401/goods_img/Intel-CPU-Intel-Core-i5-14400-10-Core-4-70GHz-LGA-1700-CPU-Processor-1.jpg",
+          "rating": {
+            "stars": 4.8,
+            "count": 5
+          }
+        }
+      ],
+      "korea": null,
+      "checkedAt": "2026-12-26T18:57:31.427Z",
+      "image": {
+        "url": "https://assets.msy.com.au/newsite/images/202401/goods_img/Intel-CPU-Intel-Core-i5-14400-10-Core-4-70GHz-LGA-1700-CPU-Processor-1.jpg",
+        "retailer": "msy"
+      },
+      "ratings": {
+        "umart": {
+          "stars": 4.8,
+          "count": 5,
+          "at": "2026-12-26T18:57:31.427Z"
+        },
+        "msy": {
+          "stars": 4.8,
+          "count": 5,
+          "at": "2026-12-26T18:57:31.427Z"
+        }
+      }
+    },
+    "intel-i5-14600kf": {
+      "offers": [],
+      "korea": null,
+      "checkedAt": "2026-12-26T18:57:31.427Z"
+    },
+    "intel-i7-14700f": {
+      "offers": [
+        {
+          "retailer": "msy",
+          "url": "https://www.msy.com.au/product/intel-core-i7-14700f-20-core-lga-1700-5-40ghz-boxed-cpu-processor-bx8071514700f-75271",
+          "priceAUD": 505,
+          "shippingAUD": null,
+          "inStock": true,
+          "source": "shop",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "BX8071514700F Intel Core i7-14700F 20 Core LGA 1700 5.40GHz Boxed",
+          "imageUrl": "https://assets.msy.com.au/newsite/images/202401/goods_img/Intel-CPU-Intel-Core-i7-14700F-20-Core-LGA-1700-5-40GHz-CPU-Processor-1.jpg"
+        },
+        {
+          "retailer": "umart",
+          "url": "https://www.umart.com.au/product/intel-core-i7-14700f-20-core-lga-1700-5-40ghz-boxed-cpu-processor-bx8071514700f-75271",
+          "priceAUD": 505,
+          "shippingAUD": null,
+          "inStock": true,
+          "source": "shop",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "BX8071514700F Intel Core i7-14700F 20 Core LGA 1700 5.40GHz Boxed",
+          "imageUrl": "https://assets.umart.com.au/newsite/images/202401/goods_img/Intel-CPU-Intel-Core-i7-14700F-20-Core-LGA-1700-5-40GHz-CPU-Processor-1.jpg"
+        }
+      ],
+      "korea": null,
+      "checkedAt": "2026-12-26T18:57:31.427Z",
+      "image": {
+        "url": "https://assets.msy.com.au/newsite/images/202401/goods_img/Intel-CPU-Intel-Core-i7-14700F-20-Core-LGA-1700-5-40GHz-CPU-Processor-1.jpg",
+        "retailer": "msy"
+      }
+    },
+    "kingston-fury-beast-ddr5-6000-2x16": {
+      "offers": [
+        {
+          "retailer": "computeralliance",
+          "url": "https://www.computeralliance.com.au/product/32gb-2x16gb-kingston-fury-beast-ddr5-6000mt-s-cl36-ram-kit-black/",
+          "priceAUD": 849,
+          "shippingAUD": null,
+          "inStock": null,
+          "source": "staticice",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "KF560C36BBE2K2-32 32GB (2x16GB) Kingston FURY Beast DDR5 6000MT/s CL36 Ram ..."
+        },
+        {
+          "retailer": "scorptec",
+          "url": "https://www.scorptec.com.au/product/memory/ddr5-desktop-memory/113713-kf560c36bbe2k2-32",
+          "priceAUD": 889,
+          "shippingAUD": null,
+          "inStock": null,
+          "source": "staticice",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "[KF560C36BBE2K2-32] Kingston FURY Beast 32GB (2x16GB) 6000MHz CL36 DDR5"
+        },
+        {
+          "retailer": "jw",
+          "url": "https://www.jw.com.au/product/kingston-fury-beast-32gb-2x16gb-ddr5-6000-pc5-48000-memory",
+          "priceAUD": 899,
+          "shippingAUD": null,
+          "inStock": null,
+          "source": "staticice",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "Kingston FURY Beast 32GB (2x16GB) DDR5-6000 Memory"
+        },
+        {
+          "retailer": "pccasegear",
+          "url": "https://www.pccasegear.com/products/67646/kingston-fury-beast-32gb-2x16gb-6000mhz-cl36-ddr5-black",
+          "priceAUD": 1099,
+          "shippingAUD": null,
+          "inStock": null,
+          "source": "staticice",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "Kingston Fury Beast 32GB (2x16GB) 6000Mhz CL36 DDR5 Black [KF560C36BBE2K2-32] [Avail: In Stock]"
+        }
+      ],
+      "korea": null,
+      "checkedAt": "2026-12-26T18:57:31.427Z"
+    },
+    "teamgroup-tforce-delta-rgb-ddr5-6000-2x16": {
+      "offers": [
+        {
+          "retailer": "scorptec",
+          "url": "https://www.scorptec.com.au/product/memory/ddr5-desktop-memory/118371-ff3d532g6000hc38jdc01",
+          "priceAUD": 799,
+          "shippingAUD": null,
+          "inStock": null,
+          "source": "staticice",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "[FF3D532G6000HC38JDC01] Team T-Force Delta RGB 32GB (2x16GB) 6000MHz DDR5 CL38 1.35V"
+        },
+        {
+          "retailer": "pccasegear",
+          "url": "https://www.pccasegear.com/products/70058/team-t-force-delta-rgb-32gb-2x16gb-6000mhz-cl38-ddr5-black",
+          "priceAUD": 799,
+          "shippingAUD": null,
+          "inStock": null,
+          "source": "staticice",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "Team T-Force Delta RGB 32GB (2x16GB) 6000MHz CL38 DDR5 Black [FF3D532G6000HC38JDC01]"
+        },
+        {
+          "retailer": "jw",
+          "url": "https://www.jw.com.au/product/team-t-force-delta-rgb-32gb-2x16-ddr5-6000",
+          "priceAUD": 854.8,
+          "shippingAUD": null,
+          "inStock": null,
+          "source": "staticice",
+          "seenAt": "2026-12-26T18:57:31.427Z",
+          "title": "Team T-Force Delta RGB 32GB (2x16) DDR5-6000 Memory"
+        }
+      ],
+      "korea": null,
+      "checkedAt": "2026-12-26T18:57:31.427Z"
+    }
+  },
+  "deals": [
+    {
+      "title": "Cordless Pool Cleaners: Dolphin Liberty 400 $1,999, Liberty 200 $1,499 Delivered @ Maytronics",
+      "url": "https://www.ozbargain.com.au/node/990233",
+      "postedAt": "2026-12-23T23:35:10.000Z",
+      "partIds": [
+        "hyte-y40-black"
+      ]
+    },
+    {
+      "title": "La Roche-Posay 40% off + $9.95 Delivery ($0 C&C/ in-Store/ OnePass/ $60 Member Order) @ Priceline",
+      "url": "https://www.ozbargain.com.au/node/989627",
+      "postedAt": "2026-12-19T06:01:31.000Z",
+      "partIds": [
+        "hyte-y40-black"
+      ]
+    }
+  ],
+  "dealsCheckedAt": "2026-12-26T18:57:31.427Z",
+  "lastRun": {
+    "tier": "full",
+    "at": "2026-12-26T18:57:31.427Z"
+  },
+  "research": {
+    "at": "2026-12-20T14:45:53.497Z",
+    "parts": {
+      "intel-i5-14400f": {
+        "sources": [
+          {
+            "name": "Blender Open Data",
+            "url": "https://opendata.blender.org"
+          }
+        ],
+        "generation": 4.8,
+        "generationNote": "About level with the Core i5-13400F it replaces; about level with its rival, the Ryzen 5 7600"
+      },
+      "sapphire-pulse-rx9060xt-16g": {
+        "sources": [
+          {
+            "name": "Blender Open Data",
+            "url": "https://opendata.blender.org"
+          }
+        ],
+        "generation": 6.6,
+        "generationNote": "28% faster than the Radeon RX 7600 XT it replaces (Blender); 9% slower than its rival, the GeForce RTX 5060 Ti"
+      },
+      "sapphire-pure-rx9060xt-16g": {
+        "sources": [
+          {
+            "name": "Blender Open Data",
+            "url": "https://opendata.blender.org"
+          }
+        ],
+        "generation": 6.7,
+        "generationNote": "28% faster than the Radeon RX 7600 XT it replaces (Blender); 8% slower than its rival, the GeForce RTX 5060 Ti"
+      },
+      "gigabyte-rtx5060ti-16g-windforce": {
+        "sources": [
+          {
+            "name": "Blender Open Data",
+            "url": "https://opendata.blender.org"
+          }
+        ],
+        "generation": 6.8,
+        "generationNote": "12% faster than the GeForce RTX 4060 Ti it replaces (Blender); 10% faster than its rival, the Radeon RX 9060 XT"
+      },
+      "gigabyte-rtx5060ti-16g-aero": {
+        "sources": [
+          {
+            "name": "Blender Open Data",
+            "url": "https://opendata.blender.org"
+          }
+        ],
+        "generation": 6.9,
+        "generationNote": "12% faster than the GeForce RTX 4060 Ti it replaces (Blender); 11% faster than its rival, the Radeon RX 9060 XT"
+      },
+      "samsung-990-evo-plus-1tb": {
+        "sources": [
+          {
+            "name": "NewMaxx SSD spreadsheet",
+            "url": "https://docs.google.com/spreadsheets/d/1B27_j9NDPU3cNlj2HKcrfpJKHkOf-Oi1DbuuQva2gT4"
+          }
+        ],
+        "classPerf": 7.5,
+        "classDetail": "Mid-Range NVMe · TLC · no DRAM cache"
+      },
+      "wd-black-sn7100-1tb": {
+        "sources": [
+          {
+            "name": "NewMaxx SSD spreadsheet",
+            "url": "https://docs.google.com/spreadsheets/d/1B27_j9NDPU3cNlj2HKcrfpJKHkOf-Oi1DbuuQva2gT4"
+          }
+        ],
+        "classPerf": 7.5,
+        "classDetail": "Mid-Range NVMe · TLC · no DRAM cache"
+      },
+      "kingston-kc3000-1tb": {
+        "sources": [
+          {
+            "name": "NewMaxx SSD spreadsheet",
+            "url": "https://docs.google.com/spreadsheets/d/1B27_j9NDPU3cNlj2HKcrfpJKHkOf-Oi1DbuuQva2gT4"
+          }
+        ],
+        "classPerf": 9.5,
+        "classDetail": "High-End NVMe · TLC · DRAM cache"
+      },
+      "crucial-p3-plus-1tb": {
+        "sources": [
+          {
+            "name": "NewMaxx SSD spreadsheet",
+            "url": "https://docs.google.com/spreadsheets/d/1B27_j9NDPU3cNlj2HKcrfpJKHkOf-Oi1DbuuQva2gT4"
+          }
+        ],
+        "classPerf": 4.5,
+        "classDetail": "Entry-Level NVMe · QLC · no DRAM cache"
+      },
+      "asrock-arc-b580-challenger-12g-oc": {
+        "sources": [
+          {
+            "name": "Blender Open Data",
+            "url": "https://opendata.blender.org"
+          }
+        ],
+        "generation": 8.9,
+        "generationNote": "23% faster than the Arc A580 it replaces (Blender)"
+      },
+      "asus-dual-rtx5060ti-16g-white-oc": {
+        "sources": [
+          {
+            "name": "Blender Open Data",
+            "url": "https://opendata.blender.org"
+          }
+        ],
+        "generation": 6.8,
+        "generationNote": "12% faster than the GeForce RTX 4060 Ti it replaces (Blender); 9% faster than its rival, the Radeon RX 9060 XT"
+      },
+      "sapphire-pulse-rx9070xt-16g": {
+        "sources": [
+          {
+            "name": "Blender Open Data",
+            "url": "https://opendata.blender.org"
+          }
+        ],
+        "generation": 7.2,
+        "generationNote": "36% faster than the Radeon RX 7800 XT it replaces (Blender); 3% slower than its rival, the GeForce RTX 5070 Ti"
+      },
+      "asus-prime-rx9070xt-16g-white-oc": {
+        "sources": [
+          {
+            "name": "Blender Open Data",
+            "url": "https://opendata.blender.org"
+          }
+        ],
+        "generation": 7.3,
+        "generationNote": "36% faster than the Radeon RX 7800 XT it replaces (Blender); about level with its rival, the GeForce RTX 5070 Ti"
+      },
+      "palit-rtx5070-12g-white-oc": {
+        "sources": [
+          {
+            "name": "Blender Open Data",
+            "url": "https://opendata.blender.org"
+          }
+        ],
+        "generation": 7.2,
+        "generationNote": "13% faster than the GeForce RTX 4070 it replaces (Blender)"
+      },
+      "zotac-rtx5070ti-16g-solid-core-oc-white": {
+        "sources": [
+          {
+            "name": "Blender Open Data",
+            "url": "https://opendata.blender.org"
+          }
+        ],
+        "generation": 5.9,
+        "generationNote": "8% faster than the GeForce RTX 4070 Ti SUPER it replaces (Blender); 3% faster than its rival, the Radeon RX 9070 XT"
+      },
+      "samsung-990-evo-plus-2tb": {
+        "sources": [
+          {
+            "name": "NewMaxx SSD spreadsheet",
+            "url": "https://docs.google.com/spreadsheets/d/1B27_j9NDPU3cNlj2HKcrfpJKHkOf-Oi1DbuuQva2gT4"
+          }
+        ],
+        "classPerf": 7.5,
+        "classDetail": "Mid-Range NVMe · TLC · no DRAM cache"
+      },
+      "samsung-990-pro-1tb": {
+        "sources": [
+          {
+            "name": "NewMaxx SSD spreadsheet",
+            "url": "https://docs.google.com/spreadsheets/d/1B27_j9NDPU3cNlj2HKcrfpJKHkOf-Oi1DbuuQva2gT4"
+          }
+        ],
+        "classPerf": 9.5,
+        "classDetail": "High-End NVMe · TLC · DRAM cache"
+      },
+      "kingston-kc3000-2tb": {
+        "sources": [
+          {
+            "name": "NewMaxx SSD spreadsheet",
+            "url": "https://docs.google.com/spreadsheets/d/1B27_j9NDPU3cNlj2HKcrfpJKHkOf-Oi1DbuuQva2gT4"
+          }
+        ],
+        "classPerf": 9.5,
+        "classDetail": "High-End NVMe · TLC · DRAM cache"
+      },
+      "lexar-nm790-1tb": {
+        "sources": [
+          {
+            "name": "NewMaxx SSD spreadsheet",
+            "url": "https://docs.google.com/spreadsheets/d/1B27_j9NDPU3cNlj2HKcrfpJKHkOf-Oi1DbuuQva2gT4"
+          }
+        ],
+        "classPerf": 7,
+        "classDetail": "Not yet categorised · TLC · no DRAM cache"
+      },
+      "crucial-t500-1tb": {
+        "sources": [
+          {
+            "name": "NewMaxx SSD spreadsheet",
+            "url": "https://docs.google.com/spreadsheets/d/1B27_j9NDPU3cNlj2HKcrfpJKHkOf-Oi1DbuuQva2gT4"
+          }
+        ],
+        "classPerf": 9.5,
+        "classDetail": "High-End NVMe · TLC · DRAM cache"
+      },
+      "intel-i5-13400f": {
+        "sources": [
+          {
+            "name": "Blender Open Data",
+            "url": "https://opendata.blender.org"
+          }
+        ],
+        "generation": 9.1,
+        "generationNote": "24% faster than the Core i5-12400F it replaces"
+      },
+      "intel-i5-14400": {
+        "sources": [
+          {
+            "name": "Blender Open Data",
+            "url": "https://opendata.blender.org"
+          }
+        ],
+        "generation": 5.6,
+        "generationNote": "4% faster than the Core i5-13400 it replaces"
+      },
+      "intel-i5-14600kf": {
+        "sources": [
+          {
+            "name": "Blender Open Data",
+            "url": "https://opendata.blender.org"
+          }
+        ],
+        "generation": 7.7,
+        "generationNote": "About level with the Core i5-13600KF it replaces; 49% faster than its rival, the Ryzen 5 7600X"
+      },
+      "intel-i7-14700f": {
+        "sources": [
+          {
+            "name": "Blender Open Data",
+            "url": "https://opendata.blender.org"
+          }
+        ],
+        "generation": 5.9,
+        "generationNote": "About level with the Core i7-13700F it replaces; 13% faster than its rival, the Ryzen 7 7700"
+      }
+    }
+  }
+}
